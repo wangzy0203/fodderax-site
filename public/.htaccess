@@ -1,0 +1,25 @@
+# Protect Git metadata and dotfiles when deployed via Hostinger Git
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule (^|/)\.git(/|$) - [F,L]
+  RewriteRule (^|/)\.nojekyll$ - [F,L]
+</IfModule>
+
+# Custom Astro 404 page
+ErrorDocument 404 /404.html
+
+# Prevent directory listing
+Options -Indexes
+
+# Cache static versioned assets, fonts and images
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType font/ttf "access plus 1 year"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType application/pdf "access plus 7 days"
+</IfModule>
