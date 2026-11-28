@@ -1,0 +1,414 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageBanner from '../../components/PageBanner.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { SITE, whatsappUrl } from '../../data/site';
+import { CATEGORIES, getProductsByCategory } from '../../data/products';
+
+const totalCount = CATEGORIES.reduce((sum, c) => sum + getProductsByCategory(c.slug).length, 0);
+---
+
+<BaseLayout
+  title="Fodder & Feed Processing Machinery — All 20 Models | Fodderax"
+  description="Browse all 20 Fodderax agricultural and livestock machinery models across 6 categories: forage cutting, silage baling, grain grinding, TMR mixing, pelleting and wood crushing."
+  activeNav="products"
+>
+  <PageBanner
+    title="Our Products"
+    description={`${totalCount} standardized machines across ${CATEGORIES.length} categories — from forage cutting and silage baling to TMR mixing and ring-die pelleting, built and load-tested in our own factory.`}
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Products' },
+    ]}
+  />
+
+  <!-- ① Sticky Category Quick-Jump & Instant Filter Bar -->
+  <div class="cat-bar-wrap">
+    <div class="container cat-bar">
+      <div class="cat-chips" role="navigation" aria-label="Jump to product category">
+        <a href="#top-list" class="cchip on" data-jump-all>All ({totalCount})</a>
+        {CATEGORIES.map((cat) => (
+          <a href={`#cat-${cat.slug}`} class="cchip">
+            {cat.shortName} ({getProductsByCategory(cat.slug).length})
+          </a>
+        ))}
+      </div>
+      <div class="cat-filter-input">
+        <input type="search" id="prodQuickFilter" placeholder="Filter by model or material (e.g. TMR, straw, pellet)..." aria-label="Filter products" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ② 6 Category Sections -->
+  <div id="top-list">
+    {CATEGORIES.map((cat, idx) => {
+      const items = getProductsByCategory(cat.slug);
+      return (
+        <section class:list={['prod-sec', idx % 2 === 1 && 'alt']} id={`cat-${cat.slug}`} data-cat-section>
+          <div class="container">
+            <div class="cat-sec-head">
+              <div>
+                <div class="kick">Category 0{idx + 1} · {items.length} Models</div>
+                <h2><a href={`/products/${cat.slug}/`}>{cat.name}</a></h2>
+                <p>{cat.description}</p>
+              </div>
+              <a href={`/products/${cat.slug}/`} class="btn btn-sm">
+                View Category &amp; Compare ({items.length}) →
+              </a>
+            </div>
+
+            <div class="pgrid-4">
+              {items.map((p) => (
+                <article
+                  class="pcard"
+                  data-filter-text={`${p.title} ${p.series} ${p.categoryName} ${p.materials} ${p.summarySpec} ${p.pills.join(' ')}`.toLowerCase()}
+                >
+                  <a href={`/products/${p.slug}/`} class="pcard-stage">
+                    <img class="img-main" src={p.hero} alt={p.title} loading="lazy" />
+                    {p.insets[0] && (
+                      <img class="img-detail" src={p.insets[0].image} alt={`${p.title} — ${p.insets[0].caption}`} loading="lazy" />
+                    )}
+                    {p.insets[0] && <span class="detail-pill">Detail: {p.insets[0].caption}</span>}
+                  </a>
+                  <div class="pcard-body">
+                    <span class="pcard-series">{p.series}</span>
+                    <h3><a href={`/products/${p.slug}/`}>{p.title}</a></h3>
+                    <p class="pcard-spec">{p.summarySpec}</p>
+                    <div class="pcard-pills">
+                      {p.pills.slice(0, 2).map((pill) => <span>{pill}</span>)}
+                    </div>
+                    <div class="pcard-acts">
+                      <a href={`/products/${p.slug}/`} class="btn btn-sm">Details</a>
+                      <button type="button" class="btn btn-pri btn-sm" data-open-quote data-product={p.title}>Quote</button>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    })}
+  </div>
+
+  <div class="container filter-empty" id="filterEmpty" hidden>
+    No machines matched your keyword. <button type="button" class="btn btn-sm" id="clearQuickFilter">Show All {totalCount} Machines</button>
+  </div>
+
+  <!-- ③ Selection Help Band -->
+  <section class="help-band">
+    <div class="container help-grid">
+      <div>
+        <div class="kick">Not Sure Which Machine Fits?</div>
+        <h2>Tell Us Your Material, Herd Size and Local Voltage</h2>
+        <p>Our engineers prepare a written model recommendation, power configuration and FOB / CIF quote within 12 hours — or send your setup directly on WhatsApp.</p>
+        <div class="help-links">
+          <a href={SITE.cataloguePdf} download class="btn btn-sm">⤓ Download 2026 PDF Catalogue</a>
+          <a href={whatsappUrl('Machine Selection Advice')} target="_blank" rel="noopener" class="btn btn-grn btn-sm">WhatsApp an Engineer</a>
+        </div>
+      </div>
+
+      <form class="help-form" action={SITE.inquiryAction} method="POST" data-inquiry-form>
+        <input type="hidden" name="source" value="products-selection-help" />
+        <div class="form-grid">
+          <select name="animal" class="field" aria-label="Animal type">
+            <option value="">Animal: Cattle / Sheep / Poultry / Aqua</option>
+            <option>Dairy &amp; Beef Cattle</option>
+            <option>Sheep &amp; Goats</option>
+            <option>Poultry (Layers / Broilers)</option>
+            <option>Commercial Feed / Aqua</option>
+            <option>Wood &amp; Biomass</option>
+          </select>
+          <select name="material" class="field" aria-label="Raw material">
+            <option value="">Material: Straw / Grass / Grain / Wood</option>
+            <option>Fresh Green Grass / Stalks</option>
+            <option>Dry Corn Stalks / Straw / Hay</option>
+            <option>Maize / Grain / Soybean Meal</option>
+            <option>Logs / Branches / Timber</option>
+          </select>
+          <input type="text" name="capacity" class="field" placeholder="Target Capacity (e.g. 2 t/h)" />
+          <input type="text" name="voltage" class="field" placeholder="Local Voltage / Diesel / PTO" />
+          <input type="text" name="name" class="field" placeholder="Your Name *" required />
+          <input type="text" name="contact" class="field" placeholder="Email / WhatsApp *" required />
+          <div class="full">
+            <button type="submit" class="btn btn-pri">Get Model Recommendation</button>
+          </div>
+          <div class="full form-msg" data-form-msg aria-live="polite"></div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<script>
+  (() => {
+    const input = document.getElementById('prodQuickFilter');
+    const emptyEl = document.getElementById('filterEmpty');
+    const clearBtn = document.getElementById('clearQuickFilter');
+    const sections = document.querySelectorAll('[data-cat-section]');
+
+    function applyFilter() {
+      if (!(input instanceof HTMLInputElement)) return;
+      const q = input.value.trim().toLowerCase();
+      let totalVisible = 0;
+
+      sections.forEach((sec) => {
+        let secVisible = 0;
+        sec.querySelectorAll('[data-filter-text]').forEach((card) => {
+          const hay = card.getAttribute('data-filter-text') || '';
+          const match = !q || hay.includes(q);
+          if (card instanceof HTMLElement) card.style.display = match ? '' : 'none';
+          if (match) secVisible++;
+        });
+        if (sec instanceof HTMLElement) sec.style.display = secVisible > 0 ? '' : 'none';
+        totalVisible += secVisible;
+      });
+
+      if (emptyEl) emptyEl.hidden = totalVisible > 0;
+    }
+
+    input?.addEventListener('input', applyFilter);
+    clearBtn?.addEventListener('click', () => {
+      if (input instanceof HTMLInputElement) {
+        input.value = '';
+        applyFilter();
+      }
+    });
+  })();
+</script>
+
+<style>
+  .cat-bar-wrap {
+    position: sticky;
+    top: 72px;
+    z-index: 40;
+    background: var(--white);
+    border-bottom: 1px solid var(--g2);
+    box-shadow: 0 2px 8px rgba(27, 47, 69, 0.04);
+  }
+  .cat-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .cat-chips {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .cchip {
+    padding: 4px 10px;
+    border: 1px solid var(--g3);
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--g6);
+    background: var(--white);
+    transition: all 0.14s;
+  }
+  .cchip:hover { border-color: var(--navy); color: var(--navy); }
+  .cchip.on { background: var(--navy); border-color: var(--navy); color: var(--white); }
+
+  .cat-filter-input {
+    min-width: 220px;
+    flex: 0 1 250px;
+  }
+  .cat-filter-input input {
+    width: 100%;
+    height: 36px;
+    padding: 0 12px;
+    border: 1px solid var(--g3);
+    border-radius: var(--radius);
+    font-size: 13px;
+    outline: none;
+  }
+  .cat-filter-input input:focus {
+    border-color: var(--navy);
+    box-shadow: 0 0 0 3px rgba(31, 70, 119, 0.1);
+  }
+
+  .prod-sec {
+    padding: 48px 0;
+    border-bottom: 1px solid var(--g2);
+    scroll-margin-top: 130px;
+  }
+  .prod-sec.alt { background: var(--g0); }
+  .cat-sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .cat-sec-head h2 {
+    margin: 0 0 4px;
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .cat-sec-head h2 a:hover { color: var(--navy); }
+  .cat-sec-head p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--g5);
+    max-width: 620px;
+  }
+
+  .pgrid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+  .pcard {
+    border: 1px solid var(--g2);
+    border-radius: 5px;
+    background: var(--white);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.16s, box-shadow 0.16s, transform 0.16s;
+  }
+  .pcard:hover {
+    border-color: var(--navy);
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-2px);
+  }
+  .pcard-stage {
+    position: relative;
+    height: 188px;
+    background: linear-gradient(180deg, #F5F6F8 0%, #EBEEF2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    border-bottom: 1px solid var(--g2);
+    overflow: hidden;
+  }
+  .pcard-stage .img-main {
+    max-height: 162px;
+    max-width: 90%;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 10px rgba(27, 47, 69, 0.15));
+    transition: opacity 0.24s;
+  }
+  .pcard-stage .img-detail {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.24s;
+  }
+  .pcard:hover .img-detail { opacity: 1; }
+  .pcard:hover .img-main { opacity: 0; }
+  .detail-pill {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    background: rgba(27, 47, 69, 0.84);
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 3px;
+    z-index: 2;
+  }
+  .pcard-body {
+    padding: 14px 15px 15px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .pcard-series {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--green-ink);
+    margin-bottom: 3px;
+  }
+  .pcard-body h3 {
+    margin: 0 0 4px;
+    font-size: 16px;
+    font-weight: 800;
+  }
+  .pcard-body h3 a:hover { color: var(--navy); }
+  .pcard-spec {
+    margin: 0 0 10px;
+    font-size: 12.5px;
+    color: var(--g5);
+    flex: 1;
+  }
+  .pcard-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+  .pcard-pills span {
+    background: var(--g1);
+    color: var(--g6);
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 3px;
+  }
+  .pcard-acts { display: flex; gap: 8px; }
+  .pcard-acts .btn { flex: 1; }
+
+  .filter-empty {
+    padding: 48px 28px;
+    text-align: center;
+    color: var(--g5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+  }
+  .filter-empty[hidden] { display: none; }
+
+  .help-band {
+    background: var(--cream);
+    padding: 52px 0;
+    border-bottom: 1px solid var(--g2);
+  }
+  .help-grid {
+    display: grid;
+    grid-template-columns: 0.95fr 1.15fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .help-band h2 {
+    margin: 0 0 10px;
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+  .help-band p {
+    margin: 0 0 18px;
+    font-size: 14px;
+    color: var(--g6);
+  }
+  .help-links { display: flex; gap: 10px; flex-wrap: wrap; }
+  .help-form {
+    background: var(--white);
+    border: 1px solid var(--g2);
+    border-radius: 6px;
+    padding: 20px;
+  }
+
+  @media (max-width: 1120px) {
+    .pgrid-4 { grid-template-columns: repeat(2, 1fr); }
+    .help-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 767px) {
+    .cat-bar-wrap { position: static; }
+    .pgrid-4 { grid-template-columns: 1fr; }
+    .cat-filter-input { flex: 1 1 100%; }
+  }
+</style>

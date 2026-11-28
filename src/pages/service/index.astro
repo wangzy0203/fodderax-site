@@ -1,0 +1,635 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageBanner from '../../components/PageBanner.astro';
+import { SITE, ALL_PRODUCTS, whatsappUrl } from '../../data/site';
+
+const SERVICE_METRICS = [
+  { num: '12 Months', label: 'Whole-machine quality warranty from dispatch (excluding wear parts)' },
+  { num: '48 Hours', label: 'Standard technical diagnosis & fault response via WhatsApp or video' },
+  { num: 'In Stock', label: 'Blades, hammers, screens, belts & ring dies kept ready to ship' },
+  { num: '220–415 V', label: 'Electric (50/60 Hz), standalone diesel or tractor PTO builds' },
+];
+
+const PHASES = [
+  {
+    num: '01',
+    title: 'Before Order — Selection & Layout',
+    items: [
+      'Free machine matching based on livestock species, raw crop moisture and hourly target.',
+      'Voltage & frequency confirmation (220–415 V, 50/60 Hz) or diesel / tractor PTO specification.',
+      'Barn or workshop layout guidance for multi-machine lines and container load optimization.',
+      'Live WhatsApp video walkthrough of our Henan showroom and assembly floor before deposit.',
+    ],
+  },
+  {
+    num: '02',
+    title: 'During Production — Testing & Packing',
+    items: [
+      'Progress photos at fabrication, baked paint and final mechanical assembly stages.',
+      'Per-unit no-load and loaded factory running test with recorded inspection report & video.',
+      'Anti-rust protective wrapping, fumigated plywood export crates and steel-braced 20GP / 40HQ loading.',
+      'Complete export paperwork: Commercial Invoice, Packing List, Bill of Lading and Certificate of Origin (CO).',
+    ],
+  },
+  {
+    num: '03',
+    title: 'After Delivery — Commissioning & Parts',
+    items: [
+      'English operation manuals, wiring diagrams and maintenance schedules packed with every unit.',
+      'Remote video commissioning and operator startup training within 48 hours of request.',
+      'Year-round factory warehouse stock for cutting blades, hammers, screens, rollers, dies and belts.',
+      'On-site engineer dispatch available for commercial feed mills and multi-machine turnkey lines.',
+    ],
+  },
+];
+
+const WEAR_PARTS = [
+  { name: 'Alloy Cutting Blades', applies: 'Chaff Cutters, Drum Cutters, Silage Choppers', note: 'Heat-treated wear edges; recommended 1 spare set in initial crate.' },
+  { name: 'Hammers & Perforated Screens', applies: '9FQ Hammer Mills, Straw Shredders, Wood Crushers', note: 'Reversible 4-corner hammers; 1.5–20 mm screen apertures.' },
+  { name: 'Ring Dies & Press Rollers', applies: 'Horizontal & Vertical Ring-Die Pellet Mills', note: 'Precision alloy Ø 2.0–8.0 mm ring dies matched to feed formulas.' },
+  { name: 'TMR Knives & Weighing Load Cells', applies: 'Vertical & Horizontal TMR Mixers', note: 'Hardened serrated auger blades and calibrated scale sensors.' },
+  { name: 'Drive Belts, Bearings & Silage Film', applies: 'All Series & Silage Baler-Wrappers', note: 'Standard industrial V-belts, sealed bearings, twine & UV stretch film.' },
+];
+
+const FAQ_TOPICS = [
+  {
+    key: 'ordering',
+    label: 'Ordering & Payment',
+    items: [
+      { q: 'What is the minimum order quantity (MOQ)?', a: 'MOQ is 1 unit for any standalone machine. Dealers and large farms can combine multiple models and spare-part kits into a single 20GP or 40HQ container.' },
+      { q: 'What payment terms does Fodderax accept?', a: 'Standard terms are T/T bank transfer (deposit before production, balance after factory test video and before shipment). Letter of Credit (L/C) is available for larger turnkey or container orders.' },
+      { q: 'Can I verify the factory before placing an order?', a: 'Yes. Book a live WhatsApp video factory audit with our sales engineers, or visit our Zhengzhou, Henan campuses in person (complimentary airport pickup from CGO).' },
+    ],
+  },
+  {
+    key: 'shipping',
+    label: 'Shipping & Delivery',
+    items: [
+      { q: 'What trade terms and loading ports do you support?', a: 'We ship under FOB, CIF and DDP terms primarily from Qingdao, Shanghai and Tianjin ports, plus overland rail freight into Central Asia and Russia.' },
+      { q: 'What is the typical production lead time?', a: 'Standard single machines in showroom stock or routine production ship in 7–15 days. Custom voltage builds, TMR mixers and complete pellet lines typically take 15–30 days.' },
+      { q: 'Which customs documents are supplied with every shipment?', a: 'Commercial Invoice, Packing List, Bill of Lading (or railway waybill), Certificate of Origin (CO) and our per-unit factory inspection report.' },
+    ],
+  },
+  {
+    key: 'install',
+    label: 'Installation & Training',
+    items: [
+      { q: 'Do standalone machines arrive assembled?', a: 'Compact machines arrive mostly assembled inside plywood crates — simply bolt on the discharge chute or feed hopper, connect power and verify rotation direction. Larger lines ship in clearly numbered modules.' },
+      { q: 'How do overseas operators learn to run and maintain the machine?', a: 'Each machine includes an English operation manual, lubrication chart and wiring diagram. Our technical team also conducts live WhatsApp video startup sessions at no extra charge.' },
+      { q: 'Can Fodderax send engineers for turnkey plant commissioning?', a: 'Yes. For commercial pellet lines and multi-unit farm installations, on-site engineer dispatch can be scheduled alongside your project contract.' },
+    ],
+  },
+  {
+    key: 'warranty',
+    label: 'Warranty & Spare Parts',
+    items: [
+      { q: 'What does the 12-month warranty cover?', a: 'Structural frames, gearboxes, shafts, rotors and core electrical assemblies are covered for 12 months from dispatch against manufacturing defects. Normal wear items (blades, hammers, screens, belts, ring dies) are excluded from warranty and stocked for replacement.' },
+      { q: 'How fast can I get technical support if a machine stops during harvest?', a: 'Send your serial number and a short video via WhatsApp (+86 175 0399 6333) or email (sales@fodderax.com). Our engineers respond within 48 hours with step-by-step troubleshooting.' },
+      { q: 'How are replacement wear parts shipped?', a: 'Urgent blades, screens, sensors and belts dispatch via DHL / FedEx / air cargo directly from our Henan warehouse; bulk dealer restocks travel via LCL or container sea freight.' },
+    ],
+  },
+];
+
+const allFaqs = FAQ_TOPICS.flatMap((t) => t.items);
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: allFaqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+
+const waSupport = whatsappUrl('technical support or spare parts');
+---
+
+<BaseLayout
+  title="Service, Global Delivery & Spare Parts | Fodderax"
+  description="12-month warranty, 48-hour technical fault response, stocked wear parts, FOB/CIF/DDP global shipping and English documentation direct from our Henan factory."
+  activeNav="service"
+  quoteContext="Service & Spare Parts Support"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+
+  <PageBanner
+    title="Service, Global Delivery & Spare Parts"
+    description="Direct factory accountability from machine selection and loaded test runs to export crating, commissioning and long-term wear parts supply."
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Service & Support' },
+    ]}
+    backgroundImage="/images/delivery/del-01-terminal.jpg"
+  />
+
+  <!-- 4 Service Metrics Strip -->
+  <section class="metric-band">
+    <div class="container metric-grid">
+      {SERVICE_METRICS.map((m) => (
+        <div class="m-card">
+          <strong>{m.num}</strong>
+          <span>{m.label}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 3-Phase Lifecycle Service -->
+  <section class="sec">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="kick">Full-Lifecycle Support</div>
+          <h2>How We Support Every Order — Start to Finish</h2>
+        </div>
+        <a href={waSupport} target="_blank" rel="noopener" class="btn btn-grn btn-sm">WhatsApp Support Desk</a>
+      </div>
+
+      <div class="phase-grid">
+        {PHASES.map((p) => (
+          <div class="phase-card">
+            <span class="phase-num">{p.num}</span>
+            <h3>{p.title}</h3>
+            <ul>
+              {p.items.map((it) => <li>{it}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Global Delivery & Export Packing -->
+  <section class="sec gray" id="delivery">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="kick">Export Logistics</div>
+          <h2>Packing, Container Loading &amp; Global Shipping</h2>
+          <p class="sec-sub">Engineered for long ocean voyages and overland transit to 50+ countries across South Asia, Southeast Asia, Central Asia, Russia, Africa and the Middle East.</p>
+        </div>
+      </div>
+
+      <div class="del-photos">
+        <figure>
+          <img src="/images/delivery/del-02-crating.jpg" alt="Anti-rust wrapping and plywood export crating" loading="lazy" />
+          <figcaption><strong>01 · Export Crating</strong> — Anti-rust film wrap and fumigated plywood cases for LCL orders and control cabinets.</figcaption>
+        </figure>
+        <figure>
+          <img src="/images/delivery/del-01-terminal.jpg" alt="20GP and 40HQ container loading at port terminal" loading="lazy" />
+          <figcaption><strong>02 · 20GP / 40HQ Loading</strong> — Knocked-down chute optimization and reinforced steel bracing for dealer &amp; turnkey loads.</figcaption>
+        </figure>
+        <figure>
+          <img src="/images/delivery/del-03-vessel.jpg" alt="Global container ocean freight dispatch" loading="lazy" />
+          <figcaption><strong>03 · Ocean &amp; Rail Transit</strong> — Departing Qingdao, Shanghai &amp; Tianjin ports, plus overland rail to Central Asia.</figcaption>
+        </figure>
+      </div>
+
+      <div class="terms-wrap">
+        <table class="terms-table">
+          <thead>
+            <tr>
+              <th>Trade / Logistics Item</th>
+              <th>Standard Fodderax Capability</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Incoterms Supported</strong></td><td>FOB (Qingdao / Shanghai / Tianjin), CIF (Destination Port), DDP (Select Routes)</td></tr>
+            <tr><td><strong>Shipment Modes</strong></td><td>Single-unit LCL plywood crate · 20GP / 40HQ Full Container Load · Overland Rail</td></tr>
+            <tr><td><strong>Typical Lead Time</strong></td><td>7–15 days (standard machines) · 15–30 days (custom voltage, TMR mixers &amp; complete lines)</td></tr>
+            <tr><td><strong>Power Customization</strong></td><td>220 V 1-Phase · 380 / 400 / 415 V 3-Phase (50 Hz or 60 Hz) · Diesel Engine · Tractor PTO</td></tr>
+            <tr><td><strong>Export Documentation</strong></td><td>Commercial Invoice · Packing List · Bill of Lading (B/L) · Certificate of Origin (CO) · Unit Test Report</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Warranty & Stocked Wear Parts -->
+  <section class="sec" id="parts">
+    <div class="container parts-split">
+      <div class="warranty-box">
+        <div class="kick">Warranty &amp; Traceability</div>
+        <h2>12-Month Quality Warranty &amp; Unit Inspection Record</h2>
+        <p>Every Fodderax machine carries a unique factory serial plate and ships with its pre-dispatch inspection sheet recording rotor balance, electrical load checks and mechanical tolerances.</p>
+        <div class="w-list">
+          <div class="w-row">
+            <strong>Covered (12 Months)</strong>
+            <p>Main welded chassis, gearboxes, bearing housings, shafts, electric motors, hydraulic cylinders and PLC panels against manufacturing defects.</p>
+          </div>
+          <div class="w-row">
+            <strong>Normal Wear Items (Stocked)</strong>
+            <p>Cutting blades, hammer tips, perforated screens, ring dies, press rollers, belts and stretch film are consumable items stocked year-round for rapid replacement.</p>
+          </div>
+          <div class="w-row">
+            <strong>48-Hour Fault Diagnosis</strong>
+            <p>Share your machine serial number and a short phone video via WhatsApp; our engineers diagnose faults and ship required parts promptly.</p>
+          </div>
+        </div>
+        <button type="button" class="btn btn-pri" data-open-quote data-product="Spare Parts Order">
+          Order Replacement Spare Parts
+        </button>
+      </div>
+
+      <div class="wear-panel">
+        <h3>Stocked Core Wear Parts</h3>
+        <div class="wear-list">
+          {WEAR_PARTS.map((wp) => (
+            <div class="wear-item">
+              <div class="wear-top">
+                <strong>{wp.name}</strong>
+                <span class="stock-dot">In Stock</span>
+              </div>
+              <div class="wear-app">{wp.applies}</div>
+              <p>{wp.note}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Downloads Center -->
+  <section class="sec cream" id="downloads">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="kick">Downloads &amp; Docs</div>
+          <h2>Catalogues, Manuals &amp; Certificates</h2>
+        </div>
+      </div>
+
+      <div class="dl-grid">
+        <div class="dl-card">
+          <span class="dl-type">PDF · 2026 Edition</span>
+          <h3>Full Product Catalogue (EN)</h3>
+          <p>All 20 machines across 6 categories, 4 turnkey farm solutions, technical specs and factory overview.</p>
+          <a href={SITE.cataloguePdf} download class="btn btn-pri btn-sm">Download PDF ↓</a>
+        </div>
+        <div class="dl-card">
+          <span class="dl-type">Web Spec Sheets</span>
+          <h3>Single-Machine Specifications</h3>
+          <p>Inspect capacity ranges, input/output photos, voltage options and capacity tiers for each model.</p>
+          <a href="/products/" class="btn btn-sm">Browse 20 Machines →</a>
+        </div>
+        <div class="dl-card">
+          <span class="dl-type">By Serial / Model</span>
+          <h3>Operation Manuals &amp; Wiring</h3>
+          <p>Need an English manual, belt chart or wiring diagram for your Fodderax unit? Request by model number.</p>
+          <button type="button" class="btn btn-sm" data-open-quote data-product="Operation Manual Request">Request Manual</button>
+        </div>
+        <div class="dl-card">
+          <span class="dl-type">ISO &amp; Honors</span>
+          <h3>ISO Certificates &amp; Factory Profile</h3>
+          <p>Verify ISO 9001, ISO 14001, ISO 45001 documentation and historical manufacturing plaques since 1987.</p>
+          <a href="/about/#honors" class="btn btn-sm">View Certificates →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive 4-Topic FAQ -->
+  <section class="sec" id="faq">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="kick">Buyer FAQ</div>
+          <h2>Answers Before &amp; After You Order</h2>
+        </div>
+      </div>
+
+      <div class="faq-tabs" role="tablist" aria-label="FAQ categories">
+        {FAQ_TOPICS.map((t, i) => (
+          <button
+            type="button"
+            role="tab"
+            class:list={['ftab', i === 0 && 'on']}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            data-faq-tab={t.key}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+
+      {FAQ_TOPICS.map((t, i) => (
+        <div class="faq-panel" data-faq-panel={t.key} hidden={i !== 0}>
+          {t.items.map((f, idx) => (
+            <details class="faq-item" open={idx === 0}>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Technical Support & Spare Parts Request Form -->
+  <section class="sec support-band" id="support-form">
+    <div class="container sup-grid">
+      <div class="sup-copy">
+        <div class="kick sup-kick">Direct Technical Desk</div>
+        <h2>Request Technical Support or Spare Parts</h2>
+        <p>Already operating Fodderax equipment, or need pre-shipment voltage and layout verification? Submit your model and serial number below for a direct engineering reply within 48 hours.</p>
+        <div class="sup-direct">
+          <div><strong>WhatsApp Technical Line:</strong> <a href={waSupport} target="_blank" rel="noopener">{SITE.whatsappDisplay}</a></div>
+          <div><strong>Email:</strong> <a href={`mailto:${SITE.email}`}>{SITE.email}</a></div>
+          <div><strong>Working Hours:</strong> {SITE.hours}</div>
+        </div>
+      </div>
+
+      <form class="sup-form" action={SITE.inquiryAction} method="POST" data-inquiry-form>
+        <input type="hidden" name="source" value="service-support" />
+        <div class="form-grid">
+          <input type="text" name="name" class="field" placeholder="Your Name *" required />
+          <input type="text" name="contact" class="field" placeholder="Email or WhatsApp *" required />
+          <input type="text" name="country" class="field" placeholder="Country" />
+          <select name="request_type" class="field" aria-label="Request Type">
+            <option value="Spare Parts Order">Spare Parts Order</option>
+            <option value="Technical Troubleshooting">Technical Troubleshooting</option>
+            <option value="Operation Manual / Wiring">Operation Manual / Wiring</option>
+            <option value="Commissioning & Video Training">Commissioning &amp; Video Training</option>
+          </select>
+          <select name="product" class="field full" aria-label="Machine Model">
+            <option value="">Select Machine Model (optional)</option>
+            {ALL_PRODUCTS.map((p) => <option value={p.name}>{p.name}</option>)}
+            <option value="Complete Feed / Forage Line">Complete Feed / Forage Line</option>
+          </select>
+          <textarea name="message" class="field full" placeholder="Machine serial number (if applicable), required spare part (blade/screen/die/belt) or fault description..."></textarea>
+          <div class="full sup-submit">
+            <button type="submit" class="btn btn-grn">Submit Support Request</button>
+            <span>Replied by Fodderax engineers within 48 hours.</span>
+          </div>
+          <div class="full form-msg sup-msg" data-form-msg aria-live="polite"></div>
+        </div>
+      </form>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  (() => {
+    const tabs = document.querySelectorAll('[data-faq-tab]');
+    const panels = document.querySelectorAll('[data-faq-panel]');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const key = tab.getAttribute('data-faq-tab');
+        tabs.forEach((t) => {
+          const on = t === tab;
+          t.classList.toggle('on', on);
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        panels.forEach((p) => {
+          (p as HTMLElement).hidden = p.getAttribute('data-faq-panel') !== key;
+        });
+      });
+    });
+  })();
+</script>
+
+<style>
+  .metric-band {
+    background: var(--cream);
+    border-bottom: 1px solid #EAE0C8;
+    padding: 28px 0;
+  }
+  .metric-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+  .m-card {
+    background: var(--white);
+    border: 1px solid #E5DAC0;
+    border-radius: 6px;
+    padding: 18px;
+  }
+  .m-card strong {
+    display: block;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .m-card span {
+    font-size: 13px;
+    color: var(--g6);
+    line-height: 1.45;
+  }
+
+  .sec { padding: 58px 0; }
+  .sec.gray { background: var(--g0); border-top: 1px solid var(--g2); border-bottom: 1px solid var(--g2); }
+  .sec.cream { background: var(--cream); border-top: 1px solid #EAE0C8; border-bottom: 1px solid #EAE0C8; }
+  .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 26px;
+  }
+  .sec-head h2 { margin: 0 0 6px; font-size: 28px; font-weight: 800; line-height: 1.2; }
+  .sec-sub { margin: 0; font-size: 14.5px; color: var(--g6); max-width: 680px; }
+
+  .phase-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+  .phase-card {
+    border: 1px solid var(--g2);
+    border-top: 3px solid var(--navy);
+    border-radius: 6px;
+    padding: 22px;
+    background: var(--white);
+  }
+  .phase-num {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--green-ink);
+    background: var(--green-soft);
+    padding: 3px 9px;
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+  }
+  .phase-card h3 { margin: 0 0 12px; font-size: 18px; font-weight: 800; }
+  .phase-card ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 9px; }
+  .phase-card li { font-size: 13.5px; color: var(--g6); line-height: 1.5; }
+
+  .del-photos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 26px;
+  }
+  .del-photos figure {
+    margin: 0;
+    background: var(--white);
+    border: 1px solid var(--g2);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .del-photos img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+  .del-photos figcaption { padding: 12px 14px; font-size: 13px; color: var(--g6); line-height: 1.5; }
+  .del-photos strong { color: var(--ink); }
+
+  .terms-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--g2);
+    border-radius: 6px;
+    background: var(--white);
+  }
+  .terms-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .terms-table th {
+    text-align: left;
+    background: var(--ink);
+    color: var(--white);
+    padding: 12px 16px;
+    font-size: 12.5px;
+  }
+  .terms-table td { padding: 13px 16px; border-bottom: 1px solid var(--g2); color: var(--g6); }
+  .terms-table tr:last-child td { border-bottom: 0; }
+  .terms-table td:first-child { width: 240px; color: var(--ink); background: var(--g0); }
+
+  .parts-split {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 36px;
+    align-items: start;
+  }
+  .warranty-box h2 { margin: 0 0 10px; font-size: 26px; font-weight: 800; line-height: 1.2; }
+  .warranty-box > p { margin: 0 0 18px; font-size: 14.5px; color: var(--g6); line-height: 1.6; }
+  .w-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+  .w-row {
+    padding: 14px 16px;
+    border: 1px solid var(--g2);
+    border-left: 3px solid var(--green);
+    border-radius: var(--radius);
+    background: var(--g0);
+  }
+  .w-row strong { display: block; font-size: 14px; margin-bottom: 3px; }
+  .w-row p { margin: 0; font-size: 13px; color: var(--g6); line-height: 1.5; }
+
+  .wear-panel {
+    border: 1px solid var(--g2);
+    border-radius: 6px;
+    padding: 22px;
+    background: var(--white);
+  }
+  .wear-panel h3 { margin: 0 0 14px; font-size: 18px; font-weight: 800; }
+  .wear-list { display: flex; flex-direction: column; gap: 10px; }
+  .wear-item {
+    padding: 12px 14px;
+    border: 1px solid var(--g2);
+    border-radius: var(--radius);
+    background: var(--g0);
+  }
+  .wear-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 3px; }
+  .wear-top strong { font-size: 14px; }
+  .stock-dot {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--green-ink);
+    background: var(--green-soft);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .wear-app { font-size: 12px; font-weight: 600; color: var(--navy); margin-bottom: 3px; }
+  .wear-item p { margin: 0; font-size: 12.5px; color: var(--g6); }
+
+  .dl-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .dl-card {
+    background: var(--white);
+    border: 1px solid #E5DAC0;
+    border-radius: 6px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+  }
+  .dl-type {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--green-ink);
+    margin-bottom: 6px;
+  }
+  .dl-card h3 { margin: 0 0 8px; font-size: 16.5px; font-weight: 800; }
+  .dl-card p { margin: 0 0 16px; font-size: 13px; color: var(--g6); line-height: 1.5; flex: 1; }
+
+  .faq-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .ftab {
+    padding: 9px 15px;
+    border: 1px solid var(--g2);
+    border-radius: var(--radius);
+    background: var(--g0);
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .ftab:hover { border-color: var(--navy); color: var(--navy); }
+  .ftab.on { background: var(--navy); border-color: var(--navy); color: var(--white); }
+  .faq-panel { display: flex; flex-direction: column; gap: 10px; max-width: 900px; }
+  .faq-panel[hidden] { display: none; }
+  .faq-item {
+    border: 1px solid var(--g2);
+    border-radius: 6px;
+    background: var(--white);
+    padding: 15px 18px;
+  }
+  .faq-item summary { font-size: 15px; font-weight: 700; cursor: pointer; }
+  .faq-item p { margin: 10px 0 0; font-size: 14px; color: var(--g6); line-height: 1.6; }
+
+  .support-band {
+    background: var(--navy);
+    color: var(--white);
+  }
+  .sup-grid {
+    display: grid;
+    grid-template-columns: 0.95fr 1.2fr;
+    gap: 42px;
+    align-items: start;
+  }
+  .sup-kick { color: #8FD49D; }
+  .sup-copy h2 { margin: 0 0 10px; font-size: 28px; font-weight: 800; }
+  .sup-copy p { margin: 0 0 20px; font-size: 14.5px; color: #CDD9E8; line-height: 1.6; }
+  .sup-direct {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13.5px;
+    color: #E3ECF6;
+    padding: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .sup-direct a { color: #96E6A6; text-decoration: underline; }
+  .sup-form .field {
+    background: rgba(255, 255, 255, 0.97);
+    border-color: rgba(255, 255, 255, 0.25);
+  }
+  .sup-submit {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+  .sup-submit span { font-size: 12px; color: #BCD0E4; }
+  .sup-msg.ok { color: #96E6A6; }
+  .sup-msg.err { color: #FECACA; }
+
+  @media (max-width: 1024px) {
+    .metric-grid, .dl-grid { grid-template-columns: repeat(2, 1fr); }
+    .phase-grid, .del-photos, .parts-split, .sup-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .metric-grid, .dl-grid { grid-template-columns: 1fr; }
+    .terms-table td:first-child { width: auto; }
+  }
+</style>

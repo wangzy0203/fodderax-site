@@ -1,0 +1,1702 @@
+[
+  {
+    "pid": "p11",
+    "slug": "chaff-cutter",
+    "categorySlug": "forage-cutting",
+    "series": "9Z Series",
+    "title": "Chaff Cutter",
+    "stand": "Clean, uniform cutting of fresh green grass, whole corn stalks and dry straw for daily livestock feeding and seasonal silage storage.",
+    "hero": "/images/catalog/p01-chaff-hero.png",
+    "insets": [
+      {
+        "image": "/images/catalog/p01-detail-blades.jpg",
+        "caption": "Alloy Blades"
+      },
+      {
+        "image": "/images/catalog/p01-detail-chain.jpg",
+        "caption": "Auto Chain Feed"
+      }
+    ],
+    "input": {
+      "image": "/images/catalog/p01-raw-forage.jpg",
+      "tag": "Raw Input",
+      "sub": "Whole stalks & grass"
+    },
+    "output": {
+      "image": "/images/catalog/mat-01-shred.jpg",
+      "tag": "Finished Chaff",
+      "sub": "10–50 mm uniform cut"
+    },
+    "materials": "Materials: Corn stalks, Napier / king grass, green pasture, dry rice & wheat straw, alfalfa hay.",
+    "pills": [
+      "Dairy & Beef Cattle",
+      "Sheep & Goats",
+      "Horses & Deer"
+    ],
+    "uses": [
+      {
+        "title": "Daily Green Feeding",
+        "desc": "Crisp slicing preserves forage juice and lifts herd intake without waste."
+      },
+      {
+        "title": "Silage & TMR Prep",
+        "desc": "Uniform cut length compacts tightly in silage pits and blends smoothly in TMR mixers."
+      }
+    ],
+    "features": [
+      {
+        "title": "Multi-gear length tuning",
+        "desc": "Switch swiftly between fine sheep cuts and longer cattle fiber."
+      },
+      {
+        "title": "Wet & dry versatility",
+        "desc": "High-throw impeller discharges wet stalks and dry hay without clogging."
+      },
+      {
+        "title": "Safe automatic intake",
+        "desc": "Ribbed chain conveyor pulls bundles steadily while keeping hands clear."
+      },
+      {
+        "title": "Serviceable wear parts",
+        "desc": "Heavy welded deck with blades and belts stocked regionally."
+      }
+    ],
+    "specs": [
+      {
+        "label": "Output Range",
+        "value": "0.4–6.0 t/h",
+        "note": "Small family pens to large dairy ranches."
+      },
+      {
+        "label": "Cut Length",
+        "value": "10–50 mm",
+        "note": "Multi-gear tuning by animal species."
+      },
+      {
+        "label": "Drive Options",
+        "value": "Elec / Diesel",
+        "note": "Electric motor, diesel or tractor PTO."
+      },
+      {
+        "label": "Power Supply",
+        "value": "220–415V",
+        "note": "50 / 60 Hz matched to local grid."
+      }
+    ]
+  },
+  {
+    "pid": "p12",
+    "slug": "drum-chaff-cutter",
+    "categorySlug": "forage-cutting",
+    "series": "Drum Series",
+    "title": "Drum Chaff Cutter",
+    "stand": "Enclosed belt-fed drum cutter built for clean, low-splash slicing of green pasture, Napier grass and tender stalks on daily-cut farms.",
+    "hero": "/images/catalog/p04-drum-hero.png",
+    "insets": [
+      {
+        "image": "/images/catalog/p04-d1.jpg",
+        "caption": "Drum Blade Core"
+      },
+      {
+        "image": "/images/catalog/p04-d2.jpg",
+        "caption": "Steel Feed Rollers"
+      }
+    ],
+    "input": {
+      "image": "/images/catalog/p01-raw-forage.jpg",
+      "tag": "Fresh Pasture",
+      "sub": "Green grass & stalks"
+    },
+    "output": {
+      "image": "/images/catalog/mat-01-shred.jpg",
+      "tag": "Crisp Grass Cut",
+      "sub": "Clean 10–40 mm sections"
+    },
+    "materials": "Materials: Fresh Napier grass, elephant grass, green corn stalks, alfalfa, ryegrass & dry hay.",
+    "pills": [
+      "Dairy Cattle",
+      "Sheep & Goats",
+      "Small–Mid Farms"
+    ],
+    "uses": [
+      {
+        "title": "Clean Yard Operation",
+        "desc": "Enclosed drum housing directs chopped forage neatly downward with minimal scatter."
+      },
+      {
+        "title": "Tender Fresh Forage",
+        "desc": "Shearing drum blades slice juicy grass cleanly without mashing leaves into pulp."
+      }
+    ],
+    "features": [
+      {
+        "title": "Belt-conveyor safe feed",
+        "desc": "Wide anti-slip conveyor belt draws grass bundles evenly into the rollers."
+      },
+      {
+        "title": "Quick-open top hood",
+        "desc": "Hinged upper cover opens in seconds for blade sharpening and cleaning."
+      },
+      {
+        "title": "Compact enclosed drive",
+        "desc": "Side belt guard shields pulleys and gears during daily farm handling."
+      },
+      {
+        "title": "Low-vibration stance",
+        "desc": "Balanced drum rotor runs smoothly on concrete or packed yard floors."
+      }
+    ],
+    "specs": [
+      {
+        "label": "Output Range",
+        "value": "0.8–4.5 t/h",
+        "note": "Daily fresh-cut feeding for working barns."
+      },
+      {
+        "label": "Cut Length",
+        "value": "10–40 mm",
+        "note": "Crisp shearing cut without juice loss."
+      },
+      {
+        "label": "Drive Options",
+        "value": "Elec / Diesel",
+        "note": "Electric motor or compact diesel unit."
+      },
+      {
+        "label": "Power Supply",
+        "value": "220–415V",
+        "note": "50 / 60 Hz matched to farm power."
+      }
+    ]
+  },
+  {
+    "pid": "p13",
+    "slug": "chaff-grain-combo",
+    "categorySlug": "forage-cutting",
+    "series": "Dual-Hopper Series",
+    "title": "Chaff & Grain Combo",
+    "stand": "Dual-hopper multi-purpose machine that chops fresh or dry roughage through one intake and grinds corn, grains or dry stalks through the other.",
+    "hero": "/images/catalog/p02-combo-hero.png",
+    "insets": [
+      {
+        "image": "/images/catalog/p02-d1.jpg",
+        "caption": "Dual-Blade Rotor"
+      },
+      {
+        "image": "/images/catalog/p02-d2.jpg",
+        "caption": "Serrated Hammers"
+      }
+    ],
+    "input": {
+      "image": "/images/catalog/p01-raw-forage.jpg",
+      "tag": "Dual Raw Input",
+      "sub": "Stalks & dry grain"
+    },
+    "output": {
+      "image": "/images/catalog/mat-03-grain.jpg",
+      "tag": "Chaff or Meal",
+      "sub": "Chopped grass / ground meal"
+    },
+    "materials": "Materials: Green grass, dry corn stalks, maize kernels, wheat, soybean cake, dried roots & husks.",
+    "pills": [
+      "Small Cattle & Sheep",
+      "Mixed Family Farms",
+      "Poultry Flocks"
+    ],
+    "uses": [
+      {
+        "title": "One Machine, Two Jobs",
+        "desc": "Cuts daily forage for ruminants and grinds grain mash for poultry without swapping machines."
+      },
+      {
+        "title": "Compact Shed Footprint",
+        "desc": "Saves motor power and floor space on diversified smallholder farms."
+      }
+    ],
+    "features": [
+      {
+        "title": "Dual feed hoppers",
+        "desc": "Top funnel grinds dry grains while side chute cuts grass and stalks."
+      },
+      {
+        "title": "Interchangeable screens",
+        "desc": "Swap screen mesh quickly to shift from coarse grits to fine feed meal."
+      },
+      {
+        "title": "High-speed blade-hammer core",
+        "desc": "Combines cutting knives with serrated hammers on one balanced shaft."
+      },
+      {
+        "title": "Easy farm mobility",
+        "desc": "Heavy caster wheels roll easily between grain store and forage yard."
+      }
+    ],
+    "specs": [
+      {
+        "label": "Output Range",
+        "value": "0.5–3.0 t/h",
+        "note": "Forage cutting & dry grain grinding."
+      },
+      {
+        "label": "Grain Screen",
+        "value": "2.0–8.0 mm",
+        "note": "Interchangeable screens for mash size."
+      },
+      {
+        "label": "Drive Options",
+        "value": "Elec / Diesel",
+        "note": "Single/3-phase motor or diesel engine."
+      },
+      {
+        "label": "Power Supply",
+        "value": "220–415V",
+        "note": "50 / 60 Hz matched to local voltage."
+      }
+    ]
+  },
+  {
+    "pid": "p14",
+    "slug": "straw-rubbing-shredder",
+    "categorySlug": "forage-cutting",
+    "series": "9RSZ / 9ZR / 9RC Series",
+    "title": "Straw Rubbing Shredder",
+    "stand": "Cuts and rubs coarse corn stalks, rice straw and dry hay along the fiber into soft, silky filaments that cattle and sheep eat completely.",
+    "hero": "/images/catalog/p03-shredder-hero.png",
+    "insets": [
+      {
+        "image": "/images/catalog/p03-d1.jpg",
+        "caption": "Rubbing Rotor"
+      },
+      {
+        "image": "/images/catalog/p03-d2.jpg",
+        "caption": "Chain Conveyor"
+      }
+    ],
+    "input": {
+      "image": "/images/catalog/p03-raw-straw.jpg",
+      "tag": "Coarse Stalks",
+      "sub": "Hard dry or wet straw"
+    },
+    "output": {
+      "image": "/images/catalog/mat-01-shred.jpg",
+      "tag": "Soft Filaments",
+      "sub": "Split silky forage fiber"
+    },
+    "materials": "Materials: Dry & wet corn stalks, wheat straw, rice straw, peanut vines, bean stalks & pasture hay.",
+    "pills": [
+      "Beef & Dairy Cattle",
+      "Sheep & Goats",
+      "Silage Baling Hubs"
+    ],
+    "uses": [
+      {
+        "title": "Eliminate Stem Rejection",
+        "desc": "Crushes hard stalk nodes so sheep and cattle eat 95%+ of dry crop residue."
+      },
+      {
+        "title": "Higher Silage Density",
+        "desc": "Soft rubbed filaments compress tighter for faster anaerobic baled fermentation."
+      }
+    ],
+    "features": [
+      {
+        "title": "Cut-and-rub dual action",
+        "desc": "Blades slice length first, then hammer-teeth rub stems into soft strips."
+      },
+      {
+        "title": "Anti-wrap intake rollers",
+        "desc": "Heavy spring-loaded rollers feed tangled stalks smoothly under load."
+      },
+      {
+        "title": "High-throw or horizontal exit",
+        "desc": "Available in belt-discharge or tall chute models for trailer loading."
+      },
+      {
+        "title": "Thickened wear liners",
+        "desc": "Hardened internal rubbing plates extend service life on abrasive dry straw."
+      }
+    ],
+    "specs": [
+      {
+        "label": "Output Range",
+        "value": "1.0–6.0 t/h",
+        "note": "Medium ranches to commercial forage hubs."
+      },
+      {
+        "label": "Output Form",
+        "value": "Soft Fiber",
+        "note": "Split filaments ideal for baling & TMR."
+      },
+      {
+        "label": "Drive Options",
+        "value": "Elec / PTO",
+        "note": "3-phase electric, diesel or tractor PTO."
+      },
+      {
+        "label": "Power Supply",
+        "value": "220–415V",
+        "note": "50 / 60 Hz motor matched locally."
+      }
+    ]
+  },
+  {
+    "pid": "p15",
+    "slug": "chaff-shredder-all-in-one",
+    "categorySlug": "forage-cutting",
+    "series": "All-in-One Series",
+    "title": "Chaff-Shredder All-in-One",
+    "stand": "Heavy-duty horizontal processor uniting feed rollers, shearing blades and serrated rubbing hammers in one high-output steel chamber.",
+    "hero": "/images/catalog/p05-allinone-hero.png",
+    "insets": [
+      {
+        "image": "/images/catalog/p05-d1.jpg",
+        "caption": "3-Stage Rotor"
+      },
+      {
+        "image": "/images/catalog/p05-d2.jpg",
+        "caption": "Steel Chain Bed"
+      }
+    ],
+    "input": {
+      "image": "/images/catalog/p03-raw-straw.jpg",
+      "tag": "Heavy Stalks",
+      "sub": "Whole dry & green stems"
+    },
+    "output": {
+      "image": "/images/catalog/mat-01-shred.jpg",
+      "tag": "Shredded Forage",
+      "sub": "Uniform soft cattle fiber"
+    },
+    "materials": "Materials: Whole corn stalks, sorghum stems, dry straw, alfalfa bales, king grass & sugarcane tops.",
+    "pills": [
+      "Commercial Feedlots",
+      "Dairy Ranches",
+      "Sheep & Goat Farms"
+    ],
+    "uses": [
+      {
+        "title": "All-Season Feed Prep",
+        "desc": "Handles green summer harvest and tough winter dry stalks without changing machines."
+      },
+      {
+        "title": "Pre-TMR Conditioning",
+        "desc": "Produces soft, consistent fiber lengths that shorten TMR mixing cycles."
+      }
+    ],
+    "features": [
+      {
+        "title": "Three-stage internal chamber",
+        "desc": "Pre-compression roller, guillotine knives and serrated hammers in line."
+      },
+      {
+        "title": "Heavy steel chain bed",
+        "desc": "All-metal slatted intake conveyor resists sharp dry stalks and heavy bundles."
+      },
+      {
+        "title": "Flip-open service deck",
+        "desc": "Full-width inspection hatch exposes all three stages for rapid maintenance."
+      },
+      {
+        "title": "Reinforced continuous chassis",
+        "desc": "Built for multi-hour shift operation on mid-to-large livestock farms."
+      }
+    ],
+    "specs": [
+      {
+        "label": "Output Range",
+        "value": "1.5–8.0 t/h",
+        "note": "Mid-scale to commercial ranch shifts."
+      },
+      {
+        "label": "Processing",
+        "value": "Cut & Rub",
+        "note": "Dual-mode chopping and fiber softening."
+      },
+      {
+        "label": "Drive Options",
+        "value": "Elec / Diesel",
+        "note": "3-phase motor, diesel or tractor PTO."
+      },
+      {
+        "label": "Power Supply",
+        "value": "380–415V",
+        "note": "Custom 50 / 60 Hz industrial power."
+      }
+    ]
+  },
+  {
+    "pid": "p16",
+    "slug": "disc-chaff-cutter",
+    "categorySlug": "forage-cutting",
+    "series": "Disc Series",
+    "title": "Disc Chaff Cutter",
+    "stand": "High-capacity rotating tub disc cutter engineered to shred whole dry hay bales, loose straw and stalks rapidly via loader or manual top-drop feeding.",
+    "hero": "/images/catalog/p16-disc-hero.png",
+    "insets": [
+      {
+        "image": "/images/catalog/p16-d1.jpg",
+        "caption": "Rotary Feed Tub"
+      },
+      {
+        "image": "/images/catalog/p16-d2.jpg",
+        "caption": "Twin-Motor Drive"
+      }
+    ],
+    "input": {
+      "image": "/images/catalog/p03-raw-straw.jpg",
+      "tag": "Whole Hay / Straw",
+      "sub": "Loose stacks or whole bales"
+    },
+    "output": {
+      "image": "/images/catalog/mat-01-shred.jpg",
+      "tag": "Shredded Forage",
+      "sub": "High-volume TMR roughage"
+    },
+    "materials": "Materials: Whole round & square hay bales, alfalfa bales, dry corn stalks, wheat straw & pasture hay.",
+    "pills": [
+      "Large Dairy Ranches",
+      "Beef Feedlots",
+      "Commercial Forage Stations"
+    ],
+    "uses": [
+      {
+        "title": "Whole-Bale Fast Processing",
+        "desc": "Wide rotating top tub accepts whole dry bales directly without tedious hand untying."
+      },
+      {
+        "title": "Scale Pre-TMR Throughput",
+        "desc": "High hourly output keeps 500+ head feedlots and commercial baling hubs running steadily."
+      }
+    ],
+    "features": [
+      {
+        "title": "Large rotating hopper tub",
+        "desc": "Independent geared tub rotation feeds bales evenly onto the cutting disc."
+      },
+      {
+        "title": "Bottom discharge conveyor",
+        "desc": "Integrated belt/chute transfers shredded forage directly to loaders or mixers."
+      },
+      {
+        "title": "Dual industrial motors",
+        "desc": "Separate tub and main rotor drives protect against overload on dense bales."
+      },
+      {
+        "title": "Heavy structural frame",
+        "desc": "Reinforced square-tube chassis built for loader-fed ranch yards."
+      }
+    ],
+    "specs": [
+      {
+        "label": "Output Range",
+        "value": "3.0–12.0 t/h",
+        "note": "Scale dairy & beef feedlot volume."
+      },
+      {
+        "label": "Intake Type",
+        "value": "Whole Bale",
+        "note": "Wide rotary tub for loader feeding."
+      },
+      {
+        "label": "Drive System",
+        "value": "Dual Electric",
+        "note": "Separate rotor & tub rotation motors."
+      },
+      {
+        "label": "Power Supply",
+        "value": "380–415V",
+        "note": "50 / 60 Hz 3-phase heavy-duty grid."
+      }
+    ]
+  },
+  {
+    "pid": "p17",
+    "slug": "trailed-silage-chopper",
+    "categorySlug": "forage-cutting",
+    "series": "Silage PTO Series",
+    "title": "Trailed Silage Chopper",
+    "stand": "Heavy wheeled high-throw silage chopper built for large-volume field or yard chopping of whole corn stalks directly into trailers and silage pits.",
+    "hero": "/images/catalog/p17-silage-hero.png",
+    "insets": [
+      {
+        "image": "/images/catalog/p17-d1.jpg",
+        "caption": "High-Throw Chute"
+      },
+      {
+        "image": "/images/catalog/p17-d2.jpg",
+        "caption": "Hardened Blades"
+      }
+    ],
+    "input": {
+      "image": "/images/catalog/p01-raw-forage.jpg",
+      "tag": "Whole Corn Stalks",
+      "sub": "Fresh harvest or dry stalks"
+    },
+    "output": {
+      "image": "/images/catalog/mat-01-shred.jpg",
+      "tag": "Silage Chaff",
+      "sub": "High-throw trailer load"
+    },
+    "materials": "Materials: Whole green corn stalks with ears, sorghum stalks, Napier grass, sugar cane tops & dry straw.",
+    "pills": [
+      "Scale Dairy Farms",
+      "Beef Feedlots",
+      "Silage Harvest Teams"
+    ],
+    "uses": [
+      {
+        "title": "Direct Trailer & Pit Loading",
+        "desc": "Tall sweeping discharge chute throws chopped silage straight into dump trucks or silage bunkers."
+      },
+      {
+        "title": "Mobile Yard & Field Duty",
+        "desc": "Four-wheel drawbar chassis tows cleanly between harvest plots and ranch silage yards."
+      }
+    ],
+    "features": [
+      {
+        "title": "Tall sweeping throw chute",
+        "desc": "High-velocity impeller clears wet heavy corn stalks cleanly without plugging."
+      },
+      {
+        "title": "Wide slatted intake trough",
+        "desc": "Handles thick bundles of tall stalks smoothly during peak harvest windows."
+      },
+      {
+        "title": "Shielded belt & gear drive",
+        "desc": "Enclosed side belt guard and heavy flywheel stabilize cutting torque."
+      },
+      {
+        "title": "Towable 4-wheel chassis",
+        "desc": "Steel wheels and front tow bar relocate rapidly across farm sites."
+      }
+    ],
+    "specs": [
+      {
+        "label": "Output Range",
+        "value": "4.0–15.0 t/h",
+        "note": "Peak harvest silage bunker filling."
+      },
+      {
+        "label": "Cut Length",
+        "value": "10–40 mm",
+        "note": "Uniform compaction for pit fermentation."
+      },
+      {
+        "label": "Drive Options",
+        "value": "Elec / PTO",
+        "note": "Heavy 3-phase motor, diesel or tractor PTO."
+      },
+      {
+        "label": "Power Supply",
+        "value": "380–415V",
+        "note": "50 / 60 Hz or 540 rpm tractor PTO."
+      }
+    ]
+  },
+  {
+    "pid": "p18",
+    "slug": "automatic-square-baler",
+    "categorySlug": "baling-silage",
+    "series": "9YFZ-5 Series",
+    "title": "Automatic Square Baler",
+    "stand": "Hydraulic horizontal baler that compresses loose chopped corn silage, straw and hay into dense, stackable square bales for long-term storage.",
+    "hero": "/images/catalog/p06-baler-hero.png",
+    "insets": [
+      {
+        "image": "/images/catalog/p06-d1.jpg",
+        "caption": "Hydraulic Chamber"
+      },
+      {
+        "image": "/images/catalog/p06-d2.jpg",
+        "caption": "Control & Drive"
+      }
+    ],
+    "input": {
+      "image": "/images/catalog/mat-01-shred.jpg",
+      "tag": "Loose Forage",
+      "sub": "Chopped silage or straw"
+    },
+    "output": {
+      "image": "/images/catalog/mat-02-bale.jpg",
+      "tag": "Dense Square Bale",
+      "sub": "Stackable & wrap-ready"
+    },
+    "materials": "Materials: Chopped corn silage, rubbed wheat & rice straw, alfalfa chaff, peanut vines & pasture hay.",
+    "pills": [
+      "Dairy & Beef Ranches",
+      "Sheep Feedlots",
+      "Commercial Forage Hubs"
+    ],
+    "uses": [
+      {
+        "title": "Year-Round Silage Reserve",
+        "desc": "High-pressure compaction expels air to preserve silage nutrition across dry seasons."
+      },
+      {
+        "title": "Resale & Long-Haul Shipping",
+        "desc": "Uniform rectangular bales cut truck volume and stack cleanly in warehouses."
+      }
+    ],
+    "features": [
+      {
+        "title": "Automatic hydraulic cycle",
+        "desc": "PLC-controlled pressing, chamber ejection and return speed up hourly output."
+      },
+      {
+        "title": "High-density compression",
+        "desc": "Heavy twin hydraulic rams pack loose forage into firm, tight-cornered bales."
+      },
+      {
+        "title": "Direct shredder coupling",
+        "desc": "Feed hopper pairs directly beneath a 9RSZ shredder for non-stop baling."
+      },
+      {
+        "title": "Towable wheel chassis",
+        "desc": "Pneumatic tires and drawbar relocate easily between harvest fields and yards."
+      }
+    ],
+    "specs": [
+      {
+        "label": "Output Range",
+        "value": "40–80 bales/h",
+        "note": "Continuous semi-auto or full-auto cycles."
+      },
+      {
+        "label": "Bale Form",
+        "value": "Dense Square",
+        "note": "Compact stackable size for bag or wrap."
+      },
+      {
+        "label": "Press Drive",
+        "value": "Hydraulic",
+        "note": "Heavy-duty cylinder & oil cooling unit."
+      },
+      {
+        "label": "Power Supply",
+        "value": "380–415V",
+        "note": "50 / 60 Hz electric or diesel powerpack."
+      }
+    ]
+  },
+  {
+    "pid": "p19",
+    "slug": "silage-round-baler-wrapper",
+    "categorySlug": "baling-silage",
+    "series": "Round Baler-Wrapper",
+    "title": "Silage Round Baler & Wrapper",
+    "stand": "Integrated round-chamber baler and automatic stretch-film wrapper that seals chopped corn silage and pasture grass into airtight fermented round bales.",
+    "hero": "/images/catalog/p15-roundbaler-hero.png",
+    "insets": [
+      {
+        "image": "/images/catalog/p15-d1.jpg",
+        "caption": "Twin-Belt Wrapper"
+      },
+      {
+        "image": "/images/catalog/p15-d2.jpg",
+        "caption": "PLC Control Box"
+      }
+    ],
+    "input": {
+      "image": "/images/catalog/mat-01-shred.jpg",
+      "tag": "Chopped Silage",
+      "sub": "Fresh rubbed corn stalks"
+    },
+    "output": {
+      "image": "/images/catalog/mat-02-bale.jpg",
+      "tag": "Sealed Silage Bale",
+      "sub": "Airtight anaerobic wrap"
+    },
+    "materials": "Materials: Chopped fresh corn stalks, Napier grass, alfalfa, sorghum silage, peanut vines & wet pasture.",
+    "pills": [
+      "Dairy & Beef Ranches",
+      "Sheep & Goat Farms",
+      "Silage Contractors"
+    ],
+    "uses": [
+      {
+        "title": "2–3 Year Airtight Storage",
+        "desc": "Multi-layer UV stretch film locks out oxygen for clean lactic fermentation without concrete pits."
+      },
+      {
+        "title": "One-Step Bale & Wrap",
+        "desc": "Drops compressed round bales directly onto the twin-belt wrapper to cut harvest labor in half."
+      }
+    ],
+    "features": [
+      {
+        "title": "Steel roller round chamber",
+        "desc": "Ribbed rollers pack chopped forage into uniform, tight-core round bales."
+      },
+      {
+        "title": "Auto net/twine & film wrap",
+        "desc": "Wraps 2–6 layers of stretch film with automatic cut-off and alert beacon."
+      },
+      {
+        "title": "Central PLC control box",
+        "desc": "Clear push-button cabinet automates chamber opening, tying and wrapping."
+      },
+      {
+        "title": "Mobile yard chassis",
+        "desc": "Heavy tubular frame with rubber tires moves cleanly beside shredders."
+      }
+    ],
+    "specs": [
+      {
+        "label": "Output Range",
+        "value": "45–65 bales/h",
+        "note": "Continuous automatic bale-and-wrap."
+      },
+      {
+        "label": "Wrap Layers",
+        "value": "2–6 Layers",
+        "note": "Airtight UV stretch film preservation."
+      },
+      {
+        "label": "Bale Weight",
+        "value": "50–100 kg",
+        "note": "Easy farm handling & resale transport."
+      },
+      {
+        "label": "Power Supply",
+        "value": "380–415V",
+        "note": "50 / 60 Hz electric or diesel option."
+      }
+    ]
+  },
+  {
+    "pid": "p20",
+    "slug": "maize-husker-sheller",
+    "categorySlug": "grain-processing",
+    "series": "5TY Series",
+    "title": "Maize Husker & Sheller",
+    "stand": "Peels dry husks and shells intact yellow maize kernels cleanly at high throughput, preparing dust-free grain for farm grinding and feed mills.",
+    "hero": "/images/catalog/p07-sheller-hero.png",
+    "insets": [
+      {
+        "image": "/images/catalog/p07-d1.jpg",
+        "caption": "Dual-Use Deck"
+      },
+      {
+        "image": "/images/catalog/p07-d2.jpg",
+        "caption": "Shelling Drum"
+      }
+    ],
+    "input": {
+      "image": "/images/catalog/p07-raw-cobs.jpg",
+      "tag": "Harvested Cobs",
+      "sub": "Unhusked or bare ears"
+    },
+    "output": {
+      "image": "/images/catalog/mat2-01-maize.jpg",
+      "tag": "Clean Kernels",
+      "sub": "Whole dry yellow maize"
+    },
+    "materials": "Materials: Sun-dried maize cobs with husk, husked corn ears, sorghum heads & feed-grade cob lots.",
+    "pills": [
+      "Poultry Feed Mills",
+      "Cattle & Sheep Farms",
+      "Grain Cooperatives"
+    ],
+    "uses": [
+      {
+        "title": "Clean Grinder Intake",
+        "desc": "Removes husks, silk and bare cobs before hammer milling to protect screens and quality."
+      },
+      {
+        "title": "Low Kernel Breakage",
+        "desc": "Smooth threshing drum delivers whole kernels suited for bulk silo storage without spoilage."
+      }
+    ],
+    "features": [
+      {
+        "title": "Husk-and-shell combination",
+        "desc": "Available as single sheller, husker, or side-by-side dual-use machine."
+      },
+      {
+        "title": "Built-in winnowing screen",
+        "desc": "Separates dust, silk and light chaff cleanly from finished corn kernels."
+      },
+      {
+        "title": "Gentle high-rate drum",
+        "desc": "Precision-spaced pegs maximize shelling rate while keeping cobs whole."
+      },
+      {
+        "title": "All-steel compact frame",
+        "desc": "Wide flared hopper and smooth belt drive built for seasonal peak loads."
+      }
+    ],
+    "specs": [
+      {
+        "label": "Output Range",
+        "value": "1.5–6.0 t/h",
+        "note": "Family harvest to commercial grain yards."
+      },
+      {
+        "label": "Shelling Rate",
+        "value": "Clean Grain",
+        "note": "Intact kernels with separate cob discharge."
+      },
+      {
+        "label": "Drive Options",
+        "value": "Elec / Diesel",
+        "note": "Electric motor, diesel or tractor PTO."
+      },
+      {
+        "label": "Power Supply",
+        "value": "220–415V",
+        "note": "50 / 60 Hz matched to local supply."
+      }
+    ]
+  },
+  {
+    "pid": "p21",
+    "slug": "hammer-mill-grinder",
+    "categorySlug": "grain-processing",
+    "series": "9FQ Series",
+    "title": "Hammer Mill Grinder",
+    "stand": "High-speed grain and dry-forage hammer mill with cyclone dust collection for uniform poultry mash, cattle meal and pellet-mill pre-grinding.",
+    "hero": "/images/catalog/p08-grinder-hero.png",
+    "insets": [
+      {
+        "image": "/images/catalog/p08-d1.jpg",
+        "caption": "Hammer Rotor"
+      },
+      {
+        "image": "/images/catalog/p08-d2.jpg",
+        "caption": "Heavy Steel Deck"
+      }
+    ],
+    "input": {
+      "image": "/images/catalog/mat2-01-maize.jpg",
+      "tag": "Whole Grains",
+      "sub": "Maize, wheat & oilcakes"
+    },
+    "output": {
+      "image": "/images/catalog/mat-03-grain.jpg",
+      "tag": "Graded Meal",
+      "sub": "1.5–8.0 mm uniform grits"
+    },
+    "materials": "Materials: Shelled maize, wheat, barley, sorghum, soybean meal, dry cassava chips & dried alfalfa.",
+    "pills": [
+      "Layers & Broilers",
+      "Cattle & Sheep",
+      "Feed & Pellet Mills"
+    ],
+    "uses": [
+      {
+        "title": "Controlled Particle Size",
+        "desc": "Coarse uniform grits suit layer hens; fine meal boosts ring-die pellet durability."
+      },
+      {
+        "title": "Clean Dust-Free Sheds",
+        "desc": "Cyclone separator discharges ground meal cleanly into bags or mixer conveyors."
+      }
+    ],
+    "features": [
+      {
+        "title": "Hardened reversible hammers",
+        "desc": "Four-corner heat-treated blades flip for extended wear life before replacement."
+      },
+      {
+        "title": "Fast screen changeover",
+        "desc": "Hinged front door lets operators swap 1.5–8 mm screens in minutes."
+      },
+      {
+        "title": "Integrated cyclone dust unit",
+        "desc": "Captures fine grain dust to protect operator air and cut material loss."
+      },
+      {
+        "title": "Direct mixer connection",
+        "desc": "Outlets pair smoothly with screw augers or vertical mixer intakes."
+      }
+    ],
+    "specs": [
+      {
+        "label": "Output Range",
+        "value": "0.5–5.0 t/h",
+        "note": "On-farm mash sheds to commercial lines."
+      },
+      {
+        "label": "Screen Mesh",
+        "value": "1.5–8.0 mm",
+        "note": "Tuned for layers, broilers or ruminants."
+      },
+      {
+        "label": "Drive Options",
+        "value": "Elec / Diesel",
+        "note": "Direct-coupled motor or diesel drive."
+      },
+      {
+        "label": "Power Supply",
+        "value": "220–415V",
+        "note": "50 / 60 Hz matched to site power."
+      }
+    ]
+  },
+  {
+    "pid": "p22",
+    "slug": "horizontal-ribbon-mixer",
+    "categorySlug": "feed-mixing-tmr",
+    "series": "SLHY Series",
+    "title": "Horizontal Ribbon Mixer",
+    "stand": "304 stainless-steel double-helix ribbon mixer that blends ground grains, soybean meal and trace premixes into uniform mash with minimal residue.",
+    "hero": "/images/catalog/p09-ribbon-hero.png",
+    "insets": [
+      {
+        "image": "/images/catalog/p09-d1.jpg",
+        "caption": "304 SS Ribbon"
+      },
+      {
+        "image": "/images/catalog/p09-d2.jpg",
+        "caption": "Gearmotor Drive"
+      }
+    ],
+    "input": {
+      "image": "/images/catalog/mat-03-grain.jpg",
+      "tag": "Raw Ingredients",
+      "sub": "Ground grain & premix"
+    },
+    "output": {
+      "image": "/images/catalog/mat2-03-mash.jpg",
+      "tag": "Uniform Mash",
+      "sub": "Balanced compound feed"
+    },
+    "materials": "Materials: Ground maize, soybean meal, bran, vitamin-mineral premixes, oil additives & concentrate powder.",
+    "pills": [
+      "Layer & Broiler Farms",
+      "Beef & Dairy Concentrate",
+      "Small Feed Mills"
+    ],
+    "uses": [
+      {
+        "title": "Even Nutrition Per Bite",
+        "desc": "Opposing inner and outer ribbons eliminate dead corners and premix segregation."
+      },
+      {
+        "title": "Corrosion-Free Hygiene",
+        "desc": "Food-grade 304 stainless barrel resists salt, mineral premixes and humid barn air."
+      }
+    ],
+    "features": [
+      {
+        "title": "Double-helix ribbon auger",
+        "desc": "Moves material axially in both directions for rapid batch homogeneity."
+      },
+      {
+        "title": "304 stainless steel drum",
+        "desc": "Smooth polished interior cleans quickly between different flock recipes."
+      },
+      {
+        "title": "Full-seal bottom discharge",
+        "desc": "Manual or pneumatic flap gate empties cleanly with near-zero carryover."
+      },
+      {
+        "title": "Heavy helical gearmotor",
+        "desc": "High-torque reducer starts smoothly even under full dense grain loads."
+      }
+    ],
+    "specs": [
+      {
+        "label": "Batch Capacity",
+        "value": "250–2,000 kg",
+        "note": "On-farm poultry sheds & starter mills."
+      },
+      {
+        "label": "Mix Quality",
+        "value": "Uniform CV",
+        "note": "Fast 3–5 min cycle with low residue."
+      },
+      {
+        "label": "Drum Build",
+        "value": "304 SS Drum",
+        "note": "Corrosion-resistant stainless chamber."
+      },
+      {
+        "label": "Power Supply",
+        "value": "380–415V",
+        "note": "50 / 60 Hz 3-phase industrial drive."
+      }
+    ]
+  },
+  {
+    "pid": "p23",
+    "slug": "twin-shaft-paddle-mixer",
+    "categorySlug": "feed-mixing-tmr",
+    "series": "SLHSJ Series",
+    "title": "Twin-Shaft Paddle Mixer",
+    "stand": "Counter-rotating twin-shaft stainless paddle mixer engineered for rapid 60–90 second cycles and commercial-grade uniformity across high-volume lines.",
+    "hero": "/images/catalog/p10-paddle-hero.png",
+    "insets": [
+      {
+        "image": "/images/catalog/p10-d1.jpg",
+        "caption": "Twin SS Paddles"
+      },
+      {
+        "image": "/images/catalog/p10-d2.jpg",
+        "caption": "Fluidized Zone"
+      }
+    ],
+    "input": {
+      "image": "/images/catalog/mat-03-grain.jpg",
+      "tag": "Batched Formula",
+      "sub": "Meal, fishmeal & micro-mix"
+    },
+    "output": {
+      "image": "/images/catalog/mat2-03-mash.jpg",
+      "tag": "High-CV Blend",
+      "sub": "Commercial-grade accuracy"
+    },
+    "materials": "Materials: Compound poultry mash, aquafeed premixes, mineral concentrates, liquid oil & molasses sprays.",
+    "pills": [
+      "Commercial Feed Mills",
+      "Aquafeed Plants",
+      "Large Poultry Farms"
+    ],
+    "uses": [
+      {
+        "title": "High-Throughput Batching",
+        "desc": "Short 60–90 s cycles keep 3–10 t/h commercial pellet and extruder lines fed steadily."
+      },
+      {
+        "title": "Liquid Spray Ready",
+        "desc": "Optional nozzle manifold coats mash evenly with oil or molasses without clumping."
+      }
+    ],
+    "features": [
+      {
+        "title": "Weightless mixing zone",
+        "desc": "Dual counter-rotating paddles interleave particles across densities."
+      },
+      {
+        "title": "Bomb-bay bottom doors",
+        "desc": "Pneumatic twin doors dump full batches cleanly in under 15 s."
+      },
+      {
+        "title": "Stainless wetted parts",
+        "desc": "Resists corrosive fishmeal, salt and mineral premix formulas."
+      },
+      {
+        "title": "PLC batching ready",
+        "desc": "Mounts directly on load cells under multi-silo weighing hoppers."
+      }
+    ],
+    "specs": [
+      {
+        "label": "Batch Capacity",
+        "value": "500–4,000 kg",
+        "note": "Built for 2–10 t/h commercial plants."
+      },
+      {
+        "label": "Cycle Time",
+        "value": "60–90 s/batch",
+        "note": "High-CV precision with rapid dump."
+      },
+      {
+        "label": "Discharge",
+        "value": "Bomb-Bay",
+        "note": "Full-length pneumatic low-residue door."
+      },
+      {
+        "label": "Power Supply",
+        "value": "380–415V",
+        "note": "50 / 60 Hz with optional PLC panel."
+      }
+    ]
+  },
+  {
+    "pid": "p24",
+    "slug": "horizontal-tmr-mixer",
+    "categorySlug": "feed-mixing-tmr",
+    "series": "TMR-H Series",
+    "title": "Horizontal TMR Mixer",
+    "stand": "Stationary horizontal steel mixing hopper with hydraulic side discharge and electronic weighing for fast, uniform cattle and sheep Total Mixed Rations.",
+    "hero": "/images/catalog/p13-htmr-hero.png",
+    "insets": [
+      {
+        "image": "/images/catalog/p13-d1.jpg",
+        "caption": "Weighing & Gate"
+      },
+      {
+        "image": "/images/catalog/p13-d2.jpg",
+        "caption": "Motor & Control"
+      }
+    ],
+    "input": {
+      "image": "/images/catalog/mat-01-shred.jpg",
+      "tag": "Forage + Grain",
+      "sub": "Silage, chaff & meal"
+    },
+    "output": {
+      "image": "/images/catalog/mat-04-tmr.jpg",
+      "tag": "Uniform TMR",
+      "sub": "Balanced low-height mix"
+    },
+    "materials": "Materials: Chopped corn silage, alfalfa hay, rubbed straw, ground maize, concentrates & mineral premixes.",
+    "pills": [
+      "Dairy Farms",
+      "Beef Feedlots",
+      "Sheep & Goat Ranches"
+    ],
+    "uses": [
+      {
+        "title": "Low Shed Clearance Fit",
+        "desc": "Horizontal body loads smoothly inside standard-height barns where tall vertical drums cannot fit."
+      },
+      {
+        "title": "Fast Even Ration Blending",
+        "desc": "Multi-auger horizontal tumbling blends wet silage and dry concentrates quickly with low power draw."
+      }
+    ],
+    "features": [
+      {
+        "title": "Hydraulic discharge door",
+        "desc": "Side unloading chute opens smoothly via hydraulic ram to fill feed carts."
+      },
+      {
+        "title": "Digital load-cell display",
+        "desc": "Top-mounted electronic scale tracks exact kg of each ration ingredient."
+      },
+      {
+        "title": "Heavy gearbox drive",
+        "desc": "Direct industrial electric drive cuts fuel cost and noise in daily feed sheds."
+      },
+      {
+        "title": "Reinforced welded hopper",
+        "desc": "Thick wear-resistant steel walls and four bolted anchor legs built for daily shifts."
+      }
+    ],
+    "specs": [
+      {
+        "label": "Hopper Volume",
+        "value": "3–16 m³",
+        "note": "Small dairies to large beef feedlots."
+      },
+      {
+        "label": "Weighing",
+        "value": "Load-Cell",
+        "note": "Digital formula control per batch."
+      },
+      {
+        "label": "Discharge",
+        "value": "Hydraulic",
+        "note": "Clean side chute for cart loading."
+      },
+      {
+        "label": "Power Supply",
+        "value": "380–415V",
+        "note": "50 / 60 Hz 3-phase electric drive."
+      }
+    ]
+  },
+  {
+    "pid": "p25",
+    "slug": "vertical-tmr-mixer",
+    "categorySlug": "feed-mixing-tmr",
+    "series": "TMR-V Series",
+    "title": "Vertical TMR Mixer",
+    "stand": "Stationary heavy-duty vertical conical mixer with hardened auger knives and load-cell weighing for consistent Total Mixed Rations on cattle and sheep ranches.",
+    "hero": "/images/catalog/p11-tmr-hero.png",
+    "insets": [
+      {
+        "image": "/images/catalog/p11-d1.jpg",
+        "caption": "Heavy Conical Tub"
+      },
+      {
+        "image": "/images/catalog/p11-d2.jpg",
+        "caption": "Weighing & Control"
+      }
+    ],
+    "input": {
+      "image": "/images/catalog/mat-01-shred.jpg",
+      "tag": "Forage + Grain",
+      "sub": "Silage, hay & concentrates"
+    },
+    "output": {
+      "image": "/images/catalog/mat-04-tmr.jpg",
+      "tag": "Balanced TMR",
+      "sub": "Even fiber-grain ration"
+    },
+    "materials": "Materials: Corn silage, chopped grass, alfalfa hay bales, dry straw, ground maize, concentrates & minerals.",
+    "pills": [
+      "Dairy Farms",
+      "Beef Feedlots",
+      "Scale Sheep Ranches"
+    ],
+    "uses": [
+      {
+        "title": "Stop Selective Sorting",
+        "desc": "Blends long roughage with concentrates evenly so every cow receives identical nutrition."
+      },
+      {
+        "title": "Weighed Formula Accuracy",
+        "desc": "Digital load-cell display tracks exact kg of silage, hay and meal per batch."
+      }
+    ],
+    "features": [
+      {
+        "title": "Hardened serrated auger",
+        "desc": "Cuts and folds long hay and silage smoothly from bottom to top without balling."
+      },
+      {
+        "title": "Electronic weighing console",
+        "desc": "Clear digital batch scale and centralized push-button control desk."
+      },
+      {
+        "title": "Hydraulic discharge door",
+        "desc": "Side unloading chute or optional conveyor fills feed carts cleanly."
+      },
+      {
+        "title": "Thick wear-plate tub",
+        "desc": "Reinforced steel walls and ladder platform built for daily year-round duty."
+      }
+    ],
+    "specs": [
+      {
+        "label": "Tub Volume",
+        "value": "5–20 m³",
+        "note": "Sized for 100 to 1,000+ head herds."
+      },
+      {
+        "label": "Ration Control",
+        "value": "Weighed TMR",
+        "note": "Integrated digital load-cell scale."
+      },
+      {
+        "label": "Installation",
+        "value": "Stationary",
+        "note": "Electric motor drive for low fuel cost."
+      },
+      {
+        "label": "Power Supply",
+        "value": "380–415V",
+        "note": "50 / 60 Hz matched to ranch substation."
+      }
+    ]
+  },
+  {
+    "pid": "p26",
+    "slug": "ring-die-pellet-mill",
+    "categorySlug": "feed-pelleting",
+    "series": "SZLH Series",
+    "title": "Ring-Die Pellet Mill",
+    "stand": "Industrial ring-die pelletizer with stainless variable-speed feeder and steam conditioner for durable poultry, cattle, sheep and commercial compound pellets.",
+    "hero": "/images/catalog/p12-pellet-hero.png",
+    "insets": [
+      {
+        "image": "/images/catalog/p12-d1.jpg",
+        "caption": "SS Conditioner"
+      },
+      {
+        "image": "/images/catalog/p12-d2.jpg",
+        "caption": "Heavy Die Chamber"
+      }
+    ],
+    "input": {
+      "image": "/images/catalog/mat2-03-mash.jpg",
+      "tag": "Blended Mash",
+      "sub": "Conditioned feed meal"
+    },
+    "output": {
+      "image": "/images/catalog/mat2-04-pellets.jpg",
+      "tag": "Dense Pellets",
+      "sub": "Smooth 2.0–8.0 mm feed"
+    },
+    "materials": "Materials: Poultry broiler/layer mash, cattle & sheep concentrate-forage blends, rabbit & sinking fish feed.",
+    "pills": [
+      "Broiler & Duck Farms",
+      "Sheep & Cattle",
+      "Commercial Feed Mills"
+    ],
+    "uses": [
+      {
+        "title": "Higher Feed Conversion",
+        "desc": "Steam conditioning gelatinizes starch for digestible, low-fines pellets with minimal waste."
+      },
+      {
+        "title": "Multi-Species Flexibility",
+        "desc": "Interchangeable ring dies switch output smoothly from 2 mm starter to 8 mm ruminant pellets."
+      }
+    ],
+    "features": [
+      {
+        "title": "Stainless feeder & conditioner",
+        "desc": "Variable-frequency feeding prevents overload and improves steam ripening."
+      },
+      {
+        "title": "Precision alloy ring die",
+        "desc": "Vacuum-hardened stainless dies deliver smooth pellet surfaces and long ton-life."
+      },
+      {
+        "title": "Overload safety pin & magnet",
+        "desc": "Protects rollers and main gearbox against tramp metal or sudden choke."
+      },
+      {
+        "title": "Line-ready modular frame",
+        "desc": "Connects seamlessly with counterflow coolers, crumblers and bagging scales."
+      }
+    ],
+    "specs": [
+      {
+        "label": "Output Range",
+        "value": "0.5–8.0 t/h",
+        "note": "On-farm sheds to commercial feed mills."
+      },
+      {
+        "label": "Pellet Size",
+        "value": "2.0–8.0 mm",
+        "note": "Interchangeable dies by animal age."
+      },
+      {
+        "label": "Conditioning",
+        "value": "Steam / Dry",
+        "note": "Optional boiler steam jacketed barrel."
+      },
+      {
+        "label": "Power Supply",
+        "value": "380–415V",
+        "note": "50 / 60 Hz 3-phase heavy-duty motor."
+      }
+    ]
+  },
+  {
+    "pid": "p27",
+    "slug": "vertical-ring-die-pellet-mill",
+    "categorySlug": "feed-pelleting",
+    "series": "Vertical Ring-Die",
+    "title": "Vertical Ring-Die Pellet Mill",
+    "stand": "Vertical gravity-fed ring-die pelletizer engineered for coarse high-fiber grass, alfalfa, straw and compound livestock feed without bridging.",
+    "hero": "/images/catalog/p14-vpellet-hero.png",
+    "insets": [
+      {
+        "image": "/images/catalog/p14-d1.jpg",
+        "caption": "Top Drive & Hopper"
+      },
+      {
+        "image": "/images/catalog/p14-d2.jpg",
+        "caption": "Cooling Skirt & Base"
+      }
+    ],
+    "input": {
+      "image": "/images/catalog/mat2-03-mash.jpg",
+      "tag": "Forage / Mash",
+      "sub": "Alfalfa, straw & grain mix"
+    },
+    "output": {
+      "image": "/images/catalog/mat2-04-pellets.jpg",
+      "tag": "Dense Pellets",
+      "sub": "Smooth 3.0–8.0 mm feed"
+    },
+    "materials": "Materials: Ground alfalfa hay, corn straw powder, grass meal, sheep/cattle concentrate & biomass roughage.",
+    "pills": [
+      "Sheep & Goat Farms",
+      "Cattle Feedlots",
+      "Forage Pellet Mills"
+    ],
+    "uses": [
+      {
+        "title": "Built for High-Fiber Forage",
+        "desc": "Vertical drop-in chamber feeds fluffy grass and straw powder directly without arching or choking."
+      },
+      {
+        "title": "Compact Vertical Footprint",
+        "desc": "Top-mounted gearmotor and heavy skid base drop cleanly into compact farm workshops."
+      }
+    ],
+    "features": [
+      {
+        "title": "Direct vertical gravity feed",
+        "desc": "Eliminates bridging on light-density alfalfa and dry straw formulas."
+      },
+      {
+        "title": "Double-layer reversible die",
+        "desc": "Flip the vertical ring die for extended ton-life and dual pellet sizes."
+      },
+      {
+        "title": "Perforated cooling housing",
+        "desc": "Ventilated lower skirt sheds heat and simplifies inspection of drive seals."
+      },
+      {
+        "title": "Heavy steel skid frame",
+        "desc": "Rigid welded base minimizes vibration during continuous multi-hour shifts."
+      }
+    ],
+    "specs": [
+      {
+        "label": "Output Range",
+        "value": "0.5–4.0 t/h",
+        "note": "Forage & compound livestock lines."
+      },
+      {
+        "label": "Pellet Size",
+        "value": "3.0–8.0 mm",
+        "note": "Ideal for sheep, cattle & forage cubes."
+      },
+      {
+        "label": "Feed Chamber",
+        "value": "Vertical Drop",
+        "note": "Anti-bridging gravity intake for fiber."
+      },
+      {
+        "label": "Power Supply",
+        "value": "380–415V",
+        "note": "50 / 60 Hz 3-phase heavy gearmotor."
+      }
+    ]
+  },
+  {
+    "pid": "p28",
+    "slug": "wood-sawdust-crusher",
+    "categorySlug": "wood-biomass",
+    "series": "420 Series",
+    "title": "Wood Sawdust Crusher",
+    "stand": "Compact dual-intake blade-and-hammer crusher turning branches, timber offcuts and scrap pallets into clean sawdust for bedding and pellets.",
+    "hero": "/images/catalog/p18-wood420-hero.png",
+    "insets": [
+      {
+        "image": "/images/catalog/p18-d1.jpg",
+        "caption": "Screen & Blades"
+      },
+      {
+        "image": "/images/catalog/p18-d2.jpg",
+        "caption": "Heavy Feed Chute"
+      }
+    ],
+    "input": {
+      "image": "/images/catalog/mat-wood-logs.jpg",
+      "tag": "Wood & Offcuts",
+      "sub": "Branches, slabs & pallets"
+    },
+    "output": {
+      "image": "/images/catalog/mat-wood-sawdust.jpg",
+      "tag": "Fine Sawdust",
+      "sub": "2–12 mm clean wood meal"
+    },
+    "materials": "Materials: Tree branches, sawmill slabs, waste pallets, bamboo, corn cobs & woody crop stalks.",
+    "pills": [
+      "Livestock Bedding",
+      "Biomass Pellets",
+      "Mushroom & Compost"
+    ],
+    "uses": [
+      {
+        "title": "Farm Animal Bedding",
+        "desc": "Produces dry, absorbent sawdust for broiler litter, horse stalls and dairy cubicles."
+      },
+      {
+        "title": "Pellet & Compost Prep",
+        "desc": "Grinds wood waste into pellet-ready sawdust or carbon-rich manure compost mix."
+      }
+    ],
+    "features": [
+      {
+        "title": "Blade-and-hammer core",
+        "desc": "Slicing knives chip timber first, then hammers refine clean sawdust."
+      },
+      {
+        "title": "Swap-out mesh screens",
+        "desc": "Change 2–12 mm screens quickly for coarse bedding or pellet meal."
+      },
+      {
+        "title": "Dual feed intakes",
+        "desc": "Slanted log throat and wide side chute take branches and flat slabs."
+      },
+      {
+        "title": "Compact steel skid base",
+        "desc": "Heavy welded chassis mounts electric or diesel drive with low noise."
+      }
+    ],
+    "specs": [
+      {
+        "label": "Output Range",
+        "value": "0.4–2.0 t/h",
+        "note": "Farm bedding sheds & wood workshops."
+      },
+      {
+        "label": "Output Size",
+        "value": "2–12 mm",
+        "note": "Screen-tuned sawdust & fine shavings."
+      },
+      {
+        "label": "Max Log Dia.",
+        "value": "≤ 120 mm",
+        "note": "Branches, slabs & scrap pallet boards."
+      },
+      {
+        "label": "Power Supply",
+        "value": "220–415V",
+        "note": "Electric motor or diesel drive option."
+      }
+    ]
+  },
+  {
+    "pid": "p29",
+    "slug": "heavy-duty-timber-crusher",
+    "categorySlug": "wood-biomass",
+    "series": "1300 Series",
+    "title": "Heavy-Duty Timber Crusher",
+    "stand": "Industrial-scale disc-and-hammer timber crusher built to reduce thick logs, orchard trunks and bulky wood waste into continuous commercial sawdust.",
+    "hero": "/images/catalog/p19-wood1300-hero.png",
+    "insets": [
+      {
+        "image": "/images/catalog/p19-d1.jpg",
+        "caption": "Alloy Chipping Disc"
+      },
+      {
+        "image": "/images/catalog/p19-d2.jpg",
+        "caption": "Heavy Rotor Deck"
+      }
+    ],
+    "input": {
+      "image": "/images/catalog/mat-wood-logs.jpg",
+      "tag": "Thick Logs & Timber",
+      "sub": "Logs, trunks & scrap wood"
+    },
+    "output": {
+      "image": "/images/catalog/mat-wood-sawdust.jpg",
+      "tag": "Bulk Sawdust",
+      "sub": "High-volume uniform meal"
+    },
+    "materials": "Materials: Hardwood & softwood logs, orchard trunks, waste pallets, plywood offcuts & biomass.",
+    "pills": [
+      "Scale Bedding",
+      "Biomass Pellets",
+      "Organic Compost"
+    ],
+    "uses": [
+      {
+        "title": "Pellet Plant Front-End",
+        "desc": "Feeds steady high-volume sawdust directly into vertical ring-die biomass pellet lines."
+      },
+      {
+        "title": "Bulk Bedding & Compost",
+        "desc": "Supplies clean wood shavings for large livestock ranches and fertilizer plants."
+      }
+    ],
+    "features": [
+      {
+        "title": "Heavy alloy chipping disc",
+        "desc": "Recessed knives slice dense hardwood logs before hammer refining."
+      },
+      {
+        "title": "Wide flared top hopper",
+        "desc": "Reinforced intake mouth accepts bulky timber and scrap pallets safely."
+      },
+      {
+        "title": "Thick-plate chamber",
+        "desc": "Oversized bearings and wear liners built for continuous multi-hour shifts."
+      },
+      {
+        "title": "Line-ready integration",
+        "desc": "Pairs cleanly with belt conveyors, cyclones and dust collectors."
+      }
+    ],
+    "specs": [
+      {
+        "label": "Output Range",
+        "value": "2.0–8.0 t/h",
+        "note": "Commercial biomass & bedding plants."
+      },
+      {
+        "label": "Output Size",
+        "value": "3–20 mm",
+        "note": "Sawdust or fine chips by screen size."
+      },
+      {
+        "label": "Max Log Dia.",
+        "value": "≤ 300 mm",
+        "note": "Thick trunks, slabs & bulky scrap."
+      },
+      {
+        "label": "Power Supply",
+        "value": "380–415V",
+        "note": "50 / 60 Hz heavy 3-phase motor drive."
+      }
+    ]
+  },
+  {
+    "pid": "p30",
+    "slug": "mobile-branch-shredder",
+    "categorySlug": "wood-biomass",
+    "series": "SH6130 Series",
+    "title": "Mobile Branch Shredder",
+    "stand": "Towable self-feeding mobile branch chipper built to shred freshly pruned orchard limbs and farm brushwood directly on site into clean mulch or bedding.",
+    "hero": "/images/catalog/p20-branch-hero.png",
+    "insets": [
+      {
+        "image": "/images/catalog/p20-d1.jpg",
+        "caption": "Auto Feed Roller"
+      },
+      {
+        "image": "/images/catalog/p20-d2.jpg",
+        "caption": "Diesel Power Unit"
+      }
+    ],
+    "input": {
+      "image": "/images/catalog/mat-wood-logs.jpg",
+      "tag": "Pruned Branches",
+      "sub": "Green or dry tree limbs"
+    },
+    "output": {
+      "image": "/images/catalog/mat-wood-chips.jpg",
+      "tag": "Clean Wood Chips",
+      "sub": "Mulch, bedding & compost"
+    },
+    "materials": "Materials: Orchard trimmings, fresh green branches with leaves, brushwood, palm fronds & dry limbs.",
+    "pills": [
+      "Orchards & Estates",
+      "Farm Bedding",
+      "Parks & Forestry"
+    ],
+    "uses": [
+      {
+        "title": "On-Site Orchard Mulching",
+        "desc": "Tows into groves to turn pruned branches into moisture-holding mulch without hauling."
+      },
+      {
+        "title": "Direct Trailer Loading",
+        "desc": "Tall sweeping chute blows clean chips straight into trailers for pens or composting."
+      }
+    ],
+    "features": [
+      {
+        "title": "Hydraulic toothed roller",
+        "desc": "Draws leafy branches steadily into blades while keeping hands clear."
+      },
+      {
+        "title": "Tall sweeping chute",
+        "desc": "High-throw spout loads trailers cleanly without wet-leaf clogging."
+      },
+      {
+        "title": "Off-grid diesel or electric",
+        "desc": "Self-contained diesel engine or 3-phase electric motor drive."
+      },
+      {
+        "title": "Road-ready trailer frame",
+        "desc": "Pneumatic tires, tow bar and crank jack relocate quickly on site."
+      }
+    ],
+    "specs": [
+      {
+        "label": "Output Range",
+        "value": "1.5–5.0 t/h",
+        "note": "Orchard clearing & estate brushwood."
+      },
+      {
+        "label": "Output Form",
+        "value": "Wood Chips",
+        "note": "Uniform chips for mulch or bedding."
+      },
+      {
+        "label": "Max Branch",
+        "value": "≤ 150 mm",
+        "note": "Fresh green limbs & dry branches."
+      },
+      {
+        "label": "Drive Options",
+        "value": "Diesel / Elec",
+        "note": "Off-grid diesel engine or electric motor."
+      }
+    ]
+  }
+]

@@ -1,0 +1,716 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageBanner from '../PageBanner.astro';
+import CtaBand from '../CtaBand.astro';
+import { SITE, whatsappUrl } from '../../data/site';
+import {
+  CATEGORIES,
+  getProductsByCategory,
+  getSolutionBySlug,
+  type CategoryMeta,
+  type RichProduct,
+} from '../../data/products';
+
+export interface Props {
+  category: CategoryMeta;
+  products: RichProduct[];
+}
+
+const { category, products } = Astro.props;
+const relatedSolution = getSolutionBySlug(category.relatedSolutionSlug);
+const showFilters = products.length >= 4;
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: category.faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+
+const waHref = whatsappUrl(category.name);
+---
+
+<BaseLayout
+  title={`${category.name} Machines — Factory Direct | Fodderax`}
+  description={`${category.description} Compare ${products.length} Fodderax ${category.name.toLowerCase()} models built and load-tested in our own factory since 1973.`}
+  activeNav="products"
+  quoteContext={category.name}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
+  <PageBanner
+    title={`${category.name} Machines`}
+    description={category.description}
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Products', href: '/products/' },
+      { label: category.name },
+    ]}
+  />
+
+  <!-- ① Sidebar + Product List -->
+  <section class="cat-main">
+    <div class="container cat-layout">
+      <aside class="cat-side">
+        <div class="side-box">
+          <h3>Product Categories</h3>
+          <ul class="cat-tree">
+            {CATEGORIES.map((c) => {
+              const cnt = getProductsByCategory(c.slug).length;
+              const isCur = c.slug === category.slug;
+              return (
+                <li>
+                  <a href={`/products/${c.slug}/`} class:list={[isCur && 'on']}>
+                    <span>{isCur ? `▸ ${c.name}` : c.name}</span>
+                    <b>{cnt}</b>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+
+        {showFilters && (
+          <div class="side-box">
+            <div class="filter-head">
+              <h3>Filter Models</h3>
+              <button type="button" class="reset-btn" id="resetCatFilters">Reset</button>
+            </div>
+
+            <div class="fgrp">
+              <div class="fgrp-lbl">Drive / Power</div>
+              <label><input type="checkbox" name="drive" value="electric" /> Electric Motor</label>
+              <label><input type="checkbox" name="drive" value="diesel" /> Diesel Engine</label>
+              <label><input type="checkbox" name="drive" value="pto" /> Tractor PTO</label>
+            </div>
+
+            <div class="fgrp">
+              <div class="fgrp-lbl">Capacity Scale</div>
+              <label><input type="checkbox" name="scale" value="small" /> Small Farm (&lt;1 t/h)</label>
+              <label><input type="checkbox" name="scale" value="medium" /> Medium (1–5 t/h)</label>
+              <label><input type="checkbox" name="scale" value="large" /> Large / Commercial (5+ t/h)</label>
+            </div>
+          </div>
+        )}
+
+        <div class="side-help">
+          <h3>Need Help Choosing?</h3>
+          <p>Tell us your livestock, feedstock and local voltage — our engineers recommend the exact model within 12 hours.</p>
+          <div class="sh-acts">
+            <a href={waHref} target="_blank" rel="noopener" class="btn btn-grn btn-sm btn-block">WhatsApp Us</a>
+            <button type="button" class="btn btn-ghost btn-sm btn-block" data-open-quote data-product={category.name}>
+              Request Quote
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="cat-content">
+        <!-- Expandable SEO Buying Intro -->
+        <div class="seo-intro">
+          <p>{category.seoIntroLead}</p>
+          <details class="seo-more">
+            <summary>Read more buying details</summary>
+            <p>{category.seoIntroMore}</p>
+          </details>
+        </div>
+
+        <div class="list-toolbar">
+          <span class="list-count" id="catListCount">Showing {products.length} {products.length === 1 ? 'machine' : 'machines'}</span>
+          <div class="view-toggles" role="group" aria-label="Switch layout view">
+            <button type="button" class="vbtn on" data-view-mode="grid" title="Grid view">▦ Grid</button>
+            <button type="button" class="vbtn" data-view-mode="list" title="List view">☰ List</button>
+          </div>
+        </div>
+
+        <div class="cat-grid" id="catProdGrid">
+          {products.map((p) => (
+            <article
+              class="pcard"
+              data-drives={p.drives.join(',')}
+              data-scales={p.scales.join(',')}
+            >
+              <a href={`/products/${p.slug}/`} class="pcard-stage">
+                <img class="img-main" src={p.hero} alt={p.title} loading="lazy" />
+                {p.insets[0] && (
+                  <img class="img-detail" src={p.insets[0].image} alt={`${p.title} — ${p.insets[0].caption}`} loading="lazy" />
+                )}
+                {p.insets[0] && <span class="detail-pill">Detail: {p.insets[0].caption}</span>}
+              </a>
+              <div class="pcard-body">
+                <span class="pcard-series">{p.series}</span>
+                <h3><a href={`/products/${p.slug}/`}>{p.title}</a></h3>
+                <p class="pcard-stand">{p.stand}</p>
+                <div class="pcard-specs">
+                  {p.specs.slice(0, 3).map((s) => (
+                    <span><b>{s.label}:</b> {s.value}</span>
+                  ))}
+                </div>
+                <div class="pcard-pills">
+                  {p.pills.slice(0, 3).map((pill) => <span>{pill}</span>)}
+                </div>
+                <div class="pcard-acts">
+                  <a href={`/products/${p.slug}/`} class="btn btn-sm">Details</a>
+                  <button type="button" class="btn btn-pri btn-sm" data-open-quote data-product={p.title}>Quote</button>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div class="filter-empty" id="catFilterEmpty" hidden>
+          No machines match the current filter combination.
+          <button type="button" class="btn btn-sm" id="resetCatFilters2">Reset Filters</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ② Quick Comparison Table -->
+  <section class="cat-sec alt">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="kick">Side-by-Side Specs</div>
+          <h2>Quick Comparison — {category.name}</h2>
+        </div>
+        <a href={SITE.cataloguePdf} download class="btn btn-sm">⤓ Download 2026 Catalogue PDF</a>
+      </div>
+
+      <div class="tbl-wrap">
+        <table class="cmp-tbl">
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Series</th>
+              <th>Output / Capacity</th>
+              <th>Key Parameter</th>
+              <th>Drive / Power</th>
+              <th>Voltage</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {products.map((p) => (
+              <tr>
+                <td><a href={`/products/${p.slug}/`} class="tbl-prod">{p.title}</a></td>
+                <td>{p.series}</td>
+                <td><strong>{p.specs[0]?.value}</strong></td>
+                <td>{p.specs[1]?.value}</td>
+                <td>{p.specs[2]?.value}</td>
+                <td>{p.specs[3]?.value}</td>
+                <td class="tbl-acts">
+                  <a href={`/products/${p.slug}/`} class="more-link">Details →</a>
+                  <button type="button" class="btn btn-pri btn-sm" data-open-quote data-product={p.title}>Quote</button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ③ Category FAQ + Related Solution -->
+  <section class="cat-sec">
+    <div class="container faq-sol-grid">
+      <div>
+        <div class="kick">Buying Questions</div>
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+          {category.faqs.map((f, idx) => (
+            <details class="faq-item" open={idx === 0}>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+
+      <div class="rel-sol-card">
+        <div class="rsc-img">
+          <img src={relatedSolution.image} alt={relatedSolution.name} loading="lazy" />
+        </div>
+        <div class="rsc-body">
+          <div class="kick">Related Complete Solution</div>
+          <h3>{relatedSolution.name}</h3>
+          <p>{relatedSolution.summary}</p>
+          <a href={`/solutions/${relatedSolution.slug}/`} class="btn btn-sm">View Solution &amp; Sizing →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand defaultProduct={category.name} />
+</BaseLayout>
+
+<script>
+  (() => {
+    const grid = document.getElementById('catProdGrid');
+    const countEl = document.getElementById('catListCount');
+    const emptyEl = document.getElementById('catFilterEmpty');
+    const viewBtns = document.querySelectorAll('[data-view-mode]');
+
+    viewBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.getAttribute('data-view-mode');
+        viewBtns.forEach((b) => b.classList.remove('on'));
+        btn.classList.add('on');
+        grid?.classList.toggle('list-mode', mode === 'list');
+      });
+    });
+
+    const driveChecks = document.querySelectorAll('input[name="drive"]');
+    const scaleChecks = document.querySelectorAll('input[name="scale"]');
+
+    function filterCards() {
+      if (!grid) return;
+      const selDrives = Array.from(driveChecks)
+        .filter((i) => i instanceof HTMLInputElement && i.checked)
+        .map((i) => i.value);
+      const selScales = Array.from(scaleChecks)
+        .filter((i) => i instanceof HTMLInputElement && i.checked)
+        .map((i) => i.value);
+
+      let visible = 0;
+      grid.querySelectorAll('.pcard').forEach((card) => {
+        const d = (card.getAttribute('data-drives') || '').split(',');
+        const s = (card.getAttribute('data-scales') || '').split(',');
+        const okD = !selDrives.length || selDrives.some((x) => d.includes(x));
+        const okS = !selScales.length || selScales.some((x) => s.includes(x));
+        const show = okD && okS;
+        if (card instanceof HTMLElement) card.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+
+      if (countEl) countEl.textContent = `Showing ${visible} ${visible === 1 ? 'machine' : 'machines'}`;
+      if (emptyEl) emptyEl.hidden = visible > 0;
+    }
+
+    function resetAll() {
+      [...driveChecks, ...scaleChecks].forEach((i) => {
+        if (i instanceof HTMLInputElement) i.checked = false;
+      });
+      filterCards();
+    }
+
+    [...driveChecks, ...scaleChecks].forEach((i) => i.addEventListener('change', filterCards));
+    document.getElementById('resetCatFilters')?.addEventListener('click', resetAll);
+    document.getElementById('resetCatFilters2')?.addEventListener('click', resetAll);
+  })();
+</script>
+
+<style>
+  .cat-main {
+    padding: 40px 0 56px;
+    border-bottom: 1px solid var(--g2);
+  }
+  .cat-layout {
+    display: grid;
+    grid-template-columns: 264px 1fr;
+    gap: 30px;
+    align-items: start;
+  }
+  .cat-side {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .side-box {
+    border: 1px solid var(--g2);
+    border-radius: 5px;
+    background: var(--white);
+    padding: 16px;
+  }
+  .side-box h3 {
+    margin: 0 0 10px;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .cat-tree {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .cat-tree li {
+    border-bottom: 1px solid var(--g1);
+  }
+  .cat-tree li:last-child { border-bottom: 0; }
+  .cat-tree a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    font-size: 13px;
+    color: var(--g6);
+  }
+  .cat-tree a:hover { color: var(--navy); }
+  .cat-tree a.on {
+    color: var(--navy);
+    font-weight: 700;
+  }
+  .cat-tree b {
+    font-size: 11.5px;
+    background: var(--g1);
+    color: var(--g5);
+    padding: 1px 7px;
+    border-radius: 999px;
+  }
+  .cat-tree a.on b {
+    background: var(--navy);
+    color: #fff;
+  }
+
+  .filter-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .filter-head h3 { margin: 0; }
+  .reset-btn {
+    border: 0;
+    background: transparent;
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .fgrp {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--g1);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .fgrp-lbl {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+  .fgrp label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.5px;
+    color: var(--g6);
+    cursor: pointer;
+  }
+
+  .side-help {
+    background: var(--navy);
+    color: #fff;
+    border-radius: 5px;
+    padding: 18px;
+  }
+  .side-help h3 { margin: 0 0 6px; font-size: 15.5px; font-weight: 800; }
+  .side-help p { margin: 0 0 14px; font-size: 12.5px; color: #C9D8E8; }
+  .sh-acts { display: flex; flex-direction: column; gap: 8px; }
+
+  .seo-intro {
+    background: var(--g0);
+    border: 1px solid var(--g2);
+    border-radius: 5px;
+    padding: 16px 18px;
+    margin-bottom: 18px;
+  }
+  .seo-intro p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--g6);
+    line-height: 1.6;
+  }
+  .seo-more summary {
+    margin-top: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--navy);
+    cursor: pointer;
+  }
+  .seo-more p { margin-top: 8px; }
+
+  .list-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  .list-count {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--g5);
+  }
+  .view-toggles { display: flex; gap: 6px; }
+  .vbtn {
+    padding: 5px 11px;
+    border: 1px solid var(--g3);
+    border-radius: 4px;
+    background: var(--white);
+    color: var(--g6);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .vbtn.on {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #fff;
+  }
+
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .cat-grid.list-mode {
+    grid-template-columns: 1fr;
+  }
+  .cat-grid.list-mode .pcard {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+  }
+  .cat-grid.list-mode .pcard-stage {
+    height: 100%;
+    min-height: 200px;
+    border-bottom: 0;
+    border-right: 1px solid var(--g2);
+  }
+  .cat-grid.list-mode .pcard-stand {
+    display: block;
+  }
+
+  .pcard {
+    border: 1px solid var(--g2);
+    border-radius: 5px;
+    background: var(--white);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.16s, box-shadow 0.16s;
+  }
+  .pcard:hover {
+    border-color: var(--navy);
+    box-shadow: var(--shadow-sm);
+  }
+  .pcard-stage {
+    position: relative;
+    height: 185px;
+    background: linear-gradient(180deg, #F5F6F8 0%, #EBEEF2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    border-bottom: 1px solid var(--g2);
+    overflow: hidden;
+  }
+  .pcard-stage .img-main {
+    max-height: 160px;
+    max-width: 90%;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 10px rgba(27, 47, 69, 0.15));
+    transition: opacity 0.22s;
+  }
+  .pcard-stage .img-detail {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.22s;
+  }
+  .pcard:hover .img-detail { opacity: 1; }
+  .pcard:hover .img-main { opacity: 0; }
+  .detail-pill {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    background: rgba(27, 47, 69, 0.84);
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 3px;
+    z-index: 2;
+  }
+  .pcard-body {
+    padding: 14px 16px 16px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .pcard-series {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--green-ink);
+    margin-bottom: 3px;
+  }
+  .pcard-body h3 {
+    margin: 0 0 6px;
+    font-size: 16.5px;
+    font-weight: 800;
+  }
+  .pcard-body h3 a:hover { color: var(--navy); }
+  .pcard-stand {
+    display: none;
+    margin: 0 0 10px;
+    font-size: 13px;
+    color: var(--g6);
+  }
+  .pcard-specs {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 12px;
+    color: var(--g5);
+    margin-bottom: 10px;
+    flex: 1;
+  }
+  .pcard-specs b { color: var(--ink); font-weight: 600; }
+  .pcard-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+  .pcard-pills span {
+    background: var(--g1);
+    color: var(--g6);
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 3px;
+  }
+  .pcard-acts { display: flex; gap: 8px; }
+  .pcard-acts .btn { flex: 1; }
+
+  .filter-empty {
+    padding: 36px;
+    text-align: center;
+    background: var(--g0);
+    border: 1px dashed var(--g3);
+    border-radius: 5px;
+    color: var(--g5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+  }
+  .filter-empty[hidden] { display: none; }
+
+  /* Comparison & FAQ */
+  .cat-sec {
+    padding: 50px 0;
+    border-bottom: 1px solid var(--g2);
+  }
+  .cat-sec.alt { background: var(--g0); }
+  .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .cat-sec h2 {
+    margin: 0;
+    font-size: 25px;
+    font-weight: 800;
+  }
+  .tbl-wrap { overflow-x: auto; }
+  .cmp-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+    border: 1px solid var(--g2);
+    font-size: 13px;
+  }
+  .cmp-tbl th {
+    background: var(--navy);
+    color: #fff;
+    text-align: left;
+    padding: 11px 14px;
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .cmp-tbl td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--g2);
+    color: var(--g6);
+  }
+  .cmp-tbl tr:nth-child(even) td { background: var(--g0); }
+  .tbl-prod { font-weight: 800; color: var(--ink); }
+  .tbl-prod:hover { color: var(--navy); text-decoration: underline; }
+  .tbl-acts {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    justify-content: flex-end;
+    white-space: nowrap;
+  }
+  .more-link { font-size: 12.5px; font-weight: 700; color: var(--navy); }
+
+  .faq-sol-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 0.78fr;
+    gap: 36px;
+    align-items: start;
+  }
+  .faq-list { margin-top: 16px; }
+  .faq-item {
+    border-bottom: 1px solid var(--g2);
+    padding: 14px 0;
+  }
+  .faq-item summary {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .faq-item summary::after {
+    content: "+";
+    font-size: 18px;
+    color: var(--navy);
+    flex: none;
+  }
+  .faq-item[open] summary::after { content: "−"; }
+  .faq-item p {
+    margin: 10px 0 0;
+    font-size: 13.5px;
+    color: var(--g6);
+    line-height: 1.6;
+  }
+
+  .rel-sol-card {
+    border: 1px solid var(--g2);
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--white);
+  }
+  .rsc-img { height: 195px; overflow: hidden; border-bottom: 1px solid var(--g2); }
+  .rsc-img img { width: 100%; height: 100%; object-fit: cover; }
+  .rsc-body { padding: 18px; }
+  .rsc-body h3 { margin: 0 0 8px; font-size: 18px; font-weight: 800; }
+  .rsc-body p { margin: 0 0 14px; font-size: 13px; color: var(--g6); }
+
+  @media (max-width: 1100px) {
+    .cat-layout { grid-template-columns: 1fr; }
+    .cat-grid { grid-template-columns: repeat(2, 1fr); }
+    .faq-sol-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 680px) {
+    .cat-grid { grid-template-columns: 1fr; }
+    .cat-grid.list-mode .pcard { grid-template-columns: 1fr; }
+  }
+</style>

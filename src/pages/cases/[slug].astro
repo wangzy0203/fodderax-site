@@ -1,0 +1,610 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { PROJECT_CASES } from '../../data/solutions';
+import { getProductBySlug } from '../../data/products';
+import { SITE, whatsappUrl } from '../../data/site';
+
+export function getStaticPaths() {
+  return PROJECT_CASES.map((item, idx) => ({
+    params: { slug: item.slug },
+    props: {
+      item,
+      prevCase: idx > 0 ? PROJECT_CASES[idx - 1] : null,
+      nextCase: idx < PROJECT_CASES.length - 1 ? PROJECT_CASES[idx + 1] : null,
+    },
+  }));
+}
+
+const { item, prevCase, nextCase } = Astro.props;
+const products = item.equipment.map((e) => ({
+  qty: e.qty,
+  prod: getProductBySlug(e.slug),
+})).filter((x) => x.prod);
+const related = PROJECT_CASES.filter((c) => c.slug !== item.slug).slice(0, 3);
+const waHref = whatsappUrl(`a project setup similar to ${item.title}`);
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Solutions & Cases', item: `${SITE.url}/solutions/` },
+    { '@type': 'ListItem', position: 3, name: item.title, item: `${SITE.url}/cases/${item.slug}/` },
+  ],
+};
+---
+
+<BaseLayout
+  title={`${item.title} | Fodderax Project Case`}
+  description={item.summary}
+  activeNav="solutions"
+  quoteContext={item.title}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
+
+  <!-- Top Breadcrumb Bar -->
+  <div class="crumb-bar">
+    <div class="container">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <a href="/solutions/">Solutions &amp; Cases</a>
+        <span>/</span>
+        <a href="/solutions/#cases">Project Cases</a>
+        <span>/</span>
+        <span aria-current="page">{item.country}</span>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Hero + Project Facts Sidebar -->
+  <section class="case-hero-sec">
+    <div class="container hero-split">
+      <div class="hero-main">
+        <div class="case-badges">
+          <span class="b-navy">{item.country}</span>
+          <span class="b-green">{item.solutionName}</span>
+          <span class="b-muted">Delivered {item.delivered}</span>
+        </div>
+        <h1>{item.title}</h1>
+        <p class="hero-summary">{item.summary}</p>
+
+        <div class="hero-photo">
+          <img src={item.heroImage} alt={item.title} />
+        </div>
+
+        <div class="outcome-strip">
+          {item.outcomes.map((o) => (
+            <div class="oc-box">
+              <strong>{o.metric}</strong>
+              <span>{o.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <aside class="facts-card">
+        <h2>Project Profile</h2>
+        <dl class="facts-list">
+          <div><dt>Country / Region</dt><dd>{item.country} ({item.regionName})</dd></div>
+          <div><dt>Customer Type</dt><dd>{item.customerType}</dd></div>
+          <div>
+            <dt>Solution Category</dt>
+            <dd><a href={`/solutions/${item.solutionSlug}/`}>{item.solutionName} →</a></dd>
+          </div>
+          <div><dt>Target Capacity</dt><dd>{item.capacity}</dd></div>
+          <div><dt>Power Configuration</dt><dd>{item.power}</dd></div>
+          <div><dt>Delivery Date</dt><dd>{item.delivered}</dd></div>
+          <div>
+            <dt>Equipment Supplied</dt>
+            <dd>
+              <ul class="eq-list">
+                {item.equipment.map((e) => (
+                  <li>
+                    <a href={`/products/${e.slug}/`}>{e.name}</a>
+                    <span>{e.qty}</span>
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        </dl>
+        <div class="facts-acts">
+          <button type="button" class="btn btn-pri btn-block" data-open-quote data-product={item.title}>
+            Get a Similar Solution Quote
+          </button>
+          <a href={waHref} target="_blank" rel="noopener" class="btn btn-grn btn-block">
+            WhatsApp Project Engineer
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Challenge vs Solution -->
+  <section class="sec gray">
+    <div class="container cs-grid">
+      <div class="cs-card">
+        <div class="kick">01 · Client Challenge</div>
+        <h2>Operational Bottleneck</h2>
+        <p>{item.challenge}</p>
+      </div>
+      <div class="cs-card accent">
+        <div class="kick">02 · Fodderax Engineering</div>
+        <h2>Matched Equipment &amp; Execution</h2>
+        <p>{item.solution}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6-Stage Order-to-Operation Timeline -->
+  <section class="sec">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="kick">Execution Record</div>
+          <h2>From Order Specification to Operation</h2>
+        </div>
+      </div>
+      <div class="tl-grid">
+        {item.timeline.map((t, i) => (
+          <figure class="tl-card">
+            <div class="tl-img">
+              <img src={t.img} alt={`${t.stage} — ${t.caption}`} loading="lazy" />
+              <span class="tl-num">0{i + 1}</span>
+            </div>
+            <figcaption>
+              <strong>{t.stage}</strong>
+              <span>{t.caption}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Machines Used -->
+  <section class="sec cream">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="kick">Machines in This Delivery</div>
+          <h2>Inspect the Equipment Specifications</h2>
+        </div>
+        <a href={`/solutions/${item.solutionSlug}/`} class="btn btn-sm">View Full {item.solutionName} Guide →</a>
+      </div>
+      <div class="prod-grid">
+        {products.map(({ qty, prod }) => prod && (
+          <article class="p-card">
+            <a href={`/products/${prod.slug}/`} class="p-img">
+              <img src={prod.hero} alt={prod.title} loading="lazy" />
+              <span class="p-qty">{qty}</span>
+            </a>
+            <div class="p-body">
+              <div class="p-cat">{prod.categoryShort}</div>
+              <h3><a href={`/products/${prod.slug}/`}>{prod.title}</a></h3>
+              <div class="p-spec">{prod.summarySpec}</div>
+              <div class="p-acts">
+                <a href={`/products/${prod.slug}/`} class="btn btn-sm">View Machine →</a>
+                <button type="button" class="btn btn-pri btn-sm" data-open-quote data-product={prod.title}>Quote</button>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Photo Gallery with Lightbox -->
+  <section class="sec">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="kick">Project Photos</div>
+          <h2>Factory Testing, Packing &amp; Delivery Gallery</h2>
+        </div>
+      </div>
+      <div class="gal-grid">
+        {item.gallery.map((img, i) => (
+          <button type="button" class="gal-btn" data-case-zoom={img} aria-label={`Enlarge project photo ${i + 1}`}>
+            <img src={img} alt={`${item.title} photo ${i + 1}`} loading="lazy" />
+          </button>
+        ))}
+      </div>
+
+      <!-- Prev / Next Case Nav -->
+      <nav class="pn-nav" aria-label="Case navigation">
+        {prevCase ? (
+          <a href={`/cases/${prevCase.slug}/`} class="pn-link">
+            <small>← Previous Case</small>
+            <strong>{prevCase.title}</strong>
+          </a>
+        ) : <div></div>}
+        {nextCase ? (
+          <a href={`/cases/${nextCase.slug}/`} class="pn-link next">
+            <small>Next Case →</small>
+            <strong>{nextCase.title}</strong>
+          </a>
+        ) : <div></div>}
+      </nav>
+    </div>
+  </section>
+
+  <!-- More Project Cases -->
+  <section class="sec gray">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="kick">More Shipments</div>
+          <h2>Other Delivered Projects</h2>
+        </div>
+        <a href="/solutions/#cases" class="btn btn-sm">All Project Cases →</a>
+      </div>
+      <div class="rel-grid">
+        {related.map((c) => (
+          <a href={`/cases/${c.slug}/`} class="rel-card">
+            <div class="rel-img">
+              <img src={c.heroImage} alt={c.title} loading="lazy" />
+              <span>{c.country}</span>
+            </div>
+            <div class="rel-body">
+              <small>{c.solutionName} · {c.capacity}</small>
+              <h3>{c.title}</h3>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal -->
+  <div class="lb-backdrop" id="caseLightbox" hidden>
+    <div class="lb-box">
+      <button type="button" class="lb-close" id="caseLbClose" aria-label="Close photo">✕</button>
+      <img id="caseLbImg" src="" alt="Enlarged project photo" />
+    </div>
+  </div>
+
+  <CtaBand
+    kicker="Plan Your Project"
+    heading="Need a Similar Configuration for Your Country?"
+    subheading="Share your local voltage, target daily tonnage and nearest port — we prepare an equipment list and CIF / FOB quotation within 12 hours."
+    defaultProduct="Complete Feed / Forage Line"
+  />
+</BaseLayout>
+
+<script>
+  (() => {
+    const lb = document.getElementById('caseLightbox');
+    const lbImg = document.getElementById('caseLbImg');
+    const closeBtn = document.getElementById('caseLbClose');
+    document.querySelectorAll('[data-case-zoom]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const src = btn.getAttribute('data-case-zoom');
+        if (lb && lbImg instanceof HTMLImageElement && src) {
+          lbImg.src = src;
+          lb.hidden = false;
+        }
+      });
+    });
+    const close = () => { if (lb) lb.hidden = true; };
+    closeBtn?.addEventListener('click', close);
+    lb?.addEventListener('click', (e) => { if (e.target === lb) close(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  })();
+</script>
+
+<style>
+  .crumb-bar {
+    background: var(--g0);
+    border-bottom: 1px solid var(--g2);
+    padding: 12px 0;
+  }
+  .crumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--g5);
+  }
+  .crumb a:hover { color: var(--navy); text-decoration: underline; }
+  .crumb [aria-current="page"] { color: var(--ink); font-weight: 700; }
+
+  .case-hero-sec { padding: 36px 0 54px; }
+  .hero-split {
+    display: grid;
+    grid-template-columns: 1.45fr 0.9fr;
+    gap: 36px;
+    align-items: start;
+  }
+  .case-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .b-navy {
+    background: var(--navy);
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: var(--radius);
+  }
+  .b-green {
+    background: var(--green-soft);
+    color: var(--green-ink);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: var(--radius);
+  }
+  .b-muted {
+    background: var(--g1);
+    color: var(--g6);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: var(--radius);
+  }
+  .hero-main h1 {
+    margin: 0 0 10px;
+    font-size: 34px;
+    line-height: 1.18;
+    font-weight: 800;
+  }
+  .hero-summary {
+    margin: 0 0 20px;
+    font-size: 15.5px;
+    color: var(--g6);
+    line-height: 1.58;
+  }
+  .hero-photo {
+    border: 1px solid var(--g2);
+    border-radius: 6px;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    background: var(--g1);
+    margin-bottom: 16px;
+  }
+  .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .outcome-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .oc-box {
+    background: var(--cream);
+    border: 1px solid #E7DCC2;
+    border-radius: 6px;
+    padding: 14px 16px;
+  }
+  .oc-box strong {
+    display: block;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.15;
+    margin-bottom: 4px;
+  }
+  .oc-box span { font-size: 12.5px; color: var(--g6); }
+
+  .facts-card {
+    position: sticky;
+    top: 92px;
+    border: 1px solid var(--g2);
+    border-top: 4px solid var(--navy);
+    border-radius: 6px;
+    background: var(--white);
+    padding: 22px;
+    box-shadow: var(--shadow-sm);
+  }
+  .facts-card h2 { margin: 0 0 14px; font-size: 18px; font-weight: 800; }
+  .facts-list { margin: 0 0 18px; }
+  .facts-list > div {
+    padding: 9px 0;
+    border-bottom: 1px solid var(--g1);
+  }
+  .facts-list > div:last-child { border-bottom: 0; }
+  .facts-list dt {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--g5);
+    margin-bottom: 3px;
+  }
+  .facts-list dd { margin: 0; font-size: 13.5px; font-weight: 600; color: var(--ink); }
+  .facts-list dd a { color: var(--navy); }
+  .facts-list dd a:hover { text-decoration: underline; }
+  .eq-list { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .eq-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+  }
+  .eq-list li span { color: var(--g5); font-weight: 500; }
+  .facts-acts { display: flex; flex-direction: column; gap: 8px; }
+
+  .sec { padding: 54px 0; }
+  .sec.gray { background: var(--g0); border-top: 1px solid var(--g2); border-bottom: 1px solid var(--g2); }
+  .sec.cream { background: var(--cream); border-top: 1px solid #EAE0C8; border-bottom: 1px solid #EAE0C8; }
+  .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .sec-head h2 { margin: 0; font-size: 26px; font-weight: 800; }
+
+  .cs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .cs-card {
+    background: var(--white);
+    border: 1px solid var(--g2);
+    border-radius: 6px;
+    padding: 24px;
+  }
+  .cs-card.accent { border-left: 4px solid var(--green); }
+  .cs-card h2 { margin: 0 0 10px; font-size: 21px; font-weight: 800; }
+  .cs-card p { margin: 0; font-size: 14.5px; color: var(--g6); line-height: 1.65; }
+
+  .tl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .tl-card {
+    margin: 0;
+    border: 1px solid var(--g2);
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--white);
+  }
+  .tl-img { position: relative; aspect-ratio: 16 / 10; background: var(--g1); overflow: hidden; }
+  .tl-img img { width: 100%; height: 100%; object-fit: cover; }
+  .tl-num {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: var(--navy);
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: var(--radius);
+  }
+  .tl-card figcaption { padding: 12px 14px; }
+  .tl-card strong { display: block; font-size: 14.5px; margin-bottom: 2px; }
+  .tl-card span { font-size: 12.5px; color: var(--g6); }
+
+  .prod-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .p-card {
+    background: var(--white);
+    border: 1px solid var(--g2);
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .p-img {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 190px;
+    padding: 14px;
+    background: radial-gradient(circle at 50% 60%, #FFFFFF 0%, #EEF2F6 100%);
+    border-bottom: 1px solid var(--g1);
+  }
+  .p-img img { max-height: 162px; object-fit: contain; }
+  .p-qty {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--navy);
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: var(--radius);
+  }
+  .p-body { padding: 16px; display: flex; flex-direction: column; flex: 1; }
+  .p-cat { font-size: 11px; font-weight: 700; color: var(--green-ink); text-transform: uppercase; margin-bottom: 4px; }
+  .p-body h3 { margin: 0 0 6px; font-size: 16.5px; font-weight: 800; }
+  .p-spec { font-size: 12.5px; color: var(--g5); margin-bottom: 14px; }
+  .p-acts { margin-top: auto; display: flex; gap: 8px; }
+  .p-acts .btn { flex: 1; }
+
+  .gal-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 34px; }
+  .gal-btn {
+    padding: 0;
+    border: 1px solid var(--g2);
+    border-radius: 6px;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    background: var(--g1);
+    cursor: zoom-in;
+  }
+  .gal-btn img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.2s; }
+  .gal-btn:hover img { transform: scale(1.04); }
+
+  .pn-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding-top: 24px;
+    border-top: 1px solid var(--g2);
+  }
+  .pn-link {
+    padding: 14px 18px;
+    border: 1px solid var(--g2);
+    border-radius: 6px;
+    background: var(--g0);
+    transition: border-color 0.15s;
+  }
+  .pn-link:hover { border-color: var(--navy); background: var(--white); }
+  .pn-link.next { text-align: right; }
+  .pn-link small { display: block; font-size: 12px; color: var(--green-ink); font-weight: 700; margin-bottom: 4px; }
+  .pn-link strong { font-size: 14.5px; color: var(--ink); }
+
+  .rel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .rel-card {
+    background: var(--white);
+    border: 1px solid var(--g2);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: border-color 0.15s;
+  }
+  .rel-card:hover { border-color: var(--navy); }
+  .rel-img { position: relative; aspect-ratio: 16 / 10; background: var(--g1); }
+  .rel-img img { width: 100%; height: 100%; object-fit: cover; }
+  .rel-img span {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: var(--navy);
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: var(--radius);
+  }
+  .rel-body { padding: 14px; }
+  .rel-body small { display: block; font-size: 12px; color: var(--green-ink); font-weight: 600; margin-bottom: 4px; }
+  .rel-body h3 { margin: 0; font-size: 15px; font-weight: 800; line-height: 1.3; }
+
+  .lb-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 150;
+    background: rgba(17, 30, 46, 0.86);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .lb-backdrop[hidden] { display: none; }
+  .lb-box { position: relative; max-width: 1020px; width: 100%; }
+  .lb-box img { width: 100%; max-height: 82vh; object-fit: contain; border-radius: 6px; }
+  .lb-close {
+    position: absolute;
+    top: -14px;
+    right: -14px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 0;
+    background: var(--white);
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  @media (max-width: 1024px) {
+    .hero-split, .cs-grid { grid-template-columns: 1fr; }
+    .facts-card { position: static; }
+    .tl-grid, .prod-grid, .rel-grid { grid-template-columns: repeat(2, 1fr); }
+    .gal-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 767px) {
+    .hero-main h1 { font-size: 26px; }
+    .outcome-strip, .tl-grid, .prod-grid, .rel-grid, .pn-nav { grid-template-columns: 1fr; }
+    .pn-link.next { text-align: left; }
+  }
+</style>

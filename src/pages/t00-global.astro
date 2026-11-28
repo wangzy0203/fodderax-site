@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageBanner from '../components/PageBanner.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { SITE, PRODUCT_CATEGORIES, ALL_PRODUCTS, whatsappUrl } from '../data/site';
+
+const waSample = whatsappUrl('Chaff Cutter');
+---
+
+<BaseLayout
+  title="T00 · 全站公共组件参考 | Fodderax"
+  description="Reference showcase for Fodderax shared site components."
+  activeNav="products"
+  quoteContext="Chaff Cutter"
+  noindex={true}
+>
+  <section class="step-banner">
+    <div class="container step-inner">
+      <div>
+        <div class="step-badge">T00 · 全站公共组件参考页</div>
+        <h1>公共组件库检视</h1>
+        <p>所有页面共用同一套页头、Mega Menu、二级页横幅、底部询盘条、悬浮联系按钮、全局弹窗与页脚。</p>
+      </div>
+      <div class="step-actions">
+        <a href="/" class="btn btn-pri btn-sm">返回首页（T01）→</a>
+        <button type="button" class="btn btn-sm" data-open-quote data-product="Chaff Cutter">测试询盘弹窗</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo-sec">
+    <div class="container">
+      <div class="demo-label">①② 产品下拉菜单 Mega Menu（静态展开态）</div>
+      <div class="mega-preview-box">
+        <div class="mega-grid-preview">
+          {PRODUCT_CATEGORIES.map((cat) => (
+            <div class="mp-col">
+              <a href={`/products/${cat.slug}/`} class="mp-head">{cat.name}</a>
+              <ul>
+                {cat.products.map((prod) => (
+                  <li><a href={`/products/${prod.slug}/`}>{prod.name}</a></li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          <div class="mp-promo">
+            <div class="mp-cover"><img src={SITE.catalogueCover} alt="Fodderax 2026 Product Catalogue" /></div>
+            <div class="mp-promo-ttl">Download 2026 Catalogue</div>
+            <p class="mp-promo-sub">All 20 machines, 4 farm solutions &amp; export specs in one PDF.</p>
+            <a href={SITE.cataloguePdf} download class="btn btn-pri btn-sm btn-block">PDF Download</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <PageBanner
+    title="Forage Cutting & Shredding Machines"
+    description="Chaff cutters, straw shredders and trailed silage choppers — built and load-tested in our own factory since 1973."
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Products', href: '/products/' },
+      { label: 'Forage Cutting & Shredding' },
+    ]}
+  />
+
+  <CtaBand defaultProduct="Chaff Cutter" />
+</BaseLayout>
+
+<style>
+  .step-banner { background: var(--cream); border-bottom: 1px solid var(--g2); padding: 18px 0; }
+  .step-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .step-badge { display: inline-block; font-size: 11px; font-weight: 700; color: var(--green-ink); background: var(--green-soft); padding: 3px 9px; border-radius: 3px; margin-bottom: 6px; }
+  .step-banner h1 { margin: 0 0 4px; font-size: 20px; font-weight: 800; }
+  .step-banner p { margin: 0; font-size: 13px; color: var(--g6); }
+  .step-actions { display: flex; gap: 8px; }
+  .demo-sec { padding: 32px 0; }
+  .demo-label { display: inline-block; background: #FFF6D6; color: #5C4400; border: 1px solid #F0DC96; border-radius: 3px; padding: 4px 10px; font-size: 12px; font-weight: 600; margin-bottom: 16px; }
+  .mega-preview-box { background: var(--white); border: 1px solid var(--g3); border-top: 3px solid var(--navy); border-radius: 0 0 6px 6px; padding: 22px 24px; }
+  .mega-grid-preview { display: grid; grid-template-columns: repeat(6, 1fr) 196px; gap: 18px; }
+  .mp-head { display: block; font-size: 12.5px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+  .mp-col ul { list-style: none; margin: 0; padding: 0; }
+  .mp-col li { margin: 5px 0; font-size: 12.5px; color: var(--g6); }
+  .mp-promo { background: var(--g0); border: 1px solid var(--g2); border-radius: 4px; padding: 12px; }
+  .mp-cover { height: 148px; border-radius: 3px; overflow: hidden; border: 1px solid var(--g2); background: var(--cream); margin-bottom: 10px; padding: 4px; }
+  .mp-cover img { width: 100%; height: 100%; object-fit: contain; }
+  .mp-promo-ttl { font-size: 13.5px; font-weight: 700; margin-bottom: 4px; }
+  .mp-promo-sub { font-size: 11.5px; color: var(--g5); margin: 0 0 10px; }
+</style>

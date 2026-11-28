@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageBanner from '../components/PageBanner.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="Privacy Policy | Fodderax"
+  description="How Fodderax collects, uses and protects business contact and inquiry data submitted on fodderax.com."
+>
+  <PageBanner
+    title="Privacy Policy"
+    description="Last updated: November 2026 · Applies to www.fodderax.com and direct inquiry forms."
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Privacy Policy' },
+    ]}
+  />
+
+  <section class="legal-sec">
+    <div class="container legal-prose">
+      <h2>1. Information We Collect</h2>
+      <p>
+        When you submit a quotation request, distributor application, manual request or technical support form on <strong>{SITE.url}</strong>, we collect only the contact and project details you provide — such as your name, business email, phone/WhatsApp number, country, farm or company name, target equipment and power specifications.
+      </p>
+
+      <h2>2. How We Use Your Information</h2>
+      <ul>
+        <li>To prepare technical recommendations, spec sheets, test videos and formal FOB / CIF / DDP quotations.</li>
+        <li>To coordinate factory visits, live video audits, spare-parts orders and after-sales engineering support.</li>
+        <li>To communicate directly regarding active inquiries or distributor partnership evaluations.</li>
+      </ul>
+
+      <h2>3. Data Sharing &amp; Retention</h2>
+      <p>
+        We do not sell, rent or trade your contact details to third-party brokers or marketing lists. Information may be shared only with freight forwarders or logistics partners when necessary to quote or execute your requested international shipment.
+      </p>
+
+      <h2>4. Your Rights &amp; Contact</h2>
+      <p>
+        You may request access to, correction of, or deletion of your inquiry records at any time by emailing <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal-sec { padding: 52px 0 72px; }
+  .legal-prose { max-width: 820px; }
+  .legal-prose h2 { margin: 28px 0 10px; font-size: 20px; font-weight: 800; color: var(--ink); }
+  .legal-prose h2:first-child { margin-top: 0; }
+  .legal-prose p, .legal-prose li { font-size: 15px; color: #334155; line-height: 1.72; }
+  .legal-prose ul { padding-left: 20px; }
+  .legal-prose a { color: var(--navy); text-decoration: underline; }
+</style>

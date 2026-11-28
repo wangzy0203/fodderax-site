@@ -1,0 +1,44 @@
+---
+import CategoryView from '../../components/products/CategoryView.astro';
+import ProductDetailView from '../../components/products/ProductDetailView.astro';
+import {
+  CATEGORIES,
+  RICH_PRODUCTS,
+  getProductsByCategory,
+  type CategoryMeta,
+  type RichProduct,
+} from '../../data/products';
+
+type Props =
+  | { kind: 'category'; category: CategoryMeta; products: RichProduct[] }
+  | { kind: 'product'; product: RichProduct };
+
+export function getStaticPaths() {
+  const catPaths = CATEGORIES.map((category) => ({
+    params: { slug: category.slug },
+    props: {
+      kind: 'category' as const,
+      category,
+      products: getProductsByCategory(category.slug),
+    },
+  }));
+
+  const prodPaths = RICH_PRODUCTS.map((product) => ({
+    params: { slug: product.slug },
+    props: {
+      kind: 'product' as const,
+      product,
+    },
+  }));
+
+  return [...catPaths, ...prodPaths];
+}
+
+const props = Astro.props as Props;
+---
+
+{props.kind === 'category' ? (
+  <CategoryView category={props.category} products={props.products} />
+) : (
+  <ProductDetailView product={props.product} />
+)}

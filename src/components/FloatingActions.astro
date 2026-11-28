@@ -1,0 +1,134 @@
+---
+import { SITE, whatsappUrl } from '../data/site';
+
+export interface Props {
+  quoteContext?: string;
+}
+
+const { quoteContext = '' } = Astro.props;
+const waHref = whatsappUrl(quoteContext);
+---
+
+<!-- Desktop Right Floating Buttons -->
+<aside class="float-rail" aria-label="Quick contact actions">
+  <a href={waHref} target="_blank" rel="noopener" class="float-btn wa" title={`WhatsApp ${SITE.whatsappDisplay}`}>
+    <span>Whats<br />App</span>
+  </a>
+  <button type="button" class="float-btn quote" data-open-quote data-product={quoteContext} title="Request a Quote">
+    <span>Quote</span>
+  </button>
+  <button type="button" class="float-btn top" id="backToTopBtn" title="Back to top" aria-label="Back to top">
+    <span>Top ↑</span>
+  </button>
+</aside>
+
+<!-- Mobile Sticky Bottom Bar (< 768px) -->
+<nav class="mobile-bar" aria-label="Mobile quick contact">
+  <a href={waHref} target="_blank" rel="noopener" class="mbar-btn wa">WhatsApp</a>
+  <a href={SITE.phoneHref} class="mbar-btn call">Call</a>
+  <button type="button" class="mbar-btn quote" data-open-quote data-product={quoteContext}>Quote</button>
+</nav>
+
+<script>
+  (() => {
+    const topBtn = document.getElementById('backToTopBtn');
+    function syncTop() {
+      if (!topBtn) return;
+      topBtn.classList.toggle('show', window.scrollY > 360);
+    }
+    window.addEventListener('scroll', syncTop, { passive: true });
+    syncTop();
+    topBtn?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  })();
+</script>
+
+<style>
+  .float-rail {
+    position: fixed;
+    right: 18px;
+    bottom: 28px;
+    z-index: 55;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .float-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 0;
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.15;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(27, 47, 69, 0.24);
+    transition: transform 0.16s ease, opacity 0.16s ease;
+  }
+  .float-btn:hover {
+    transform: translateY(-2px);
+  }
+  .float-btn.wa {
+    background: var(--green);
+  }
+  .float-btn.quote {
+    background: var(--navy);
+  }
+  .float-btn.top {
+    background: var(--ink);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .float-btn.top.show {
+    opacity: 0.92;
+    pointer-events: auto;
+  }
+
+  .mobile-bar {
+    display: none;
+  }
+
+  @media (max-width: 767px) {
+    .float-rail {
+      display: none;
+    }
+    .mobile-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 55;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      border-top: 1px solid var(--g2);
+      background: var(--white);
+      box-shadow: 0 -4px 14px rgba(27, 47, 69, 0.08);
+    }
+    .mbar-btn {
+      height: 50px;
+      border: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .mbar-btn.wa {
+      background: var(--green);
+      color: var(--white);
+    }
+    .mbar-btn.call {
+      background: var(--white);
+      color: var(--ink);
+    }
+    .mbar-btn.quote {
+      background: var(--navy);
+      color: var(--white);
+    }
+  }
+</style>

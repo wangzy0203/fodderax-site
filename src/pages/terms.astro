@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageBanner from '../components/PageBanner.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="Terms of Use | Fodderax"
+  description="Website terms of use, technical specification notices and quotation policies for fodderax.com."
+>
+  <PageBanner
+    title="Terms of Use"
+    description="Last updated: November 2026 · General terms governing use of www.fodderax.com."
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Terms of Use' },
+    ]}
+  />
+
+  <section class="legal-sec">
+    <div class="container legal-prose">
+      <h2>1. Technical Information &amp; Specifications</h2>
+      <p>
+        Machine output ranges, dimensions, motor ratings and process flows published on <strong>{SITE.url}</strong> are provided for preliminary engineering reference. Actual throughput varies with crop moisture, fiber toughness, screen aperture and power supply. Final binding specifications are confirmed in your written proforma invoice and sales contract.
+      </p>
+
+      <h2>2. Quotations, Shipping &amp; Warranty</h2>
+      <p>
+        All quotations (FOB, CIF or DDP), production lead times, voltage/diesel builds and 12-month warranty coverage are governed strictly by the signed commercial contract between buyer and {SITE.legalName}. Normal wear consumables (blades, hammers, perforated screens, ring dies, press rollers and belts) are excluded from manufacturing defect warranty and supplied as stocked spare parts.
+      </p>
+
+      <h2>3. Intellectual Property</h2>
+      <p>
+        All Fodderax trademarks, logos, machine photography, technical drawings, product catalogues and text on this website belong to {SITE.brand} and may not be reproduced by unauthorized third parties. Authorized regional distributors may use supplied assets under written partner guidelines.
+      </p>
+
+      <h2>4. Contact</h2>
+      <p>
+        Questions regarding these terms may be sent to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal-sec { padding: 52px 0 72px; }
+  .legal-prose { max-width: 820px; }
+  .legal-prose h2 { margin: 28px 0 10px; font-size: 20px; font-weight: 800; color: var(--ink); }
+  .legal-prose h2:first-child { margin-top: 0; }
+  .legal-prose p { font-size: 15px; color: #334155; line-height: 1.72; }
+  .legal-prose a { color: var(--navy); text-decoration: underline; }
+</style>

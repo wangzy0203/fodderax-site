@@ -1,0 +1,574 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageBanner from '../../components/PageBanner.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { SITE, whatsappUrl } from '../../data/site';
+
+const KPIS = [
+  { val: '1973', label: 'Founded in Henan · 50+ years in machinery manufacturing' },
+  { val: '100,000 m²', label: '3 owned manufacturing campuses + independent test base' },
+  { val: '400+', label: 'Employees (>20% R&D & technical specialists)' },
+  { val: '50+', label: 'Export countries · RMB 200M (~US$28M) annual sales' },
+];
+
+const JOURNEY = [
+  { year: '1973', title: 'Single-Machine Craft', desc: 'Started manufacturing agricultural & fodder machinery in Henan, building foundational steel fabrication, welding and rotor craft.' },
+  { year: '1998', title: 'Complete Sets & TQM', desc: 'Built the second plant, earned Ministry of Agriculture Total Quality Management recognition, and moved into matched grinding, mixing and pelleting sets.' },
+  { year: '2006', title: 'Three Campuses & Test Base', desc: 'Expanded to three owned campuses across 100,000 m² with an independent machine test base for multi-condition durability validation.' },
+  { year: 'Today', title: 'Global Direct Export', desc: 'ISO 9001 / 14001 / 45001 certified factory exporting 20 standardized machine series and 4 turnkey farm solutions to 50+ countries.' },
+  { year: 'Future', title: 'Smart & Modular Feeding', desc: 'Expanding PLC batching, dust-controlled conveying retrofits and modular farm feeding systems built for long-term serviceability.' },
+];
+
+const FACTORY_GALLERY = [
+  { img: '/images/company/aerial-campus-east.jpg', title: 'East Production Campus (Aerial)', caption: 'Heavy sheet-metal blanking, welding, coating and main assembly halls.' },
+  { img: '/images/company/aerial-campus-west.jpg', title: 'West Manufacturing Campus', caption: 'Machining, rotor balancing, sub-assembly and export crating bays.' },
+  { img: '/images/company/workshop-assembly-hall.jpg', title: 'Final Assembly & Inspection Hall', caption: 'Structured assembly lines with serial-numbered component verification.' },
+  { img: '/images/company/workshop-chaff-line.jpg', title: 'Forage Machinery Line', caption: 'Dedicated volume production for 9Z chaff cutters and rubbing shredders.' },
+  { img: '/images/company/showroom-lineup.png', title: 'Factory Showroom & Stock', caption: 'Completed Fodderax units ready for inspection, live demos and container dispatch.' },
+  { img: '/images/company/showroom-wide-shredder.jpg', title: 'Heavy Machinery Bay & Testing Yard', caption: 'Completed high-capacity shredders and chaff cutters staged for buyer inspections.' },
+];
+
+const ALL_HONORS = [
+  { img: '/images/honors/cert-iso9001.jpg', title: 'ISO 9001:2015 Quality Management', year: 'Current' },
+  { img: '/images/honors/cert-iso14001.jpg', title: 'ISO 14001 Environmental Management', year: 'Current' },
+  { img: '/images/honors/cert-iso45001.jpg', title: 'ISO 45001 Occupational Health & Safety', year: 'Current' },
+  { img: '/images/honors/plaque-1999-moa-tqm.jpg', title: 'Ministry of Agriculture TQM Qualified', year: '1999 / 2004' },
+  { img: '/images/honors/plaque-1987-contract.jpg', title: 'Contract-Honoring & Creditworthy Enterprise', year: '1987–1991' },
+  { img: '/images/honors/plaque-1993-top100.jpg', title: 'Top 100 Industrial Enterprise', year: '1993' },
+  { img: '/images/honors/plaque-1993-taxpayer.jpg', title: 'Top Taxpayer Recognition', year: '1993–1994' },
+  { img: '/images/honors/plaque-1994-quality.jpg', title: 'Quality Trustworthy Enterprise', year: '1994' },
+  { img: '/images/honors/plaque-1999-advanced.jpg', title: 'Advanced Industrial Enterprise', year: '1999' },
+  { img: '/images/honors/plaque-1999-quality.jpg', title: 'Quality Supervision Qualified Unit', year: '1999' },
+  { img: '/images/honors/plaque-key-protected.jpg', title: 'Key Protected Industrial Enterprise', year: 'Provincial' },
+];
+
+const VALUES = [
+  { title: 'Fifty Years, One Craft', desc: 'We stay focused on fodder and feed processing machinery rather than chasing unrelated short-term trading categories.' },
+  { title: 'Steel Over Shortcuts', desc: 'Thickened steel decks, 304 stainless contact zones where needed, and heat-treated wear blades built for dusty farm reality.' },
+  { title: 'Proof Before Shipment', desc: 'No machine leaves without a running trial, inspection sheet and transparent test video shared with the buyer.' },
+  { title: 'Long-Term Parts Accountability', desc: 'A machine is only as dependable as its blades, screens and engineering support two harvests after purchase.' },
+];
+
+const waAudit = whatsappUrl('booking a factory visit or live WhatsApp video audit');
+---
+
+<BaseLayout
+  title="About Fodderax | Feed & Forage Machinery Manufacturer Since 1973"
+  description="Founded in 1973 in Zhengzhou, Henan: 3 manufacturing campuses across 100,000 m², 400+ staff (>20% R&D), ISO 9001/14001/45001 certified, exporting to 50+ countries."
+  activeNav="about"
+  quoteContext="Factory Audit / Company Inquiry"
+>
+  <PageBanner
+    title="About Fodderax — Making Feed Machinery Since 1973"
+    description="Three owned manufacturing campuses across 100,000 m² in Henan, China — combining half a century of workshop manufacturing with direct export support to 50+ countries."
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'About Us' },
+    ]}
+    backgroundImage="/images/company/aerial-campus-east.jpg"
+  />
+
+  <!-- Sticky Section Anchors -->
+  <nav class="anchor-bar" aria-label="About sections">
+    <div class="container anchor-inner">
+      <a href="#profile">Profile</a>
+      <a href="#history">History (1973–Today)</a>
+      <a href="#factory">3 Campuses</a>
+      <a href="#quality">R&amp;D &amp; QC</a>
+      <a href="#honors">Certificates &amp; Plaques (11)</a>
+      <a href="#culture">Team &amp; Values</a>
+      <a href="#visit">Visit Factory</a>
+    </div>
+  </nav>
+
+  <!-- Profile + KPIs -->
+  <section class="sec" id="profile">
+    <div class="container profile-grid">
+      <div>
+        <div class="kick">Company Profile</div>
+        <h2>Real Factory Scale, Direct to Global Farms</h2>
+        <p class="lead">
+          Fodderax designs and builds forage cutting, silage baling, grain grinding, TMR mixing, ring-die pelleting and biomass crushing machinery at our own production campuses in Zhengzhou, Henan, China.
+        </p>
+        <p class="body-p">
+          Starting as an agricultural machinery workshop in 1973, we have spent more than five decades refining rotor balance, hardened alloy cutting geometry and heavy welded frames for everyday farm workloads. Today, over 400 staff — more than 20% in R&amp;D and technical roles — operate three campuses totaling 100,000 m², delivering RMB 200 million (~US$28 million) in annual output across 50+ export markets including South Asia, Southeast Asia, Central Asia, Russia, Africa and the Middle East.
+        </p>
+        <div class="kpi-grid">
+          {KPIS.map((k) => (
+            <div class="kpi-box">
+              <strong>{k.val}</strong>
+              <span>{k.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="profile-media">
+        <img src="/images/company/aerial-campus-east.jpg" alt="Aerial view of Fodderax manufacturing campuses in Henan, China" />
+        <div class="media-cap">Three owned campuses in Henan (100,000 m²): CNC blanking, assembly halls, test base and showroom stock.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5-Stage History -->
+  <section class="sec cream" id="history">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="kick">Heritage</div>
+          <h2>Five Decades of Focused Growth</h2>
+        </div>
+      </div>
+      <div class="hist-grid">
+        {JOURNEY.map((j) => (
+          <div class="hist-card">
+            <span class="hist-year">{j.year}</span>
+            <h3>{j.title}</h3>
+            <p>{j.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Campuses Photo Grid -->
+  <section class="sec" id="factory">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="kick">Manufacturing Infrastructure</div>
+          <h2>Inside Our Three Production Campuses</h2>
+          <p class="sec-sub">Click any photograph to view full resolution — every machine is cut, welded, coated, assembled and run-tested in-house.</p>
+        </div>
+        <a href={waAudit} target="_blank" rel="noopener" class="btn btn-grn btn-sm">Book Live Video Walkthrough</a>
+      </div>
+
+      <div class="fac-grid">
+        {FACTORY_GALLERY.map((f) => (
+          <button type="button" class="fac-card" data-about-zoom={f.img} data-about-title={f.title}>
+            <div class="fac-img">
+              <img src={f.img} alt={f.title} loading="lazy" />
+            </div>
+            <div class="fac-cap">
+              <strong>{f.title}</strong>
+              <span>{f.caption}</span>
+            </div>
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- R&D & Quality Control -->
+  <section class="sec gray" id="quality">
+    <div class="container qc-split">
+      <div>
+        <div class="kick">R&amp;D &amp; Quality System</div>
+        <h2>Independent Test Base &amp; Per-Unit Verification</h2>
+        <p class="body-p">
+          More than 20% of our workforce is dedicated to mechanical design, metallurgical blade testing and process engineering. Before any new model enters mass production, prototypes run under multi-moisture forage and grain loads at our factory test base.
+        </p>
+        <div class="qc-points">
+          <div class="qp">
+            <span>01</span>
+            <div>
+              <strong>CNC Laser Cutting &amp; Jig Welding</strong>
+              <p>Thickened carbon steel and 304 stainless steel chambers are blanked cleanly to repeatable jig tolerances before industrial baked powder coating.</p>
+            </div>
+          </div>
+          <div class="qp">
+            <span>02</span>
+            <div>
+              <strong>Rotor Balance &amp; Load Verification</strong>
+              <p>Cutting rotors, hammer drums and ring-die assemblies undergo dynamic balancing and live running trials to verify vibration, bearing heat and motor current.</p>
+            </div>
+          </div>
+          <div class="qp">
+            <span>03</span>
+            <div>
+              <strong>Traceable Unit Test Sheet</strong>
+              <p>Every machine receives a serial plate and documented inspection sheet archived alongside its pre-shipment test video.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="qc-photos">
+        <figure>
+          <img src="/images/company/mfg-01-cutting.jpg" alt="CNC fiber laser steel plate cutting" loading="lazy" />
+          <figcaption>CNC fiber laser blanking of structural steel plates</figcaption>
+        </figure>
+        <figure>
+          <img src="/images/company/showroom-wide-shredder.jpg" alt="Completed Fodderax machinery ready for testing and dispatch" loading="lazy" />
+          <figcaption>Finished units prepared for factory inspection and export packing</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11-Item Certifications & Plaques Wall -->
+  <section class="sec" id="honors">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="kick">Verified Credentials</div>
+          <h2>ISO Certifications &amp; Historical Factory Plaques (1987–2024)</h2>
+          <p class="sec-sub">ISO 9001, ISO 14001 and ISO 45001 management certifications alongside original government quality plaques dating back to 1987, plus continuous A-grade Tax Credit recognition (2021–2024). Click any item to inspect full size.</p>
+        </div>
+      </div>
+
+      <div class="honors-grid">
+        {ALL_HONORS.map((h) => (
+          <button type="button" class="honor-card" data-about-zoom={h.img} data-about-title={`${h.title} (${h.year})`}>
+            <div class="honor-img">
+              <img src={h.img} alt={h.title} loading="lazy" />
+            </div>
+            <div class="honor-meta">
+              <span class="honor-yr">{h.year}</span>
+              <strong>{h.title}</strong>
+            </div>
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Culture & Team -->
+  <section class="sec cream" id="culture">
+    <div class="container team-grid">
+      <div>
+        <div class="kick">How We Work</div>
+        <h2>Our Engineering &amp; Service Principles</h2>
+        <div class="val-grid">
+          {VALUES.map((v, i) => (
+            <div class="val-card">
+              <span>0{i + 1}</span>
+              <h3>{v.title}</h3>
+              <p>{v.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="team-photo">
+        <img src="/images/company/team-fodderax.jpg" alt="Fodderax manufacturing and technical team" loading="lazy" />
+        <div class="media-cap">Over 400 manufacturing, R&amp;D, quality control and export specialists in Zhengzhou, Henan.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visit Factory / Video Audit -->
+  <section class="sec" id="visit">
+    <div class="container visit-box">
+      <div class="visit-copy">
+        <div class="kick">Factory Inspection</div>
+        <h2>Visit Zhengzhou in Person — or Audit Live Over Video</h2>
+        <p>
+          Buyers and regional distributors are welcome to inspect raw materials, observe live feed trials and verify stock at our campuses in <strong>Zhengzhou, Henan, China</strong>.
+        </p>
+        <ul class="visit-list">
+          <li><strong>Airport Pickup:</strong> Complimentary transfer from Zhengzhou Xinzheng International Airport (<strong>CGO</strong>) and Zhengzhou East High-Speed Rail Station.</li>
+          <li><strong>Live Material Trials:</strong> Test specific crop feedstocks or inspect machines built for your local voltage.</li>
+          <li><strong>Remote Video Audit:</strong> Cannot travel right now? Schedule a 20-minute live WhatsApp walkthrough of our workshops and showroom.</li>
+        </ul>
+      </div>
+      <div class="visit-acts">
+        <a href={waAudit} target="_blank" rel="noopener" class="btn btn-grn btn-block">Book WhatsApp Video Audit</a>
+        <button type="button" class="btn btn-pri btn-block" data-open-quote data-product="Factory Visit / Inspection">Schedule In-Person Visit</button>
+        <a href={SITE.cataloguePdf} download class="btn btn-block">Download 2026 PDF Catalogue</a>
+        <div class="visit-note">Address: {SITE.address} · Hours: {SITE.hours}</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal -->
+  <div class="lb-backdrop" id="aboutLightbox" hidden>
+    <div class="lb-box">
+      <div class="lb-top">
+        <strong id="aboutLbTitle"></strong>
+        <button type="button" class="lb-close" id="aboutLbClose" aria-label="Close">✕</button>
+      </div>
+      <img id="aboutLbImg" src="" alt="" />
+    </div>
+  </div>
+
+  <CtaBand
+    kicker="Work Directly With the Factory"
+    heading="Need Machinery Pricing, Custom Voltage Specs or Dealership Info?"
+    subheading="Talk directly to our Henan factory team — no trading-company intermediaries."
+  />
+</BaseLayout>
+
+<script>
+  (() => {
+    const lb = document.getElementById('aboutLightbox');
+    const lbImg = document.getElementById('aboutLbImg');
+    const lbTitle = document.getElementById('aboutLbTitle');
+    const closeBtn = document.getElementById('aboutLbClose');
+    document.querySelectorAll('[data-about-zoom]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const src = btn.getAttribute('data-about-zoom');
+        const title = btn.getAttribute('data-about-title') || '';
+        if (lb && lbImg instanceof HTMLImageElement && src) {
+          lbImg.src = src;
+          lbImg.alt = title;
+          if (lbTitle) lbTitle.textContent = title;
+          lb.hidden = false;
+        }
+      });
+    });
+    const close = () => { if (lb) lb.hidden = true; };
+    closeBtn?.addEventListener('click', close);
+    lb?.addEventListener('click', (e) => { if (e.target === lb) close(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  })();
+</script>
+
+<style>
+  .anchor-bar {
+    position: sticky;
+    top: 72px;
+    z-index: 30;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--g2);
+  }
+  .anchor-inner {
+    display: flex;
+    gap: 8px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .anchor-inner::-webkit-scrollbar { display: none; }
+  .anchor-inner a {
+    padding: 6px 12px;
+    border: 1px solid var(--g2);
+    border-radius: var(--radius);
+    background: var(--g0);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .anchor-inner a:hover { border-color: var(--navy); color: var(--navy); background: var(--white); }
+
+  .sec { padding: 58px 0; scroll-margin-top: 120px; }
+  .sec.gray { background: var(--g0); border-top: 1px solid var(--g2); border-bottom: 1px solid var(--g2); }
+  .sec.cream { background: var(--cream); border-top: 1px solid #EAE0C8; border-bottom: 1px solid #EAE0C8; }
+  .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 26px;
+  }
+  .sec-head h2 { margin: 0 0 6px; font-size: 28px; font-weight: 800; line-height: 1.2; }
+  .sec-sub { margin: 0; font-size: 14.5px; color: var(--g6); max-width: 720px; }
+
+  .profile-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.95fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .profile-grid h2 { margin: 0 0 12px; font-size: 30px; font-weight: 800; line-height: 1.18; }
+  .lead { margin: 0 0 12px; font-size: 16px; font-weight: 600; color: var(--ink); line-height: 1.55; }
+  .body-p { margin: 0 0 22px; font-size: 14.5px; color: var(--g6); line-height: 1.65; }
+  .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .kpi-box {
+    border: 1px solid var(--g2);
+    border-left: 3px solid var(--navy);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    background: var(--g0);
+  }
+  .kpi-box strong { display: block; font-size: 23px; font-weight: 800; color: var(--navy); margin-bottom: 2px; }
+  .kpi-box span { font-size: 12.5px; color: var(--g6); line-height: 1.4; }
+  .profile-media {
+    border: 1px solid var(--g2);
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--white);
+    box-shadow: var(--shadow-sm);
+  }
+  .profile-media img { width: 100%; height: auto; display: block; }
+  .media-cap { padding: 11px 14px; font-size: 12.5px; color: var(--g6); background: var(--g0); border-top: 1px solid var(--g2); }
+
+  .hist-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .hist-card {
+    background: var(--white);
+    border: 1px solid #E5DAC0;
+    border-top: 3px solid var(--navy);
+    border-radius: 6px;
+    padding: 18px 16px;
+  }
+  .hist-year {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--green-ink);
+    background: var(--green-soft);
+    padding: 3px 9px;
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+  }
+  .hist-card h3 { margin: 0 0 8px; font-size: 15.5px; font-weight: 800; line-height: 1.25; }
+  .hist-card p { margin: 0; font-size: 13px; color: var(--g6); line-height: 1.5; }
+
+  .fac-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .fac-card {
+    padding: 0;
+    text-align: left;
+    border: 1px solid var(--g2);
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--white);
+    cursor: zoom-in;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .fac-card:hover { border-color: var(--navy); box-shadow: var(--shadow-sm); }
+  .fac-img { aspect-ratio: 16 / 10; overflow: hidden; background: var(--g1); }
+  .fac-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.22s; }
+  .fac-card:hover .fac-img img { transform: scale(1.03); }
+  .fac-cap { padding: 13px 15px; }
+  .fac-cap strong { display: block; font-size: 14.5px; font-weight: 800; margin-bottom: 3px; color: var(--ink); }
+  .fac-cap span { font-size: 12.5px; color: var(--g6); line-height: 1.45; }
+
+  .qc-split { display: grid; grid-template-columns: 1.1fr 0.95fr; gap: 38px; align-items: start; }
+  .qc-split h2 { margin: 0 0 12px; font-size: 28px; font-weight: 800; }
+  .qc-points { display: flex; flex-direction: column; gap: 12px; }
+  .qp {
+    display: flex;
+    gap: 14px;
+    padding: 15px 16px;
+    background: var(--white);
+    border: 1px solid var(--g2);
+    border-radius: 6px;
+  }
+  .qp span {
+    flex: none;
+    width: 30px;
+    height: 30px;
+    border-radius: var(--radius);
+    background: var(--navy);
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .qp strong { display: block; font-size: 14.5px; margin-bottom: 3px; }
+  .qp p { margin: 0; font-size: 13px; color: var(--g6); line-height: 1.5; }
+  .qc-photos { display: flex; flex-direction: column; gap: 16px; }
+  .qc-photos figure { margin: 0; border: 1px solid var(--g2); border-radius: 6px; overflow: hidden; background: var(--white); }
+  .qc-photos img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+  .qc-photos figcaption { padding: 10px 14px; font-size: 12.5px; color: var(--g6); }
+
+  .honors-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .honor-card {
+    padding: 0;
+    text-align: left;
+    border: 1px solid var(--g2);
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--white);
+    cursor: zoom-in;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .honor-card:hover { border-color: var(--navy); box-shadow: var(--shadow-sm); }
+  .honor-img {
+    height: 175px;
+    padding: 10px;
+    background: var(--g0);
+    border-bottom: 1px solid var(--g1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .honor-img img { max-height: 155px; max-width: 100%; object-fit: contain; }
+  .honor-meta { padding: 12px 13px; }
+  .honor-yr { display: block; font-size: 11px; font-weight: 800; color: var(--green-ink); margin-bottom: 3px; }
+  .honor-meta strong { font-size: 13px; font-weight: 700; color: var(--ink); line-height: 1.35; display: block; }
+
+  .team-grid { display: grid; grid-template-columns: 1.15fr 0.95fr; gap: 36px; align-items: center; }
+  .team-grid h2 { margin: 0 0 18px; font-size: 28px; font-weight: 800; }
+  .val-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .val-card {
+    background: var(--white);
+    border: 1px solid #E5DAC0;
+    border-radius: 6px;
+    padding: 16px;
+  }
+  .val-card span { font-size: 11.5px; font-weight: 800; color: var(--green-ink); }
+  .val-card h3 { margin: 4px 0 6px; font-size: 15.5px; font-weight: 800; }
+  .val-card p { margin: 0; font-size: 13px; color: var(--g6); line-height: 1.5; }
+  .team-photo {
+    border: 1px solid #E5DAC0;
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--white);
+  }
+  .team-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+
+  .visit-box {
+    border: 1px solid var(--g2);
+    border-left: 4px solid var(--green);
+    border-radius: 6px;
+    background: var(--g0);
+    padding: 32px;
+    display: grid;
+    grid-template-columns: 1.35fr 0.75fr;
+    gap: 32px;
+    align-items: center;
+  }
+  .visit-copy h2 { margin: 0 0 10px; font-size: 26px; font-weight: 800; }
+  .visit-copy p { margin: 0 0 14px; font-size: 14.5px; color: var(--g6); line-height: 1.6; }
+  .visit-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; color: var(--g6); }
+  .visit-list strong { color: var(--ink); }
+  .visit-acts { display: flex; flex-direction: column; gap: 10px; }
+  .visit-note { font-size: 12px; color: var(--g5); text-align: center; margin-top: 2px; }
+
+  .lb-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 150;
+    background: rgba(17, 30, 46, 0.88);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .lb-backdrop[hidden] { display: none; }
+  .lb-box {
+    max-width: 960px;
+    width: 100%;
+    background: var(--white);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .lb-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--g2);
+    font-size: 14px;
+  }
+  .lb-close { border: 0; background: var(--g1); width: 32px; height: 32px; border-radius: var(--radius); cursor: pointer; font-weight: 700; }
+  .lb-box img { width: 100%; max-height: 78vh; object-fit: contain; background: var(--g0); }
+
+  @media (max-width: 1024px) {
+    .profile-grid, .qc-split, .team-grid, .visit-box { grid-template-columns: 1fr; }
+    .hist-grid { grid-template-columns: repeat(2, 1fr); }
+    .fac-grid, .honors-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .anchor-bar { top: 64px; }
+    .kpi-grid, .hist-grid, .fac-grid, .honors-grid, .val-grid { grid-template-columns: 1fr; }
+    .visit-box { padding: 22px; }
+  }
+</style>

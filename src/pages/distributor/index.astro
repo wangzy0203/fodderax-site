@@ -1,0 +1,325 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE, whatsappUrl } from '../../data/site';
+
+const ADVANTAGES = [
+  { num: '01', title: 'Direct Factory Margin', desc: 'Source straight from our 100,000 m² Henan campuses with tiered container pricing and zero trading-company markup.' },
+  { num: '02', title: '20 Standardized Models', desc: 'Cover family-farm chaff cutters, silage balers, TMR mixers, hammer mills, ring-die pellet mills and wood crushers under one brand.' },
+  { num: '03', title: 'Mixed 20GP / 40HQ Loading', desc: 'Combine high-turnover cutters with high-value TMR mixers or pellet mills plus wear-blade kits inside a single container.' },
+  { num: '04', title: 'Stocked Wear Parts Backup', desc: 'Reliable after-sales supply of alloy blades, hammers, screens, ring dies and belts protects your local dealer reputation.' },
+  { num: '05', title: 'Local Voltage & Drive Builds', desc: 'Configure 220–415 V (50/60 Hz), standalone diesel engines or tractor PTO models tailored to your region.' },
+  { num: '06', title: 'Ready Marketing Assets', desc: 'Receive our 2026 English PDF catalogue, clean machine visuals, spec tables and factory test videos for your sales team.' },
+];
+
+const STEPS = [
+  { n: '01', title: 'Submit Application', desc: 'Share your country, current machinery lines and target livestock segments.' },
+  { n: '02', title: 'Live Factory Audit', desc: 'Review catalog models, margin tiers and production lines over WhatsApp video or in Zhengzhou.' },
+  { n: '03', title: 'Sample / First Load', desc: 'Start with key demo units or a mixed 20GP / 40HQ initial dealer container.' },
+  { n: '04', title: 'Launch & Training', desc: 'Receive English technical guides, spare-parts checklists and remote engineer backup.' },
+  { n: '05', title: 'Regional Growth', desc: 'Scale recurring replenishment with priority production slots during peak harvest seasons.' },
+];
+
+const FAQS = [
+  { q: 'Is there a minimum container order to become a Fodderax dealer?', a: 'New partners may begin with sample demo units or a mixed 20GP container across fast-moving models before committing to annual territory volume targets.' },
+  { q: 'Can we order mixed machine models and spare parts in one container?', a: 'Yes. Most regional importers mix 9Z chaff cutters, straw shredders, hammer mills and matched spare blade/hammer kits inside one 20GP or 40HQ container to maximize payload.' },
+  { q: 'Do you offer regional exclusivity or dealer protection?', a: 'Territory protection is evaluated based on local sales coverage, showroom/after-sales readiness and mutually agreed annual order volumes.' },
+  { q: 'What marketing and after-sales documentation do dealers receive?', a: 'Authorized dealers receive clean product imagery, English PDF catalogues, spec sheets, running test videos and direct WhatsApp access to our factory technical desk.' },
+];
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQS.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+
+const waPartner = whatsappUrl('becoming a regional Fodderax distributor');
+---
+
+<BaseLayout
+  title="Become a Distributor | Partner With Fodderax Machinery"
+  description="Regional distributor and importer partnership with Fodderax — 50+ years feed & forage machinery factory in Henan, China. Direct factory pricing, mixed 20GP/40HQ loading and stocked wear parts."
+  activeNav="contact"
+  quoteContext="Distributor Partnership"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+
+  <!-- Dark Hero -->
+  <section class="dist-hero">
+    <div class="container hero-inner">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a><span>/</span><a href="/contact/">Contact</a><span>/</span><span aria-current="page">Become a Distributor</span>
+      </nav>
+      <div class="kick hero-kick">Global Dealer &amp; Importer Program</div>
+      <h1>Partner With a 50-Year Feed Machinery Factory</h1>
+      <p class="hero-lead">
+        Supply dairy ranches, poultry farms and commercial feed processors in your country with consistent, factory-tested Fodderax equipment backed by stocked wear parts and mixed-container flexibility.
+      </p>
+      <div class="hero-acts">
+        <a href="#apply" class="btn btn-grn">Apply as a Distributor ↓</a>
+        <a href={SITE.cataloguePdf} download class="btn btn-ghost">Download 2026 PDF Catalogue</a>
+        <a href={waPartner} target="_blank" rel="noopener" class="btn btn-ghost">WhatsApp Partnership Desk</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 Partner Advantages -->
+  <section class="sec">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="kick">Why Importers Choose Fodderax</div>
+          <h2>Built for Long-Term Regional Dealers</h2>
+        </div>
+      </div>
+      <div class="adv-grid">
+        {ADVANTAGES.map((a) => (
+          <div class="adv-card">
+            <span class="adv-num">{a.num}</span>
+            <h3>{a.title}</h3>
+            <p>{a.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Who We Look For vs What You Get -->
+  <section class="sec cream">
+    <div class="container two-col">
+      <div class="box-card">
+        <div class="kick">Ideal Partner Profile</div>
+        <h2>Who We Are Looking For</h2>
+        <ul>
+          <li>Agricultural machinery importers, farm-supply wholesalers and regional dealers.</li>
+          <li>Showroom, yard or warehouse capacity to display core models and stock wear blades.</li>
+          <li>Existing relationships with dairy cooperatives, cattle feedlots, poultry farms or commercial feed mills.</li>
+          <li>Ability to coordinate local installation guidance and basic mechanical service with our factory support.</li>
+        </ul>
+      </div>
+      <div class="box-card accent">
+        <div class="kick">Factory Support</div>
+        <h2>What You Receive From Fodderax</h2>
+        <ul>
+          <li>Factory-direct wholesale price tiers and mixed 20GP / 40HQ container loading plans.</li>
+          <li>Consistent Fodderax industrial blue-and-green branding, serial plates and unit test sheets.</li>
+          <li>Year-round warehouse inventory for blades, hammers, perforated screens, ring dies and belts.</li>
+          <li>48-hour technical WhatsApp/video backup and sales materials ready for your local market.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5-Step Process -->
+  <section class="sec">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="kick">Onboarding</div>
+          <h2>Five Steps to Launch in Your Territory</h2>
+        </div>
+      </div>
+      <div class="step-grid">
+        {STEPS.map((s) => (
+          <div class="step-card">
+            <span>{s.n}</span>
+            <h3>{s.title}</h3>
+            <p>{s.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Priority Markets + Application Form -->
+  <section class="sec apply-sec" id="apply">
+    <div class="container apply-split">
+      <div class="apply-copy">
+        <div class="kick apply-kick">Open Territories</div>
+        <h2>Apply for Regional Distribution</h2>
+        <p>We are actively expanding dealer networks across priority livestock and poultry regions:</p>
+        <div class="region-chips">
+          <span>South Asia (India · Pakistan · Bangladesh)</span>
+          <span>Southeast Asia (Indonesia · Vietnam · Malaysia · Philippines)</span>
+          <span>Central Asia &amp; Russia (Kazakhstan · Uzbekistan)</span>
+          <span>Africa (South Africa · Kenya · Nigeria · Tanzania)</span>
+          <span>Middle East &amp; Latin America</span>
+        </div>
+        <div class="apply-direct">
+          <strong>Prefer a quick conversation first?</strong>
+          <p>Reach our export partnership manager directly on WhatsApp at <a href={waPartner} target="_blank" rel="noopener">{SITE.whatsappDisplay}</a> or email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+        </div>
+      </div>
+
+      <form action={SITE.inquiryAction} method="POST" data-inquiry-form class="apply-form">
+        <input type="hidden" name="source" value="distributor-application" />
+        <input type="hidden" name="product" value="Distributor Partnership" />
+        <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
+        <h3>Distributor Application Form</h3>
+        <div class="form-grid">
+          <input type="text" name="name" class="field" placeholder="Contact Name *" required />
+          <input type="text" name="company" class="field" placeholder="Company Name *" required />
+          <input type="email" name="email" class="field" placeholder="Business Email *" required />
+          <input type="text" name="whatsapp" class="field" placeholder="WhatsApp / Phone *" required />
+          <input type="text" name="country" class="field" placeholder="Target Country / Region *" required />
+          <select name="capacity" class="field" aria-label="Expected Initial Order">
+            <option value="">Expected Initial Volume</option>
+            <option value="Sample / Demo Units">Sample / Demo Units (1–5 sets)</option>
+            <option value="20GP Container">20GP Mixed Container</option>
+            <option value="40HQ Container">40HQ Full Container</option>
+            <option value="Multi-Container Annual">Multi-Container Annual Plan</option>
+          </select>
+          <textarea name="message" class="field full" placeholder="Briefly describe your current agricultural machinery lines, showroom/warehouse setup and target customer segments..."></textarea>
+          <div class="full apply-submit">
+            <button type="submit" class="btn btn-grn">Submit Partnership Application</button>
+            <span>Reviewed directly by our export director within 24 hours.</span>
+          </div>
+          <div class="full form-msg" data-form-msg aria-live="polite"></div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Distributor FAQ -->
+  <section class="sec">
+    <div class="container faq-wrap">
+      <div class="kick">Partner FAQ</div>
+      <h2>Common Distributor Questions</h2>
+      <div class="faq-list">
+        {FAQS.map((f, i) => (
+          <details class="faq-item" open={i === 0}>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .dist-hero {
+    background-color: var(--ink);
+    background-image:
+      linear-gradient(96deg, rgba(17, 36, 58, 0.94) 0%, rgba(27, 47, 69, 0.84) 55%, rgba(27, 47, 69, 0.55) 100%),
+      url('/images/company/showroom-lineup.png');
+    background-size: cover;
+    background-position: center;
+    color: var(--white);
+    padding: 50px 0 60px;
+    border-bottom: 3px solid var(--green);
+  }
+  .crumb { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12.5px; color: #C7D4E3; margin-bottom: 16px; }
+  .crumb a:hover { color: #fff; text-decoration: underline; }
+  .hero-kick { color: #8FD49D; }
+  .dist-hero h1 { margin: 0 0 12px; font-size: 40px; line-height: 1.14; font-weight: 800; max-width: 760px; }
+  .hero-lead { margin: 0 0 24px; font-size: 15.5px; line-height: 1.62; color: #DCE7F2; max-width: 680px; }
+  .hero-acts { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  .sec { padding: 58px 0; }
+  .sec.cream { background: var(--cream); border-top: 1px solid #EAE0C8; border-bottom: 1px solid #EAE0C8; }
+  .sec-head { margin-bottom: 26px; }
+  .sec-head h2 { margin: 0; font-size: 28px; font-weight: 800; }
+
+  .adv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .adv-card {
+    border: 1px solid var(--g2);
+    border-top: 3px solid var(--navy);
+    border-radius: 6px;
+    padding: 20px;
+    background: var(--white);
+  }
+  .adv-num { font-size: 12px; font-weight: 800; color: var(--green-ink); }
+  .adv-card h3 { margin: 6px 0 8px; font-size: 17px; font-weight: 800; }
+  .adv-card p { margin: 0; font-size: 13.5px; color: var(--g6); line-height: 1.55; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .box-card {
+    background: var(--white);
+    border: 1px solid #E5DAC0;
+    border-radius: 6px;
+    padding: 26px;
+  }
+  .box-card.accent { border-left: 4px solid var(--green); }
+  .box-card h2 { margin: 0 0 14px; font-size: 23px; font-weight: 800; }
+  .box-card ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: var(--g6); line-height: 1.55; }
+
+  .step-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .step-card {
+    border: 1px solid var(--g2);
+    border-radius: 6px;
+    background: var(--g0);
+    padding: 18px 16px;
+  }
+  .step-card span {
+    display: inline-flex;
+    width: 30px;
+    height: 30px;
+    align-items: center;
+    justify-content: center;
+    background: var(--navy);
+    color: var(--white);
+    border-radius: var(--radius);
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+  .step-card h3 { margin: 0 0 6px; font-size: 15.5px; font-weight: 800; }
+  .step-card p { margin: 0; font-size: 13px; color: var(--g6); line-height: 1.5; }
+
+  .apply-sec { background: var(--navy); color: var(--white); scroll-margin-top: 80px; }
+  .apply-split { display: grid; grid-template-columns: 0.95fr 1.2fr; gap: 40px; align-items: start; }
+  .apply-kick { color: #8FD49D; }
+  .apply-copy h2 { margin: 0 0 10px; font-size: 28px; font-weight: 800; }
+  .apply-copy > p { margin: 0 0 16px; font-size: 14.5px; color: #CDD9E8; }
+  .region-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .region-chips span {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #EDF4FC;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: var(--radius);
+  }
+  .apply-direct {
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 6px;
+    font-size: 13.5px;
+  }
+  .apply-direct p { margin: 6px 0 0; color: #D5E2F0; }
+  .apply-direct a { color: #96E6A6; text-decoration: underline; }
+
+  .apply-form {
+    background: var(--white);
+    color: var(--ink);
+    border-radius: 6px;
+    padding: 24px;
+    box-shadow: var(--shadow-md);
+  }
+  .apply-form h3 { margin: 0 0 14px; font-size: 19px; font-weight: 800; }
+  .apply-submit { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 4px; }
+  .apply-submit span { font-size: 12px; color: var(--g5); }
+
+  .faq-wrap { max-width: 900px; }
+  .faq-wrap h2 { margin: 0 0 18px; font-size: 26px; font-weight: 800; }
+  .faq-list { display: flex; flex-direction: column; gap: 10px; }
+  .faq-item { border: 1px solid var(--g2); border-radius: 6px; padding: 15px 18px; background: var(--white); }
+  .faq-item summary { font-size: 15px; font-weight: 700; cursor: pointer; }
+  .faq-item p { margin: 10px 0 0; font-size: 14px; color: var(--g6); line-height: 1.6; }
+
+  @media (max-width: 1024px) {
+    .adv-grid { grid-template-columns: repeat(2, 1fr); }
+    .step-grid { grid-template-columns: repeat(2, 1fr); }
+    .two-col, .apply-split { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .dist-hero h1 { font-size: 28px; }
+    .adv-grid, .step-grid { grid-template-columns: 1fr; }
+  }
+</style>

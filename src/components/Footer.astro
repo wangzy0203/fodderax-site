@@ -1,0 +1,172 @@
+---
+import { SITE, PRODUCT_CATEGORIES, SOLUTIONS, whatsappUrl } from '../data/site';
+
+const waHref = whatsappUrl();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="footer-logo" aria-label="Fodderax Home">
+          <img src="/images/brand/logo-dark.png" alt="fodderax" width="136" height="38" />
+        </a>
+        <p class="footer-desc">{SITE.tagline}</p>
+        <div class="footer-socials">
+          {SITE.socials.map((s) => (
+            <a href={s.href} target="_blank" rel="noopener">{s.label}</a>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <h4>Products</h4>
+        <ul>
+          {PRODUCT_CATEGORIES.map((cat) => (
+            <li><a href={`/products/${cat.slug}/`}>{cat.shortName}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h4>Solutions</h4>
+        <ul>
+          {SOLUTIONS.map((sol) => (
+            <li><a href={`/solutions/${sol.slug}/`}>{sol.shortName}</a></li>
+          ))}
+          <li><a href="/solutions/#cases">Project Cases</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about/">About Us</a></li>
+          <li><a href="/service/">Service &amp; Support</a></li>
+          <li><a href="/news/">News</a></li>
+          <li><a href="/distributor/">Become a Distributor</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Contact</h4>
+        <ul class="footer-contact">
+          <li><a href={waHref} target="_blank" rel="noopener">WhatsApp: {SITE.whatsappDisplay}</a></li>
+          <li><a href={`mailto:${SITE.email}`}>Email: {SITE.email}</a></li>
+          <li>{SITE.address}</li>
+        </ul>
+        <button type="button" class="btn btn-grn btn-sm footer-cta" data-open-quote>
+          Get a Quote
+        </button>
+      </div>
+    </div>
+
+    <div class="footer-bar">
+      <span>© 2026 {SITE.brand}. All rights reserved.</span>
+      <div class="footer-legal">
+        <a href="/privacy/">Privacy Policy</a>
+        <span aria-hidden="true">·</span>
+        <a href="/terms/">Terms</a>
+        <span aria-hidden="true">·</span>
+        <a href="/sitemap-index.xml">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--ink);
+    color: #C9D3DF;
+    padding: 46px 0 22px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr 1fr 1fr 1.3fr;
+    gap: 28px;
+  }
+  .footer-logo {
+    display: inline-block;
+    margin-bottom: 12px;
+  }
+  .footer-logo img {
+    height: 28px;
+    width: auto;
+  }
+  .footer-desc {
+    margin: 0 0 12px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #B4C3D4;
+    max-width: 260px;
+  }
+  .footer-socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    font-size: 12.5px;
+  }
+  .footer-socials a {
+    color: #DCE5F0;
+  }
+  .footer-socials a:hover {
+    color: #8FD49D;
+  }
+  .site-footer h4 {
+    color: var(--white);
+    margin: 0 0 12px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .site-footer ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .site-footer li {
+    margin: 6px 0;
+    font-size: 12.5px;
+    color: #B8C7D8;
+  }
+  .site-footer li a:hover {
+    color: var(--white);
+    text-decoration: underline;
+  }
+  .footer-cta {
+    margin-top: 12px;
+  }
+  .footer-bar {
+    border-top: 1px solid #324860;
+    margin-top: 32px;
+    padding-top: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 12px;
+    color: #8FA2B6;
+  }
+  .footer-legal {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .footer-legal a:hover {
+    color: var(--white);
+  }
+  @media (max-width: 960px) {
+    .footer-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .footer-brand {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 560px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

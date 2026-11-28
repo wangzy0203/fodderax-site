@@ -1,0 +1,294 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageBanner from '../../components/PageBanner.astro';
+import { SITE, PRODUCT_CATEGORIES, ALL_PRODUCTS, whatsappUrl } from '../../data/site';
+
+const waDirect = whatsappUrl('machinery specifications and quotation');
+---
+
+<BaseLayout
+  title="Contact Us | Direct Factory Quote — Fodderax"
+  description="Contact Fodderax directly in Zhengzhou, Henan, China. WhatsApp +86 175 0399 6333, sales@fodderax.com. Get machine specs, test videos and FOB/CIF quotes within 12 hours."
+  activeNav="contact"
+  quoteContext="Direct Factory Inquiry"
+>
+  <PageBanner
+    title="Contact Fodderax Directly"
+    description="Speak straight to our Henan factory engineers for equipment sizing, voltage customization, container pricing or factory visit arrangements."
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Contact Us' },
+    ]}
+    backgroundImage="/images/company/aerial-campus-east.jpg"
+  />
+
+  <!-- 4 Direct Contact Cards -->
+  <section class="cards-band">
+    <div class="container contact-cards">
+      <a href={waDirect} target="_blank" rel="noopener" class="c-card green">
+        <span class="c-lbl">Fastest Response · WhatsApp</span>
+        <strong>{SITE.whatsappDisplay}</strong>
+        <p>Chat directly with our export engineers for photos, running videos and quick pricing.</p>
+        <span class="c-act">Open WhatsApp Chat →</span>
+      </a>
+      <a href={`mailto:${SITE.email}`} class="c-card">
+        <span class="c-lbl">Sales &amp; Quotations Email</span>
+        <strong>{SITE.email}</strong>
+        <p>Send drawings, tender lists or container SKU breakdowns for formal FOB / CIF quotes.</p>
+        <span class="c-act">Send an Email →</span>
+      </a>
+      <div class="c-card">
+        <span class="c-lbl">Factory Headquarters</span>
+        <strong>{SITE.address}</strong>
+        <p>Three owned production campuses (100,000 m²). Complimentary pickup from CGO airport.</p>
+        <span class="c-muted">By appointment · Live video audit available</span>
+      </div>
+      <div class="c-card">
+        <span class="c-lbl">Working Hours</span>
+        <strong>{SITE.hours}</strong>
+        <p>Email &amp; web inquiries replied within 12 hours; 48-hour after-sales technical response.</p>
+        <span class="c-muted">English export desk · 50+ countries</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Inquiry Form + Sidebar -->
+  <section class="sec">
+    <div class="container contact-split">
+      <div class="form-panel">
+        <div class="kick">Request a Factory Quote</div>
+        <h2>Send Your Machinery Requirements</h2>
+        <p class="form-intro">
+          Fill in the key details below. The more clearly you share your raw crop/grain, hourly target and local power, the faster we return an exact machine recommendation and quotation.
+        </p>
+
+        <form action={SITE.inquiryAction} method="POST" data-inquiry-form class="full-form">
+          <input type="hidden" name="source" value="contact-page" />
+          <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
+
+          <div class="form-grid">
+            <label class="f-wrap">
+              <span>Your Name *</span>
+              <input type="text" name="name" class="field" placeholder="Full name" required />
+            </label>
+            <label class="f-wrap">
+              <span>Email Address *</span>
+              <input type="email" name="email" class="field" placeholder="name@company.com" required />
+            </label>
+            <label class="f-wrap">
+              <span>WhatsApp / Phone</span>
+              <input type="text" name="whatsapp" class="field" placeholder="+Country code & number" />
+            </label>
+            <label class="f-wrap">
+              <span>Country &amp; Nearest Port</span>
+              <input type="text" name="country" class="field" placeholder="e.g. Indonesia / Surabaya" />
+            </label>
+            <label class="f-wrap">
+              <span>Company / Farm Name</span>
+              <input type="text" name="company" class="field" placeholder="Farm, feed mill or trading company" />
+            </label>
+            <label class="f-wrap">
+              <span>Machine or Solution of Interest</span>
+              <select name="product" class="field">
+                <option value="">Select an option</option>
+                <optgroup label="Solutions &amp; Categories">
+                  <option value="Ruminant Forage &amp; TMR Solution">Ruminant Forage &amp; TMR Solution</option>
+                  <option value="On-farm Poultry Feed Solution">On-farm Poultry Feed Solution</option>
+                  <option value="Commercial Feed &amp; Aqua Line">Commercial Feed &amp; Aqua Line</option>
+                  <option value="Retrofit &amp; Smart Upgrade">Retrofit &amp; Smart Upgrade</option>
+                  {PRODUCT_CATEGORIES.map((c) => <option value={c.name}>{c.name}</option>)}
+                </optgroup>
+                <optgroup label="Single Machines (20 Models)">
+                  {ALL_PRODUCTS.map((p) => <option value={p.name}>{p.name}</option>)}
+                </optgroup>
+                <option value="Spare Parts / Technical Support">Spare Parts / Technical Support</option>
+              </select>
+            </label>
+            <label class="f-wrap">
+              <span>Target Capacity / Herd Size</span>
+              <input type="text" name="capacity" class="field" placeholder="e.g. 3 t/h, 300 cattle, 20,000 birds" />
+            </label>
+            <label class="f-wrap">
+              <span>Local Power Supply</span>
+              <select name="power" class="field">
+                <option value="">Not sure yet</option>
+                <option value="220V Single-Phase (50/60Hz)">220 V Single-Phase (50/60 Hz)</option>
+                <option value="380-415V 3-Phase 50Hz">380–415 V 3-Phase (50 Hz)</option>
+                <option value="380-480V 3-Phase 60Hz">380–480 V 3-Phase (60 Hz)</option>
+                <option value="Diesel Engine Drive">Standalone Diesel Engine</option>
+                <option value="Tractor PTO Drive">Tractor PTO Shaft</option>
+              </select>
+            </label>
+            <label class="f-wrap full">
+              <span>Raw Materials &amp; Project Notes</span>
+              <textarea name="message" class="field" placeholder="Tell us your raw materials (fresh grass, dry corn stalks, maize, wood logs), preferred trade term (FOB / CIF / DDP) and expected delivery window..."></textarea>
+            </label>
+            <div class="full submit-row">
+              <button type="submit" class="btn btn-pri">Send Factory Inquiry</button>
+              <span class="privacy-note">Direct to {SITE.email} · Replied within 12 hours · Never shared with third parties.</span>
+            </div>
+            <div class="full form-msg" data-form-msg aria-live="polite"></div>
+          </div>
+        </form>
+      </div>
+
+      <aside class="side-col">
+        <div class="side-card">
+          <h3>What Happens Next</h3>
+          <ol class="next-steps">
+            <li>
+              <strong>01 · Technical Review (≤ 12 Hours)</strong>
+              <p>An export engineer reviews your raw material, capacity and local voltage to match the exact model or line.</p>
+            </li>
+            <li>
+              <strong>02 · Specs, Videos &amp; Formal Quote</strong>
+              <p>You receive machine specifications, factory test-run videos, container loading advice and itemized FOB / CIF pricing.</p>
+            </li>
+            <li>
+              <strong>03 · Optional Video Audit or Sample Trial</strong>
+              <p>Walk through our showroom and workshops live over WhatsApp before confirming your order.</p>
+            </li>
+          </ol>
+        </div>
+
+        <div class="side-card visit-card">
+          <h3>Visit Our Zhengzhou Campuses</h3>
+          <p>Inspect production lines and test machinery in person. We provide complimentary airport pickup from <strong>Zhengzhou Xinzheng International Airport (CGO)</strong> and Zhengzhou East Rail Station.</p>
+          <a href={waDirect} target="_blank" rel="noopener" class="btn btn-grn btn-sm btn-block">
+            Book Video Audit or Visit on WhatsApp
+          </a>
+        </div>
+
+        <div class="side-card">
+          <h3>Official Channels</h3>
+          <div class="soc-links">
+            {SITE.socials.map((s) => (
+              <a href={s.href} target="_blank" rel="noopener" class="soc-pill">{s.label} ↗</a>
+            ))}
+          </div>
+          <a href={SITE.cataloguePdf} download class="btn btn-sm btn-block cat-dl">
+            Download 2026 PDF Catalogue ↓
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Distributor Recruitment Callout -->
+  <section class="dist-band">
+    <div class="container dist-inner">
+      <div>
+        <div class="kick dist-kick">Regional Dealer Program</div>
+        <h2>Looking to Import or Distribute Fodderax Machinery in Your Market?</h2>
+        <p>We partner with established agricultural machinery importers and dealers across South Asia, Southeast Asia, Central Asia, Africa and the Middle East.</p>
+      </div>
+      <a href="/distributor/" class="btn btn-grn">Become a Distributor →</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .cards-band {
+    background: var(--g0);
+    border-bottom: 1px solid var(--g2);
+    padding: 30px 0;
+  }
+  .contact-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .c-card {
+    background: var(--white);
+    border: 1px solid var(--g2);
+    border-top: 3px solid var(--navy);
+    border-radius: 6px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  a.c-card:hover { border-color: var(--navy); box-shadow: var(--shadow-sm); }
+  .c-card.green { border-top-color: var(--green); }
+  .c-lbl { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--g5); margin-bottom: 6px; }
+  .c-card strong { font-size: 16.5px; font-weight: 800; color: var(--ink); margin-bottom: 6px; word-break: break-word; }
+  .c-card p { margin: 0 0 12px; font-size: 13px; color: var(--g6); line-height: 1.5; flex: 1; }
+  .c-act { font-size: 13px; font-weight: 700; color: var(--navy); }
+  .c-card.green .c-act { color: var(--green-ink); }
+  .c-muted { font-size: 12px; color: var(--g5); font-weight: 600; }
+
+  .sec { padding: 54px 0 64px; }
+  .contact-split {
+    display: grid;
+    grid-template-columns: 1.45fr 0.85fr;
+    gap: 36px;
+    align-items: start;
+  }
+  .form-panel {
+    border: 1px solid var(--g2);
+    border-radius: 6px;
+    background: var(--white);
+    padding: 28px;
+    box-shadow: var(--shadow-sm);
+  }
+  .form-panel h2 { margin: 0 0 8px; font-size: 26px; font-weight: 800; }
+  .form-intro { margin: 0 0 22px; font-size: 14px; color: var(--g6); line-height: 1.58; }
+
+  .f-wrap { display: flex; flex-direction: column; gap: 5px; }
+  .f-wrap span { font-size: 12.5px; font-weight: 700; color: var(--ink); }
+  .full-form textarea.field { height: 112px; }
+  .submit-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 6px; }
+  .privacy-note { font-size: 12px; color: var(--g5); }
+
+  .side-col { display: flex; flex-direction: column; gap: 18px; }
+  .side-card {
+    border: 1px solid var(--g2);
+    border-radius: 6px;
+    background: var(--white);
+    padding: 20px;
+  }
+  .side-card h3 { margin: 0 0 12px; font-size: 17px; font-weight: 800; }
+  .next-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+  .next-steps strong { display: block; font-size: 13.5px; color: var(--navy); margin-bottom: 3px; }
+  .next-steps p { margin: 0; font-size: 13px; color: var(--g6); line-height: 1.5; }
+  .visit-card { background: var(--cream); border-color: #E5DAC0; }
+  .visit-card p { margin: 0 0 14px; font-size: 13.5px; color: var(--g6); line-height: 1.55; }
+  .soc-links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+  .soc-pill {
+    padding: 8px 10px;
+    text-align: center;
+    border: 1px solid var(--g2);
+    border-radius: var(--radius);
+    background: var(--g0);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .soc-pill:hover { border-color: var(--navy); color: var(--navy); }
+  .cat-dl { margin-top: 4px; }
+
+  .dist-band {
+    background: var(--navy);
+    color: var(--white);
+    padding: 44px 0;
+  }
+  .dist-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .dist-kick { color: #8FD49D; }
+  .dist-inner h2 { margin: 0 0 6px; font-size: 24px; font-weight: 800; }
+  .dist-inner p { margin: 0; font-size: 14px; color: #CDD9E8; max-width: 680px; }
+
+  @media (max-width: 1024px) {
+    .contact-cards { grid-template-columns: repeat(2, 1fr); }
+    .contact-split { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .contact-cards { grid-template-columns: 1fr; }
+    .form-panel { padding: 20px; }
+  }
+</style>

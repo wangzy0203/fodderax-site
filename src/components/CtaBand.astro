@@ -1,0 +1,192 @@
+---
+import { SITE, PRODUCT_CATEGORIES, ALL_PRODUCTS } from '../data/site';
+
+export interface Props {
+  kicker?: string;
+  heading?: string;
+  subheading?: string;
+  defaultProduct?: string;
+}
+
+const {
+  kicker = 'Get a Quote',
+  heading = 'Tell Us What You Need to Process',
+  subheading = 'Material, capacity and voltage — we reply within 12 hours.',
+  defaultProduct = '',
+} = Astro.props;
+
+const PRESETS = [
+  { label: 'Request 2026 PDF Catalogue', product: 'Complete Feed / Forage Line', note: 'Please send the 2026 PDF product catalogue and price list.' },
+  { label: 'Ask for Machine Price', product: 'Chaff Cutter', note: 'Please send FOB / CIF quotation and lead time.' },
+  { label: 'Book Video Factory Audit', product: 'Complete Feed / Forage Line', note: 'I would like to schedule a live WhatsApp video factory audit.' },
+  { label: 'Apply as Distributor', product: 'Distributor Partnership', note: 'Interested in becoming a regional Fodderax dealer/importer.' },
+];
+---
+
+<section class="cta-band" aria-label="Request a quote">
+  <div class="container cta-inner">
+    <div class="cta-copy">
+      <div class="kick cta-kick">{kicker}</div>
+      <h2>{heading}</h2>
+      <p>{subheading}</p>
+      <div class="cta-presets" aria-label="Quick inquiry topics">
+        {PRESETS.map((pr) => (
+          <button
+            type="button"
+            class="preset-chip"
+            data-cta-preset-product={pr.product}
+            data-cta-preset-note={pr.note}
+          >
+            + {pr.label}
+          </button>
+        ))}
+      </div>
+      <div class="cta-facts">
+        <span>✓ Direct factory pricing</span>
+        <span>✓ 220–415 V / Diesel / PTO</span>
+        <span>✓ FOB · CIF · DDP</span>
+      </div>
+    </div>
+
+    <form class="cta-form" action={SITE.inquiryAction} method="POST" data-inquiry-form>
+      <input type="hidden" name="source" value="cta-band" />
+      <div class="form-grid">
+        <input type="text" name="name" class="field" placeholder="Name *" required />
+        <input type="text" name="contact" class="field" placeholder="Email / WhatsApp *" required />
+        <select name="product" class="field" aria-label="Product of interest" data-cta-product>
+          <option value="">Product of interest</option>
+          <optgroup label="Categories &amp; Complete Lines">
+            {PRODUCT_CATEGORIES.map((c) => (
+              <option value={c.name} selected={defaultProduct === c.name}>{c.name}</option>
+            ))}
+            <option value="Complete Feed / Forage Line">Complete Feed / Forage Line</option>
+            <option value="Distributor Partnership">Distributor Partnership</option>
+          </optgroup>
+          <optgroup label="Single Machines">
+            {ALL_PRODUCTS.map((p) => (
+              <option value={p.name} selected={defaultProduct === p.name}>{p.name}</option>
+            ))}
+          </optgroup>
+        </select>
+        <input type="text" name="country" class="field" placeholder="Country &amp; Voltage" />
+        <input type="text" name="message" class="field full" placeholder="Short note (optional): herd size, raw material, or click a quick tag on the left" data-cta-note />
+        <div class="full cta-submit-row">
+          <button type="submit" class="btn btn-grn">Send Inquiry</button>
+          <span class="cta-note">We reply within 12 hours. Never shared with third parties.</span>
+        </div>
+        <div class="full form-msg cta-msg" data-form-msg aria-live="polite"></div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script>
+  (() => {
+    document.querySelectorAll('.cta-band').forEach((band) => {
+      const prodSel = band.querySelector('[data-cta-product]');
+      const noteInput = band.querySelector('[data-cta-note]');
+      const chips = band.querySelectorAll('[data-cta-preset-product]');
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          chips.forEach((c) => c.classList.remove('on'));
+          chip.classList.add('on');
+          if (prodSel instanceof HTMLSelectElement) {
+            const p = chip.getAttribute('data-cta-preset-product') || '';
+            if (p) prodSel.value = p;
+          }
+          if (noteInput instanceof HTMLInputElement) {
+            noteInput.value = chip.getAttribute('data-cta-preset-note') || '';
+          }
+          const nameInput = band.querySelector('input[name="name"]');
+          if (nameInput instanceof HTMLInputElement) nameInput.focus();
+        });
+      });
+    });
+  })();
+</script>
+
+<style>
+  .cta-band {
+    background: var(--navy);
+    color: var(--white);
+    padding: 48px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .cta-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 44px;
+    align-items: center;
+  }
+  .cta-kick {
+    color: #8FD49D;
+  }
+  .cta-copy h2 {
+    margin: 0 0 8px;
+    font-size: 28px;
+    line-height: 1.2;
+    font-weight: 800;
+  }
+  .cta-copy p {
+    margin: 0;
+    color: #C9D6E6;
+    font-size: 14.5px;
+  }
+  .cta-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .preset-chip {
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    color: #ECF3FA;
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .preset-chip:hover, .preset-chip.on {
+    background: var(--green);
+    border-color: var(--green);
+    color: var(--white);
+  }
+  .cta-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 16px;
+    font-size: 12.5px;
+    color: #DCE6F2;
+  }
+  .cta-form .field {
+    border-color: rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.97);
+  }
+  .cta-submit-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 2px;
+  }
+  .cta-note {
+    font-size: 12px;
+    color: #B7C9DF;
+  }
+  .cta-msg.ok {
+    color: #96E6A6;
+  }
+  .cta-msg.err {
+    color: #FECACA;
+  }
+  @media (max-width: 960px) {
+    .cta-inner {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+  }
+</style>

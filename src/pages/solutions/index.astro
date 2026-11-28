@@ -1,0 +1,574 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageBanner from '../../components/PageBanner.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { RICH_SOLUTIONS, PROJECT_CASES } from '../../data/solutions';
+import { whatsappUrl } from '../../data/site';
+
+const regions = [
+  { key: 'all', label: 'All Regions', count: PROJECT_CASES.length },
+  { key: 'central-asia', label: 'Central Asia & Russia', count: PROJECT_CASES.filter((c) => c.regionKey === 'central-asia').length },
+  { key: 'se-asia', label: 'Southeast Asia', count: PROJECT_CASES.filter((c) => c.regionKey === 'se-asia').length },
+  { key: 'south-asia', label: 'South Asia', count: PROJECT_CASES.filter((c) => c.regionKey === 'south-asia').length },
+  { key: 'africa-me', label: 'Africa & Middle East', count: PROJECT_CASES.filter((c) => c.regionKey === 'africa-me').length },
+];
+
+const waCustom = whatsappUrl('a custom feed or forage processing solution');
+---
+
+<BaseLayout
+  title="Solutions & Project Cases | Fodderax Machinery"
+  description="Turnkey fodder, TMR, poultry feed, commercial pelleting and smart retrofit solutions backed by real farm deliveries across 50+ countries."
+  activeNav="solutions"
+  quoteContext="Complete Feed / Forage Line"
+>
+  <PageBanner
+    title="Solutions & Project Cases"
+    description="Matched forage cutting, silage baling, on-farm poultry feed, commercial pelleting and phased workshop upgrades — engineered around your livestock and local power."
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Solutions & Cases' },
+    ]}
+    backgroundImage="/images/solutions/sol01-ruminant-hero.jpg"
+  />
+
+  <!-- Sticky Jump Bar -->
+  <nav class="jump-bar" aria-label="Solution sections">
+    <div class="container jump-inner">
+      <div class="jump-links">
+        {RICH_SOLUTIONS.map((s) => (
+          <a href={`#sol-${s.slug}`} class="j-link">
+            <span class="j-num">{s.num}</span>
+            <span>{s.shortName}</span>
+          </a>
+        ))}
+        <a href="#cases" class="j-link j-cases">Project Cases ({PROJECT_CASES.length})</a>
+      </div>
+      <a href={waCustom} target="_blank" rel="noopener" class="btn btn-grn btn-sm">Ask an Engineer</a>
+    </div>
+  </nav>
+
+  <!-- 4 Solution Blocks -->
+  <section class="sol-list-sec">
+    <div class="container">
+      {RICH_SOLUTIONS.map((sol, idx) => (
+        <article id={`sol-${sol.slug}`} class:list={['sol-row', idx % 2 === 1 && 'rev']}>
+          <div class="sol-media">
+            <img src={sol.heroImage} alt={sol.name} loading={idx === 0 ? 'eager' : 'lazy'} />
+            <span class="sol-num-badge">Solution {sol.num}</span>
+          </div>
+          <div class="sol-body">
+            <div class="sol-tags">
+              {sol.tags.map((t) => <span class="tag-pill">{t}</span>)}
+            </div>
+            <h2><a href={`/solutions/${sol.slug}/`}>{sol.name}</a></h2>
+            <div class="sol-aud">{sol.audience}</div>
+            <p class="sol-desc">{sol.detailIntro}</p>
+
+            <div class="sol-flow">
+              {sol.steps.map((st, i) => (
+                <a href={`/products/${st.slug}/`} class="sf-step">
+                  <span class="sf-num">{st.step}</span>
+                  <strong>{st.label}</strong>
+                  <small>{st.machine}</small>
+                  {i < sol.steps.length - 1 && <span class="sf-arr" aria-hidden="true">→</span>}
+                </a>
+              ))}
+            </div>
+
+            <div class="sol-acts">
+              <a href={`/solutions/${sol.slug}/`} class="btn btn-pri">View Process &amp; Sizing →</a>
+              <button type="button" class="btn" data-open-quote data-product={sol.name}>
+                Get Proposal
+              </button>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Project Cases Section -->
+  <section class="cases-sec" id="cases">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="kick">Delivered Worldwide</div>
+          <h2>Project Cases &amp; Export Shipments</h2>
+          <p class="sec-sub">Real machine configurations, voltage builds and container dispatches serving farms and dealers across major export regions.</p>
+        </div>
+        <button type="button" class="btn btn-pri btn-sm" data-open-quote data-product="Complete Feed / Forage Line">
+          Request Similar Setup
+        </button>
+      </div>
+
+      <div class="region-bar" role="tablist" aria-label="Filter cases by region">
+        {regions.map((r, i) => (
+          <button
+            type="button"
+            role="tab"
+            class:list={['r-pill', i === 0 && 'on']}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            data-case-region={r.key}
+          >
+            {r.label} <span>({r.count})</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="cases-grid" id="casesGrid">
+        {PROJECT_CASES.map((c) => (
+          <article class="case-card" data-region={c.regionKey}>
+            <a href={`/cases/${c.slug}/`} class="case-img">
+              <img src={c.heroImage} alt={c.title} loading="lazy" />
+              <span class="case-country">{c.country}</span>
+              <span class="case-sol">{c.solutionName}</span>
+            </a>
+            <div class="case-body">
+              <div class="case-meta">{c.customerType} · {c.delivered}</div>
+              <h3><a href={`/cases/${c.slug}/`}>{c.title}</a></h3>
+              <p>{c.summary}</p>
+              <div class="case-specs">
+                <span><strong>Capacity:</strong> {c.capacity}</span>
+                <span><strong>Power:</strong> {c.power}</span>
+              </div>
+              <div class="case-eq">
+                {c.equipment.map((e) => (
+                  <a href={`/products/${e.slug}/`} class="eq-tag">{e.name}</a>
+                ))}
+              </div>
+              <div class="case-foot">
+                <a href={`/cases/${c.slug}/`} class="more-link">Read Case Details →</a>
+                <button type="button" class="quote-link" data-open-quote data-product={c.title}>Similar Quote</button>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    kicker="Custom Turnkey Proposal"
+    heading="Not Sure Which Equipment Combination Fits Your Farm?"
+    subheading="Share your livestock headcount, local crop material and available power (electric, diesel or PTO). Our engineers reply with a matched flow and FOB / CIF quote within 12 hours."
+    defaultProduct="Complete Feed / Forage Line"
+  />
+</BaseLayout>
+
+<script>
+  (() => {
+    const btns = document.querySelectorAll('[data-case-region]');
+    const cards = document.querySelectorAll('#casesGrid .case-card');
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-case-region') || 'all';
+        btns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('on', active);
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        cards.forEach((card) => {
+          const r = card.getAttribute('data-region');
+          const show = key === 'all' || r === key;
+          (card as HTMLElement).hidden = !show;
+        });
+      });
+    });
+  })();
+</script>
+
+<style>
+  .jump-bar {
+    position: sticky;
+    top: 72px;
+    z-index: 30;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--g2);
+  }
+  .jump-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .jump-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .jump-links::-webkit-scrollbar { display: none; }
+  .j-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: var(--radius);
+    border: 1px solid var(--g2);
+    background: var(--g0);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    transition: all 0.15s;
+  }
+  .j-link:hover {
+    border-color: var(--navy);
+    color: var(--navy);
+    background: var(--white);
+  }
+  .j-num {
+    color: var(--green);
+    font-weight: 800;
+  }
+  .j-cases {
+    background: var(--cream);
+    border-color: #E7DCC2;
+    color: var(--navy);
+  }
+
+  .sol-list-sec {
+    padding: 56px 0;
+  }
+  .sol-row {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 44px;
+    align-items: center;
+    padding: 40px 0;
+    border-bottom: 1px solid var(--g2);
+    scroll-margin-top: 132px;
+  }
+  .sol-row:first-child { padding-top: 8px; }
+  .sol-row:last-child { border-bottom: 0; padding-bottom: 8px; }
+  .sol-row.rev .sol-media { order: 2; }
+  .sol-row.rev .sol-body { order: 1; }
+
+  .sol-media {
+    position: relative;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--g2);
+    background: var(--g1);
+    aspect-ratio: 16 / 10;
+    box-shadow: var(--shadow-sm);
+  }
+  .sol-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .sol-num-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: rgba(27, 47, 69, 0.9);
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 5px 11px;
+    border-radius: var(--radius);
+    border-left: 3px solid var(--green);
+  }
+
+  .sol-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .tag-pill {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--green-ink);
+    background: var(--green-soft);
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .sol-body h2 {
+    margin: 0 0 6px;
+    font-size: 28px;
+    line-height: 1.2;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .sol-body h2 a:hover { color: var(--navy); }
+  .sol-aud {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 12px;
+  }
+  .sol-desc {
+    margin: 0 0 18px;
+    font-size: 14.5px;
+    color: var(--g6);
+    line-height: 1.62;
+  }
+
+  .sol-flow {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .sf-step {
+    position: relative;
+    padding: 10px 10px 9px;
+    background: var(--g0);
+    border: 1px solid var(--g2);
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    transition: border-color 0.15s, background-color 0.15s;
+  }
+  .sf-step:hover {
+    border-color: var(--navy);
+    background: var(--white);
+  }
+  .sf-num {
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--green);
+  }
+  .sf-step strong {
+    font-size: 12.5px;
+    color: var(--ink);
+    line-height: 1.25;
+  }
+  .sf-step small {
+    font-size: 11px;
+    color: var(--g5);
+    line-height: 1.25;
+  }
+  .sf-arr {
+    position: absolute;
+    right: -7px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 11px;
+    color: var(--g4);
+    z-index: 2;
+  }
+
+  .sol-acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* Project Cases */
+  .cases-sec {
+    background: var(--cream);
+    border-top: 1px solid #EAE0C8;
+    padding: 64px 0 72px;
+    scroll-margin-top: 120px;
+  }
+  .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .sec-head h2 {
+    margin: 0 0 6px;
+    font-size: 30px;
+    line-height: 1.2;
+    font-weight: 800;
+  }
+  .sec-sub {
+    margin: 0;
+    color: var(--g6);
+    font-size: 14.5px;
+    max-width: 640px;
+  }
+  .region-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 26px;
+  }
+  .r-pill {
+    padding: 8px 14px;
+    border-radius: var(--radius);
+    border: 1px solid #DCD3BD;
+    background: var(--white);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .r-pill span {
+    font-weight: 600;
+    color: var(--g5);
+  }
+  .r-pill:hover {
+    border-color: var(--navy);
+    color: var(--navy);
+  }
+  .r-pill.on {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--white);
+  }
+  .r-pill.on span { color: #B8CBE0; }
+
+  .cases-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+  .case-card {
+    background: var(--white);
+    border: 1px solid var(--g2);
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.16s ease, border-color 0.16s ease;
+  }
+  .case-card:hover {
+    border-color: var(--navy);
+    box-shadow: var(--shadow-md);
+  }
+  .case-img {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--g1);
+  }
+  .case-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.25s ease;
+  }
+  .case-card:hover .case-img img { transform: scale(1.03); }
+  .case-country {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: var(--navy);
+    color: var(--white);
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: var(--radius);
+  }
+  .case-sol {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    background: rgba(27, 47, 69, 0.85);
+    color: #E5F4E8;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: var(--radius);
+  }
+  .case-body {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .case-meta {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--green-ink);
+    margin-bottom: 6px;
+  }
+  .case-body h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+    line-height: 1.3;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .case-body h3 a:hover { color: var(--navy); }
+  .case-body p {
+    margin: 0 0 12px;
+    font-size: 13.5px;
+    color: var(--g6);
+    line-height: 1.5;
+  }
+  .case-specs {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 12.5px;
+    color: var(--g6);
+    padding: 10px;
+    background: var(--g0);
+    border: 1px solid var(--g2);
+    border-radius: var(--radius);
+    margin-bottom: 12px;
+  }
+  .case-specs strong { color: var(--ink); }
+  .case-eq {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .eq-tag {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--navy);
+    background: #EDF3F9;
+    padding: 3px 8px;
+    border-radius: var(--radius);
+  }
+  .eq-tag:hover { background: var(--navy); color: var(--white); }
+  .case-foot {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--g1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .more-link {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .more-link:hover { text-decoration: underline; }
+  .quote-link {
+    border: 0;
+    background: transparent;
+    padding: 0;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--green-ink);
+    cursor: pointer;
+  }
+  .quote-link:hover { text-decoration: underline; }
+
+  @media (max-width: 1024px) {
+    .sol-row { grid-template-columns: 1fr; gap: 24px; }
+    .sol-row.rev .sol-media, .sol-row.rev .sol-body { order: initial; }
+    .cases-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 767px) {
+    .jump-bar { top: 64px; }
+    .jump-inner .btn { display: none; }
+    .sol-flow { grid-template-columns: repeat(2, 1fr); }
+    .sf-arr { display: none; }
+    .cases-grid { grid-template-columns: 1fr; }
+    .sol-body h2 { font-size: 23px; }
+    .sec-head h2 { font-size: 24px; }
+  }
+</style>

@@ -1,0 +1,1141 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE, whatsappUrl } from '../../data/site';
+import {
+  getProductBySlug,
+  getSolutionBySlug,
+  type RichProduct,
+} from '../../data/products';
+
+export interface Props {
+  product: RichProduct;
+}
+
+const { product } = Astro.props;
+const waHref = whatsappUrl(product.title);
+const waVideoHref = whatsappUrl(`a factory running video of the ${product.title}`);
+const relatedProducts = product.relatedSlugs
+  .map((s) => getProductBySlug(s))
+  .filter((x): x is RichProduct => Boolean(x));
+const relatedSolution = getSolutionBySlug(product.relatedSolutionSlug);
+
+const gallery = [
+  { src: product.hero, label: `${product.title} — Studio View`, isCutout: true },
+  ...product.insets.map((ins) => ({ src: ins.image, label: ins.caption, isCutout: false })),
+  { src: product.input.image, label: `${product.input.tag}: ${product.input.sub}`, isCutout: false },
+  { src: product.output.image, label: `${product.output.tag}: ${product.output.sub}`, isCutout: false },
+];
+
+const productSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: `${product.title} (${product.series})`,
+  description: product.stand,
+  image: `${SITE.url}${product.hero}`,
+  brand: { '@type': 'Brand', name: SITE.brand },
+  manufacturer: { '@type': 'Organization', name: SITE.legalName },
+  category: product.categoryName,
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: product.faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+
+const crumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Products', item: `${SITE.url}/products/` },
+    { '@type': 'ListItem', position: 3, name: product.categoryName, item: `${SITE.url}/products/${product.categorySlug}/` },
+    { '@type': 'ListItem', position: 4, name: product.title, item: `${SITE.url}/products/${product.slug}/` },
+  ],
+};
+---
+
+<BaseLayout
+  title={`${product.title} (${product.series}) — Specifications & Quote | Fodderax`}
+  description={`${product.stand} ${product.summarySpec}. Factory-direct manufacturer since 1973.`}
+  activeNav="products"
+  quoteContext={product.title}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(productSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(crumbSchema)} />
+
+  <!-- ① Breadcrumb Strip -->
+  <div class="crumb-bar">
+    <div class="container">
+      <nav aria-label="Breadcrumb" class="crumb-nav">
+        <a href="/">Home</a><span>/</span>
+        <a href="/products/">Products</a><span>/</span>
+        <a href={`/products/${product.categorySlug}/`}>{product.categoryName}</a><span>/</span>
+        <strong aria-current="page">{product.title}</strong>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ② Product Hero: Interactive Gallery + Core Specs & 3 CTAs -->
+  <section class="pd-hero">
+    <div class="container pd-hero-grid">
+      <div class="pd-gallery">
+        <button type="button" class="pd-main-stage is-cutout" id="pdMainStage" aria-label="Click to zoom image">
+          <img id="pdMainImg" src={gallery[0].src} alt={gallery[0].label} />
+          <span class="pd-stage-cap" id="pdMainCap">{gallery[0].label}</span>
+          <span class="pd-zoom-hint">⤢ Zoom</span>
+        </button>
+
+        <div class="pd-thumbs" role="tablist" aria-label="Product gallery thumbnails">
+          {gallery.map((g, idx) => (
+            <button
+              type="button"
+              role="tab"
+              class:list={['pd-thumb', idx === 0 && 'on', g.isCutout && 'cutout']}
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-gal-src={g.src}
+              data-gal-cap={g.label}
+              data-gal-cutout={g.isCutout ? '1' : '0'}
+            >
+              <img src={g.src} alt={g.label} />
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="pd-summary">
+        <span class="tag-g">{product.series}</span>
+        <h1>{product.title}</h1>
+        <p class="pd-stand">{product.stand}</p>
+
+        <div class="pd-spec-grid">
+          {product.specs.map((s) => (
+            <div class="pd-spec-box">
+              <span class="ps-lbl">{s.label}</span>
+              <strong>{s.value}</strong>
+              <small>{s.note}</small>
+            </div>
+          ))}
+        </div>
+
+        <div class="pd-suit">
+          <span class="ps-lbl">Suitable for</span>
+          <div class="pd-pills">
+            {product.pills.map((pill) => <span>{pill}</span>)}
+          </div>
+        </div>
+
+        <div class="pd-actions">
+          <button type="button" class="btn btn-pri" data-open-quote data-product={product.title}>Get a Quote</button>
+          <a href={waHref} target="_blank" rel="noopener" class="btn btn-grn">WhatsApp</a>
+          <a href={SITE.cataloguePdf} download class="btn">⤓ Catalogue PDF</a>
+        </div>
+
+        <div class="pd-trust">
+          <span>✓ 12-month warranty</span>
+          <span>✓ Per-unit test report</span>
+          <span>✓ Spare parts in stock</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ③ Sticky Section Anchor Bar -->
+  <nav class="pd-tabs-wrap" aria-label="Product sections">
+    <div class="container pd-tabs">
+      <a href="#overview" class="on">Overview</a>
+      <a href="#features">Key Features</a>
+      <a href="#specifications">Specifications</a>
+      <a href="#applications">Applications</a>
+      <a href="#packing">Packing &amp; Delivery</a>
+      <a href="#faq">FAQ &amp; Inquire</a>
+      <a href="#related">Related Machines</a>
+    </div>
+  </nav>
+
+  <!-- ④ Overview: Before/After Material Slider + Materials + How It Works -->
+  <section class="pd-sec" id="overview">
+    <div class="container split-2">
+      <div>
+        <div class="kick">Material Result</div>
+        <h2>Raw Input to Finished Output</h2>
+        <div class="ba-box">
+          <div class="ba-viewport">
+            <img class="ba-img" src={product.output.image} alt={product.output.tag} />
+            <div class="ba-before" id="pdBaBefore">
+              <img class="ba-img" src={product.input.image} alt={product.input.tag} />
+            </div>
+            <div class="ba-line" id="pdBaLine"><span>↔</span></div>
+            <div class="ba-lbl left"><strong>{product.input.tag}</strong><small>{product.input.sub}</small></div>
+            <div class="ba-lbl right"><strong>{product.output.tag}</strong><small>{product.output.sub}</small></div>
+            <input type="range" min="10" max="90" value="50" class="ba-range" id="pdBaRange" aria-label="Drag to compare raw input and finished output" />
+          </div>
+        </div>
+        <div class="mats-box">
+          <strong>Accepted Raw Materials:</strong> {product.materials.replace(/^Materials:\s*/i, '')}
+        </div>
+      </div>
+
+      <div>
+        <div class="kick">Working Process</div>
+        <h2>How the {product.title} Works</h2>
+        <p class="sec-lead">{product.stand}</p>
+        <div class="wf-list">
+          {product.workflow.map((w) => (
+            <div class="wf-row">
+              <span class="wf-num">{w.step}</span>
+              <div>
+                <h3>{w.title}</h3>
+                <p>{w.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑤ Key Features + 2 Real Mechanical Detail Photos -->
+  <section class="pd-sec alt" id="features">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="kick">Engineering Details</div>
+          <h2>Key Features of the {product.title}</h2>
+        </div>
+      </div>
+
+      <div class="detail-duo">
+        {product.insets.map((ins, i) => (
+          <div class="dd-card">
+            <img src={ins.image} alt={`${product.title} — ${ins.caption}`} loading="lazy" />
+            <div class="dd-cap">
+              <span>DETAIL 0{i + 1}</span>
+              <strong>{ins.caption}</strong>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="feat-4">
+        {product.features.map((f, i) => (
+          <div class="feat-card">
+            <span class="feat-num">0{i + 1}</span>
+            <h3>{f.title}</h3>
+            <p>{f.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑥ Technical Specifications & Sizing Tiers -->
+  <section class="pd-sec" id="specifications">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="kick">Configuration Matrix</div>
+          <h2>Technical Specifications &amp; Capacity Tiers</h2>
+        </div>
+        <a href={SITE.cataloguePdf} download class="btn btn-sm">⤓ Download 2026 Catalogue PDF</a>
+      </div>
+
+      <div class="tbl-wrap">
+        <table class="spec-tbl">
+          <thead>
+            <tr>
+              <th>Configuration Tier</th>
+              <th>Recommended Scale</th>
+              <th>Output / Capacity</th>
+              <th>Key Parameter</th>
+              <th>Drive Options</th>
+              <th>Power Supply</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {product.tiers.map((row) => (
+              <tr>
+                <td><strong>{row.tier}</strong></td>
+                <td>{row.suitedFor}</td>
+                <td>{row.output}</td>
+                <td>{row.keySpec}</td>
+                <td>{row.drive}</td>
+                <td>{row.voltage}</td>
+                <td>
+                  <button
+                    type="button"
+                    class="btn btn-pri btn-sm"
+                    data-open-quote
+                    data-product={`${product.title} (${row.tier})`}
+                  >
+                    Get Price
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="spec-footnote">
+        * Exact motor kW, overall dimensions and shipping weight are matched to your local voltage (220–415 V, 50/60 Hz), diesel engine or tractor PTO before production. Request the detailed spec sheet for your required hourly output.
+      </p>
+    </div>
+  </section>
+
+  <!-- ⑦ Applications + Factory Running Video Request -->
+  <section class="pd-sec cream" id="applications">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="kick">Farm Applications</div>
+          <h2>Where Farms Use the {product.title}</h2>
+        </div>
+      </div>
+
+      <div class="app-grid">
+        {product.uses.map((u, idx) => (
+          <div class="app-card">
+            <div class="app-thumb">
+              <img src={idx === 0 ? product.input.image : product.output.image} alt={u.title} loading="lazy" />
+            </div>
+            <div class="app-body">
+              <span class="tag-g">Use Case 0{idx + 1}</span>
+              <h3>{u.title}</h3>
+              <p>{u.desc}</p>
+            </div>
+          </div>
+        ))}
+
+        <div class="video-card">
+          <img src="/images/company/workshop-assembly-hall.jpg" alt="Fodderax factory running trial" loading="lazy" />
+          <div class="vc-overlay">
+            <span class="vc-pill">▶ Live Trial Available</span>
+            <h3>Watch It Run on Your Material</h3>
+            <p>Send us your crop or grain type — our factory team sends a real running video or hosts a live WhatsApp video test.</p>
+            <a href={waVideoHref} target="_blank" rel="noopener" class="btn btn-grn btn-sm">Request Running Video →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑧ Export Packing & Delivery -->
+  <section class="pd-sec alt" id="packing">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="kick">Export Delivery</div>
+          <h2>Packing, Loading &amp; Shipping Documents</h2>
+        </div>
+        <a href="/service/" class="more-link">Full Delivery &amp; Service Guide →</a>
+      </div>
+
+      <div class="pack-grid">
+        <div class="pack-img"><img src="/images/delivery/del-02-crating.jpg" alt="Anti-rust wrap and fumigated plywood crate" loading="lazy" /><span>Anti-Rust Wrap &amp; Plywood Crate</span></div>
+        <div class="pack-img"><img src="/images/delivery/del-01-terminal.jpg" alt="20GP and 40HQ container loading" loading="lazy" /><span>20GP / 40HQ Container Bracing</span></div>
+        <div class="pack-img"><img src="/images/delivery/del-03-vessel.jpg" alt="Direct ocean shipping worldwide" loading="lazy" /><span>Direct Global Ocean Freight</span></div>
+        <div class="pack-specs">
+          <h3>Export Terms</h3>
+          <ul>
+            <li><b>Lead Time:</b> 5–10 days (stock) · 15–25 days (custom)</li>
+            <li><b>Trade Terms:</b> FOB · CIF · DDP</li>
+            <li><b>Packing:</b> Anti-rust film + fumigated plywood case</li>
+            <li><b>Documents:</b> Invoice · Packing List · B/L · CO</li>
+            <li><b>Included:</b> Per-unit test report + bilingual manual</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑨ FAQ + Dedicated Machine Inquiry Form -->
+  <section class="pd-sec" id="faq">
+    <div class="container faq-inq-grid">
+      <div>
+        <div class="kick">Common Questions</div>
+        <h2>FAQ — {product.title}</h2>
+        <div class="faq-list">
+          {product.faqs.map((f, idx) => (
+            <details class="faq-item" open={idx === 0}>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+
+      <div class="pd-inq-box">
+        <div class="kick">Direct Factory Quote</div>
+        <h2>Inquire About {product.title}</h2>
+        <p class="inq-sub">Share your feedstock, hourly output and local voltage — our engineers reply within 12 hours.</p>
+        <form class="form-grid" action={SITE.inquiryAction} method="POST" data-inquiry-form>
+          <input type="hidden" name="source" value={`product-${product.slug}`} />
+          <input type="text" name="name" class="field" placeholder="Name *" required />
+          <input type="email" name="email" class="field" placeholder="Email *" required />
+          <input type="text" name="whatsapp" class="field" placeholder="WhatsApp / Phone" />
+          <input type="text" name="country" class="field" placeholder="Country &amp; Voltage" />
+          <input type="text" name="product" class="field full" value={`${product.title} (${product.series})`} readonly />
+          <textarea name="message" class="field full" placeholder="Target capacity (t/h), raw materials, electric / diesel / PTO preference..."></textarea>
+          <div class="full inq-acts">
+            <button type="submit" class="btn btn-pri">Send Machine Inquiry</button>
+            <a href={waHref} target="_blank" rel="noopener" class="btn btn-grn">Chat on WhatsApp</a>
+          </div>
+          <div class="full form-msg" data-form-msg aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑩ Related & Complementary Machines -->
+  <section class="pd-sec alt" id="related">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="kick">Alternatives &amp; Line Partners</div>
+          <h2>Related Machines</h2>
+        </div>
+        <a href={`/solutions/${relatedSolution.slug}/`} class="more-link">Used in: {relatedSolution.name} →</a>
+      </div>
+
+      <div class="rel-4">
+        {relatedProducts.map((rp) => (
+          <article class="rcard">
+            <a href={`/products/${rp.slug}/`} class="rcard-stage">
+              <img src={rp.hero} alt={rp.title} loading="lazy" />
+            </a>
+            <div class="rcard-body">
+              <span class="rcard-cat">{rp.categoryShort}</span>
+              <h3><a href={`/products/${rp.slug}/`}>{rp.title}</a></h3>
+              <p>{rp.summarySpec}</p>
+              <div class="rcard-acts">
+                <a href={`/products/${rp.slug}/`} class="btn btn-sm">Details</a>
+                <button type="button" class="btn btn-pri btn-sm" data-open-quote data-product={rp.title}>Quote</button>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Image Zoom Modal -->
+  <div class="zoom-backdrop" id="pdZoomModal" hidden>
+    <div class="zoom-box" role="dialog" aria-modal="true" aria-label="Enlarged product photo">
+      <div class="zoom-top">
+        <strong id="pdZoomCap"></strong>
+        <button type="button" class="zoom-close" id="pdZoomClose" aria-label="Close">✕</button>
+      </div>
+      <img id="pdZoomImg" src="" alt="" />
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  (() => {
+    // Interactive Gallery
+    const mainStage = document.getElementById('pdMainStage');
+    const mainImg = document.getElementById('pdMainImg');
+    const mainCap = document.getElementById('pdMainCap');
+    const thumbs = document.querySelectorAll('.pd-thumb');
+
+    thumbs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        thumbs.forEach((t) => {
+          t.classList.remove('on');
+          t.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('on');
+        btn.setAttribute('aria-selected', 'true');
+        const src = btn.getAttribute('data-gal-src') || '';
+        const cap = btn.getAttribute('data-gal-cap') || '';
+        const isCutout = btn.getAttribute('data-gal-cutout') === '1';
+        if (mainImg) {
+          mainImg.setAttribute('src', src);
+          mainImg.setAttribute('alt', cap);
+        }
+        if (mainCap) mainCap.textContent = cap;
+        mainStage?.classList.toggle('is-cutout', isCutout);
+      });
+    });
+
+    // Zoom Lightbox
+    const zm = document.getElementById('pdZoomModal');
+    const zImg = document.getElementById('pdZoomImg');
+    const zCap = document.getElementById('pdZoomCap');
+    mainStage?.addEventListener('click', () => {
+      if (!zm || !zImg || !zCap || !mainImg) return;
+      zImg.setAttribute('src', mainImg.getAttribute('src') || '');
+      zImg.setAttribute('alt', mainImg.getAttribute('alt') || '');
+      zCap.textContent = mainCap?.textContent || '';
+      zm.hidden = false;
+    });
+    document.getElementById('pdZoomClose')?.addEventListener('click', () => { if (zm) zm.hidden = true; });
+    zm?.addEventListener('click', (e) => { if (e.target === zm) zm.hidden = true; });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && zm) zm.hidden = true; });
+
+    // Before/After Material Slider
+    const range = document.getElementById('pdBaRange');
+    const before = document.getElementById('pdBaBefore');
+    const line = document.getElementById('pdBaLine');
+    function syncBa() {
+      if (!(range instanceof HTMLInputElement)) return;
+      const v = Number(range.value);
+      if (before) before.style.clipPath = `inset(0 ${100 - v}% 0 0)`;
+      if (line) line.style.left = `${v}%`;
+    }
+    range?.addEventListener('input', syncBa);
+    syncBa();
+  })();
+</script>
+
+<style>
+  .crumb-bar {
+    background: var(--g0);
+    border-bottom: 1px solid var(--g2);
+    padding: 12px 0;
+  }
+  .crumb-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--g5);
+  }
+  .crumb-nav a:hover { color: var(--navy); text-decoration: underline; }
+  .crumb-nav strong { color: var(--ink); font-weight: 700; }
+
+  /* Product Hero */
+  .pd-hero {
+    padding: 36px 0 42px;
+    border-bottom: 1px solid var(--g2);
+  }
+  .pd-hero-grid {
+    display: grid;
+    grid-template-columns: 1.02fr 1fr;
+    gap: 42px;
+    align-items: start;
+  }
+  .pd-main-stage {
+    position: relative;
+    width: 100%;
+    height: 410px;
+    border: 1px solid var(--g2);
+    border-radius: 6px;
+    background: linear-gradient(180deg, #F5F6F8 0%, #EAECEF 100%);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    cursor: zoom-in;
+  }
+  .pd-main-stage img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .pd-main-stage.is-cutout {
+    padding: 24px 24px 44px;
+  }
+  .pd-main-stage.is-cutout img {
+    width: auto;
+    height: auto;
+    max-width: 92%;
+    max-height: 340px;
+    object-fit: contain;
+    filter: drop-shadow(0 12px 18px rgba(27, 47, 69, 0.18));
+  }
+  .pd-stage-cap {
+    position: absolute;
+    left: 12px;
+    bottom: 10px;
+    background: rgba(27, 47, 69, 0.86);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 3px;
+  }
+  .pd-zoom-hint {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--ink);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 3px;
+    border: 1px solid var(--g2);
+  }
+  .pd-thumbs {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .pd-thumb {
+    height: 74px;
+    border: 2px solid var(--g2);
+    border-radius: 4px;
+    background: var(--g0);
+    padding: 0;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.14s;
+  }
+  .pd-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .pd-thumb.cutout { padding: 4px; }
+  .pd-thumb.cutout img { object-fit: contain; }
+  .pd-thumb.on, .pd-thumb:hover { border-color: var(--navy); }
+
+  .tag-g {
+    display: inline-block;
+    padding: 3px 9px;
+    background: var(--green-soft);
+    color: var(--green-ink);
+    border-radius: 3px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .pd-summary h1 {
+    margin: 10px 0 10px;
+    font-size: 34px;
+    line-height: 1.15;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .pd-stand {
+    margin: 0 0 18px;
+    font-size: 15px;
+    color: var(--g6);
+    line-height: 1.6;
+  }
+  .pd-spec-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .pd-spec-box {
+    border: 1px solid var(--g2);
+    border-radius: 4px;
+    background: var(--g0);
+    padding: 11px 13px;
+  }
+  .ps-lbl {
+    display: block;
+    font-size: 11.5px;
+    color: var(--g5);
+    font-weight: 600;
+  }
+  .pd-spec-box strong {
+    display: block;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 2px 0;
+  }
+  .pd-spec-box small {
+    display: block;
+    font-size: 11.5px;
+    color: var(--g5);
+    line-height: 1.35;
+  }
+  .pd-suit { margin-bottom: 18px; }
+  .pd-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .pd-pills span {
+    background: var(--g1);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 3px;
+  }
+  .pd-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .pd-trust {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    padding-top: 14px;
+    border-top: 1px solid var(--g2);
+    font-size: 12.5px;
+    color: var(--g6);
+    font-weight: 600;
+  }
+
+  /* Sticky Anchor Tabs */
+  .pd-tabs-wrap {
+    position: sticky;
+    top: 72px;
+    z-index: 40;
+    background: var(--white);
+    border-bottom: 1px solid var(--g2);
+  }
+  .pd-tabs {
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+  }
+  .pd-tabs a {
+    padding: 14px 0;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--g5);
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+  }
+  .pd-tabs a:hover, .pd-tabs a.on {
+    color: var(--navy);
+    border-bottom-color: var(--navy);
+  }
+
+  /* Sections */
+  .pd-sec {
+    padding: 52px 0;
+    border-bottom: 1px solid var(--g2);
+    scroll-margin-top: 125px;
+  }
+  .pd-sec.alt { background: var(--g0); }
+  .pd-sec.cream { background: var(--cream); }
+  .pd-sec h2 {
+    margin: 0 0 12px;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+  }
+  .sec-head h2 { margin-bottom: 0; }
+  .sec-lead {
+    margin: 0 0 18px;
+    font-size: 14px;
+    color: var(--g6);
+  }
+  .more-link { font-size: 13px; font-weight: 700; color: var(--navy); }
+
+  .split-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  /* Before/After Slider */
+  .ba-box {
+    border: 1px solid var(--g2);
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--ink);
+    margin-bottom: 14px;
+  }
+  .ba-viewport {
+    position: relative;
+    height: 290px;
+    user-select: none;
+  }
+  .ba-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ba-before {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 50% 0 0);
+  }
+  .ba-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    background: #fff;
+    pointer-events: none;
+  }
+  .ba-line span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: #fff;
+    border: 2px solid #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 13px;
+  }
+  .ba-lbl {
+    position: absolute;
+    bottom: 10px;
+    background: rgba(27, 47, 69, 0.88);
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 3px;
+    pointer-events: none;
+  }
+  .ba-lbl.left { left: 10px; }
+  .ba-lbl.right { right: 10px; background: rgba(44, 147, 65, 0.92); text-align: right; }
+  .ba-lbl strong { display: block; font-size: 11.5px; }
+  .ba-lbl small { display: block; font-size: 10.5px; opacity: 0.9; }
+  .ba-range {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: ew-resize;
+    margin: 0;
+    z-index: 4;
+  }
+  .mats-box {
+    background: var(--g0);
+    border: 1px solid var(--g2);
+    border-left: 3px solid var(--green);
+    border-radius: 4px;
+    padding: 12px 14px;
+    font-size: 13.5px;
+    color: var(--g6);
+  }
+  .mats-box strong { color: var(--ink); }
+
+  /* Workflow */
+  .wf-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .wf-row {
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--g2);
+    border-radius: 5px;
+    background: var(--g0);
+  }
+  .wf-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .wf-row h3 { margin: 0 0 3px; font-size: 15px; font-weight: 800; }
+  .wf-row p { margin: 0; font-size: 13px; color: var(--g6); }
+
+  /* Key Features */
+  .detail-duo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 20px;
+  }
+  .dd-card {
+    position: relative;
+    height: 250px;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--g2);
+    background: var(--white);
+  }
+  .dd-card img { width: 100%; height: 100%; object-fit: cover; }
+  .dd-cap {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    background: rgba(27, 47, 69, 0.90);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 4px;
+  }
+  .dd-cap span { display: block; font-size: 10px; letter-spacing: 0.1em; color: #8FD49D; font-weight: 700; }
+  .dd-cap strong { font-size: 13.5px; }
+
+  .feat-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .feat-card {
+    background: var(--white);
+    border: 1px solid var(--g2);
+    border-radius: 5px;
+    padding: 18px;
+  }
+  .feat-num {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--green-ink);
+    background: var(--green-soft);
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-bottom: 8px;
+  }
+  .feat-card h3 { margin: 0 0 6px; font-size: 15.5px; font-weight: 800; }
+  .feat-card p { margin: 0; font-size: 13px; color: var(--g6); }
+
+  /* Spec Table */
+  .tbl-wrap { overflow-x: auto; }
+  .spec-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid var(--g2);
+    font-size: 13px;
+    background: var(--white);
+  }
+  .spec-tbl th {
+    background: var(--navy);
+    color: #fff;
+    text-align: left;
+    padding: 11px 14px;
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+  .spec-tbl td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--g2);
+    color: var(--g6);
+  }
+  .spec-tbl tr:nth-child(even) td { background: var(--g0); }
+  .spec-footnote {
+    margin: 12px 0 0;
+    font-size: 12.5px;
+    color: var(--g5);
+  }
+
+  /* Applications */
+  .app-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.1fr;
+    gap: 18px;
+  }
+  .app-card {
+    background: var(--white);
+    border: 1px solid var(--g2);
+    border-radius: 5px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .app-thumb { height: 170px; overflow: hidden; border-bottom: 1px solid var(--g2); }
+  .app-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .app-body { padding: 16px; }
+  .app-body h3 { margin: 8px 0 6px; font-size: 16.5px; font-weight: 800; }
+  .app-body p { margin: 0; font-size: 13px; color: var(--g6); }
+
+  .video-card {
+    position: relative;
+    border-radius: 5px;
+    overflow: hidden;
+    min-height: 290px;
+    border: 1px solid var(--g3);
+  }
+  .video-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .vc-overlay {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    padding: 20px;
+    background: linear-gradient(180deg, rgba(20, 38, 60, 0.55) 0%, rgba(20, 38, 60, 0.94) 100%);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+  }
+  .vc-pill {
+    background: rgba(55, 174, 79, 0.9);
+    padding: 3px 9px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .vc-overlay h3 { margin: 0 0 6px; font-size: 18px; font-weight: 800; }
+  .vc-overlay p { margin: 0 0 14px; font-size: 13px; color: #D8E4F0; }
+
+  /* Packing */
+  .pack-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1.15fr;
+    gap: 16px;
+  }
+  .pack-img {
+    position: relative;
+    height: 190px;
+    border-radius: 5px;
+    overflow: hidden;
+    border: 1px solid var(--g2);
+  }
+  .pack-img img { width: 100%; height: 100%; object-fit: cover; }
+  .pack-img span {
+    position: absolute;
+    left: 10px;
+    bottom: 8px;
+    background: rgba(27, 47, 69, 0.88);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 3px;
+  }
+  .pack-specs {
+    background: var(--white);
+    border: 1px solid var(--g2);
+    border-radius: 5px;
+    padding: 16px;
+  }
+  .pack-specs h3 { margin: 0 0 8px; font-size: 15.5px; font-weight: 800; }
+  .pack-specs ul { list-style: none; margin: 0; padding: 0; }
+  .pack-specs li { font-size: 12.5px; color: var(--g6); margin: 5px 0; }
+  .pack-specs b { color: var(--ink); }
+
+  /* FAQ + Dedicated Inquiry */
+  .faq-inq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.02fr;
+    gap: 40px;
+    align-items: start;
+  }
+  .faq-list { margin-top: 12px; }
+  .faq-item {
+    border-bottom: 1px solid var(--g2);
+    padding: 13px 0;
+  }
+  .faq-item summary {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .faq-item summary::after { content: "+"; color: var(--navy); font-size: 18px; }
+  .faq-item[open] summary::after { content: "−"; }
+  .faq-item p { margin: 8px 0 0; font-size: 13.5px; color: var(--g6); line-height: 1.58; }
+
+  .pd-inq-box {
+    background: var(--g0);
+    border: 1px solid var(--g2);
+    border-top: 4px solid var(--navy);
+    border-radius: 6px;
+    padding: 22px 24px;
+  }
+  .pd-inq-box h2 { margin: 0 0 6px; font-size: 22px; }
+  .inq-sub { margin: 0 0 16px; font-size: 13px; color: var(--g5); }
+  .inq-acts { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  /* Related 4 */
+  .rel-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+  .rcard {
+    background: var(--white);
+    border: 1px solid var(--g2);
+    border-radius: 5px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .rcard:hover { border-color: var(--navy); }
+  .rcard-stage {
+    height: 175px;
+    background: linear-gradient(180deg, #F5F6F8 0%, #EBEEF2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    border-bottom: 1px solid var(--g2);
+  }
+  .rcard-stage img { max-height: 150px; max-width: 90%; object-fit: contain; }
+  .rcard-body {
+    padding: 14px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .rcard-cat { font-size: 11px; font-weight: 700; color: var(--green-ink); margin-bottom: 3px; }
+  .rcard-body h3 { margin: 0 0 4px; font-size: 15.5px; font-weight: 800; }
+  .rcard-body p { margin: 0 0 12px; font-size: 12px; color: var(--g5); flex: 1; }
+  .rcard-acts { display: flex; gap: 8px; }
+  .rcard-acts .btn { flex: 1; }
+
+  /* Zoom Modal */
+  .zoom-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(18, 35, 57, 0.78);
+    z-index: 150;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .zoom-backdrop[hidden] { display: none; }
+  .zoom-box {
+    background: var(--white);
+    border-radius: 6px;
+    padding: 14px 16px;
+    max-width: 820px;
+    width: 100%;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .zoom-top { display: flex; justify-content: space-between; align-items: center; }
+  .zoom-close { border: 0; background: var(--g1); width: 30px; height: 30px; border-radius: 4px; cursor: pointer; }
+  .zoom-box img { max-height: 76vh; width: auto; margin: 0 auto; object-fit: contain; }
+
+  @media (max-width: 1080px) {
+    .pd-hero-grid, .split-2, .faq-inq-grid, .detail-duo { grid-template-columns: 1fr; }
+    .feat-4, .pack-grid, .rel-4 { grid-template-columns: repeat(2, 1fr); }
+    .app-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 680px) {
+    .pd-main-stage { height: 290px; }
+    .pd-summary h1 { font-size: 26px; }
+    .pd-spec-grid, .feat-4, .pack-grid, .rel-4 { grid-template-columns: 1fr; }
+    .pd-tabs-wrap { position: static; }
+  }
+</style>

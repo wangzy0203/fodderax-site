@@ -1,0 +1,25 @@
+---
+import NewsListView from '../../components/news/NewsListView.astro';
+import ArticleView from '../../components/news/ArticleView.astro';
+import { NEWS_ARTICLES, NEWS_CATEGORIES, type NewsCategoryKey, type NewsArticle } from '../../data/news';
+
+export function getStaticPaths() {
+  const categoryPaths = NEWS_CATEGORIES.map((c) => ({
+    params: { slug: c.key },
+    props: { kind: 'category' as const, categoryKey: c.key as NewsCategoryKey, article: undefined },
+  }));
+  const articlePaths = NEWS_ARTICLES.map((a) => ({
+    params: { slug: a.slug },
+    props: { kind: 'article' as const, categoryKey: undefined, article: a as NewsArticle },
+  }));
+  return [...categoryPaths, ...articlePaths];
+}
+
+const { kind, categoryKey, article } = Astro.props;
+---
+
+{kind === 'category' && categoryKey ? (
+  <NewsListView activeCategory={categoryKey} />
+) : article ? (
+  <ArticleView article={article} />
+) : null}

@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getProductBySlug } from '../data/products';
+import { SITE, whatsappUrl } from '../data/site';
+
+const featured = ['chaff-cutter', 'straw-rubbing-shredder', 'ring-die-pellet-mill']
+  .map((s) => getProductBySlug(s))
+  .filter(Boolean);
+const waHref = whatsappUrl('follow-up on my recent website inquiry');
+---
+
+<BaseLayout
+  title="Thank You for Your Inquiry | Fodderax"
+  description="Your inquiry has been received by the Fodderax export engineering team."
+  noindex={true}
+  hideFloating={true}
+>
+  <section class="ty-sec">
+    <div class="container ty-box">
+      <div class="ty-check" aria-hidden="true">✓</div>
+      <div class="kick">Inquiry Received</div>
+      <h1>Thank You — Our Engineers Have Your Request</h1>
+      <p class="ty-lead">
+        We will review your material, capacity and voltage requirements and send specifications and FOB / CIF pricing within <strong>12 hours</strong>.
+      </p>
+
+      <div class="ty-steps">
+        <div><span>01</span><strong>Engineer Review</strong><p>Within 2–12 hours during GMT+8 working hours</p></div>
+        <div><span>02</span><strong>Specs &amp; Test Video</strong><p>Matched model table, photos &amp; factory run video</p></div>
+        <div><span>03</span><strong>FOB / CIF / DDP Quote</strong><p>Itemized pricing, lead time &amp; container loading plan</p></div>
+      </div>
+
+      <div class="ty-acts">
+        <a href={waHref} target="_blank" rel="noopener" class="btn btn-grn">Need a Faster Reply? WhatsApp Us</a>
+        <a href={SITE.cataloguePdf} download class="btn btn-pri">Download 2026 PDF Catalogue ↓</a>
+        <a href="/" class="btn">Back to Homepage</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ty-prods">
+    <div class="container">
+      <h2>Explore Popular Fodderax Machines While You Wait</h2>
+      <div class="tp-grid">
+        {featured.map((p) => p && (
+          <a href={`/products/${p.slug}/`} class="tp-card">
+            <div class="tp-img"><img src={p.hero} alt={p.title} loading="lazy" /></div>
+            <div class="tp-body">
+              <small>{p.categoryShort}</small>
+              <h3>{p.title}</h3>
+              <span>{p.summarySpec}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .ty-sec { padding: 62px 0 54px; text-align: center; }
+  .ty-box { max-width: 780px; }
+  .ty-check {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--green);
+    color: var(--white);
+    font-size: 28px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+  .ty-box h1 { margin: 0 0 12px; font-size: 32px; font-weight: 800; }
+  .ty-lead { margin: 0 auto 28px; font-size: 15.5px; color: var(--g6); max-width: 600px; line-height: 1.6; }
+  .ty-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    text-align: left;
+    margin-bottom: 28px;
+  }
+  .ty-steps > div {
+    border: 1px solid var(--g2);
+    border-radius: 6px;
+    background: var(--g0);
+    padding: 16px;
+  }
+  .ty-steps span { font-size: 11.5px; font-weight: 800; color: var(--green-ink); }
+  .ty-steps strong { display: block; font-size: 14.5px; margin: 4px 0; }
+  .ty-steps p { margin: 0; font-size: 12.5px; color: var(--g6); }
+  .ty-acts { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+
+  .ty-prods { background: var(--g0); border-top: 1px solid var(--g2); padding: 48px 0 60px; }
+  .ty-prods h2 { margin: 0 0 22px; font-size: 22px; font-weight: 800; text-align: center; }
+  .tp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .tp-card { background: var(--white); border: 1px solid var(--g2); border-radius: 6px; overflow: hidden; }
+  .tp-card:hover { border-color: var(--navy); }
+  .tp-img { height: 170px; display: flex; align-items: center; justify-content: center; padding: 14px; background: var(--white); border-bottom: 1px solid var(--g1); }
+  .tp-img img { max-height: 142px; object-fit: contain; }
+  .tp-body { padding: 15px; }
+  .tp-body small { font-size: 11px; font-weight: 700; color: var(--green-ink); text-transform: uppercase; }
+  .tp-body h3 { margin: 4px 0; font-size: 16px; font-weight: 800; }
+  .tp-body span { font-size: 12.5px; color: var(--g5); }
+
+  @media (max-width: 767px) {
+    .ty-steps, .tp-grid { grid-template-columns: 1fr; }
+    .ty-box h1 { font-size: 26px; }
+  }
+</style>
