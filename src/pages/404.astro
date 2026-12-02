@@ -12,16 +12,18 @@ import { PRODUCT_CATEGORIES } from '../data/site';
     <div class="container nf-box">
       <div class="nf-code">404</div>
       <h1>Page Not Found</h1>
-      <p>The link may have moved or been typed incorrectly. Browse our 20 standardized feed &amp; forage machines below or open site search.</p>
+      <p>The link may have moved or been typed incorrectly. Browse our 4 business pillars and 35 FX-series machines (25 core + 10 feed-line auxiliaries) below or open site search.</p>
       <div class="nf-acts">
         <a href="/" class="btn btn-pri">Back to Homepage</a>
-        <a href="/products/" class="btn">All 20 Machines</a>
+        <a href="/products/" class="btn">All 35 FX Machines</a>
         <button type="button" class="btn" data-open-search>Search Products</button>
         <a href="/contact/" class="btn btn-grn">Contact Factory</a>
       </div>
       <div class="nf-cats">
         {PRODUCT_CATEGORIES.map((c) => (
-          <a href={`/products/${c.slug}/`} class="nf-pill">{c.name} ({c.products.length})</a>
+          <a href={`/products/${c.slug}/`} class="nf-pill">
+            {c.num} · {c.shortName} {c.isEngineeringPillar ? '(L1–L3)' : `(${c.products.length})`}
+          </a>
         ))}
       </div>
     </div>

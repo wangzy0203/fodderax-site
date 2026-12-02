@@ -2,44 +2,46 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageBanner from '../../components/PageBanner.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import FactoryTour360 from '../../components/FactoryTour360.astro';
 import { SITE, whatsappUrl } from '../../data/site';
 
 const KPIS = [
-  { val: '1973', label: 'Founded in Henan · 50+ years in machinery manufacturing' },
-  { val: '100,000 m²', label: '3 owned manufacturing campuses + independent test base' },
-  { val: '400+', label: 'Employees (>20% R&D & technical specialists)' },
-  { val: '50+', label: 'Export countries · RMB 200M (~US$28M) annual sales' },
+  { val: '1973', target: 1973, from: 1940, suffix: '', nocomma: true, label: 'Founded in Henan · 50+ years in machinery manufacturing' },
+  { val: '100,000 m²', target: 100000, from: 0, suffix: ' m²', nocomma: false, label: '3 owned manufacturing campuses + independent test base' },
+  { val: '400+', target: 400, from: 0, suffix: '+', nocomma: false, label: 'Employees (>20% R&D & technical specialists)' },
+  { val: '50+', target: 50, from: 0, suffix: '+', nocomma: false, label: 'Export countries · RMB 200M (~US$28M) annual sales' },
 ];
 
 const JOURNEY = [
   { year: '1973', title: 'Single-Machine Craft', desc: 'Started manufacturing agricultural & fodder machinery in Henan, building foundational steel fabrication, welding and rotor craft.' },
   { year: '1998', title: 'Complete Sets & TQM', desc: 'Built the second plant, earned Ministry of Agriculture Total Quality Management recognition, and moved into matched grinding, mixing and pelleting sets.' },
   { year: '2006', title: 'Three Campuses & Test Base', desc: 'Expanded to three owned campuses across 100,000 m² with an independent machine test base for multi-condition durability validation.' },
-  { year: 'Today', title: 'Global Direct Export', desc: 'ISO 9001 / 14001 / 45001 certified factory exporting 20 standardized machine series and 4 turnkey farm solutions to 50+ countries.' },
+  { year: 'Today', title: 'Global Direct Export', desc: 'ISO 9001 / 14001 / 45001 certified factory exporting 35 FX-series machines (25 core farm & mill models + 10 feed-line auxiliaries) across 4 turnkey pillars to 50+ countries.' },
   { year: 'Future', title: 'Smart & Modular Feeding', desc: 'Expanding PLC batching, dust-controlled conveying retrofits and modular farm feeding systems built for long-term serviceability.' },
 ];
 
-const FACTORY_GALLERY = [
-  { img: '/images/company/aerial-campus-east.jpg', title: 'East Production Campus (Aerial)', caption: 'Heavy sheet-metal blanking, welding, coating and main assembly halls.' },
-  { img: '/images/company/aerial-campus-west.jpg', title: 'West Manufacturing Campus', caption: 'Machining, rotor balancing, sub-assembly and export crating bays.' },
-  { img: '/images/company/workshop-assembly-hall.jpg', title: 'Final Assembly & Inspection Hall', caption: 'Structured assembly lines with serial-numbered component verification.' },
-  { img: '/images/company/workshop-chaff-line.jpg', title: 'Forage Machinery Line', caption: 'Dedicated volume production for 9Z chaff cutters and rubbing shredders.' },
-  { img: '/images/company/showroom-lineup.png', title: 'Factory Showroom & Stock', caption: 'Completed Fodderax units ready for inspection, live demos and container dispatch.' },
-  { img: '/images/company/showroom-wide-shredder.jpg', title: 'Heavy Machinery Bay & Testing Yard', caption: 'Completed high-capacity shredders and chaff cutters staged for buyer inspections.' },
-];
-
-const ALL_HONORS = [
-  { img: '/images/honors/cert-iso9001.jpg', title: 'ISO 9001:2015 Quality Management', year: 'Current' },
-  { img: '/images/honors/cert-iso14001.jpg', title: 'ISO 14001 Environmental Management', year: 'Current' },
-  { img: '/images/honors/cert-iso45001.jpg', title: 'ISO 45001 Occupational Health & Safety', year: 'Current' },
-  { img: '/images/honors/plaque-1999-moa-tqm.jpg', title: 'Ministry of Agriculture TQM Qualified', year: '1999 / 2004' },
-  { img: '/images/honors/plaque-1987-contract.jpg', title: 'Contract-Honoring & Creditworthy Enterprise', year: '1987–1991' },
-  { img: '/images/honors/plaque-1993-top100.jpg', title: 'Top 100 Industrial Enterprise', year: '1993' },
-  { img: '/images/honors/plaque-1993-taxpayer.jpg', title: 'Top Taxpayer Recognition', year: '1993–1994' },
-  { img: '/images/honors/plaque-1994-quality.jpg', title: 'Quality Trustworthy Enterprise', year: '1994' },
-  { img: '/images/honors/plaque-1999-advanced.jpg', title: 'Advanced Industrial Enterprise', year: '1999' },
-  { img: '/images/honors/plaque-1999-quality.jpg', title: 'Quality Supervision Qualified Unit', year: '1999' },
-  { img: '/images/honors/plaque-key-protected.jpg', title: 'Key Protected Industrial Enterprise', year: 'Provincial' },
+const HONOR_BOARDS = [
+  {
+    num: '01',
+    count: '15 Certificates',
+    title: 'ISO Management & AAA Enterprise Credit',
+    desc: 'ISO 9001:2015, ISO 14001 and ISO 45001 (English & Chinese) alongside AAA Enterprise Credit, Integrity Supplier and Quality-Service honors.',
+    img: '/images/honors/board-01-iso-credit.jpg',
+  },
+  {
+    num: '02',
+    count: '12 National Patents',
+    title: 'Invention & Utility Model Patents',
+    desc: '3 CNIPA National Invention Patents and 9 Utility Model Patents covering feed, crushing, rotor and process equipment engineering.',
+    img: '/images/honors/board-02-patents.jpg',
+  },
+  {
+    num: '03',
+    count: '11 Original Plaques',
+    title: 'Historical Factory Honor Plaques (1987–1999)',
+    desc: 'Ministry of Agriculture TQM Qualified, Top 100 Industrial Enterprise, Continuous Contract-Honoring (1987–1991), Top Taxpayer and Provincial Key Protected Unit.',
+    img: '/images/honors/board-03-plaques.jpg',
+  },
 ];
 
 const VALUES = [
@@ -65,7 +67,7 @@ const waAudit = whatsappUrl('booking a factory visit or live WhatsApp video audi
       { label: 'Home', href: '/' },
       { label: 'About Us' },
     ]}
-    backgroundImage="/images/company/aerial-campus-east.jpg"
+    backgroundImage="/images/company/aerial-campus-west.jpg"
   />
 
   <!-- Sticky Section Anchors -->
@@ -73,9 +75,9 @@ const waAudit = whatsappUrl('booking a factory visit or live WhatsApp video audi
     <div class="container anchor-inner">
       <a href="#profile">Profile</a>
       <a href="#history">History (1973–Today)</a>
-      <a href="#factory">3 Campuses</a>
+      <a href="#factory">360° Factory Tour</a>
       <a href="#quality">R&amp;D &amp; QC</a>
-      <a href="#honors">Certificates &amp; Plaques (11)</a>
+      <a href="#honors">Certificates, Patents &amp; Plaques</a>
       <a href="#culture">Team &amp; Values</a>
       <a href="#visit">Visit Factory</a>
     </div>
@@ -83,28 +85,40 @@ const waAudit = whatsappUrl('booking a factory visit or live WhatsApp video audi
 
   <!-- Profile + KPIs -->
   <section class="sec" id="profile">
-    <div class="container profile-grid">
-      <div>
-        <div class="kick">Company Profile</div>
-        <h2>Real Factory Scale, Direct to Global Farms</h2>
-        <p class="lead">
-          Fodderax designs and builds forage cutting, silage baling, grain grinding, TMR mixing, ring-die pelleting and biomass crushing machinery at our own production campuses in Zhengzhou, Henan, China.
-        </p>
-        <p class="body-p">
-          Starting as an agricultural machinery workshop in 1973, we have spent more than five decades refining rotor balance, hardened alloy cutting geometry and heavy welded frames for everyday farm workloads. Today, over 400 staff — more than 20% in R&amp;D and technical roles — operate three campuses totaling 100,000 m², delivering RMB 200 million (~US$28 million) in annual output across 50+ export markets including South Asia, Southeast Asia, Central Asia, Russia, Africa and the Middle East.
-        </p>
-        <div class="kpi-grid">
-          {KPIS.map((k) => (
-            <div class="kpi-box">
-              <strong>{k.val}</strong>
-              <span>{k.label}</span>
-            </div>
-          ))}
+    <div class="container">
+      <div class="profile-grid">
+        <div class="profile-copy">
+          <div class="kick">Company Profile</div>
+          <h2>Real Factory Scale, Direct to Global Farms</h2>
+          <p class="lead">
+            Fodderax designs and builds complete agricultural &amp; livestock machinery across four business pillars — cattle &amp; sheep forage/TMR/bedding, 1–10 t/h commercial feed mills, poultry self-mix workshops and phased smart PLC retrofits — at our own campuses in Zhengzhou, Henan.
+          </p>
+          <p class="body-p">
+            Founded as an agricultural machinery workshop in 1973, we have spent over five decades refining rotor balance, heat-treated alloy cutting geometry and heavy welded frames. Today, 400+ staff (&gt;20% R&amp;D &amp; technical) operate three owned campuses totaling 100,000 m², delivering RMB 200M (~US$28M) in annual output across 50+ countries.
+          </p>
+        </div>
+        <div class="profile-media">
+          <div class="profile-img-wrap">
+            <img src="/images/company/aerial-campus-west.jpg" alt="Aerial view of Fodderax manufacturing campuses in Henan, China" />
+          </div>
+          <div class="media-cap">Three owned campuses in Zhengzhou, Henan (100,000 m²): CNC blanking, assembly halls, independent test base &amp; showroom stock.</div>
         </div>
       </div>
-      <div class="profile-media">
-        <img src="/images/company/aerial-campus-east.jpg" alt="Aerial view of Fodderax manufacturing campuses in Henan, China" />
-        <div class="media-cap">Three owned campuses in Henan (100,000 m²): CNC blanking, assembly halls, test base and showroom stock.</div>
+
+      <div class="kpi-grid">
+        {KPIS.map((k) => (
+          <div class="kpi-box">
+            <strong
+              data-count-target={k.target}
+              data-count-from={k.from}
+              data-count-suffix={k.suffix}
+              data-count-nocomma={k.nocomma ? '' : undefined}
+            >
+              {k.val}
+            </strong>
+            <span>{k.label}</span>
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -130,103 +144,102 @@ const waAudit = whatsappUrl('booking a factory visit or live WhatsApp video audi
     </div>
   </section>
 
-  <!-- 3 Campuses Photo Grid -->
+  <!-- 360° Virtual Factory Tour (6 Interactive Panoramas) -->
   <section class="sec" id="factory">
     <div class="container">
       <div class="sec-head">
         <div>
-          <div class="kick">Manufacturing Infrastructure</div>
-          <h2>Inside Our Three Production Campuses</h2>
-          <p class="sec-sub">Click any photograph to view full resolution — every machine is cut, welded, coated, assembled and run-tested in-house.</p>
+          <div class="kick">360° Virtual Factory Tour</div>
+          <h2>Walk Inside Our Showroom, Workshops &amp; Campuses</h2>
+          <p class="sec-sub">Drag across each 360° panorama or select any of the six campus locations below to inspect our showroom lineup, welding bays, machining floor and headquarters.</p>
         </div>
         <a href={waAudit} target="_blank" rel="noopener" class="btn btn-grn btn-sm">Book Live Video Walkthrough</a>
       </div>
 
-      <div class="fac-grid">
-        {FACTORY_GALLERY.map((f) => (
-          <button type="button" class="fac-card" data-about-zoom={f.img} data-about-title={f.title}>
-            <div class="fac-img">
-              <img src={f.img} alt={f.title} loading="lazy" />
-            </div>
-            <div class="fac-cap">
-              <strong>{f.title}</strong>
-              <span>{f.caption}</span>
-            </div>
-          </button>
-        ))}
-      </div>
+      <FactoryTour360 />
     </div>
   </section>
 
   <!-- R&D & Quality Control -->
   <section class="sec gray" id="quality">
-    <div class="container qc-split">
-      <div>
-        <div class="kick">R&amp;D &amp; Quality System</div>
-        <h2>Independent Test Base &amp; Per-Unit Verification</h2>
-        <p class="body-p">
-          More than 20% of our workforce is dedicated to mechanical design, metallurgical blade testing and process engineering. Before any new model enters mass production, prototypes run under multi-moisture forage and grain loads at our factory test base.
-        </p>
-        <div class="qc-points">
-          <div class="qp">
-            <span>01</span>
-            <div>
-              <strong>CNC Laser Cutting &amp; Jig Welding</strong>
-              <p>Thickened carbon steel and 304 stainless steel chambers are blanked cleanly to repeatable jig tolerances before industrial baked powder coating.</p>
-            </div>
-          </div>
-          <div class="qp">
-            <span>02</span>
-            <div>
-              <strong>Rotor Balance &amp; Load Verification</strong>
-              <p>Cutting rotors, hammer drums and ring-die assemblies undergo dynamic balancing and live running trials to verify vibration, bearing heat and motor current.</p>
-            </div>
-          </div>
-          <div class="qp">
-            <span>03</span>
-            <div>
-              <strong>Traceable Unit Test Sheet</strong>
-              <p>Every machine receives a serial plate and documented inspection sheet archived alongside its pre-shipment test video.</p>
-            </div>
-          </div>
+    <div class="container">
+      <div class="qc-head">
+        <div>
+          <div class="kick">R&amp;D &amp; Quality System</div>
+          <h2>Independent Test Base &amp; Per-Unit Verification</h2>
         </div>
+        <p class="qc-intro">
+          More than 20% of our workforce is dedicated to mechanical design, metallurgical blade testing and process engineering. Every new model runs under multi-moisture forage and grain loads at our factory test base before entering mass production.
+        </p>
       </div>
 
-      <div class="qc-photos">
+      <div class="qc-photos-row">
         <figure>
-          <img src="/images/company/mfg-01-cutting.jpg" alt="CNC fiber laser steel plate cutting" loading="lazy" />
-          <figcaption>CNC fiber laser blanking of structural steel plates</figcaption>
+          <div class="qc-img-wrap">
+            <img src="/images/service/service-02-production.jpg" alt="Fodderax engineers reviewing mechanical drawings and production quality tolerances" loading="lazy" style="object-position: center 22%;" />
+          </div>
+          <figcaption><strong>01 · Engineering &amp; Blueprint Verification</strong> — In-house drawing sign-off, tolerance inspection and electrical configuration review.</figcaption>
         </figure>
         <figure>
-          <img src="/images/company/showroom-wide-shredder.jpg" alt="Completed Fodderax machinery ready for testing and dispatch" loading="lazy" />
-          <figcaption>Finished units prepared for factory inspection and export packing</figcaption>
+          <div class="qc-img-wrap">
+            <img src="/images/company/showroom-arch-v2.jpg" alt="Completed Fodderax FX-series machinery aligned inside the factory showroom" loading="lazy" />
+          </div>
+          <figcaption><strong>02 · Finished Showroom &amp; Pre-Dispatch Inspection</strong> — Standardized FX-series units lined up for loaded running trials and export crating.</figcaption>
         </figure>
+      </div>
+
+      <div class="qc-points-grid">
+        <div class="qp">
+          <span>01</span>
+          <div>
+            <strong>CNC Laser Cutting &amp; Jig Welding</strong>
+            <p>Thickened carbon steel and 304 stainless steel chambers are blanked cleanly to repeatable jig tolerances before industrial baked powder coating.</p>
+          </div>
+        </div>
+        <div class="qp">
+          <span>02</span>
+          <div>
+            <strong>Rotor Balance &amp; Load Verification</strong>
+            <p>Cutting rotors, hammer drums and ring-die assemblies undergo dynamic balancing and live running trials to verify vibration, bearing heat and motor current.</p>
+          </div>
+        </div>
+        <div class="qp">
+          <span>03</span>
+          <div>
+            <strong>Traceable Unit Test Sheet</strong>
+            <p>Every machine receives a serial plate and documented inspection sheet archived alongside its pre-shipment running test video.</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 11-Item Certifications & Plaques Wall -->
+  <!-- 3-Board Unified Certifications, Patents & Historical Plaques Wall (Non-Clickable Display) -->
   <section class="sec" id="honors">
     <div class="container">
       <div class="sec-head">
         <div>
-          <div class="kick">Verified Credentials</div>
-          <h2>ISO Certifications &amp; Historical Factory Plaques (1987–2024)</h2>
-          <p class="sec-sub">ISO 9001, ISO 14001 and ISO 45001 management certifications alongside original government quality plaques dating back to 1987, plus continuous A-grade Tax Credit recognition (2021–2024). Click any item to inspect full size.</p>
+          <div class="kick">Verified Credentials · 38 Factory Honors</div>
+          <h2>ISO Certifications, National Patents &amp; Historical Plaques (1987–2026)</h2>
+          <p class="sec-sub">Organized into three compact display boards for fast viewing across desktop and mobile — ISO 9001 / 14001 / 45001 &amp; AAA Enterprise Credit, CNIPA Invention &amp; Utility Model Patents, and original factory honor plaques dating back to 1987.</p>
         </div>
       </div>
 
-      <div class="honors-grid">
-        {ALL_HONORS.map((h) => (
-          <button type="button" class="honor-card" data-about-zoom={h.img} data-about-title={`${h.title} (${h.year})`}>
-            <div class="honor-img">
-              <img src={h.img} alt={h.title} loading="lazy" />
+      <div class="honors-boards">
+        {HONOR_BOARDS.map((b) => (
+          <article class="honor-board">
+            <div class="honor-board-img">
+              <img src={b.img} alt={`${b.title} — ${b.count}`} loading="lazy" />
             </div>
-            <div class="honor-meta">
-              <span class="honor-yr">{h.year}</span>
-              <strong>{h.title}</strong>
+            <div class="honor-board-meta">
+              <div class="hb-top">
+                <span class="hb-num">{b.num}</span>
+                <span class="hb-cnt">{b.count}</span>
+              </div>
+              <h3>{b.title}</h3>
+              <p>{b.desc}</p>
             </div>
-          </button>
+          </article>
         ))}
       </div>
     </div>
@@ -249,8 +262,10 @@ const waAudit = whatsappUrl('booking a factory visit or live WhatsApp video audi
         </div>
       </div>
       <div class="team-photo">
-        <img src="/images/company/team-fodderax.jpg" alt="Fodderax manufacturing and technical team" loading="lazy" />
-        <div class="media-cap">Over 400 manufacturing, R&amp;D, quality control and export specialists in Zhengzhou, Henan.</div>
+        <div class="team-img-wrap">
+          <img src="/images/service/service-03-aftersales.jpg" alt="Fodderax sheet-metal, assembly and after-sales technical team outside workshop bay" loading="lazy" />
+        </div>
+        <div class="media-cap">Over 400 manufacturing, R&amp;D, quality control and after-sales specialists in Zhengzhou, Henan.</div>
       </div>
     </div>
   </section>
@@ -279,48 +294,12 @@ const waAudit = whatsappUrl('booking a factory visit or live WhatsApp video audi
     </div>
   </section>
 
-  <!-- Lightbox Modal -->
-  <div class="lb-backdrop" id="aboutLightbox" hidden>
-    <div class="lb-box">
-      <div class="lb-top">
-        <strong id="aboutLbTitle"></strong>
-        <button type="button" class="lb-close" id="aboutLbClose" aria-label="Close">✕</button>
-      </div>
-      <img id="aboutLbImg" src="" alt="" />
-    </div>
-  </div>
-
   <CtaBand
     kicker="Work Directly With the Factory"
     heading="Need Machinery Pricing, Custom Voltage Specs or Dealership Info?"
     subheading="Talk directly to our Henan factory team — no trading-company intermediaries."
   />
 </BaseLayout>
-
-<script>
-  (() => {
-    const lb = document.getElementById('aboutLightbox');
-    const lbImg = document.getElementById('aboutLbImg');
-    const lbTitle = document.getElementById('aboutLbTitle');
-    const closeBtn = document.getElementById('aboutLbClose');
-    document.querySelectorAll('[data-about-zoom]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const src = btn.getAttribute('data-about-zoom');
-        const title = btn.getAttribute('data-about-title') || '';
-        if (lb && lbImg instanceof HTMLImageElement && src) {
-          lbImg.src = src;
-          lbImg.alt = title;
-          if (lbTitle) lbTitle.textContent = title;
-          lb.hidden = false;
-        }
-      });
-    });
-    const close = () => { if (lb) lb.hidden = true; };
-    closeBtn?.addEventListener('click', close);
-    lb?.addEventListener('click', (e) => { if (e.target === lb) close(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
-  })();
-</script>
 
 <style>
   .anchor-bar {
@@ -368,32 +347,57 @@ const waAudit = whatsappUrl('booking a factory visit or live WhatsApp video audi
 
   .profile-grid {
     display: grid;
-    grid-template-columns: 1.15fr 0.95fr;
-    gap: 40px;
-    align-items: center;
+    grid-template-columns: 0.92fr 1.28fr;
+    gap: 36px;
+    align-items: stretch;
   }
-  .profile-grid h2 { margin: 0 0 12px; font-size: 30px; font-weight: 800; line-height: 1.18; }
-  .lead { margin: 0 0 12px; font-size: 16px; font-weight: 600; color: var(--ink); line-height: 1.55; }
-  .body-p { margin: 0 0 22px; font-size: 14.5px; color: var(--g6); line-height: 1.65; }
-  .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .kpi-box {
-    border: 1px solid var(--g2);
-    border-left: 3px solid var(--navy);
-    border-radius: var(--radius);
-    padding: 14px 16px;
-    background: var(--g0);
+  .profile-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
   }
-  .kpi-box strong { display: block; font-size: 23px; font-weight: 800; color: var(--navy); margin-bottom: 2px; }
-  .kpi-box span { font-size: 12.5px; color: var(--g6); line-height: 1.4; }
+  .profile-grid h2 { margin: 0 0 14px; font-size: 30px; font-weight: 800; line-height: 1.18; }
+  .lead { margin: 0 0 14px; font-size: 15.5px; font-weight: 600; color: var(--ink); line-height: 1.58; }
+  .body-p { margin: 0; font-size: 14.5px; color: var(--g6); line-height: 1.65; }
   .profile-media {
     border: 1px solid var(--g2);
     border-radius: 6px;
     overflow: hidden;
     background: var(--white);
     box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
   }
-  .profile-media img { width: 100%; height: auto; display: block; }
+  .profile-img-wrap {
+    position: relative;
+    flex: 1;
+    min-height: 350px;
+    background: var(--g1);
+  }
+  .profile-img-wrap img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
   .media-cap { padding: 11px 14px; font-size: 12.5px; color: var(--g6); background: var(--g0); border-top: 1px solid var(--g2); }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-top: 26px;
+  }
+  .kpi-box {
+    border: 1px solid var(--g2);
+    border-left: 3px solid var(--navy);
+    border-radius: var(--radius);
+    padding: 15px 16px;
+    background: var(--g0);
+  }
+  .kpi-box strong { display: block; font-size: 24px; font-weight: 800; color: var(--navy); margin-bottom: 3px; }
+  .kpi-box span { font-size: 12.5px; color: var(--g6); line-height: 1.4; }
 
   .hist-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
   .hist-card {
@@ -435,16 +439,59 @@ const waAudit = whatsappUrl('booking a factory visit or live WhatsApp video audi
   .fac-cap strong { display: block; font-size: 14.5px; font-weight: 800; margin-bottom: 3px; color: var(--ink); }
   .fac-cap span { font-size: 12.5px; color: var(--g6); line-height: 1.45; }
 
-  .qc-split { display: grid; grid-template-columns: 1.1fr 0.95fr; gap: 38px; align-items: start; }
-  .qc-split h2 { margin: 0 0 12px; font-size: 28px; font-weight: 800; }
-  .qc-points { display: flex; flex-direction: column; gap: 12px; }
-  .qp {
-    display: flex;
-    gap: 14px;
-    padding: 15px 16px;
-    background: var(--white);
+  .qc-head {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 32px;
+    align-items: end;
+    margin-bottom: 24px;
+  }
+  .qc-head h2 { margin: 0; font-size: 28px; font-weight: 800; line-height: 1.2; }
+  .qc-intro { margin: 0; font-size: 14.5px; color: var(--g6); line-height: 1.6; }
+  .qc-photos-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+  .qc-photos-row figure {
+    margin: 0;
     border: 1px solid var(--g2);
     border-radius: 6px;
+    overflow: hidden;
+    background: var(--white);
+    display: flex;
+    flex-direction: column;
+  }
+  .qc-img-wrap {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--g1);
+  }
+  .qc-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .qc-photos-row figcaption {
+    padding: 12px 15px;
+    font-size: 12.5px;
+    color: var(--g6);
+    line-height: 1.48;
+    border-top: 1px solid var(--g2);
+    flex: 1;
+  }
+  .qc-photos-row figcaption strong { color: var(--ink); }
+  .qc-points-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .qp {
+    display: flex;
+    gap: 13px;
+    padding: 16px 18px;
+    background: var(--white);
+    border: 1px solid var(--g2);
+    border-top: 3px solid var(--navy);
+    border-radius: 6px;
+    align-items: flex-start;
   }
   .qp span {
     flex: none;
@@ -459,44 +506,43 @@ const waAudit = whatsappUrl('booking a factory visit or live WhatsApp video audi
     align-items: center;
     justify-content: center;
   }
-  .qp strong { display: block; font-size: 14.5px; margin-bottom: 3px; }
-  .qp p { margin: 0; font-size: 13px; color: var(--g6); line-height: 1.5; }
-  .qc-photos { display: flex; flex-direction: column; gap: 16px; }
-  .qc-photos figure { margin: 0; border: 1px solid var(--g2); border-radius: 6px; overflow: hidden; background: var(--white); }
-  .qc-photos img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
-  .qc-photos figcaption { padding: 10px 14px; font-size: 12.5px; color: var(--g6); }
+  .qp strong { display: block; font-size: 14.5px; margin-bottom: 4px; color: var(--ink); }
+  .qp p { margin: 0; font-size: 13px; color: var(--g6); line-height: 1.52; }
 
-  .honors-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-  .honor-card {
-    padding: 0;
-    text-align: left;
+  .honors-boards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .honor-board {
     border: 1px solid var(--g2);
     border-radius: 6px;
     overflow: hidden;
     background: var(--white);
-    cursor: zoom-in;
     display: flex;
     flex-direction: column;
-    transition: border-color 0.15s, box-shadow 0.15s;
   }
-  .honor-card:hover { border-color: var(--navy); box-shadow: var(--shadow-sm); }
-  .honor-img {
-    height: 175px;
-    padding: 10px;
-    background: var(--g0);
-    border-bottom: 1px solid var(--g1);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  .honor-board-img {
+    aspect-ratio: 5 / 4;
+    background: #EAEFF5;
+    border-bottom: 1px solid var(--g2);
+    overflow: hidden;
   }
-  .honor-img img { max-height: 155px; max-width: 100%; object-fit: contain; }
-  .honor-meta { padding: 12px 13px; }
-  .honor-yr { display: block; font-size: 11px; font-weight: 800; color: var(--green-ink); margin-bottom: 3px; }
-  .honor-meta strong { font-size: 13px; font-weight: 700; color: var(--ink); line-height: 1.35; display: block; }
+  .honor-board-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    user-select: none;
+    pointer-events: none;
+  }
+  .honor-board-meta { padding: 14px 16px 16px; flex: 1; }
+  .hb-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .hb-num { font-size: 11px; font-weight: 800; color: var(--white); background: var(--navy); padding: 2px 7px; border-radius: 3px; }
+  .hb-cnt { font-size: 11px; font-weight: 700; color: var(--green-ink); background: var(--green-soft); padding: 2px 9px; border-radius: 999px; }
+  .honor-board-meta h3 { margin: 0 0 6px; font-size: 15.5px; font-weight: 800; color: var(--ink); line-height: 1.3; }
+  .honor-board-meta p { margin: 0; font-size: 12.5px; color: var(--g6); line-height: 1.5; }
 
-  .team-grid { display: grid; grid-template-columns: 1.15fr 0.95fr; gap: 36px; align-items: center; }
+  .team-grid { display: grid; grid-template-columns: 1.02fr 1.08fr; gap: 32px; align-items: stretch; }
+  .team-grid > div:first-child { display: flex; flex-direction: column; }
   .team-grid h2 { margin: 0 0 18px; font-size: 28px; font-weight: 800; }
-  .val-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .val-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; flex: 1; }
   .val-card {
     background: var(--white);
     border: 1px solid #E5DAC0;
@@ -511,8 +557,24 @@ const waAudit = whatsappUrl('booking a factory visit or live WhatsApp video audi
     border-radius: 6px;
     overflow: hidden;
     background: var(--white);
+    display: flex;
+    flex-direction: column;
   }
-  .team-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .team-img-wrap {
+    position: relative;
+    flex: 1;
+    min-height: 300px;
+    background: var(--g1);
+  }
+  .team-img-wrap img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+    display: block;
+  }
 
   .visit-box {
     border: 1px solid var(--g2);
@@ -532,43 +594,20 @@ const waAudit = whatsappUrl('booking a factory visit or live WhatsApp video audi
   .visit-acts { display: flex; flex-direction: column; gap: 10px; }
   .visit-note { font-size: 12px; color: var(--g5); text-align: center; margin-top: 2px; }
 
-  .lb-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 150;
-    background: rgba(17, 30, 46, 0.88);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-  }
-  .lb-backdrop[hidden] { display: none; }
-  .lb-box {
-    max-width: 960px;
-    width: 100%;
-    background: var(--white);
-    border-radius: 6px;
-    overflow: hidden;
-  }
-  .lb-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 12px 16px;
-    border-bottom: 1px solid var(--g2);
-    font-size: 14px;
-  }
-  .lb-close { border: 0; background: var(--g1); width: 32px; height: 32px; border-radius: var(--radius); cursor: pointer; font-weight: 700; }
-  .lb-box img { width: 100%; max-height: 78vh; object-fit: contain; background: var(--g0); }
-
   @media (max-width: 1024px) {
-    .profile-grid, .qc-split, .team-grid, .visit-box { grid-template-columns: 1fr; }
+    .profile-grid, .qc-head, .qc-photos-row, .qc-points-grid, .team-grid, .visit-box { grid-template-columns: 1fr; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
     .hist-grid { grid-template-columns: repeat(2, 1fr); }
-    .fac-grid, .honors-grid { grid-template-columns: repeat(2, 1fr); }
+    .fac-grid { grid-template-columns: repeat(2, 1fr); }
+    .honors-boards { grid-template-columns: 1fr; }
+    .profile-img-wrap { min-height: 280px; }
+    .team-img-wrap { min-height: 260px; }
   }
   @media (max-width: 640px) {
     .anchor-bar { top: 64px; }
-    .kpi-grid, .hist-grid, .fac-grid, .honors-grid, .val-grid { grid-template-columns: 1fr; }
+    .kpi-grid, .hist-grid, .fac-grid, .honors-boards, .val-grid { grid-template-columns: 1fr; }
     .visit-box { padding: 22px; }
+    .profile-img-wrap { min-height: 220px; }
+    .team-img-wrap { min-height: 220px; }
   }
 </style>

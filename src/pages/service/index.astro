@@ -14,41 +14,47 @@ const PHASES = [
   {
     num: '01',
     title: 'Before Order — Selection & Layout',
+    img: '/images/service/service-01-presales.jpg',
+    imgAlt: 'Fodderax sales & engineering team reviewing project specifications with overseas buyers',
     items: [
-      'Free machine matching based on livestock species, raw crop moisture and hourly target.',
-      'Voltage & frequency confirmation (220–415 V, 50/60 Hz) or diesel / tractor PTO specification.',
-      'Barn or workshop layout guidance for multi-machine lines and container load optimization.',
+      'Free FX-model matching based on livestock species, raw crop moisture and hourly target.',
+      'Voltage & frequency confirmation (220–440 V, 50/60 Hz) or diesel / tractor PTO specification.',
+      'Barn or feed-mill CAD layout guidance and 20GP / 40HQ container load optimization.',
       'Live WhatsApp video walkthrough of our Henan showroom and assembly floor before deposit.',
     ],
   },
   {
     num: '02',
     title: 'During Production — Testing & Packing',
+    img: '/images/service/service-02-production.jpg',
+    imgAlt: 'Fodderax engineers wearing fodderaX helmets verifying engineering blueprints and build QA',
     items: [
-      'Progress photos at fabrication, baked paint and final mechanical assembly stages.',
+      'Engineering blueprint sign-off and progress photos across cutting, welding and baked paint.',
       'Per-unit no-load and loaded factory running test with recorded inspection report & video.',
-      'Anti-rust protective wrapping, fumigated plywood export crates and steel-braced 20GP / 40HQ loading.',
+      'Anti-rust wrapping, Fodderax-marked fumigated plywood crates and braced 20GP / 40HQ loading.',
       'Complete export paperwork: Commercial Invoice, Packing List, Bill of Lading and Certificate of Origin (CO).',
     ],
   },
   {
     num: '03',
     title: 'After Delivery — Commissioning & Parts',
+    img: '/images/service/service-03-aftersales.jpg',
+    imgAlt: 'Fodderax technical manufacturing and after-sales support team in branded uniforms and helmets',
     items: [
       'English operation manuals, wiring diagrams and maintenance schedules packed with every unit.',
       'Remote video commissioning and operator startup training within 48 hours of request.',
-      'Year-round factory warehouse stock for cutting blades, hammers, screens, rollers, dies and belts.',
+      'Year-round factory warehouse stock for cutting blades, hammers, screens, flat/ring dies and belts.',
       'On-site engineer dispatch available for commercial feed mills and multi-machine turnkey lines.',
     ],
   },
 ];
 
 const WEAR_PARTS = [
-  { name: 'Alloy Cutting Blades', applies: 'Chaff Cutters, Drum Cutters, Silage Choppers', note: 'Heat-treated wear edges; recommended 1 spare set in initial crate.' },
-  { name: 'Hammers & Perforated Screens', applies: '9FQ Hammer Mills, Straw Shredders, Wood Crushers', note: 'Reversible 4-corner hammers; 1.5–20 mm screen apertures.' },
-  { name: 'Ring Dies & Press Rollers', applies: 'Horizontal & Vertical Ring-Die Pellet Mills', note: 'Precision alloy Ø 2.0–8.0 mm ring dies matched to feed formulas.' },
-  { name: 'TMR Knives & Weighing Load Cells', applies: 'Vertical & Horizontal TMR Mixers', note: 'Hardened serrated auger blades and calibrated scale sensors.' },
-  { name: 'Drive Belts, Bearings & Silage Film', applies: 'All Series & Silage Baler-Wrappers', note: 'Standard industrial V-belts, sealed bearings, twine & UV stretch film.' },
+  { name: 'Alloy Cutting Blades', applies: 'FX-CC Chaff Cutters, FX-CD Drum Cutters, FX-SC / TC', note: 'Heat-treated wear edges; recommended 1 spare set in initial crate.' },
+  { name: 'Hammers & Perforated Screens', applies: 'FX-HM / FX-WD Hammer Mills, FX-SR Shredders, FX-WC Crushers', note: 'Reversible 4-corner hammers; 1.5–20 mm screen apertures.' },
+  { name: 'Ring Dies, Flat Dies & Rollers', applies: 'FX-PM / FX-PV Ring-Die Mills, FX-PF Flat-Die, FX-EX Extruders', note: 'Precision alloy Ø 0.8–15 mm dies, sleeves and press rollers.' },
+  { name: 'TMR Knives & Weighing Load Cells', applies: 'FX-TV / FX-TT / FX-TH TMR Mixers & FX-PL Desks', note: 'Hardened serrated auger blades and calibrated scale sensors.' },
+  { name: 'Drive Belts, Bearings & Silage Film', applies: 'All FX Series & FX-RB / FX-SB Balers', note: 'Standard industrial V-belts, sealed bearings, twine & UV stretch film.' },
 ];
 
 const FAQ_TOPICS = [
@@ -119,7 +125,7 @@ const waSupport = whatsappUrl('technical support or spare parts');
       { label: 'Home', href: '/' },
       { label: 'Service & Support' },
     ]}
-    backgroundImage="/images/delivery/del-01-terminal.jpg"
+    backgroundImage="/images/delivery/del-v2-02-container-crate.jpg"
   />
 
   <!-- 4 Service Metrics Strip -->
@@ -148,11 +154,16 @@ const waSupport = whatsappUrl('technical support or spare parts');
       <div class="phase-grid">
         {PHASES.map((p) => (
           <div class="phase-card">
-            <span class="phase-num">{p.num}</span>
-            <h3>{p.title}</h3>
-            <ul>
-              {p.items.map((it) => <li>{it}</li>)}
-            </ul>
+            <div class="phase-photo">
+              <img src={p.img} alt={p.imgAlt} loading="lazy" />
+              <span class="phase-num">{p.num}</span>
+            </div>
+            <div class="phase-body">
+              <h3>{p.title}</h3>
+              <ul>
+                {p.items.map((it) => <li>{it}</li>)}
+              </ul>
+            </div>
           </div>
         ))}
       </div>
@@ -172,16 +183,16 @@ const waSupport = whatsappUrl('technical support or spare parts');
 
       <div class="del-photos">
         <figure>
-          <img src="/images/delivery/del-02-crating.jpg" alt="Anti-rust wrapping and plywood export crating" loading="lazy" />
-          <figcaption><strong>01 · Export Crating</strong> — Anti-rust film wrap and fumigated plywood cases for LCL orders and control cabinets.</figcaption>
+          <img src="/images/delivery/del-v2-01-crane-loading.jpg" alt="Factory overhead crane loading stretch-wrapped Fodderax machinery onto truck" loading="lazy" />
+          <figcaption><strong>01 · Factory Crane Loading</strong> — Stretch-wrapped Fodderax assemblies rigged by overhead crane at our Zhengzhou bay.</figcaption>
         </figure>
         <figure>
-          <img src="/images/delivery/del-01-terminal.jpg" alt="20GP and 40HQ container loading at port terminal" loading="lazy" />
-          <figcaption><strong>02 · 20GP / 40HQ Loading</strong> — Knocked-down chute optimization and reinforced steel bracing for dealer &amp; turnkey loads.</figcaption>
+          <img src="/images/delivery/del-v2-02-container-crate.jpg" alt="Forklift loading Fodderax branded plywood export crate into 40HQ shipping container" loading="lazy" />
+          <figcaption><strong>02 · Branded Crating &amp; 40HQ Loading</strong> — Pre-shipment test run, rust wrap &amp; Fodderax plywood cases loaded into 20GP / 40HQ containers.</figcaption>
         </figure>
         <figure>
-          <img src="/images/delivery/del-03-vessel.jpg" alt="Global container ocean freight dispatch" loading="lazy" />
-          <figcaption><strong>03 · Ocean &amp; Rail Transit</strong> — Departing Qingdao, Shanghai &amp; Tianjin ports, plus overland rail to Central Asia.</figcaption>
+          <img src="/images/delivery/del-v2-03-tmr-trailer.jpg" alt="Multi-unit Fodderax TMR mixers braced on heavy flatbed semi-trailer for dispatch" loading="lazy" />
+          <figcaption><strong>03 · Heavy Fleet &amp; Port Dispatch</strong> — Flatbed bracing for multi-unit TMR &amp; silos heading to Qingdao, Shanghai, Tianjin or overland rail.</figcaption>
         </figure>
       </div>
 
@@ -261,16 +272,16 @@ const waSupport = whatsappUrl('technical support or spare parts');
 
       <div class="dl-grid">
         <div class="dl-card">
-          <span class="dl-type">PDF · 2026 Edition</span>
+          <span class="dl-type">PDF · V2 44-Page Edition</span>
           <h3>Full Product Catalogue (EN)</h3>
-          <p>All 20 machines across 6 categories, 4 turnkey farm solutions, technical specs and factory overview.</p>
-          <a href={SITE.cataloguePdf} download class="btn btn-pri btn-sm">Download PDF ↓</a>
+          <p>All 4 business pillars, core FX lineup, commercial line auxiliaries, 14 commissioned sites &amp; export specs.</p>
+          <a href={SITE.cataloguePdf} download class="btn btn-pri btn-sm">Download 44P PDF ↓</a>
         </div>
         <div class="dl-card">
           <span class="dl-type">Web Spec Sheets</span>
-          <h3>Single-Machine Specifications</h3>
-          <p>Inspect capacity ranges, input/output photos, voltage options and capacity tiers for each model.</p>
-          <a href="/products/" class="btn btn-sm">Browse 20 Machines →</a>
+          <h3>FX-Series Specifications</h3>
+          <p>Inspect real FX model tables, capacity tiers, input/output photos and voltage options across all 35 web machines.</p>
+          <a href="/products/" class="btn btn-sm">Browse 35 FX Machines →</a>
         </div>
         <div class="dl-card">
           <span class="dl-type">By Serial / Model</span>
@@ -381,7 +392,13 @@ const waSupport = whatsappUrl('technical support or spare parts');
           t.setAttribute('aria-selected', on ? 'true' : 'false');
         });
         panels.forEach((p) => {
-          (p as HTMLElement).hidden = p.getAttribute('data-faq-panel') !== key;
+          const match = p.getAttribute('data-faq-panel') === key;
+          (p as HTMLElement).hidden = !match;
+          if (match) {
+            p.classList.remove('fx-swap');
+            void (p as HTMLElement).offsetWidth;
+            p.classList.add('fx-swap');
+          }
         });
       });
     });
@@ -441,20 +458,42 @@ const waSupport = whatsappUrl('technical support or spare parts');
     border: 1px solid var(--g2);
     border-top: 3px solid var(--navy);
     border-radius: 6px;
-    padding: 22px;
+    overflow: hidden;
     background: var(--white);
+    display: flex;
+    flex-direction: column;
+  }
+  .phase-photo {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--g1);
+    border-bottom: 1px solid var(--g2);
+  }
+  .phase-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
   }
   .phase-num {
+    position: absolute;
+    left: 12px;
+    top: 12px;
     display: inline-block;
     font-size: 12px;
     font-weight: 800;
-    color: var(--green-ink);
-    background: var(--green-soft);
+    color: var(--white);
+    background: rgba(27, 47, 69, 0.9);
+    border-left: 3px solid var(--green);
     padding: 3px 9px;
     border-radius: var(--radius);
-    margin-bottom: 10px;
   }
-  .phase-card h3 { margin: 0 0 12px; font-size: 18px; font-weight: 800; }
+  .phase-body {
+    padding: 18px 20px 22px;
+    flex: 1;
+  }
+  .phase-card h3 { margin: 0 0 12px; font-size: 17.5px; font-weight: 800; }
   .phase-card ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 9px; }
   .phase-card li { font-size: 13.5px; color: var(--g6); line-height: 1.5; }
 

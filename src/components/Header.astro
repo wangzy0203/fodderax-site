@@ -10,18 +10,21 @@ const { activeNav = '', quoteContext = '' } = Astro.props;
 const waHref = whatsappUrl(quoteContext);
 const searchItems = [
   ...ALL_PRODUCTS.map((p) => ({
-    title: p.name,
-    sub: `${p.category} · ${p.spec}`,
+    title: `${p.name} (${p.fxCode})`,
+    sub: `${p.categoryShort} · ${p.spec}`,
     href: p.href,
-    type: 'Product',
+    type: p.fxCode,
   })),
   ...SOLUTIONS.map((s) => ({
     title: s.name,
     sub: s.summary,
     href: `/solutions/${s.slug}/`,
-    type: 'Solution',
+    type: `Pillar ${s.num}`,
   })),
 ];
+const totalModels = ALL_PRODUCTS.length;
+const coreCount = ALL_PRODUCTS.filter((p) => !p.isAuxiliary).length;
+const auxCount = ALL_PRODUCTS.filter((p) => p.isAuxiliary).length;
 ---
 
 <div class="site-topbar">
@@ -73,35 +76,51 @@ const searchItems = [
 
     <nav class="main-nav" aria-label="Primary navigation">
       <a href="/" class:list={['nav-link', activeNav === 'home' && 'on']}>Home</a>
+      <a href="/about/" class:list={['nav-link', activeNav === 'about' && 'on']}>About Us</a>
 
       <div class="nav-item has-mega" data-dropdown>
         <a href="/products/" class:list={['nav-link', activeNav === 'products' && 'on']}>
           Products <span class="caret" aria-hidden="true">▾</span>
         </a>
-        <div class="mega-menu" role="region" aria-label="Product categories">
+        <div class="mega-menu" role="region" aria-label="4 Business Pillars">
           <div class="mega-grid">
             {PRODUCT_CATEGORIES.map((cat) => (
-              <div class="mega-col">
-                <a href={`/products/${cat.slug}/`} class="mega-heading">{cat.name}</a>
-                <ul>
-                  {cat.products.map((prod) => (
-                    <li><a href={`/products/${prod.slug}/`}>{prod.name}</a></li>
-                  ))}
-                </ul>
+              <div class:list={['mega-col', cat.products.length > 8 && 'mega-col-wide']}>
+                <a href={`/products/${cat.slug}/`} class="mega-heading">
+                  <span class="mega-num">{cat.num}</span> {cat.shortName}
+                </a>
+                {cat.isEngineeringPillar ? (
+                  <ul class="mega-list">
+                    <li><a href="/products/retrofit-smart-upgrade/#l1"><span class="fx-mini">L1</span> Mechanical Link &amp; Dust Control</a></li>
+                    <li><a href="/products/retrofit-smart-upgrade/#l2"><span class="fx-mini">FX-PL</span> PLC Weighing &amp; Batching</a></li>
+                    <li><a href="/products/retrofit-smart-upgrade/#l3"><span class="fx-mini">L3</span> Digital Silos &amp; Smart Ranch App</a></li>
+                    <li><a href="/solutions/retrofit-smart-upgrade/" class="mega-sub-cta">Full Retrofit Roadmap →</a></li>
+                  </ul>
+                ) : (
+                  <ul class:list={['mega-list', cat.products.length > 8 && 'two-col']}>
+                    {cat.products.map((prod) => (
+                      <li>
+                        <a href={`/products/${prod.slug}/`}>
+                          <span class:list={['fx-mini', prod.isAuxiliary && 'aux']}>{prod.fxCode}</span> {prod.name}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             ))}
             <div class="mega-promo">
               <div class="mega-promo-cover">
-                <img src={SITE.catalogueCover} alt="Fodderax 2026 Product Catalogue" loading="lazy" />
+                <img src={SITE.catalogueCover} alt="Fodderax V2 44-Page 2026 Product Catalogue" loading="lazy" />
               </div>
-              <div class="mega-promo-title">Download 2026 Catalogue</div>
-              <p class="mega-promo-sub">All 20 machines, 4 farm solutions &amp; export specs in one PDF.</p>
+              <div class="mega-promo-title">2026 Catalogue (44P)</div>
+              <p class="mega-promo-sub">All 4 pillars, core FX lineup, line auxiliaries &amp; 14 real sites in one PDF.</p>
               <a href={SITE.cataloguePdf} download class="btn btn-pri btn-sm btn-block">PDF Download</a>
             </div>
           </div>
           <div class="mega-footer">
-            <span>20 standardized models across 6 categories · Custom voltage 220–415 V</span>
-            <a href="/products/" class="mega-all">View All Products →</a>
+            <span>4 Business Pillars · {totalModels} FX Models ({coreCount} Core + {auxCount} Feed-Line Auxiliaries) · 220–415 V / Diesel / PTO</span>
+            <a href="/products/" class="mega-all">View All {totalModels} Machines →</a>
           </div>
         </div>
       </div>
@@ -127,7 +146,6 @@ const searchItems = [
       </div>
 
       <a href="/service/" class:list={['nav-link', activeNav === 'service' && 'on']}>Service &amp; Support</a>
-      <a href="/about/" class:list={['nav-link', activeNav === 'about' && 'on']}>About Us</a>
       <a href="/news/" class:list={['nav-link', activeNav === 'news' && 'on']}>News</a>
 
       <div class="nav-item has-drop" data-dropdown>
@@ -166,7 +184,7 @@ const searchItems = [
   <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Site search">
     <div class="search-input-row">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-      <input type="search" id="siteSearchInput" placeholder="Search 20 machines or 4 solutions (e.g. chaff cutter, TMR, pellet)..." autocomplete="off" />
+      <input type="search" id="siteSearchInput" placeholder={`Search ${totalModels} FX machines or 4 pillars (e.g. FX-TT, TMR, FX-FE, conveyor, cooler, bagger)...`} autocomplete="off" />
       <button type="button" class="search-close" aria-label="Close search" data-close-search>✕</button>
     </div>
     <div class="search-results" id="siteSearchResults"></div>
@@ -184,13 +202,16 @@ const searchItems = [
     </div>
     <div class="drawer-body">
       <a href="/" class="drawer-link">Home</a>
+      <a href="/about/" class="drawer-link">About Us</a>
 
       <details class="drawer-acc" open>
-        <summary>Products <span>(20)</span></summary>
+        <summary>Products <span>({totalModels} FX Models)</span></summary>
         <div class="drawer-sub">
-          <a href="/products/" class="drawer-sub-all">All Products →</a>
+          <a href="/products/" class="drawer-sub-all">All 4 Pillars &amp; {totalModels} Models →</a>
           {PRODUCT_CATEGORIES.map((cat) => (
-            <a href={`/products/${cat.slug}/`}>{cat.name} ({cat.products.length})</a>
+            <a href={`/products/${cat.slug}/`}>
+              {cat.num} · {cat.shortName} {cat.isEngineeringPillar ? '(L1–L3)' : `(${cat.products.length})`}
+            </a>
           ))}
         </div>
       </details>
@@ -206,7 +227,6 @@ const searchItems = [
       </details>
 
       <a href="/service/" class="drawer-link">Service &amp; Support</a>
-      <a href="/about/" class="drawer-link">About Us</a>
       <a href="/news/" class="drawer-link">News</a>
 
       <details class="drawer-acc">
@@ -424,8 +444,15 @@ const searchItems = [
     position: sticky;
     top: 0;
     z-index: 60;
-    background: var(--white);
+    background: rgba(255, 255, 255, 0.98);
     border-bottom: 1px solid var(--g2);
+    transition: box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+  }
+  .site-header.scrolled {
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom-color: rgba(27, 47, 69, 0.08);
+    box-shadow: 0 8px 24px rgba(27, 47, 69, 0.08);
   }
   .header-inner {
     height: 72px;
@@ -504,33 +531,74 @@ const searchItems = [
   }
   .mega-grid {
     display: grid;
-    grid-template-columns: repeat(6, 1fr) 196px;
-    gap: 18px;
+    grid-template-columns: 1.65fr 1.65fr 0.85fr 0.85fr 180px;
+    gap: 14px;
   }
   .mega-heading {
-    display: block;
+    display: flex;
+    align-items: center;
+    gap: 6px;
     font-size: 12.5px;
-    font-weight: 700;
+    font-weight: 800;
     color: var(--navy);
-    margin-bottom: 8px;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--g2);
     line-height: 1.3;
+  }
+  .mega-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--white);
+    background: var(--green);
+    padding: 1px 5px;
+    border-radius: 3px;
   }
   .mega-heading:hover {
     color: var(--green);
   }
-  .mega-col ul {
+  .mega-list {
     list-style: none;
     margin: 0;
     padding: 0;
   }
+  .mega-list.two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 10px;
+  }
   .mega-col li {
-    margin: 5px 0;
+    margin: 4px 0;
   }
   .mega-col li a {
-    font-size: 12.5px;
+    font-size: 11.5px;
     color: var(--g6);
-    line-height: 1.35;
-    display: block;
+    line-height: 1.32;
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+  }
+  .fx-mini {
+    font-size: 9.5px;
+    font-weight: 800;
+    color: var(--navy);
+    background: #EDF3F9;
+    padding: 1px 4px;
+    border-radius: 2px;
+    flex: none;
+    letter-spacing: 0.02em;
+  }
+  .fx-mini.aux {
+    background: var(--green-soft);
+    color: var(--green-ink);
+  }
+  .mega-sub-cta {
+    color: var(--navy) !important;
+    font-weight: 700;
+    margin-top: 4px;
   }
   .mega-col li a:hover {
     color: var(--navy);

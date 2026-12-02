@@ -20,15 +20,20 @@ import { SITE, PRODUCT_CATEGORIES, ALL_PRODUCTS } from '../data/site';
         <input type="text" name="whatsapp" class="field" placeholder="WhatsApp / Phone" />
         <input type="text" name="country" class="field" placeholder="Country" />
         <select name="product" id="quoteProductSelect" class="field full" aria-label="Product">
-          <option value="">Select product or solution (optional)</option>
-          <optgroup label="Single Machines">
-            {ALL_PRODUCTS.map((p) => (
-              <option value={p.name}>{p.name}</option>
+          <option value="">Select FX machine or business pillar (optional)</option>
+          <optgroup label="Core FX Machines (25 Models)">
+            {ALL_PRODUCTS.filter((p) => !p.isAuxiliary).map((p) => (
+              <option value={`${p.fxCode} ${p.name}`}>{p.fxCode} · {p.name}</option>
             ))}
           </optgroup>
-          <optgroup label="Categories &amp; Solutions">
+          <optgroup label="Feed-Line Auxiliaries (10 Models)">
+            {ALL_PRODUCTS.filter((p) => p.isAuxiliary).map((p) => (
+              <option value={`${p.fxCode} ${p.name}`}>{p.fxCode} · {p.name}</option>
+            ))}
+          </optgroup>
+          <optgroup label="4 Business Pillars &amp; Complete Lines">
             {PRODUCT_CATEGORIES.map((c) => (
-              <option value={c.name}>{c.name}</option>
+              <option value={c.name}>{c.num} · {c.name}</option>
             ))}
             <option value="Complete Feed / Forage Line">Complete Feed / Forage Line</option>
             <option value="Distributor Partnership">Distributor Partnership</option>
@@ -53,10 +58,23 @@ import { SITE, PRODUCT_CATEGORIES, ALL_PRODUCTS } from '../data/site';
     function openQuote(productName) {
       if (!modal) return;
       if (select && productName) {
+        const needle = productName.toLowerCase();
         const match = Array.from(select.options).find(
-          (o) => o.value.toLowerCase() === productName.toLowerCase()
+          (o) => o.value.toLowerCase() === needle || o.value.toLowerCase().includes(needle)
         );
-        if (match) select.value = match.value;
+        if (match) {
+          select.value = match.value;
+        } else {
+          let customOpt = select.querySelector('option[data-custom-quote]');
+          if (!customOpt) {
+            customOpt = document.createElement('option');
+            customOpt.setAttribute('data-custom-quote', '1');
+            select.insertBefore(customOpt, select.options[1] || null);
+          }
+          customOpt.value = productName;
+          customOpt.textContent = productName;
+          select.value = productName;
+        }
       }
       modal.hidden = false;
       const first = modal.querySelector('input[name="name"]');

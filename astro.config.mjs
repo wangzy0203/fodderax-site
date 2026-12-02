@@ -12,7 +12,7 @@ const siteUrl = (process.env.SITE_URL || 'https://www.fodderax.com')
   .replace(/\/+$/, '');
 
 const KNOWN_PREFIXES =
-  'images|fonts|downloads|products|solutions|cases|news|about|service|contact|distributor|privacy|terms|thank-you|api|lp|t00-global|sitemap-index\\.xml|es|fr|ar';
+  'images|fonts|downloads|vendor|products|solutions|cases|news|about|service|contact|distributor|privacy|terms|thank-you|api|lp|t00-global|sitemap-index\\.xml|es|fr|ar';
 
 async function walkFiles(dir) {
   const entries = await fs.readdir(dir, { withFileTypes: true });

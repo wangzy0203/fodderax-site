@@ -91,15 +91,14 @@ const waDirect = whatsappUrl('machinery specifications and quotation');
               <span>Machine or Solution of Interest</span>
               <select name="product" class="field">
                 <option value="">Select an option</option>
-                <optgroup label="Solutions &amp; Categories">
-                  <option value="Ruminant Forage &amp; TMR Solution">Ruminant Forage &amp; TMR Solution</option>
-                  <option value="On-farm Poultry Feed Solution">On-farm Poultry Feed Solution</option>
-                  <option value="Commercial Feed &amp; Aqua Line">Commercial Feed &amp; Aqua Line</option>
-                  <option value="Retrofit &amp; Smart Upgrade">Retrofit &amp; Smart Upgrade</option>
-                  {PRODUCT_CATEGORIES.map((c) => <option value={c.name}>{c.name}</option>)}
+                <optgroup label="4 Business Pillars">
+                  {PRODUCT_CATEGORIES.map((c) => <option value={`Pillar ${c.num} — ${c.name}`}>{c.num} · {c.name}</option>)}
                 </optgroup>
-                <optgroup label="Single Machines (20 Models)">
-                  {ALL_PRODUCTS.map((p) => <option value={p.name}>{p.name}</option>)}
+                <optgroup label="Core FX Machines (25 Models)">
+                  {ALL_PRODUCTS.filter((p) => !p.isAuxiliary).map((p) => <option value={`${p.fxCode} ${p.name}`}>{p.fxCode} · {p.name}</option>)}
+                </optgroup>
+                <optgroup label="Feed-Line Auxiliaries (10 Models)">
+                  {ALL_PRODUCTS.filter((p) => p.isAuxiliary).map((p) => <option value={`${p.fxCode} ${p.name}`}>{p.fxCode} · {p.name}</option>)}
                 </optgroup>
                 <option value="Spare Parts / Technical Support">Spare Parts / Technical Support</option>
               </select>

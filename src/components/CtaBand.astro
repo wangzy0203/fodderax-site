@@ -55,16 +55,25 @@ const PRESETS = [
         <input type="text" name="contact" class="field" placeholder="Email / WhatsApp *" required />
         <select name="product" class="field" aria-label="Product of interest" data-cta-product>
           <option value="">Product of interest</option>
-          <optgroup label="Categories &amp; Complete Lines">
+          <optgroup label="4 Business Pillars &amp; Complete Lines">
             {PRODUCT_CATEGORIES.map((c) => (
-              <option value={c.name} selected={defaultProduct === c.name}>{c.name}</option>
+              <option value={c.name} selected={defaultProduct === c.name}>{c.num} · {c.name}</option>
             ))}
             <option value="Complete Feed / Forage Line">Complete Feed / Forage Line</option>
             <option value="Distributor Partnership">Distributor Partnership</option>
           </optgroup>
-          <optgroup label="Single Machines">
-            {ALL_PRODUCTS.map((p) => (
-              <option value={p.name} selected={defaultProduct === p.name}>{p.name}</option>
+          <optgroup label="Core FX Machines (25 Models)">
+            {ALL_PRODUCTS.filter((p) => !p.isAuxiliary).map((p) => (
+              <option value={`${p.fxCode} ${p.name}`} selected={defaultProduct === p.name || defaultProduct === `${p.fxCode} ${p.name}`}>
+                {p.fxCode} · {p.name}
+              </option>
+            ))}
+          </optgroup>
+          <optgroup label="Feed-Line Auxiliaries (10 Models)">
+            {ALL_PRODUCTS.filter((p) => p.isAuxiliary).map((p) => (
+              <option value={`${p.fxCode} ${p.name}`} selected={defaultProduct === p.name || defaultProduct === `${p.fxCode} ${p.name}`}>
+                {p.fxCode} · {p.name}
+              </option>
             ))}
           </optgroup>
         </select>

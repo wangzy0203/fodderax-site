@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { SITE, PRODUCT_CATEGORIES, ALL_PRODUCTS, SOLUTIONS, whatsappUrl } from '../data/site';
+import { RETROFIT_STAGES } from '../data/products';
 
 const STATS = [
   { num: '50+', target: 50, suffix: '+', label: 'Years Since 1973' },
@@ -18,8 +19,8 @@ const MILESTONES = [
     short: 'Founded',
     title: 'Started in Machinery Manufacturing',
     desc: 'Founded our own machinery workshop in Henan, building single agricultural machines and laying down fifty years of sheet-metal, welding and rotor-balancing craft.',
-    img: '/images/company/aerial-campus-west.jpg',
-    caption: 'Fodderax manufacturing campus — Henan, China',
+    img: '/images/company/heritage-red-gate-1973.jpg',
+    caption: '1973 original heritage campus red corridor gate — Fodderax Agricultural Machinery',
   },
   {
     year: '1998',
@@ -34,7 +35,7 @@ const MILESTONES = [
     short: '3 Plants · 100,000 m²',
     title: 'Three Production Campuses Built',
     desc: 'Completed three modern manufacturing campuses covering 100,000 m² with an independent machine test base for simulated multi-condition farm trials.',
-    img: '/images/company/aerial-campus-east.jpg',
+    img: '/images/company/aerial-campus-west.jpg',
     caption: 'Aerial view across Fodderax production campuses (100,000 m²)',
   },
   {
@@ -42,8 +43,8 @@ const MILESTONES = [
     short: '50+ Countries',
     title: 'Exporting Worldwide with Direct Support',
     desc: '400+ staff (>20% R&D & technical), ISO 9001 / 14001 / 45001 certified, exporting to 50+ countries with stocked wear parts and 48-hour fault response.',
-    img: '/images/company/showroom-lineup.png',
-    caption: 'Factory showroom stocked with tested Fodderax machinery',
+    img: '/images/company/showroom-arch-v2.jpg',
+    caption: 'Factory showroom stocked with tested Fodderax FX-series machinery',
   },
 ];
 
@@ -56,18 +57,33 @@ const WHY_PILLARS = [
 
 const QC_PROOF = [
   { num: '01', title: 'CNC Laser Plate Cutting', desc: 'Thickened carbon steel & 304 stainless blanked to jig tolerances.', img: '/images/company/mfg-01-cutting.jpg' },
-  { num: '02', title: 'Workshop Line Assembly', desc: 'Dynamic rotor balancing & documented component traceability.', img: '/images/company/workshop-assembly-hall.jpg' },
-  { num: '03', title: 'Tested Stock Readiness', desc: 'Full-machine running checks verified before crating or shipment.', img: '/images/company/showroom-wide-shredder.jpg' },
-  { num: '04', title: 'Export Plywood Crating', desc: 'Anti-rust film wrap, fumigated plywood cases & 40HQ bracing.', img: '/images/delivery/del-02-crating.jpg' },
+  { num: '02', title: 'Engineering & Line Assembly', desc: 'Blueprint sign-off, dynamic rotor balancing & serial traceability.', img: '/images/service/service-02-production.jpg' },
+  { num: '03', title: 'Tested Stock Readiness', desc: 'Full-machine running checks verified inside our factory showroom.', img: '/images/company/showroom-arch-v2.jpg' },
+  { num: '04', title: 'Branded Export Crating', desc: 'Anti-rust film wrap, Fodderax plywood cases & 40HQ container loading.', img: '/images/delivery/del-v2-02-container-crate.jpg' },
 ];
 
-const CERTIFICATIONS = [
-  { label: 'ISO 9001:2015', img: '/images/honors/cert-iso9001.jpg' },
-  { label: 'ISO 14001', img: '/images/honors/cert-iso14001.jpg' },
-  { label: 'ISO 45001', img: '/images/honors/cert-iso45001.jpg' },
-  { label: 'Ministry of Ag. TQM (1999)', img: '/images/honors/plaque-1999-moa-tqm.jpg' },
-  { label: 'Contract Honoring (1987)', img: '/images/honors/plaque-1987-contract.jpg' },
-  { label: 'Quality Trustworthy (1994)', img: '/images/honors/plaque-1994-quality.jpg' },
+const HONOR_BOARDS = [
+  {
+    num: '01',
+    count: '15 Certificates',
+    title: 'ISO Management & AAA Credit',
+    desc: 'ISO 9001 / 14001 / 45001 (EN & CN) + AAA Enterprise Credit & Integrity.',
+    img: '/images/honors/board-01-iso-credit.jpg',
+  },
+  {
+    num: '02',
+    count: '12 Patents',
+    title: 'Invention & Utility Model Patents',
+    desc: '3 National Invention Patents & 9 CNIPA Utility Model Patents.',
+    img: '/images/honors/board-02-patents.jpg',
+  },
+  {
+    num: '03',
+    count: '11 Plaques',
+    title: 'Historical Factory Plaques (1987–1999)',
+    desc: 'Ministry of Agriculture TQM, Top 100 Industrial & Creditworthy Plaques.',
+    img: '/images/honors/board-03-plaques.jpg',
+  },
 ];
 
 const REGIONS = [
@@ -77,9 +93,9 @@ const REGIONS = [
     countries: 'Kazakhstan · Uzbekistan · Russia',
     caseTitle: '500-Head Dairy Farm TMR & Winter Silage Line',
     caseHref: '/cases/kazakhstan-dairy-tmr/',
-    equipment: 'Straw Rubbing Shredder + Silage Round Baler & Wrapper + 2× Vertical TMR Mixers',
+    equipment: 'FX-SR Straw Rubbing Shredder + FX-RB Baler & Wrapper + 2× FX-TV Vertical TMR Mixers',
     powerNote: '380 V / 50 Hz · Heavy winter roughage & wrapped silage storage',
-    img: '/images/solutions/sol01-ruminant-hero.jpg',
+    img: '/images/cases/case-08-im-dual-tmr.jpg',
     pinX: 565,
     pinY: 108,
   },
@@ -87,11 +103,11 @@ const REGIONS = [
     key: 'south-asia',
     name: 'South Asia',
     countries: 'India · Pakistan · Bangladesh · Nepal',
-    caseTitle: '40HQ Dealer Batch — 9Z Chaff Cutters & Pellet Mills',
+    caseTitle: '40HQ Dealer Batch — FX-CC Chaff Cutters & Forage Fleet',
     caseHref: '/cases/india-chaff-dealer-batch/',
-    equipment: 'Mixed 9Z-2.5A & 9Z-4.5A Chaff Cutters + Spare Alloy Blade Kits + English Manuals',
+    equipment: 'Mixed FX-CC25 & FX-CC45 Chaff Cutters + FX-CD Drum Cutters + Spare Alloy Blade Kits',
     powerNote: '220–415 V / 50 Hz or Diesel · High-throughput dairy forage',
-    img: '/images/company/showroom-lineup.png',
+    img: '/images/delivery/del-v2-04-crusher-fleet.jpg',
     pinX: 628,
     pinY: 214,
   },
@@ -99,11 +115,11 @@ const REGIONS = [
     key: 'se-asia',
     name: 'Southeast Asia',
     countries: 'Indonesia · Malaysia · Vietnam · Thailand · Philippines',
-    caseTitle: '3 t/h On-Farm Poultry Feed Workshop',
+    caseTitle: '3 t/h On-Farm Poultry & Commercial Pellet Line',
     caseHref: '/cases/indonesia-poultry-feed-mill/',
-    equipment: 'Hammer Mill Grinder + Twin-Shaft Paddle Mixer + Ring-Die Pellet Mill',
+    equipment: 'FX-HM Cyclone Mill + FX-MR 304 SS Mixer + FX-PM Ring-Die Pellet Mill & FX-CL Cooler',
     powerNote: '380 V / 50 Hz · Tropical wet grass & on-farm maize milling',
-    img: '/images/solutions/sol02-poultry-hero.jpg',
+    img: '/images/cases/case-13-anhui-compact.jpg',
     pinX: 762,
     pinY: 256,
   },
@@ -111,30 +127,30 @@ const REGIONS = [
     key: 'africa-me',
     name: 'Africa & Middle East',
     countries: 'South Africa · Kenya · Nigeria · Saudi Arabia · UAE',
-    caseTitle: 'Off-Grid Diesel Forage & Commercial Feed Units',
+    caseTitle: 'Off-Grid Diesel Forage & Turnkey Feed Mill Units',
     caseHref: '/cases/south-africa-silage-baling/',
-    equipment: 'Diesel Straw Rubbing Shredders + Automatic Square Baler + Commercial Pellet Line',
+    equipment: 'Diesel FX-SR Shredders + FX-SB Square Baler + FX-PM Commercial Pellet Line',
     powerNote: 'Diesel engine / Tractor PTO / 380–415 V · FOB, CIF & DDP delivery',
-    img: '/images/solutions/sol03-commercial-hero.jpg',
+    img: '/images/cases/case-01-henan-plant.jpg',
     pinX: 496,
     pinY: 248,
   },
 ];
 
 const FACTORY_GALLERY = [
-  { img: '/images/company/aerial-campus-east.jpg', title: 'Three Production Campuses (100,000 m²)', caption: 'In-house machining, welding, coating, assembly and test base in Henan, China.' },
+  { img: '/images/company/aerial-campus-west.jpg', title: 'Three Production Campuses (100,000 m²)', caption: 'In-house machining, welding, coating, assembly and test base in Zhengzhou, China.' },
   { img: '/images/company/mfg-01-cutting.jpg', title: 'CNC Fiber Laser Plate Cutting', caption: 'Verified heavy carbon steel and 304 stainless steel plate blanking.' },
-  { img: '/images/company/workshop-assembly-hall.jpg', title: 'Final Assembly & QC Hall', caption: 'Every machine assembled with traceable bearings, motors and balanced rotors.' },
-  { img: '/images/company/showroom-lineup.png', title: 'Tested Showroom Lineup', caption: 'Standard models ready for factory inspection, material trials and dispatch.' },
-  { img: '/images/company/team-fodderax.jpg', title: '400+ Staff (>20% R&D & Technical)', caption: 'Veteran technicians and engineers supporting pre-sales sizing to after-sales.' },
-  { img: '/images/delivery/del-02-crating.jpg', title: 'Anti-Rust Wrap & Export Crating', caption: 'Fumigated plywood cases and reinforced 20GP / 40HQ container bracing.' },
+  { img: '/images/company/showroom-arch-v2.jpg', title: 'Tested Showroom Lineup', caption: 'Standardized FX-series machines ready for factory inspection, trials and dispatch.' },
+  { img: '/images/service/service-02-production.jpg', title: 'Engineering & Quality Sign-Off', caption: 'In-house engineering review of CAD layouts, voltage builds and test logs.' },
+  { img: '/images/service/service-03-aftersales.jpg', title: '400+ Staff (>20% R&D & Technical)', caption: 'Sheet-metal, assembly and after-sales specialists supporting global shipments.' },
+  { img: '/images/delivery/del-v2-02-container-crate.jpg', title: 'Branded Export Crating & 40HQ Loading', caption: 'Fodderax-marked fumigated plywood cases loaded cleanly into export containers.' },
 ];
 
 const LATEST_NEWS = [
   {
     tag: 'Buying Guides',
     date: '2026-11-20',
-    title: 'Chaff Cutter vs. Straw Rubbing Shredder: Which Fits Your Herd?',
+    title: 'Chaff Cutter (FX-CC) vs. Straw Rubbing Shredder (FX-SR): Which Fits?',
     excerpt: 'Compare cut length, dry corn stalk palatability, silage compaction and motor vs. PTO sizing before you request a quote.',
     img: '/images/materials/mat-01-shred.jpg',
     href: '/news/how-to-choose-chaff-cutter-vs-straw-shredder/',
@@ -142,25 +158,28 @@ const LATEST_NEWS = [
   {
     tag: 'Company News',
     date: '2026-11-16',
-    title: 'Two 40HQ Containers of Forage & TMR Machines Dispatched to Central Asia',
-    excerpt: 'Per-unit load test records, rust protection, plywood crating and spare alloy blade kits ready for winter feeding.',
-    img: '/images/delivery/del-02-crating.jpg',
+    title: 'Two 40HQ Containers of FX-SR & FX-TV TMR Machines Dispatched to Central Asia',
+    excerpt: 'Per-unit load test records, rust protection, Fodderax plywood crating and spare alloy blade kits ready for winter feeding.',
+    img: '/images/delivery/del-v2-02-container-crate.jpg',
     href: '/news/two-40hq-containers-shipped-central-asia/',
   },
   {
     tag: 'Industry News',
     date: '2026-11-08',
-    title: 'Payback Math: Building a 1–3 t/h On-Farm Poultry Feed Workshop',
-    excerpt: 'How medium layer and broiler farms cut feed cost using local maize grinding, batch mixing and ring-die pelleting.',
-    img: '/images/solutions/mod3-01-pellet.jpg',
+    title: 'Payback Math: Building a 0.5–3 t/h On-Farm Poultry Self-Mix Workshop',
+    excerpt: 'How medium layer and broiler farms cut feed cost using FX-HM grinding, FX-MR 304 SS mixing and FX-PF boiler-free pelleting.',
+    img: '/images/cases/case-13-anhui-compact.jpg',
     href: '/news/on-farm-poultry-feed-workshop-economics/',
   },
 ];
 
 const catalogClientData = ALL_PRODUCTS.map((p) => ({
+  fxCode: p.fxCode,
+  series: p.series,
   name: p.name,
   slug: p.slug,
   category: p.category,
+  categoryShort: p.categoryShort,
   categorySlug: p.categorySlug,
   spec: p.spec,
   heroImage: p.heroImage,
@@ -172,7 +191,13 @@ const catalogClientData = ALL_PRODUCTS.map((p) => ({
   scales: p.scales,
   pitch: p.pitch,
   featured: Boolean(p.featured),
+  isAuxiliary: Boolean(p.isAuxiliary),
+  heroIsPhoto: Boolean(p.heroIsPhoto),
 }));
+
+const totalFxCount = ALL_PRODUCTS.length;
+const coreFxCount = ALL_PRODUCTS.filter((p) => !p.isAuxiliary).length;
+const auxFxCount = ALL_PRODUCTS.filter((p) => p.isAuxiliary).length;
 
 const waAuditHref = whatsappUrl('a Live Video Factory Audit');
 ---
@@ -191,7 +216,7 @@ const waAuditHref = whatsappUrl('a Live Video Factory Audit');
         <div class="hero-kick">Direct Factory Since 1973 · Zhengzhou, China</div>
         <h1>Fodder &amp; Feed Machinery Built for Real Farms</h1>
         <p class="hero-lead">
-          Three production campuses (100,000 m²). Twenty standardized models from forage cutting and silage baling to TMR mixing and ring-die pelleting — each load-tested before dispatch to 50+ countries.
+          Three production campuses (100,000 m²). Four integrated business pillars &amp; {totalFxCount} FX-series models ({coreFxCount} core farm &amp; mill machines + {auxFxCount} commercial feed-line auxiliaries) — from cattle &amp; sheep forage, TMR and silage to 1–10 t/h commercial feed mills, poultry self-mix workshops and smart PLC upgrades.
         </p>
 
         <div class="hero-shortcuts" aria-label="Jump to your farm type">
@@ -246,7 +271,7 @@ const waAuditHref = whatsappUrl('a Live Video Factory Audit');
           <h2>Not Sure Which Machine Fits? Match Your Setup in 30 Seconds</h2>
           <p class="sec-sub">Pick your livestock, primary raw material and target output — get matched Fodderax models with real capacity specs and quote them in one click.</p>
         </div>
-        <a href="/products/" class="btn btn-sm">Browse All 20 Models →</a>
+        <a href="/products/" class="btn btn-sm">Browse All {totalFxCount} FX Models →</a>
       </div>
 
       <div class="finder-shell">
@@ -310,35 +335,48 @@ const waAuditHref = whatsappUrl('a Live Video Factory Audit');
   </section>
 
   <!-- =================================================================
-       SECTION 3 · UNIFIED 6-CATEGORY EXPLORER + HOVER DETAIL INSPECTION
+       SECTION 3 · 4 BUSINESS PILLARS EXPLORER + HOVER DETAIL INSPECTION
   ================================================================== -->
   <section class="sec alt" id="product-range" data-reveal>
     <div class="container">
       <div class="sec-head">
         <div>
-          <div class="kick">Product Range · 6 Categories · 20 Models</div>
-          <h2>Inspect Every Category — Hover Cards to See Internal Build</h2>
-          <p class="sec-sub">Switch categories below to browse all 20 machines. Hover any machine card to inspect alloy blades, rotors, 304 stainless drums and ring dies.</p>
+          <div class="kick">4 Business Pillars · {coreFxCount} Core FX Models + {auxFxCount} Feed-Line Auxiliaries</div>
+          <h2>Browse by Farm Scenario — Hover Cards to Inspect Build</h2>
+          <p class="sec-sub">Switch across our four business pillars below. Hover any machine card to inspect alloy blades, rotors, 304 stainless drums and ring dies.</p>
         </div>
-        <a href="/products/" class="btn btn-sm">Full Catalogue Matrix →</a>
+        <a href="/products/" class="btn btn-sm">Full 4-Pillar Matrix →</a>
       </div>
 
-      <div class="cat-tabs" role="tablist" aria-label="Product categories">
+      <div class="cat-tabs" role="tablist" aria-label="4 Business Pillars">
         <button type="button" role="tab" class="ctab on" aria-selected="true" data-cat-tab="featured">
           <span class="ctab-icon">★</span>
-          <div><strong>Best Sellers</strong><small>6 core models</small></div>
+          <div><strong>Flagship FX</strong><small>8 core models</small></div>
         </button>
-        {PRODUCT_CATEGORIES.map((cat) => (
-          <button type="button" role="tab" class="ctab" aria-selected="false" data-cat-tab={cat.slug}>
-            <img src={cat.heroImage} alt="" aria-hidden="true" />
-            <div><strong>{cat.shortName}</strong><small>{cat.products.length} models</small></div>
-          </button>
-        ))}
+        {PRODUCT_CATEGORIES.map((cat) => {
+          const coreCnt = cat.products.filter((p) => !p.isAuxiliary).length;
+          const auxCnt = cat.products.filter((p) => p.isAuxiliary).length;
+          return (
+            <button type="button" role="tab" class="ctab" aria-selected="false" data-cat-tab={cat.slug}>
+              <img src={cat.heroImage} alt="" aria-hidden="true" />
+              <div>
+                <strong>{cat.num} · {cat.shortName}</strong>
+                <small>
+                  {cat.isEngineeringPillar
+                    ? 'L1–L3 Upgrades'
+                    : auxCnt > 0
+                      ? `${coreCnt} core + ${auxCnt} aux`
+                      : `${cat.products.length} FX models`}
+                </small>
+              </div>
+            </button>
+          );
+        })}
       </div>
 
       <div class="cat-desc-strip" id="catDescStrip">
-        <span id="catDescText">Most-exported Fodderax machines across forage cutting, baling, grain milling, TMR mixing, pelleting and wood crushing.</span>
-        <a href="/products/" id="catViewLink" class="more-link">View all 20 products →</a>
+        <span id="catDescText">Flagship Fodderax FX-series models across cattle &amp; sheep ranches, commercial feed mills and poultry self-mix workshops.</span>
+        <a href="/products/" id="catViewLink" class="more-link">View all {totalFxCount} FX products →</a>
       </div>
 
       <div class="catalog-grid" id="catalogGrid"></div>
@@ -487,21 +525,61 @@ const waAuditHref = whatsappUrl('a Live Video Factory Audit');
         ))}
       </div>
 
-      <!-- ISO & Original Historical Plaques -->
+      <!-- 360° Virtual Factory Tour Entry Banner -->
+      <div class="tour360-banner">
+        <div class="t360-copy">
+          <span class="t360-pill">
+            <svg class="t360-spin" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <ellipse cx="12" cy="12" rx="9" ry="4"></ellipse>
+              <path d="M12 3v18"></path>
+            </svg>
+            360° Virtual Factory Tour · 6 Live Scenes
+          </span>
+          <h3>Walk Inside Our 1973 Heritage Campus, Showroom &amp; Workshops</h3>
+          <p>Drag around six real 360° panoramas — inspect our 1973 campus, finished machinery showroom, welding &amp; assembly halls, lathe shop and headquarters online.</p>
+          <a href="/about/#factory" class="btn btn-grn btn-sm">Launch 360° Factory Tour →</a>
+        </div>
+        <a href="/about/#factory" class="t360-previews" aria-label="Open 360-degree factory tour on About Us page">
+          <figure>
+            <img src="/images/panoramas/thumb-01-heritage.jpg" alt="1973 Heritage Campus 360 preview" loading="lazy" />
+            <span>01 · 1973 Heritage</span>
+          </figure>
+          <figure>
+            <img src="/images/panoramas/thumb-02-showroom.jpg" alt="Main Machinery Showroom 360 preview" loading="lazy" />
+            <span>02 · Showroom Hall</span>
+          </figure>
+          <figure>
+            <img src="/images/panoramas/thumb-03-assembly.jpg" alt="Heavy Assembly & Packing Hall 360 preview" loading="lazy" />
+            <span>03 · Assembly Bay</span>
+          </figure>
+        </a>
+      </div>
+
+      <!-- ISO, Patents & Original Historical Plaques (3 Unified Boards — Static Display) -->
       <div class="cert-strip-box">
         <div class="cs-head">
           <div>
-            <h3>Certifications &amp; Original Factory Plaques (1987–2024)</h3>
-            <span>ISO 9001 / 14001 / 45001 certified, plus original government &amp; quality plaques dating back to 1987 — click any document to enlarge.</span>
+            <h3>Certifications, National Patents &amp; Factory Plaques (1987–2026)</h3>
+            <span>38 verified credentials presented in three unified boards — ISO 9001 / 14001 / 45001, AAA Credit, National Invention &amp; Utility Patents, and historical plaques since 1987.</span>
           </div>
           <a href="/about/#honors" class="more-link">Full Factory Profile →</a>
         </div>
-        <div class="cert-grid">
-          {CERTIFICATIONS.map((c) => (
-            <button type="button" class="cert-card" data-lightbox-src={c.img} data-lightbox-label={c.label}>
-              <div class="cert-img"><img src={c.img} alt={c.label} loading="lazy" /></div>
-              <span>{c.label}</span>
-            </button>
+        <div class="cert-boards">
+          {HONOR_BOARDS.map((b) => (
+            <article class="cboard">
+              <div class="cboard-img">
+                <img src={b.img} alt={`${b.title} — ${b.count}`} loading="lazy" />
+              </div>
+              <div class="cboard-meta">
+                <div class="cboard-top">
+                  <span class="cboard-num">{b.num}</span>
+                  <span class="cboard-cnt">{b.count}</span>
+                </div>
+                <h4>{b.title}</h4>
+                <p>{b.desc}</p>
+              </div>
+            </article>
           ))}
         </div>
       </div>
@@ -578,7 +656,7 @@ const waAuditHref = whatsappUrl('a Live Video Factory Audit');
             </g>
 
             <!-- Export arcs from Zhengzhou (706, 168) -->
-            <g fill="none" stroke="#53C86A" stroke-width="1.8" stroke-dasharray="5 4" opacity="0.8">
+            <g class="export-arcs" fill="none" stroke="#53C86A" stroke-width="1.8" stroke-dasharray="6 5" opacity="0.88">
               <path d="M706,168 Q638,104 565,108" />
               <path d="M706,168 Q666,204 628,214" />
               <path d="M706,168 Q748,208 762,256" />
@@ -679,17 +757,6 @@ const waAuditHref = whatsappUrl('a Live Video Factory Audit');
   ================================================================== -->
   <CtaBand />
 
-  <!-- Certificate Lightbox Modal -->
-  <div class="modal-backdrop" id="certLightbox" hidden>
-    <div class="modal-box" role="dialog" aria-modal="true" aria-label="Certificate preview">
-      <div class="modal-top">
-        <strong id="lbTitle"></strong>
-        <button type="button" class="modal-x" id="lbClose" aria-label="Close">✕</button>
-      </div>
-      <img id="lbImg" src="" alt="" />
-    </div>
-  </div>
-
   <!-- Factory Tour 6-Photo Lightbox + Video Audit Booking Modal -->
   <div class="modal-backdrop" id="tourModal" hidden>
     <div class="modal-box tour-box" role="dialog" aria-modal="true" aria-label="Factory tour gallery">
@@ -715,10 +782,15 @@ const waAuditHref = whatsappUrl('a Live Video Factory Audit');
   </div>
 </BaseLayout>
 
-<script define:vars={{ catalogClientData, PRODUCT_CATEGORIES, SOLUTIONS, MILESTONES, REGIONS, FACTORY_GALLERY, whatsappNumber: SITE.whatsappNumber }}>
+<script define:vars={{ catalogClientData, PRODUCT_CATEGORIES, SOLUTIONS, MILESTONES, REGIONS, FACTORY_GALLERY, RETROFIT_STAGES, whatsappNumber: SITE.whatsappNumber }}>
   (() => {
-    /* 1. Keep all sections immediately crisp & legible (no faded half-states) */
-    document.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('in'));
+    /* 1. Helper for crisp tab-switch micro-fade */
+    function triggerSwap(el) {
+      if (!el) return;
+      el.classList.remove('fx-swap');
+      void el.offsetWidth;
+      el.classList.add('fx-swap');
+    }
 
     /* 2. 30-Second Interactive Machine Finder */
     const finderState = { animal: 'cattle', material: 'dry-straw', scale: 'medium' };
@@ -743,6 +815,7 @@ const waAuditHref = whatsappUrl('a Live Video Factory Audit');
           if (p.materials.includes(finderState.material)) score += 4;
           if (p.scales.includes(finderState.scale)) score += 2;
           if (p.featured) score += 0.5;
+          if (!p.isAuxiliary) score += 0.3;
           return { p, score };
         })
         .sort((a, b) => b.score - a.score)
@@ -764,7 +837,7 @@ const waAuditHref = whatsappUrl('a Live Video Factory Audit');
         .map(
           (p) => `
           <div class="fo-card">
-            <a href="${p.href}" class="fo-img"><img src="${p.heroImage}" alt="${p.name}" loading="lazy" /></a>
+            <a href="${p.href}" class="fo-img${p.heroIsPhoto ? ' is-photo' : ''}"><img src="${p.heroImage}" alt="${p.name}" loading="lazy" /></a>
             <div class="fo-info">
               <div class="fo-top">
                 <h4><a href="${p.href}">${p.name}</a></h4>
@@ -795,6 +868,7 @@ const waAuditHref = whatsappUrl('a Live Video Factory Audit');
             selectFinderVal('material', 'wood');
           }
           updateFinder();
+          triggerSwap(finderResults);
         });
       });
     });
@@ -820,30 +894,63 @@ const waAuditHref = whatsappUrl('a Live Video Factory Audit');
     });
     updateFinder();
 
-    /* 3. Unified 6-Category Explorer with Hover Detail Swap */
+    /* 3. Unified 4-Business-Pillar Explorer with Hover Detail Swap */
     const catalogGrid = document.getElementById('catalogGrid');
     const catDescText = document.getElementById('catDescText');
     const catViewLink = document.getElementById('catViewLink');
 
     function renderCatalog(tabKey) {
       if (!catalogGrid) return;
+      if (tabKey === 'retrofit-smart-upgrade') {
+        const catObj = PRODUCT_CATEGORIES.find((c) => c.slug === tabKey);
+        if (catDescText && catObj) catDescText.textContent = `${catObj.name}: ${catObj.description}`;
+        if (catViewLink) {
+          catViewLink.setAttribute('href', '/products/retrofit-smart-upgrade/');
+          catViewLink.textContent = 'View full 3-stage retrofit roadmap →';
+        }
+        catalogGrid.innerHTML = RETROFIT_STAGES.map(
+          (st, idx) => `
+          <article class="pcard">
+            <a href="/products/retrofit-smart-upgrade/#l${idx + 1}" class="pcard-stage" style="padding:0">
+              <span class="pcard-fx">${st.stage}</span>
+              <img src="${st.image}" alt="${st.title}" style="width:100%;height:100%;object-fit:cover" loading="lazy" />
+            </a>
+            <div class="pcard-body">
+              <span class="pcard-cat">${st.code} · ${st.cutover}</span>
+              <h3><a href="/products/retrofit-smart-upgrade/#l${idx + 1}">${st.title}</a></h3>
+              <p class="pcard-spec">${st.outcome}</p>
+              <div class="pcard-acts">
+                <a href="/products/retrofit-smart-upgrade/#l${idx + 1}" class="btn btn-sm">Stage Scope</a>
+                <button type="button" class="btn btn-pri btn-sm" data-open-quote data-product="Retrofit ${st.stage} — ${st.title}">Quote</button>
+              </div>
+            </div>
+          </article>`
+        ).join('');
+        return;
+      }
+
       let list = [];
       if (tabKey === 'featured') {
-        // 1 signature model from each of the 6 categories
-        list = PRODUCT_CATEGORIES.map((c) => {
-          const found = catalogClientData.find((p) => p.categorySlug === c.slug && p.featured)
-            || catalogClientData.find((p) => p.categorySlug === c.slug);
-          return found;
-        }).filter(Boolean);
-        if (catDescText) catDescText.textContent = 'Signature export models across all 6 categories — hover any card to inspect internal mechanical detail.';
-        if (catViewLink) { catViewLink.setAttribute('href', '/products/'); catViewLink.textContent = 'View all 20 products →'; }
+        const picks = [
+          'vertical-tmr-mixer',
+          'trailed-tmr-mixer-wagon',
+          'straw-rubbing-shredder',
+          'silage-round-baler-wrapper',
+          'ring-die-pellet-mill',
+          'feed-aquafeed-extruder',
+          'water-drop-hammer-mill',
+          'flat-die-pellet-mill',
+        ];
+        list = picks.map((s) => catalogClientData.find((p) => p.slug === s)).filter(Boolean);
+        if (catDescText) catDescText.textContent = 'Flagship FX-series export models across Cattle & Sheep, Commercial Feed Mills and Poultry Self-Mix — hover any card to inspect internal build.';
+        if (catViewLink) { catViewLink.setAttribute('href', '/products/'); catViewLink.textContent = `View all ${catalogClientData.length} FX products →`; }
       } else {
         const catObj = PRODUCT_CATEGORIES.find((c) => c.slug === tabKey);
         list = catalogClientData.filter((p) => p.categorySlug === tabKey);
         if (catDescText && catObj) catDescText.textContent = `${catObj.name}: ${catObj.description}`;
         if (catViewLink && catObj) {
           catViewLink.setAttribute('href', `/products/${catObj.slug}/`);
-          catViewLink.textContent = `View ${catObj.shortName} category (${list.length}) →`;
+          catViewLink.textContent = `Compare ${catObj.shortName} (${list.length} FX models) →`;
         }
       }
 
@@ -851,18 +958,19 @@ const waAuditHref = whatsappUrl('a Live Video Factory Audit');
         .map(
           (p) => `
           <article class="pcard">
-            <a href="${p.href}" class="pcard-stage">
-              <img class="img-main" src="${p.heroImage}" alt="${p.name}" loading="lazy" />
+            <a href="${p.href}" class="pcard-stage${p.heroIsPhoto ? ' is-photo' : ''}">
+              <span class="pcard-fx${p.isAuxiliary ? ' aux' : ''}">${p.fxCode}</span>
+              <img class="img-main" src="${p.heroImage}" alt="${p.fxCode} ${p.name}" loading="lazy" />
               <img class="img-detail" src="${p.detailImage}" alt="${p.name} — ${p.detailLabel}" loading="lazy" />
               <span class="detail-pill">Detail: ${p.detailLabel}</span>
             </a>
             <div class="pcard-body">
-              <span class="pcard-cat">${p.category}</span>
+              <span class="pcard-cat">${p.isAuxiliary ? 'Line Auxiliary' : p.categoryShort} · ${p.series}</span>
               <h3><a href="${p.href}">${p.name}</a></h3>
               <p class="pcard-spec">${p.spec}</p>
               <div class="pcard-acts">
-                <a href="${p.href}" class="btn btn-sm">Details</a>
-                <button type="button" class="btn btn-pri btn-sm" data-open-quote data-product="${p.name}">Quote</button>
+                <a href="${p.href}" class="btn btn-sm">Specs</a>
+                <button type="button" class="btn btn-pri btn-sm" data-open-quote data-product="${p.fxCode} ${p.name}">Quote</button>
               </div>
             </div>
           </article>`
@@ -879,6 +987,7 @@ const waAuditHref = whatsappUrl('a Live Video Factory Audit');
         btn.classList.add('on');
         btn.setAttribute('aria-selected', 'true');
         renderCatalog(btn.getAttribute('data-cat-tab') || 'featured');
+        triggerSwap(catalogGrid);
       });
     });
     renderCatalog('featured');
@@ -887,13 +996,52 @@ const waAuditHref = whatsappUrl('a Live Video Factory Audit');
     const baRange = document.getElementById('baRange');
     const baBeforeWrap = document.getElementById('baBeforeWrap');
     const baDivider = document.getElementById('baDivider');
+    const baViewport = document.getElementById('baViewport');
+    let baTouched = false;
 
     function setSlider(pct) {
       if (baBeforeWrap) baBeforeWrap.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
       if (baDivider) baDivider.style.left = `${pct}%`;
     }
-    baRange?.addEventListener('input', () => setSlider(Number(baRange.value)));
+    baRange?.addEventListener('pointerdown', () => { baTouched = true; });
+    baRange?.addEventListener('input', () => {
+      baTouched = true;
+      setSlider(Number(baRange.value));
+    });
     setSlider(50);
+
+    // One-time subtle slider nudge on first scroll-in so buyers spot interactivity
+    if (
+      baViewport &&
+      typeof IntersectionObserver !== 'undefined' &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      const baObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting || baTouched) return;
+            baObs.unobserve(entry.target);
+            const t0 = performance.now();
+            const dur = 1350;
+            function nudge(now) {
+              if (baTouched) return;
+              const p = Math.min(1, (now - t0) / dur);
+              const pct = 50 + Math.sin(p * Math.PI * 2) * 14 * (1 - p * 0.25);
+              setSlider(pct);
+              if (baRange instanceof HTMLInputElement) baRange.value = String(Math.round(pct));
+              if (p < 1) requestAnimationFrame(nudge);
+              else {
+                setSlider(50);
+                if (baRange instanceof HTMLInputElement) baRange.value = '50';
+              }
+            }
+            setTimeout(() => { if (!baTouched) requestAnimationFrame(nudge); }, 280);
+          });
+        },
+        { threshold: 0.5 }
+      );
+      baObs.observe(baViewport);
+    }
 
     function renderSolution(idx) {
       const s = SOLUTIONS[idx] || SOLUTIONS[0];
@@ -936,6 +1084,7 @@ const waAuditHref = whatsappUrl('a Live Video Factory Audit');
         btn.classList.add('on');
         btn.setAttribute('aria-selected', 'true');
         renderSolution(Number(btn.getAttribute('data-sol-idx') || 0));
+        triggerSwap(document.querySelector('.sol-stage'));
       });
     });
     renderSolution(0);
@@ -956,6 +1105,7 @@ const waAuditHref = whatsappUrl('a Live Video Factory Audit');
         document.getElementById('msImg')?.setAttribute('alt', m.caption);
         const t = document.getElementById('msTitle'); if (t) t.textContent = m.title;
         const d = document.getElementById('msDesc'); if (d) d.textContent = m.desc;
+        triggerSwap(document.querySelector('.ms-stage'));
       });
     });
 
@@ -976,28 +1126,13 @@ const waAuditHref = whatsappUrl('a Live Video Factory Audit');
       const rp = document.getElementById('regPower'); if (rp) rp.textContent = r.powerNote;
       document.getElementById('regQuoteBtn')?.setAttribute('data-product', `${r.name} — ${r.caseTitle}`);
       document.getElementById('regCaseLink')?.setAttribute('href', r.caseHref);
+      triggerSwap(document.querySelector('.reg-card'));
     }
     document.querySelectorAll('.rpill, .map-pin').forEach((el) => {
       el.addEventListener('click', () => selectRegion(Number(el.getAttribute('data-reg-idx') || 0)));
     });
 
-    /* 7. Certificate Lightbox */
-    const lb = document.getElementById('certLightbox');
-    const lbImg = document.getElementById('lbImg');
-    const lbTitle = document.getElementById('lbTitle');
-    document.querySelectorAll('[data-lightbox-src]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        if (!lb || !lbImg || !lbTitle) return;
-        lbImg.setAttribute('src', btn.getAttribute('data-lightbox-src') || '');
-        lbImg.setAttribute('alt', btn.getAttribute('data-lightbox-label') || '');
-        lbTitle.textContent = btn.getAttribute('data-lightbox-label') || '';
-        lb.hidden = false;
-      });
-    });
-    document.getElementById('lbClose')?.addEventListener('click', () => { if (lb) lb.hidden = true; });
-    lb?.addEventListener('click', (e) => { if (e.target === lb) lb.hidden = true; });
-
-    /* 8. Factory Tour 6-Photo Gallery Lightbox */
+    /* 7. Factory Tour 6-Photo Gallery Lightbox */
     const tourModal = document.getElementById('tourModal');
     let tourIdx = 0;
     function renderTour() {
@@ -1029,7 +1164,6 @@ const waAuditHref = whatsappUrl('a Live Video Factory Audit');
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        if (lb) lb.hidden = true;
         if (tourModal) tourModal.hidden = true;
       }
     });
@@ -1044,7 +1178,7 @@ const waAuditHref = whatsappUrl('a Live Video Factory Audit');
     background-color: var(--ink);
     background-image:
       linear-gradient(96deg, rgba(18, 35, 57, 0.94) 0%, rgba(23, 44, 70, 0.80) 48%, rgba(23, 44, 70, 0.24) 100%),
-      url('/images/solutions/sol01-ruminant-hero.jpg');
+      url('/images/solutions/home-hero-ranch.jpg');
     background-size: cover;
     background-position: right center;
     color: var(--white);
@@ -1057,6 +1191,17 @@ const waAuditHref = whatsappUrl('a Live Video Factory Audit');
   }
   .hero-copy {
     max-width: 650px;
+    animation: heroFadeUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes heroFadeUp {
+    from {
+      opacity: 0.01;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
   .hero-kick {
     font-size: 12px;
@@ -1382,12 +1527,15 @@ const waAuditHref = whatsappUrl('a Live Video Factory Audit');
     align-items: center;
     justify-content: center;
     padding: 6px;
+    overflow: hidden;
   }
   :global(.fo-img img) {
     max-height: 62px;
     max-width: 100%;
     object-fit: contain;
   }
+  :global(.fo-img.is-photo) { padding: 0; }
+  :global(.fo-img.is-photo img) { width: 100%; height: 100%; max-height: none; object-fit: cover; }
   :global(.fo-top) {
     display: flex;
     flex-wrap: wrap;
@@ -1438,13 +1586,30 @@ const waAuditHref = whatsappUrl('a Live Video Factory Audit');
   }
 
   /* ==============================================================
-     SECTION 3 · 6-CATEGORY EXPLORER + HOVER DETAIL SWAP
+     SECTION 3 · 4-PILLAR EXPLORER + HOVER DETAIL SWAP
   ============================================================== */
   .cat-tabs {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     gap: 10px;
     margin-bottom: 16px;
+  }
+  :global(.pcard-fx) {
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    z-index: 2;
+    background: var(--navy);
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    padding: 2px 7px;
+    border-radius: 3px;
+  }
+  :global(.pcard-fx.aux) {
+    background: rgba(27, 47, 69, 0.92);
+    border-left: 3px solid var(--green);
   }
   .ctab {
     display: flex;
@@ -1549,6 +1714,15 @@ const waAuditHref = whatsappUrl('a Live Video Factory Audit');
     object-fit: contain;
     filter: drop-shadow(0 8px 12px rgba(27, 47, 69, 0.16));
     transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  :global(.pcard-stage.is-photo) { padding: 0; }
+  :global(.pcard-stage.is-photo .img-main) {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    max-width: none;
+    object-fit: cover;
+    filter: none;
   }
   :global(.pcard-stage .img-detail) {
     position: absolute;
@@ -1886,13 +2060,18 @@ const waAuditHref = whatsappUrl('a Live Video Factory Audit');
 
   .ms-stage {
     position: relative;
-    height: 310px;
+    flex: 1;
+    min-height: 320px;
     background: var(--ink);
+    overflow: hidden;
   }
   .ms-stage img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center 32%;
   }
   .ms-overlay {
     position: absolute;
@@ -1956,6 +2135,98 @@ const waAuditHref = whatsappUrl('a Live Video Factory Audit');
   .qc-body h4 { margin: 2px 0 4px; font-size: 14.5px; font-weight: 800; }
   .qc-body p { margin: 0; font-size: 12.5px; color: var(--g5); }
 
+  /* 360° Factory Tour Callout Banner */
+  .tour360-banner {
+    display: grid;
+    grid-template-columns: 1.08fr 1.15fr;
+    gap: 24px;
+    align-items: center;
+    background: linear-gradient(110deg, #183457 0%, #1F4677 65%, #1B3B64 100%);
+    color: var(--white);
+    border-radius: 6px;
+    border-left: 4px solid var(--green);
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-sm);
+  }
+  .t360-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #96E6A6;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(150, 230, 166, 0.35);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .t360-spin {
+    animation: slowGlobeSpin 12s linear infinite;
+  }
+  @keyframes slowGlobeSpin {
+    to { transform: rotate(360deg); }
+  }
+  .t360-copy h3 {
+    margin: 0 0 6px;
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+  .t360-copy p {
+    margin: 0 0 14px;
+    font-size: 13px;
+    color: #D2DFEE;
+    line-height: 1.5;
+  }
+  .t360-previews {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .t360-previews figure {
+    margin: 0;
+    position: relative;
+    border-radius: 5px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    aspect-ratio: 16 / 10;
+    background: #10243C;
+  }
+  .t360-previews img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .t360-previews:hover figure img {
+    transform: scale(1.05);
+  }
+  .t360-previews span {
+    position: absolute;
+    left: 6px;
+    bottom: 6px;
+    background: rgba(20, 38, 60, 0.86);
+    color: #ECF4FC;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 3px;
+  }
+  @media (max-width: 960px) {
+    .tour360-banner {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 560px) {
+    .t360-previews {
+      grid-template-columns: 1fr;
+    }
+  }
+
   .cert-strip-box {
     background: var(--white);
     border: 1px solid var(--g2);
@@ -1972,24 +2243,74 @@ const waAuditHref = whatsappUrl('a Live Video Factory Audit');
   }
   .cs-head h3 { margin: 0 0 3px; font-size: 16.5px; font-weight: 800; }
   .cs-head span { font-size: 12.5px; color: var(--g5); }
-  .cert-grid {
+  .cert-boards {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 12px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
   }
-  .cert-card {
+  .cboard {
     border: 1px solid var(--g2);
-    border-radius: 4px;
+    border-radius: 5px;
     background: var(--g0);
-    padding: 8px;
-    text-align: center;
-    cursor: pointer;
-    transition: border-color 0.15s;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
   }
-  .cert-card:hover { border-color: var(--navy); background: var(--white); }
-  .cert-img { height: 96px; overflow: hidden; border-radius: 2px; margin-bottom: 6px; }
-  .cert-img img { width: 100%; height: 100%; object-fit: cover; }
-  .cert-card span { display: block; font-size: 11.5px; font-weight: 700; color: var(--ink); line-height: 1.25; }
+  .cboard-img {
+    aspect-ratio: 5 / 4;
+    background: #EAEFF5;
+    border-bottom: 1px solid var(--g2);
+    overflow: hidden;
+  }
+  .cboard-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    user-select: none;
+    pointer-events: none;
+  }
+  .cboard-meta {
+    padding: 12px 14px 14px;
+    background: var(--white);
+    flex: 1;
+  }
+  .cboard-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 5px;
+  }
+  .cboard-num {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--white);
+    background: var(--navy);
+    padding: 1px 7px;
+    border-radius: 3px;
+  }
+  .cboard-cnt {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--green-ink);
+    background: var(--green-soft);
+    padding: 1px 8px;
+    border-radius: 999px;
+  }
+  .cboard-meta h4 {
+    margin: 0 0 4px;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .cboard-meta p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--g5);
+    line-height: 1.45;
+  }
 
   /* ==============================================================
      SECTION 6 · DARK NAVY ANCHOR: GLOBAL MAP + GUARANTEE
@@ -2043,8 +2364,26 @@ const waAuditHref = whatsappUrl('a Live Video Factory Audit');
     height: auto;
     display: block;
   }
-  .map-pin .pin-core { transition: r 0.15s, fill 0.15s; }
+  .export-arcs path {
+    animation: arcFlow 2.6s linear infinite;
+  }
+  @keyframes arcFlow {
+    from { stroke-dashoffset: 22; }
+    to { stroke-dashoffset: 0; }
+  }
+  .map-pin .pin-core { transition: r 0.18s ease, fill 0.18s ease; }
+  .map-pin:hover .pin-core { fill: #5CE378; }
   .map-pin.on .pin-core { fill: #52E06E; stroke-width: 3; }
+  .map-pin .pin-halo { opacity: 0.45; transition: opacity 0.2s; }
+  .map-pin.on .pin-halo {
+    animation: pinPulse 2.1s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  @keyframes pinPulse {
+    0%, 100% { opacity: 0.9; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(1.38); }
+  }
   .map-legend {
     display: flex;
     justify-content: space-between;
@@ -2266,15 +2605,15 @@ const waAuditHref = whatsappUrl('a Live Video Factory Audit');
     .cat-tabs { grid-template-columns: repeat(4, 1fr); }
     .catalog-grid, .qc-grid { grid-template-columns: repeat(2, 1fr); }
     .sol-tabs { grid-template-columns: repeat(2, 1fr); }
-    .cert-grid { grid-template-columns: repeat(3, 1fr); }
+    .cert-boards { grid-template-columns: repeat(3, 1fr); }
     .stats-grid { grid-template-columns: repeat(3, 1fr); }
     .guarantee-bar { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 767px) {
     .hero { padding: 48px 0 44px; }
     .hero h1 { font-size: 30px; }
-    .stats-grid, .cat-tabs, .cert-grid { grid-template-columns: repeat(2, 1fr); }
-    .catalog-grid, .sol-tabs, .sol-steps, .qc-grid, .news-grid, .guarantee-bar, .hero-proof-bar { grid-template-columns: 1fr; }
+    .stats-grid, .cat-tabs { grid-template-columns: repeat(2, 1fr); }
+    .cert-boards, .catalog-grid, .sol-tabs, .sol-steps, .qc-grid, .news-grid, .guarantee-bar, .hero-proof-bar { grid-template-columns: 1fr; }
     :global(.fo-card) { grid-template-columns: 74px 1fr; }
     :global(.fo-acts) { grid-column: 1 / -1; }
     .sol-photo-frame { height: 240px; }

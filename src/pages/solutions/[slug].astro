@@ -193,13 +193,13 @@ const faqLd = {
           <div class="kick">Key Machines</div>
           <h2>Core Equipment in This Solution</h2>
         </div>
-        <a href="/products/" class="btn btn-sm">Browse All 20 Machines →</a>
+        <a href={`/products/${sol.pillarSlug}/`} class="btn btn-sm">Browse Pillar {sol.num} Machines →</a>
       </div>
 
       <div class="eq-grid">
         {equipment.map((p) => p && (
           <article class="eq-card">
-            <a href={`/products/${p.slug}/`} class="eq-photo">
+            <a href={`/products/${p.slug}/`} class:list={['eq-photo', p.heroIsPhoto && 'is-photo']}>
               <img src={p.hero} alt={p.title} loading="lazy" />
             </a>
             <div class="eq-body">
@@ -237,8 +237,8 @@ const faqLd = {
           <figcaption>Pre-shipment mechanical assembly &amp; running test at our Zhengzhou campus</figcaption>
         </figure>
         <figure>
-          <img src="/images/delivery/del-02-crating.jpg" alt="Export plywood crating and container prep" loading="lazy" />
-          <figcaption>Export anti-rust wrapping and plywood crating for sea and rail freight</figcaption>
+          <img src="/images/delivery/del-v2-02-container-crate.jpg" alt="Fodderax branded plywood export crate loaded into 40HQ container" loading="lazy" />
+          <figcaption>Fodderax-marked plywood export crating and 40HQ loading for sea and rail freight</figcaption>
         </figure>
       </div>
     </div>
@@ -596,11 +596,21 @@ const faqLd = {
     padding: 14px;
     background: radial-gradient(circle at 50% 60%, #FFFFFF 0%, #EEF2F6 100%);
     border-bottom: 1px solid var(--g1);
+    overflow: hidden;
   }
   .eq-photo img {
     max-height: 162px;
     width: auto;
     object-fit: contain;
+  }
+  .eq-photo.is-photo {
+    padding: 0;
+  }
+  .eq-photo.is-photo img {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
   }
   .eq-body {
     padding: 15px;

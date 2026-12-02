@@ -1,0 +1,727 @@
+---
+export interface PanoScene {
+  id: string;
+  num: string;
+  title: string;
+  shortTitle: string;
+  caption: string;
+  pano: string;
+  thumb: string;
+  yaw: number;
+  pitch: number;
+  hfov: number;
+  minPitch: number;
+}
+
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const PANO_SCENES: PanoScene[] = [
+  {
+    id: 'heritage',
+    num: '01',
+    title: 'Original 1973 Heritage Campus',
+    shortTitle: '1973 Heritage',
+    caption: 'Our original Henan machinery campus founded in 1973 — marking over five decades of continuous manufacturing.',
+    pano: `${BASE}/images/panoramas/pano-01-heritage.jpg`,
+    thumb: `${BASE}/images/panoramas/thumb-01-heritage.jpg`,
+    yaw: -98,
+    pitch: 20,
+    hfov: 106,
+    minPitch: -18,
+  },
+  {
+    id: 'showroom',
+    num: '02',
+    title: 'Main Machinery Showroom',
+    shortTitle: 'Showroom Hall',
+    caption: 'Completed chaff cutters, straw shredders, TMR mixers and ring-die pellet mills staged for buyer inspection and dispatch.',
+    pano: `${BASE}/images/panoramas/pano-02-showroom.jpg`,
+    thumb: `${BASE}/images/panoramas/thumb-02-showroom.jpg`,
+    yaw: 0,
+    pitch: -2,
+    hfov: 100,
+    minPitch: -20,
+  },
+  {
+    id: 'assembly',
+    num: '03',
+    title: 'Heavy Assembly & Packing Hall',
+    shortTitle: 'Assembly & Packing',
+    caption: 'High-bay assembly lines under 25-ton overhead cranes alongside export plywood crating and container prep stations.',
+    pano: `${BASE}/images/panoramas/pano-03-assembly.jpg`,
+    thumb: `${BASE}/images/panoramas/thumb-03-assembly.jpg`,
+    yaw: -22,
+    pitch: -2,
+    hfov: 100,
+    minPitch: -20,
+  },
+  {
+    id: 'fabrication',
+    num: '04',
+    title: 'Steel Fabrication & Welding Bay',
+    shortTitle: 'Welding Bay',
+    caption: 'Structural frame welding, thickened steel deck assembly and twin overhead bridge cranes serving heavy feed machinery builds.',
+    pano: `${BASE}/images/panoramas/pano-04-fabrication.jpg`,
+    thumb: `${BASE}/images/panoramas/thumb-04-fabrication.jpg`,
+    yaw: 0,
+    pitch: 0,
+    hfov: 100,
+    minPitch: -20,
+  },
+  {
+    id: 'machining',
+    num: '05',
+    title: 'Precision Machining & Lathe Workshop',
+    shortTitle: 'Machining Shop',
+    caption: 'In-house turning, boring and dynamic balancing of drive pulleys, heavy shafts, bearing housings and cutting rotors.',
+    pano: `${BASE}/images/panoramas/pano-05-machining.jpg`,
+    thumb: `${BASE}/images/panoramas/thumb-05-machining.jpg`,
+    yaw: -16,
+    pitch: -3,
+    hfov: 98,
+    minPitch: -20,
+  },
+  {
+    id: 'headquarters',
+    num: '06',
+    title: 'Headquarters & Office Plaza',
+    shortTitle: 'Headquarters',
+    caption: 'Engineering, quality archive and international export team offices at our Zhengzhou, Henan manufacturing campus.',
+    pano: `${BASE}/images/panoramas/pano-06-headquarters.jpg`,
+    thumb: `${BASE}/images/panoramas/thumb-06-headquarters.jpg`,
+    yaw: -6,
+    pitch: 8,
+    hfov: 104,
+    minPitch: -16,
+  },
+];
+---
+
+<link rel="stylesheet" href={`${BASE}/vendor/pannellum/pannellum.css`} />
+
+<div class="tour360" id="fodderaxTour360" data-scenes={JSON.stringify(PANO_SCENES)}>
+  <!-- Main 360 Interactive Stage -->
+  <div class="tour-stage-wrap">
+    <div id="panoViewer" class="pano-canvas" aria-label="Interactive 360-degree factory tour"></div>
+
+    <!-- Subtle top-left indicator -->
+    <div class="tour-top-left">
+      <span class="badge-360">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <ellipse cx="12" cy="12" rx="9" ry="4"></ellipse>
+          <path d="M12 3v18"></path>
+        </svg>
+        360° Interactive View
+      </span>
+      <span class="scene-counter" id="panoCounter">01 / 06</span>
+    </div>
+
+    <!-- Custom Brand Controls (top-right) -->
+    <div class="tour-controls" role="toolbar" aria-label="360 viewer controls">
+      <button type="button" class="tc-btn" id="panoPrev" title="Previous location" aria-label="Previous location">‹</button>
+      <button type="button" class="tc-btn" id="panoNext" title="Next location" aria-label="Next location">›</button>
+      <span class="tc-sep" aria-hidden="true"></span>
+      <button type="button" class="tc-btn on" id="panoRotate" title="Toggle auto-rotate" aria-label="Toggle auto-rotate" aria-pressed="true">
+        <span id="panoRotateLabel">Pause</span>
+      </button>
+      <button type="button" class="tc-btn" id="panoZoomIn" title="Zoom in" aria-label="Zoom in">+</button>
+      <button type="button" class="tc-btn" id="panoZoomOut" title="Zoom out" aria-label="Zoom out">−</button>
+      <button type="button" class="tc-btn" id="panoReset" title="Reset view" aria-label="Reset view">↺</button>
+      <button type="button" class="tc-btn" id="panoFullscreen" title="Fullscreen" aria-label="Fullscreen">⛶</button>
+    </div>
+
+    <!-- Drag Hint (fades out on first interaction) -->
+    <div class="drag-hint" id="panoDragHint" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M5 12h14M9 8l-4 4 4 4M15 8l4 4-4 4"></path>
+      </svg>
+      <span>Drag to look around 360°</span>
+    </div>
+
+    <!-- Scene Info Caption Bar (bottom-left) -->
+    <div class="tour-caption">
+      <strong id="panoTitle">{PANO_SCENES[0].title}</strong>
+      <p id="panoCaption">{PANO_SCENES[0].caption}</p>
+    </div>
+
+    <!-- Loading Indicator -->
+    <div class="tour-loading" id="panoLoading" hidden>
+      <span class="spinner" aria-hidden="true"></span>
+      <span>Loading 360° view…</span>
+    </div>
+  </div>
+
+  <!-- 6 Rectilinear Perspective Scene Switcher Cards -->
+  <div class="tour-strip" role="tablist" aria-label="Select factory 360° scene">
+    {PANO_SCENES.map((s, idx) => (
+      <button
+        type="button"
+        role="tab"
+        class:list={['scene-card', idx === 0 && 'on']}
+        aria-selected={idx === 0 ? 'true' : 'false'}
+        data-scene-id={s.id}
+        data-scene-idx={idx}
+      >
+        <div class="sc-thumb">
+          <img src={s.thumb} alt={`${s.title} — 360° preview`} loading={idx < 3 ? 'eager' : 'lazy'} />
+          <span class="sc-tag">360°</span>
+        </div>
+        <div class="sc-meta">
+          <strong><span class="sc-idx">{s.num}</span> {s.shortTitle}</strong>
+        </div>
+      </button>
+    ))}
+  </div>
+</div>
+
+<script is:inline src={`${BASE}/vendor/pannellum/pannellum.js`}></script>
+<script>
+  (() => {
+    const root = document.getElementById('fodderaxTour360');
+    const viewerEl = document.getElementById('panoViewer');
+    if (!root || !viewerEl) return;
+
+    const raw = root.getAttribute('data-scenes');
+    if (!raw) return;
+    /** @type {Array<{id:string,num:string,title:string,shortTitle:string,caption:string,pano:string,thumb:string,yaw:number,pitch:number,hfov:number,minPitch:number}>} */
+    const scenes = JSON.parse(raw);
+
+    const counterEl = document.getElementById('panoCounter');
+    const titleEl = document.getElementById('panoTitle');
+    const captionEl = document.getElementById('panoCaption');
+    const loadingEl = document.getElementById('panoLoading');
+    const hintEl = document.getElementById('panoDragHint');
+    const rotateBtn = document.getElementById('panoRotate');
+    const rotateLbl = document.getElementById('panoRotateLabel');
+    const tabs = Array.from(root.querySelectorAll('[data-scene-id]'));
+
+    let currentIdx = 0;
+    let isRotating = true;
+    let viewer = null;
+
+    function updateMeta(idx) {
+      const s = scenes[idx];
+      if (!s) return;
+      currentIdx = idx;
+      if (counterEl) counterEl.textContent = `${s.num} / 0${scenes.length}`;
+      if (titleEl) titleEl.textContent = s.title;
+      if (captionEl) captionEl.textContent = s.caption;
+      tabs.forEach((t, i) => {
+        const active = i === idx;
+        t.classList.toggle('on', active);
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+    }
+
+    function setRotateUI(active) {
+      isRotating = active;
+      rotateBtn?.classList.toggle('on', active);
+      rotateBtn?.setAttribute('aria-pressed', active ? 'true' : 'false');
+      if (rotateLbl) rotateLbl.textContent = active ? 'Pause' : 'Rotate';
+    }
+
+    function dismissHint() {
+      if (hintEl) hintEl.classList.add('gone');
+    }
+
+    function initViewer() {
+      const pannellumApi = (window as unknown as { pannellum?: { viewer: (el: HTMLElement, cfg: Record<string, unknown>) => any } }).pannellum;
+      if (!pannellumApi) return;
+
+      const sceneMap: Record<string, unknown> = {};
+      scenes.forEach((s) => {
+        sceneMap[s.id] = {
+          type: 'equirectangular',
+          panorama: s.pano,
+          preview: s.thumb,
+          yaw: s.yaw,
+          pitch: s.pitch,
+          hfov: s.hfov,
+          minPitch: s.minPitch,
+          maxPitch: 65,
+          minHfov: 52,
+          maxHfov: 112,
+          autoRotate: -2.0,
+          autoRotateInactivityDelay: 0,
+        };
+      });
+
+      if (loadingEl) loadingEl.hidden = false;
+
+      viewer = pannellumApi.viewer(viewerEl, {
+        default: {
+          firstScene: scenes[0].id,
+          sceneFadeDuration: 450,
+          autoLoad: true,
+          showControls: false,
+          compass: false,
+          mouseZoom: false,
+          keyboardZoom: true,
+          draggable: true,
+          friction: 0.14,
+          backgroundColor: [27, 47, 69],
+        },
+        scenes: sceneMap,
+      });
+
+      viewer.on('load', () => {
+        if (loadingEl) loadingEl.hidden = true;
+      });
+
+      viewer.on('error', () => {
+        if (loadingEl) loadingEl.hidden = true;
+      });
+
+      viewer.on('mousedown', () => {
+        dismissHint();
+        if (isRotating) {
+          viewer.stopAutoRotate();
+          setRotateUI(false);
+        }
+      });
+
+      viewer.on('touchstart', () => {
+        dismissHint();
+        if (isRotating) {
+          viewer.stopAutoRotate();
+          setRotateUI(false);
+        }
+      });
+
+      // Enable wheel zoom only when fullscreen so normal page scroll stays smooth
+      document.addEventListener('fullscreenchange', () => {
+        const fs = Boolean(document.fullscreenElement);
+        if (viewer && typeof viewer.setMouseZoom === 'function') {
+          viewer.setMouseZoom(fs);
+        }
+      });
+    }
+
+    function switchScene(idx) {
+      const nextIdx = (idx + scenes.length) % scenes.length;
+      const target = scenes[nextIdx];
+      if (!target) return;
+      updateMeta(nextIdx);
+      dismissHint();
+      if (viewer) {
+        if (loadingEl) loadingEl.hidden = false;
+        viewer.loadScene(target.id, target.pitch, target.yaw, target.hfov);
+        if (isRotating) {
+          viewer.startAutoRotate(-2.0);
+        } else {
+          viewer.stopAutoRotate();
+        }
+      }
+    }
+
+    tabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-scene-idx') || 0);
+        if (idx !== currentIdx) switchScene(idx);
+      });
+    });
+
+    document.getElementById('panoPrev')?.addEventListener('click', () => switchScene(currentIdx - 1));
+    document.getElementById('panoNext')?.addEventListener('click', () => switchScene(currentIdx + 1));
+
+    rotateBtn?.addEventListener('click', () => {
+      if (!viewer) return;
+      if (isRotating) {
+        viewer.stopAutoRotate();
+        setRotateUI(false);
+      } else {
+        viewer.startAutoRotate(-2.0);
+        setRotateUI(true);
+      }
+    });
+
+    document.getElementById('panoZoomIn')?.addEventListener('click', () => {
+      if (!viewer) return;
+      viewer.setHfov(Math.max(52, viewer.getHfov() - 12));
+    });
+
+    document.getElementById('panoZoomOut')?.addEventListener('click', () => {
+      if (!viewer) return;
+      viewer.setHfov(Math.min(112, viewer.getHfov() + 12));
+    });
+
+    document.getElementById('panoReset')?.addEventListener('click', () => {
+      if (!viewer) return;
+      const s = scenes[currentIdx];
+      if (s) viewer.lookAt(s.pitch, s.yaw, s.hfov, 450);
+    });
+
+    document.getElementById('panoFullscreen')?.addEventListener('click', () => {
+      const stage = root.querySelector('.tour-stage-wrap');
+      if (!stage) return;
+      if (!document.fullscreenElement) {
+        stage.requestFullscreen?.().catch(() => viewer?.toggleFullscreen());
+      } else {
+        document.exitFullscreen?.();
+      }
+    });
+
+    initViewer();
+  })();
+</script>
+
+<style>
+  .tour360 {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .tour-stage-wrap {
+    position: relative;
+    width: 100%;
+    height: 540px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--g2);
+    background: var(--ink);
+    box-shadow: var(--shadow-md);
+  }
+
+  .tour-stage-wrap:fullscreen {
+    height: 100vh;
+    border-radius: 0;
+    border: 0;
+  }
+
+  .pano-canvas {
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+  }
+  .pano-canvas:active {
+    cursor: grabbing;
+  }
+
+  /* Hide Pannellum's built-in black load box in favor of our clean UI */
+  .tour-stage-wrap :global(.pnlm-load-box),
+  .tour-stage-wrap :global(.pnlm-about-msg),
+  .tour-stage-wrap :global(.pnlm-orientation-button) {
+    display: none !important;
+  }
+
+  .tour-top-left {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    pointer-events: none;
+  }
+  .badge-360 {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: var(--radius);
+    background: rgba(27, 47, 69, 0.86);
+    backdrop-filter: blur(6px);
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 700;
+    border-left: 3px solid var(--green);
+  }
+  .scene-counter {
+    padding: 6px 10px;
+    border-radius: var(--radius);
+    background: rgba(27, 47, 69, 0.78);
+    backdrop-filter: blur(6px);
+    color: #DCE8F4;
+    font-size: 12px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tour-controls {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 6px;
+    background: rgba(27, 47, 69, 0.84);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .tc-btn {
+    min-width: 30px;
+    height: 30px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: #E7F0F9;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s, color 0.15s;
+  }
+  .tc-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+    color: var(--white);
+  }
+  .tc-btn.on {
+    background: var(--green);
+    color: var(--white);
+  }
+  .tc-sep {
+    width: 1px;
+    height: 16px;
+    background: rgba(255, 255, 255, 0.2);
+    margin: 0 2px;
+  }
+
+  .drag-hint {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgba(27, 47, 69, 0.72);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: var(--white);
+    font-size: 12.5px;
+    font-weight: 600;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+  }
+  .drag-hint.gone {
+    opacity: 0;
+  }
+
+  .tour-caption {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    z-index: 6;
+    max-width: 520px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    background: rgba(27, 47, 69, 0.82);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--white);
+    pointer-events: none;
+  }
+  .tour-caption strong {
+    display: block;
+    font-size: 15.5px;
+    font-weight: 800;
+    line-height: 1.25;
+    margin-bottom: 3px;
+  }
+  .tour-caption p {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: #D5E2F0;
+  }
+
+  .tour-loading {
+    position: absolute;
+    inset: 0;
+    z-index: 7;
+    background: rgba(27, 47, 69, 0.48);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: var(--white);
+    font-size: 13.5px;
+    font-weight: 700;
+    pointer-events: none;
+  }
+  .tour-loading[hidden] {
+    display: none;
+  }
+  .spinner {
+    width: 18px;
+    height: 18px;
+    border: 2.5px solid rgba(255, 255, 255, 0.35);
+    border-top-color: var(--green);
+    border-radius: 50%;
+    animation: panoSpin 0.75s linear infinite;
+  }
+  @keyframes panoSpin {
+    to { transform: rotate(360deg); }
+  }
+
+  /* 6-Scene Switcher Strip */
+  .tour-strip {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+  }
+  .scene-card {
+    position: relative;
+    padding: 0;
+    text-align: left;
+    border: 1.5px solid var(--g2);
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--white);
+    cursor: pointer;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+  }
+  .scene-card:hover {
+    border-color: var(--navy);
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-1px);
+  }
+  .scene-card.on {
+    border-color: var(--navy);
+    box-shadow: 0 0 0 2px rgba(31, 70, 119, 0.14);
+  }
+  .scene-card.on::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--green);
+    z-index: 3;
+  }
+
+  .sc-thumb {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: var(--g1);
+    overflow: hidden;
+  }
+  .sc-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.24s ease;
+  }
+  .scene-card:hover .sc-thumb img {
+    transform: scale(1.04);
+  }
+  .sc-tag {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    background: rgba(27, 47, 69, 0.84);
+    color: #96E6A6;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    padding: 2px 6px;
+    border-radius: 3px;
+  }
+  .sc-num {
+    position: absolute;
+    bottom: 6px;
+    left: 6px;
+    background: rgba(27, 47, 69, 0.82);
+    color: var(--white);
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 3px;
+  }
+  .sc-meta {
+    padding: 9px 10px 10px;
+    background: var(--white);
+  }
+  .sc-meta strong {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sc-idx {
+    color: var(--green-ink);
+    font-weight: 800;
+    margin-right: 3px;
+  }
+  .scene-card.on .sc-meta strong {
+    color: var(--navy);
+  }
+
+  @media (max-width: 1080px) {
+    .tour-strip {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .tour-stage-wrap {
+      height: 460px;
+    }
+  }
+  @media (max-width: 640px) {
+    .tour-stage-wrap {
+      height: 350px;
+    }
+    .tour-controls {
+      top: 10px;
+      right: 10px;
+      gap: 2px;
+      padding: 3px;
+    }
+    .tc-btn {
+      min-width: 26px;
+      height: 26px;
+      padding: 0 6px;
+      font-size: 12px;
+    }
+    .tour-top-left {
+      top: 10px;
+      left: 10px;
+    }
+    .badge-360 {
+      font-size: 11px;
+      padding: 4px 8px;
+    }
+    .scene-counter {
+      display: none;
+    }
+    .tour-caption {
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      padding: 10px 12px;
+    }
+    .tour-caption strong {
+      font-size: 14px;
+    }
+    .tour-caption p {
+      font-size: 11.5px;
+    }
+    .tour-strip {
+      display: flex;
+      overflow-x: auto;
+      gap: 10px;
+      padding-bottom: 4px;
+      scroll-snap-type: x mandatory;
+    }
+    .scene-card {
+      flex: 0 0 156px;
+      scroll-snap-align: start;
+    }
+  }
+</style>

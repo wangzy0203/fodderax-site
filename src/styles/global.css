@@ -93,6 +93,11 @@ button, input, select, textarea {
 
 .btn:hover {
   background: var(--g0);
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.985);
 }
 
 .btn-pri {
@@ -220,6 +225,194 @@ select.field {
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
   border: 0;
+}
+
+/* =====================================================================
+   SITE-WIDE INDUSTRIAL MOTION SYSTEM (方案 B — Restrained & Fast)
+   Zero external libraries · Progressive enhancement · Reduced-motion safe
+===================================================================== */
+:root {
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Top reading progress bar */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2.5px;
+  background: linear-gradient(90deg, var(--green) 0%, #52CC6B 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 140;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.scroll-progress-bar.active {
+  opacity: 1;
+}
+
+/* Scroll reveal (only applied by JS to below-the-fold elements) */
+.fx-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.44s var(--ease-out-expo),
+    transform 0.44s var(--ease-out-expo);
+  transition-delay: var(--fx-delay, 0ms);
+  will-change: opacity, transform;
+}
+.fx-reveal.fx-in {
+  opacity: 1;
+  transform: translateY(0);
+  will-change: auto;
+}
+
+/* Tab & filter content swap micro-fade */
+@keyframes fxTabSwap {
+  from {
+    opacity: 0.25;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fx-swap {
+  animation: fxTabSwap 0.24s var(--ease-out-expo) both;
+}
+
+/* Modal / Dialog entrance */
+@keyframes fxDialogIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.quote-backdrop:not([hidden]) .quote-dialog,
+.search-overlay:not([hidden]) .search-dialog,
+.modal-backdrop:not([hidden]) .modal-box,
+.lb-backdrop:not([hidden]) .lb-box {
+  animation: fxDialogIn 0.22s var(--ease-out-expo) both;
+}
+
+/* Unified restrained hover elevation & photo zoom across subpages */
+.art-card,
+.news-card,
+.case-card,
+.eq-card,
+.p-card,
+.rc-card,
+.rel-card,
+.qc-card,
+.honor-card,
+.dl-card,
+.phase-card,
+.adv-card,
+.chal-card,
+.c-card,
+.cat-card,
+.prod-card,
+.tp-card {
+  transition:
+    transform 0.24s var(--ease-out-expo),
+    box-shadow 0.24s var(--ease-out-expo),
+    border-color 0.2s ease;
+}
+
+.art-card:hover,
+.news-card:hover,
+.case-card:hover,
+.eq-card:hover,
+.p-card:hover,
+.rc-card:hover,
+.rel-card:hover,
+.qc-card:hover,
+.honor-card:hover,
+.dl-card:hover,
+.phase-card:hover,
+.adv-card:hover,
+.chal-card:hover,
+a.c-card:hover,
+.cat-card:hover,
+.prod-card:hover,
+.tp-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(27, 47, 69, 0.1);
+}
+
+.art-img img,
+.news-thumb img,
+.qc-thumb img,
+.rc-img img,
+.rel-img img,
+.flow-img img,
+.tl-img img,
+.eq-photo img,
+.p-img img,
+.tp-img img {
+  transition: transform 0.34s var(--ease-out-expo);
+}
+
+.art-card:hover .art-img img,
+.news-card:hover .news-thumb img,
+.qc-card:hover .qc-thumb img,
+.rc-card:hover .rc-img img,
+.rel-card:hover .rel-img img,
+.flow-card:hover .flow-img img,
+.tl-card:hover .tl-img img,
+.eq-card:hover .eq-photo img,
+.p-card:hover .p-img img,
+.tp-card:hover .tp-img img {
+  transform: scale(1.04);
+}
+
+/* Arrow link subtle nudge */
+.more-link,
+.read-more,
+.flow-machine,
+.rc-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  transition: color 0.16s ease, transform 0.18s var(--ease-out-expo);
+}
+.more-link:hover,
+.read-more:hover,
+.flow-machine:hover,
+.rc-link:hover {
+  transform: translateX(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .fx-reveal,
+  .fx-reveal.fx-in {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .fx-swap,
+  .quote-dialog,
+  .search-dialog,
+  .modal-box,
+  .lb-box {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 @media (max-width: 767px) {

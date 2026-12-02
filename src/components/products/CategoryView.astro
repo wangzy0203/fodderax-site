@@ -5,6 +5,8 @@ import CtaBand from '../CtaBand.astro';
 import { SITE, whatsappUrl } from '../../data/site';
 import {
   CATEGORIES,
+  RETROFIT_STAGES,
+  RETROFIT_MODULAR_CARDS,
   getProductsByCategory,
   getSolutionBySlug,
   type CategoryMeta,
@@ -18,7 +20,10 @@ export interface Props {
 
 const { category, products } = Astro.props;
 const relatedSolution = getSolutionBySlug(category.relatedSolutionSlug);
-const showFilters = products.length >= 4;
+const showFilters = !category.isEngineeringPillar && products.length >= 4;
+const coreProducts = products.filter((p) => !p.isAuxiliary);
+const auxProducts = products.filter((p) => p.isAuxiliary);
+const hasAuxSplit = auxProducts.length > 0;
 
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -42,21 +47,22 @@ const waHref = whatsappUrl(category.name);
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 
   <PageBanner
-    title={`${category.name} Machines`}
+    title={`Pillar ${category.num} · ${category.name}`}
     description={category.description}
     breadcrumbs={[
       { label: 'Home', href: '/' },
       { label: 'Products', href: '/products/' },
-      { label: category.name },
+      { label: category.shortName },
     ]}
+    backgroundImage={category.isEngineeringPillar ? '/images/solutions/sol04-smart-hero.jpg' : '/images/company/showroom-arch-v2.jpg'}
   />
 
-  <!-- ① Sidebar + Product List -->
+  <!-- ① Sidebar + Pillar Content -->
   <section class="cat-main">
     <div class="container cat-layout">
       <aside class="cat-side">
         <div class="side-box">
-          <h3>Product Categories</h3>
+          <h3>4 Business Pillars</h3>
           <ul class="cat-tree">
             {CATEGORIES.map((c) => {
               const cnt = getProductsByCategory(c.slug).length;
@@ -64,8 +70,8 @@ const waHref = whatsappUrl(category.name);
               return (
                 <li>
                   <a href={`/products/${c.slug}/`} class:list={[isCur && 'on']}>
-                    <span>{isCur ? `▸ ${c.name}` : c.name}</span>
-                    <b>{cnt}</b>
+                    <span>{isCur ? `▸ ${c.num} · ${c.shortName}` : `${c.num} · ${c.shortName}`}</span>
+                    <b>{c.isEngineeringPillar ? 'L1–L3' : cnt}</b>
                   </a>
                 </li>
               );
@@ -118,101 +124,273 @@ const waHref = whatsappUrl(category.name);
           </details>
         </div>
 
-        <div class="list-toolbar">
-          <span class="list-count" id="catListCount">Showing {products.length} {products.length === 1 ? 'machine' : 'machines'}</span>
-          <div class="view-toggles" role="group" aria-label="Switch layout view">
-            <button type="button" class="vbtn on" data-view-mode="grid" title="Grid view">▦ Grid</button>
-            <button type="button" class="vbtn" data-view-mode="list" title="List view">☰ List</button>
-          </div>
-        </div>
-
-        <div class="cat-grid" id="catProdGrid">
-          {products.map((p) => (
-            <article
-              class="pcard"
-              data-drives={p.drives.join(',')}
-              data-scales={p.scales.join(',')}
-            >
-              <a href={`/products/${p.slug}/`} class="pcard-stage">
-                <img class="img-main" src={p.hero} alt={p.title} loading="lazy" />
-                {p.insets[0] && (
-                  <img class="img-detail" src={p.insets[0].image} alt={`${p.title} — ${p.insets[0].caption}`} loading="lazy" />
-                )}
-                {p.insets[0] && <span class="detail-pill">Detail: {p.insets[0].caption}</span>}
-              </a>
-              <div class="pcard-body">
-                <span class="pcard-series">{p.series}</span>
-                <h3><a href={`/products/${p.slug}/`}>{p.title}</a></h3>
-                <p class="pcard-stand">{p.stand}</p>
-                <div class="pcard-specs">
-                  {p.specs.slice(0, 3).map((s) => (
-                    <span><b>{s.label}:</b> {s.value}</span>
-                  ))}
-                </div>
-                <div class="pcard-pills">
-                  {p.pills.slice(0, 3).map((pill) => <span>{pill}</span>)}
-                </div>
-                <div class="pcard-acts">
-                  <a href={`/products/${p.slug}/`} class="btn btn-sm">Details</a>
-                  <button type="button" class="btn btn-pri btn-sm" data-open-quote data-product={p.title}>Quote</button>
-                </div>
+        {!category.isEngineeringPillar ? (
+          <>
+            <div class="list-toolbar">
+              <span class="list-count" id="catListCount">
+                {hasAuxSplit
+                  ? `Showing ${products.length} FX systems (${coreProducts.length} core + ${auxProducts.length} line auxiliaries)`
+                  : `Showing ${products.length} FX ${products.length === 1 ? 'machine' : 'machines'}`}
+              </span>
+              <div class="view-toggles" role="group" aria-label="Switch layout view">
+                <button type="button" class="vbtn on" data-view-mode="grid" title="Grid view">▦ Grid</button>
+                <button type="button" class="vbtn" data-view-mode="list" title="List view">☰ List</button>
               </div>
-            </article>
-          ))}
-        </div>
+            </div>
 
-        <div class="filter-empty" id="catFilterEmpty" hidden>
-          No machines match the current filter combination.
-          <button type="button" class="btn btn-sm" id="resetCatFilters2">Reset Filters</button>
-        </div>
+            {hasAuxSplit ? (
+              <>
+                <div class="cat-sub-group" data-sub-group>
+                  <div class="cat-sub-head">
+                    <h2>Core Processing Machinery ({coreProducts.length} Flagships)</h2>
+                    <span>Grinding · Mixing · Ring-Die Pelleting · Aquafeed Extrusion</span>
+                  </div>
+                  <div class="cat-grid" data-cat-grid>
+                    {coreProducts.map((p) => (
+                      <article
+                        class="pcard"
+                        data-drives={p.drives.join(',')}
+                        data-scales={p.scales.join(',')}
+                      >
+                        <a href={`/products/${p.slug}/`} class:list={['pcard-stage', p.heroIsPhoto && 'is-photo']}>
+                          <span class="fx-chip">{p.fxCode}</span>
+                          <img class="img-main" src={p.hero} alt={`${p.fxCode} ${p.title}`} loading="lazy" />
+                          {p.insets[0] && (
+                            <img class="img-detail" src={p.insets[0].image} alt={`${p.title} — ${p.insets[0].caption}`} loading="lazy" />
+                          )}
+                          {p.insets[0] && <span class="detail-pill">Detail: {p.insets[0].caption}</span>}
+                        </a>
+                        <div class="pcard-body">
+                          <span class="pcard-series">{p.series}</span>
+                          <h3><a href={`/products/${p.slug}/`}>{p.title}</a></h3>
+                          <p class="pcard-stand">{p.stand}</p>
+                          <div class="pcard-specs">
+                            {p.specs.slice(0, 3).map((s) => (
+                              <span><b>{s.label}:</b> {s.value}</span>
+                            ))}
+                          </div>
+                          <div class="pcard-pills">
+                            {p.pills.slice(0, 3).map((pill) => <span>{pill}</span>)}
+                          </div>
+                          <div class="pcard-acts">
+                            <a href={`/products/${p.slug}/`} class="btn btn-sm">Specs &amp; Models</a>
+                            <button type="button" class="btn btn-pri btn-sm" data-open-quote data-product={`${p.fxCode} ${p.title}`}>Quote</button>
+                          </div>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                </div>
+
+                <div class="cat-sub-group aux-section" id="auxiliaries" data-sub-group>
+                  <div class="cat-sub-head aux">
+                    <div>
+                      <div class="kick">Complete 1–10 t/h Plant Support · Upstream Intake to Downstream Bagging</div>
+                      <h2>Line Auxiliary &amp; Handling Equipment ({auxProducts.length} Standalone Systems)</h2>
+                    </div>
+                    <button type="button" class="btn btn-pri btn-sm" data-open-quote data-product="Turnkey 1-10 t/h Feed Mill Auxiliary Suite">
+                      Quote Complete Line
+                    </button>
+                  </div>
+
+                  <div class="aux-hero-frame">
+                    <img src="/images/solutions/aux-line-panorama-v2.jpg" alt="Integrated Fodderax commercial feed mill auxiliary stage: elevators, cooler, screener and bagging" loading="lazy" />
+                  </div>
+
+                  <div class="cat-grid" data-cat-grid>
+                    {auxProducts.map((p) => (
+                      <article
+                        class="pcard"
+                        data-drives={p.drives.join(',')}
+                        data-scales={p.scales.join(',')}
+                      >
+                        <a href={`/products/${p.slug}/`} class:list={['pcard-stage', p.heroIsPhoto && 'is-photo']}>
+                          <span class="fx-chip aux">{p.fxCode}</span>
+                          <img class="img-main" src={p.hero} alt={`${p.fxCode} ${p.title}`} loading="lazy" />
+                          {p.insets[0] && (
+                            <img class="img-detail" src={p.insets[0].image} alt={`${p.title} — ${p.insets[0].caption}`} loading="lazy" />
+                          )}
+                          {p.insets[0] && <span class="detail-pill">Detail: {p.insets[0].caption}</span>}
+                        </a>
+                        <div class="pcard-body">
+                          <span class="pcard-series">Line Auxiliary · {p.series}</span>
+                          <h3><a href={`/products/${p.slug}/`}>{p.title}</a></h3>
+                          <p class="pcard-stand">{p.stand}</p>
+                          <div class="pcard-specs">
+                            {p.specs.slice(0, 3).map((s) => (
+                              <span><b>{s.label}:</b> {s.value}</span>
+                            ))}
+                          </div>
+                          <div class="pcard-pills">
+                            {p.pills.slice(0, 3).map((pill) => <span>{pill}</span>)}
+                          </div>
+                          <div class="pcard-acts">
+                            <a href={`/products/${p.slug}/`} class="btn btn-sm">Specs &amp; Models</a>
+                            <button type="button" class="btn btn-pri btn-sm" data-open-quote data-product={`${p.fxCode} ${p.title}`}>Quote</button>
+                          </div>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                </div>
+              </>
+            ) : (
+              <div class="cat-grid" data-cat-grid>
+                {products.map((p) => (
+                  <article
+                    class="pcard"
+                    data-drives={p.drives.join(',')}
+                    data-scales={p.scales.join(',')}
+                  >
+                    <a href={`/products/${p.slug}/`} class:list={['pcard-stage', p.heroIsPhoto && 'is-photo']}>
+                      <span class="fx-chip">{p.fxCode}</span>
+                      <img class="img-main" src={p.hero} alt={`${p.fxCode} ${p.title}`} loading="lazy" />
+                      {p.insets[0] && (
+                        <img class="img-detail" src={p.insets[0].image} alt={`${p.title} — ${p.insets[0].caption}`} loading="lazy" />
+                      )}
+                      {p.insets[0] && <span class="detail-pill">Detail: {p.insets[0].caption}</span>}
+                    </a>
+                    <div class="pcard-body">
+                      <span class="pcard-series">{p.series}</span>
+                      <h3><a href={`/products/${p.slug}/`}>{p.title}</a></h3>
+                      <p class="pcard-stand">{p.stand}</p>
+                      <div class="pcard-specs">
+                        {p.specs.slice(0, 3).map((s) => (
+                          <span><b>{s.label}:</b> {s.value}</span>
+                        ))}
+                      </div>
+                      <div class="pcard-pills">
+                        {p.pills.slice(0, 3).map((pill) => <span>{pill}</span>)}
+                      </div>
+                      <div class="pcard-acts">
+                        <a href={`/products/${p.slug}/`} class="btn btn-sm">Specs &amp; Models</a>
+                        <button type="button" class="btn btn-pri btn-sm" data-open-quote data-product={`${p.fxCode} ${p.title}`}>Quote</button>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
+
+            <div class="filter-empty" id="catFilterEmpty" hidden>
+              No machines match the current filter combination.
+              <button type="button" class="btn btn-sm" id="resetCatFilters2">Reset Filters</button>
+            </div>
+          </>
+        ) : (
+          <div class="retrofit-pillar">
+            <div class="rf-hero-4grid">
+              <img src="/images/solutions/sol04-retrofit-smart-4grid-v2.jpg" alt="Fodderax 3-stage ranch & feed mill retrofit and smart dashboard" />
+            </div>
+
+            <div class="rf-stages">
+              {RETROFIT_STAGES.map((st, i) => (
+                <article class="rf-stage-card" id={`l${i + 1}`}>
+                  <div class="rf-stage-img">
+                    <img src={st.image} alt={st.title} loading="lazy" />
+                    <span class="rf-badge">{st.stage} · {st.code}</span>
+                  </div>
+                  <div class="rf-stage-body">
+                    <h3>{st.title}</h3>
+                    <p class="rf-outcome">{st.outcome}</p>
+                    <p class="rf-hw"><strong>Included Hardware &amp; Software:</strong> {st.hardware}</p>
+                    <div class="rf-foot">
+                      <span class="rf-cut">{st.cutover}</span>
+                      <button type="button" class="btn btn-pri btn-sm" data-open-quote data-product={`Retrofit ${st.stage} — ${st.title}`}>
+                        Request Retrofit Quote
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            <div class="rf-mod-head">
+              <div class="kick">Modular Upgrade Packages</div>
+              <h3>Install Individually or Step by Step</h3>
+            </div>
+            <div class="rf-mod-grid">
+              {RETROFIT_MODULAR_CARDS.map((mc) => (
+                <div class="rf-mod-card">
+                  <div class="rf-mod-img"><img src={mc.image} alt={mc.title} loading="lazy" /></div>
+                  <div class="rf-mod-meta">
+                    <span>{mc.label}</span>
+                    <strong>{mc.title}</strong>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   </section>
 
   <!-- ② Quick Comparison Table -->
-  <section class="cat-sec alt">
-    <div class="container">
-      <div class="sec-head">
-        <div>
-          <div class="kick">Side-by-Side Specs</div>
-          <h2>Quick Comparison — {category.name}</h2>
+  {!category.isEngineeringPillar && (
+    <section class="cat-sec alt">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="kick">Side-by-Side Specs</div>
+            <h2>Quick Comparison — {category.shortName}</h2>
+          </div>
+          <a href={SITE.cataloguePdf} download class="btn btn-sm">⤓ Download V2 44P Catalogue PDF</a>
         </div>
-        <a href={SITE.cataloguePdf} download class="btn btn-sm">⤓ Download 2026 Catalogue PDF</a>
-      </div>
 
-      <div class="tbl-wrap">
-        <table class="cmp-tbl">
-          <thead>
-            <tr>
-              <th>Model</th>
-              <th>Series</th>
-              <th>Output / Capacity</th>
-              <th>Key Parameter</th>
-              <th>Drive / Power</th>
-              <th>Voltage</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody>
-            {products.map((p) => (
+        <div class="tbl-wrap">
+          <table class="cmp-tbl">
+            <thead>
               <tr>
-                <td><a href={`/products/${p.slug}/`} class="tbl-prod">{p.title}</a></td>
-                <td>{p.series}</td>
-                <td><strong>{p.specs[0]?.value}</strong></td>
-                <td>{p.specs[1]?.value}</td>
-                <td>{p.specs[2]?.value}</td>
-                <td>{p.specs[3]?.value}</td>
-                <td class="tbl-acts">
-                  <a href={`/products/${p.slug}/`} class="more-link">Details →</a>
-                  <button type="button" class="btn btn-pri btn-sm" data-open-quote data-product={p.title}>Quote</button>
-                </td>
+                <th>FX Series</th>
+                <th>Machine</th>
+                <th>Models</th>
+                <th>Capacity / Output</th>
+                <th>Core Parameter</th>
+                <th>Power / Drive</th>
+                <th></th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {(hasAuxSplit ? coreProducts : products).map((p) => (
+                <tr>
+                  <td><strong class="fx-cell">{p.fxCode}</strong></td>
+                  <td><a href={`/products/${p.slug}/`} class="tbl-prod">{p.title}</a></td>
+                  <td>{p.specs[0]?.value}</td>
+                  <td><strong>{p.specs[1]?.value}</strong></td>
+                  <td>{p.specs[2]?.value}</td>
+                  <td>{p.specs[3]?.value}</td>
+                  <td class="tbl-acts">
+                    <a href={`/products/${p.slug}/`} class="more-link">Specs →</a>
+                    <button type="button" class="btn btn-pri btn-sm" data-open-quote data-product={`${p.fxCode} ${p.title}`}>Quote</button>
+                  </td>
+                </tr>
+              ))}
+              {hasAuxSplit && (
+                <tr class="tbl-grp-row">
+                  <td colspan="7">Line Auxiliary &amp; Handling Equipment ({auxProducts.length} Systems · Upstream Pre-Cleaning to Downstream Bagging)</td>
+                </tr>
+              )}
+              {hasAuxSplit && auxProducts.map((p) => (
+                <tr>
+                  <td><strong class="fx-cell aux">{p.fxCode}</strong></td>
+                  <td><a href={`/products/${p.slug}/`} class="tbl-prod">{p.title}</a></td>
+                  <td>{p.specs[0]?.value}</td>
+                  <td><strong>{p.specs[1]?.value}</strong></td>
+                  <td>{p.specs[2]?.value}</td>
+                  <td>{p.specs[3]?.value}</td>
+                  <td class="tbl-acts">
+                    <a href={`/products/${p.slug}/`} class="more-link">Specs →</a>
+                    <button type="button" class="btn btn-pri btn-sm" data-open-quote data-product={`${p.fxCode} ${p.title}`}>Quote</button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  )}
 
   <!-- ③ Category FAQ + Related Solution -->
   <section class="cat-sec">
@@ -249,7 +427,8 @@ const waHref = whatsappUrl(category.name);
 
 <script>
   (() => {
-    const grid = document.getElementById('catProdGrid');
+    const grids = document.querySelectorAll('[data-cat-grid]');
+    const subGroups = document.querySelectorAll('[data-sub-group]');
     const countEl = document.getElementById('catListCount');
     const emptyEl = document.getElementById('catFilterEmpty');
     const viewBtns = document.querySelectorAll('[data-view-mode]');
@@ -259,7 +438,7 @@ const waHref = whatsappUrl(category.name);
         const mode = btn.getAttribute('data-view-mode');
         viewBtns.forEach((b) => b.classList.remove('on'));
         btn.classList.add('on');
-        grid?.classList.toggle('list-mode', mode === 'list');
+        grids.forEach((g) => g.classList.toggle('list-mode', mode === 'list'));
       });
     });
 
@@ -267,7 +446,7 @@ const waHref = whatsappUrl(category.name);
     const scaleChecks = document.querySelectorAll('input[name="scale"]');
 
     function filterCards() {
-      if (!grid) return;
+      if (!grids.length) return;
       const selDrives = Array.from(driveChecks)
         .filter((i) => i instanceof HTMLInputElement && i.checked)
         .map((i) => i.value);
@@ -276,17 +455,34 @@ const waHref = whatsappUrl(category.name);
         .map((i) => i.value);
 
       let visible = 0;
-      grid.querySelectorAll('.pcard').forEach((card) => {
-        const d = (card.getAttribute('data-drives') || '').split(',');
-        const s = (card.getAttribute('data-scales') || '').split(',');
-        const okD = !selDrives.length || selDrives.some((x) => d.includes(x));
-        const okS = !selScales.length || selScales.some((x) => s.includes(x));
-        const show = okD && okS;
-        if (card instanceof HTMLElement) card.style.display = show ? '' : 'none';
-        if (show) visible++;
+      grids.forEach((grid) => {
+        grid.querySelectorAll('.pcard').forEach((card) => {
+          const d = (card.getAttribute('data-drives') || '').split(',');
+          const s = (card.getAttribute('data-scales') || '').split(',');
+          const okD = !selDrives.length || selDrives.some((x) => d.includes(x));
+          const okS = !selScales.length || selScales.some((x) => s.includes(x));
+          const show = okD && okS;
+          if (card instanceof HTMLElement) {
+            card.style.display = show ? '' : 'none';
+            if (show) {
+              card.classList.add('fx-in');
+              card.classList.remove('fx-swap');
+              void card.offsetWidth;
+              card.classList.add('fx-swap');
+            }
+          }
+          if (show) visible++;
+        });
       });
 
-      if (countEl) countEl.textContent = `Showing ${visible} ${visible === 1 ? 'machine' : 'machines'}`;
+      subGroups.forEach((grp) => {
+        const anyVis = Array.from(grp.querySelectorAll('.pcard')).some(
+          (c) => c instanceof HTMLElement && c.style.display !== 'none'
+        );
+        if (grp instanceof HTMLElement) grp.style.display = anyVis ? '' : 'none';
+      });
+
+      if (countEl) countEl.textContent = `Showing ${visible} FX ${visible === 1 ? 'machine' : 'machines'}`;
       if (emptyEl) emptyEl.hidden = visible > 0;
     }
 
@@ -516,6 +712,17 @@ const waHref = whatsappUrl(category.name);
     filter: drop-shadow(0 8px 10px rgba(27, 47, 69, 0.15));
     transition: opacity 0.22s;
   }
+  .pcard-stage.is-photo {
+    padding: 0;
+  }
+  .pcard-stage.is-photo .img-main {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    max-width: none;
+    object-fit: cover;
+    filter: none;
+  }
   .pcard-stage .img-detail {
     position: absolute;
     inset: 0;
@@ -704,13 +911,229 @@ const waHref = whatsappUrl(category.name);
   .rsc-body h3 { margin: 0 0 8px; font-size: 18px; font-weight: 800; }
   .rsc-body p { margin: 0 0 14px; font-size: 13px; color: var(--g6); }
 
+  .fx-chip {
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    z-index: 2;
+    background: var(--navy);
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    padding: 2px 7px;
+    border-radius: 3px;
+  }
+  .fx-chip.aux {
+    background: rgba(27, 47, 69, 0.92);
+    border-left: 3px solid var(--green);
+  }
+  .fx-cell {
+    display: inline-block;
+    background: #EDF3F9;
+    color: var(--navy);
+    font-size: 12px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+  .fx-cell.aux {
+    background: var(--green-soft);
+    color: var(--green-ink);
+  }
+  .tbl-grp-row td {
+    background: #EDF3F9 !important;
+    color: var(--navy) !important;
+    font-weight: 800;
+    font-size: 12.5px;
+    letter-spacing: 0.02em;
+    padding: 10px 14px;
+    border-top: 2px solid var(--navy);
+  }
+
+  /* Pillar 02 Sub-Groups & Auxiliary Suite */
+  .cat-sub-group + .cat-sub-group {
+    margin-top: 34px;
+    padding-top: 28px;
+    border-top: 2px solid var(--g2);
+  }
+  .aux-section {
+    scroll-margin-top: 100px;
+  }
+  .cat-sub-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .cat-sub-head h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .cat-sub-head > span {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--navy);
+    background: #EDF3F9;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .aux-hero-frame {
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--g2);
+    margin-bottom: 18px;
+    aspect-ratio: 24 / 8;
+    background: var(--g1);
+  }
+  .aux-hero-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Pillar 04 Retrofit View */
+  .rf-hero-4grid {
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--g2);
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-sm);
+  }
+  .rf-hero-4grid img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .rf-stages {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 30px;
+  }
+  .rf-stage-card {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    border: 1px solid var(--g2);
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--white);
+    scroll-margin-top: 100px;
+  }
+  .rf-stage-img {
+    position: relative;
+    min-height: 190px;
+    background: var(--g1);
+  }
+  .rf-stage-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .rf-badge {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    background: rgba(27, 47, 69, 0.9);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 8px;
+    border-radius: 3px;
+    border-left: 3px solid var(--green);
+  }
+  .rf-stage-body {
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+  }
+  .rf-stage-body h3 {
+    margin: 0 0 6px;
+    font-size: 19px;
+    font-weight: 800;
+  }
+  .rf-outcome {
+    margin: 0 0 10px;
+    font-size: 14px;
+    color: var(--ink);
+  }
+  .rf-hw {
+    margin: 0 0 14px;
+    font-size: 13px;
+    color: var(--g6);
+    flex: 1;
+  }
+  .rf-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .rf-cut {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--green-ink);
+    background: var(--green-soft);
+    padding: 4px 9px;
+    border-radius: 3px;
+  }
+  .rf-mod-head {
+    margin-bottom: 14px;
+  }
+  .rf-mod-head h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+  }
+  .rf-mod-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+  .rf-mod-card {
+    border: 1px solid var(--g2);
+    border-radius: 5px;
+    overflow: hidden;
+    background: var(--white);
+  }
+  .rf-mod-img {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--g1);
+  }
+  .rf-mod-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .rf-mod-meta {
+    padding: 10px 12px;
+  }
+  .rf-mod-meta span {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--green-ink);
+    text-transform: uppercase;
+  }
+  .rf-mod-meta strong {
+    font-size: 13px;
+    color: var(--ink);
+  }
+
   @media (max-width: 1100px) {
     .cat-layout { grid-template-columns: 1fr; }
     .cat-grid { grid-template-columns: repeat(2, 1fr); }
+    .aux-card-grid, .rf-mod-grid { grid-template-columns: repeat(2, 1fr); }
     .faq-sol-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 680px) {
-    .cat-grid { grid-template-columns: 1fr; }
+    .cat-grid, .aux-card-grid, .rf-mod-grid, .rf-stage-card { grid-template-columns: 1fr; }
     .cat-grid.list-mode .pcard { grid-template-columns: 1fr; }
   }
 </style>

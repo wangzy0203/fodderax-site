@@ -20,7 +20,11 @@ const relatedProducts = product.relatedSlugs
 const relatedSolution = getSolutionBySlug(product.relatedSolutionSlug);
 
 const gallery = [
-  { src: product.hero, label: `${product.title} — Studio View`, isCutout: true },
+  {
+    src: product.hero,
+    label: product.heroIsPhoto ? `${product.title} — Industrial View` : `${product.title} — Studio View`,
+    isCutout: !product.heroIsPhoto,
+  },
   ...product.insets.map((ins) => ({ src: ins.image, label: ins.caption, isCutout: false })),
   { src: product.input.image, label: `${product.input.tag}: ${product.input.sub}`, isCutout: false },
   { src: product.output.image, label: `${product.output.tag}: ${product.output.sub}`, isCutout: false },
@@ -85,7 +89,7 @@ const crumbSchema = {
   <section class="pd-hero">
     <div class="container pd-hero-grid">
       <div class="pd-gallery">
-        <button type="button" class="pd-main-stage is-cutout" id="pdMainStage" aria-label="Click to zoom image">
+        <button type="button" class:list={['pd-main-stage', !product.heroIsPhoto && 'is-cutout']} id="pdMainStage" aria-label="Click to zoom image">
           <img id="pdMainImg" src={gallery[0].src} alt={gallery[0].label} />
           <span class="pd-stage-cap" id="pdMainCap">{gallery[0].label}</span>
           <span class="pd-zoom-hint">⤢ Zoom</span>
@@ -234,45 +238,37 @@ const crumbSchema = {
     </div>
   </section>
 
-  <!-- ⑥ Technical Specifications & Sizing Tiers -->
+  <!-- ⑥ Technical Specifications & Representative FX Models -->
   <section class="pd-sec" id="specifications">
     <div class="container">
       <div class="sec-head">
         <div>
-          <div class="kick">Configuration Matrix</div>
-          <h2>Technical Specifications &amp; Capacity Tiers</h2>
+          <div class="kick">Representative Models · {product.series}</div>
+          <h2>Technical Specifications &amp; Model Matrix</h2>
         </div>
-        <a href={SITE.cataloguePdf} download class="btn btn-sm">⤓ Download 2026 Catalogue PDF</a>
+        <a href={SITE.cataloguePdf} download class="btn btn-sm">⤓ Download V2 44P Catalogue PDF</a>
       </div>
 
       <div class="tbl-wrap">
         <table class="spec-tbl">
           <thead>
             <tr>
-              <th>Configuration Tier</th>
-              <th>Recommended Scale</th>
-              <th>Output / Capacity</th>
-              <th>Key Parameter</th>
-              <th>Drive Options</th>
-              <th>Power Supply</th>
-              <th></th>
+              {product.specTable.headers.map((h) => <th>{h}</th>)}
+              <th>Action</th>
             </tr>
           </thead>
           <tbody>
-            {product.tiers.map((row) => (
+            {product.specTable.rows.map((row) => (
               <tr>
-                <td><strong>{row.tier}</strong></td>
-                <td>{row.suitedFor}</td>
-                <td>{row.output}</td>
-                <td>{row.keySpec}</td>
-                <td>{row.drive}</td>
-                <td>{row.voltage}</td>
+                {row.map((cell, ci) => (
+                  <td>{ci === 0 ? <strong>{cell}</strong> : cell}</td>
+                ))}
                 <td>
                   <button
                     type="button"
                     class="btn btn-pri btn-sm"
                     data-open-quote
-                    data-product={`${product.title} (${row.tier})`}
+                    data-product={`${row[0]} ${product.title}`}
                   >
                     Get Price
                   </button>
@@ -283,7 +279,7 @@ const crumbSchema = {
         </table>
       </div>
       <p class="spec-footnote">
-        * Exact motor kW, overall dimensions and shipping weight are matched to your local voltage (220–415 V, 50/60 Hz), diesel engine or tractor PTO before production. Request the detailed spec sheet for your required hourly output.
+        * Custom voltage (220–440 V, 50/60 Hz), standalone diesel engine or tractor PTO builds available. Exact dimensions, shipping weight and 20GP/40HQ container loading plans are provided with every quotation.
       </p>
     </div>
   </section>
@@ -337,9 +333,9 @@ const crumbSchema = {
       </div>
 
       <div class="pack-grid">
-        <div class="pack-img"><img src="/images/delivery/del-02-crating.jpg" alt="Anti-rust wrap and fumigated plywood crate" loading="lazy" /><span>Anti-Rust Wrap &amp; Plywood Crate</span></div>
-        <div class="pack-img"><img src="/images/delivery/del-01-terminal.jpg" alt="20GP and 40HQ container loading" loading="lazy" /><span>20GP / 40HQ Container Bracing</span></div>
-        <div class="pack-img"><img src="/images/delivery/del-03-vessel.jpg" alt="Direct ocean shipping worldwide" loading="lazy" /><span>Direct Global Ocean Freight</span></div>
+        <div class="pack-img"><img src="/images/delivery/del-v2-01-crane-loading.jpg" alt="Factory overhead crane loading stretch-wrapped Fodderax machine" loading="lazy" /><span>Factory Crane Loading &amp; Rust Wrap</span></div>
+        <div class="pack-img"><img src="/images/delivery/del-v2-02-container-crate.jpg" alt="Forklift loading Fodderax branded plywood export crate into 40HQ container" loading="lazy" /><span>Fodderax Export Crates &amp; 40HQ Loading</span></div>
+        <div class="pack-img"><img src="/images/delivery/del-v2-03-tmr-trailer.jpg" alt="Multi-unit Fodderax machinery braced on flatbed trailer for port transfer" loading="lazy" /><span>Flatbed Dispatch &amp; Ocean / Rail Freight</span></div>
         <div class="pack-specs">
           <h3>Export Terms</h3>
           <ul>
@@ -406,7 +402,7 @@ const crumbSchema = {
       <div class="rel-4">
         {relatedProducts.map((rp) => (
           <article class="rcard">
-            <a href={`/products/${rp.slug}/`} class="rcard-stage">
+            <a href={`/products/${rp.slug}/`} class:list={['rcard-stage', rp.heroIsPhoto && 'is-photo']}>
               <img src={rp.hero} alt={rp.title} loading="lazy" />
             </a>
             <div class="rcard-body">
@@ -1086,8 +1082,11 @@ const crumbSchema = {
     justify-content: center;
     padding: 12px;
     border-bottom: 1px solid var(--g2);
+    overflow: hidden;
   }
   .rcard-stage img { max-height: 150px; max-width: 90%; object-fit: contain; }
+  .rcard-stage.is-photo { padding: 0; }
+  .rcard-stage.is-photo img { width: 100%; height: 100%; max-height: none; max-width: none; object-fit: cover; }
   .rcard-body {
     padding: 14px;
     flex: 1;

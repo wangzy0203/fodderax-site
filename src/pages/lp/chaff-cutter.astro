@@ -3,19 +3,20 @@ import '../../styles/global.css';
 import { SITE, whatsappUrl } from '../../data/site';
 
 const MODELS = [
-  { model: '9Z · Compact', capacity: '0.4–1.2 t/h', herd: '10–40 cattle / 40–120 sheep', cutLen: '10–35 mm', power: '2.2–4 kW (220V/380V) or Diesel' },
-  { model: '9Z · Standard', capacity: '1.5–3.5 t/h', herd: '40–150 cattle / 150–400 sheep', cutLen: '10–45 mm', power: '4–7.5 kW (380–415V) or Diesel' },
-  { model: '9Z · Heavy-Duty', capacity: '3.5–6.0 t/h', herd: '150–500+ cattle / Silage pits', cutLen: '10–50 mm', power: '7.5–15 kW (380–415V) or PTO' },
+  { model: 'FX-CC04', capacity: '0.4–0.8 t/h', herd: '10–30 cattle / 40–100 sheep', cutLen: '10–30 mm · 4 Blades', power: '2.2–3 kW (220V/380V) or 6.5 HP Diesel' },
+  { model: 'FX-CC12', capacity: '1.2–1.8 t/h', herd: '30–80 cattle / 100–250 sheep', cutLen: '10–35 mm · 4 Blades', power: '3–4 kW (380V) or 8 HP Diesel' },
+  { model: 'FX-CC25', capacity: '2.5–3.5 t/h', herd: '80–200 cattle / 250–600 sheep', cutLen: '10–45 mm · Chain Feed', power: '4–5.5 kW (380–415V) or 12 HP Diesel' },
+  { model: 'FX-CC45', capacity: '4.5–6.0 t/h', herd: '200–500+ cattle / Silage pits', cutLen: '10–50 mm · Auto Feed', power: '7.5 kW (380–415V) or 15 HP Diesel' },
 ];
 
 const FAQS = [
-  { q: 'What is the MOQ and delivery time?', a: 'MOQ is 1 unit. Standard 9Z models ship in 7–15 days via LCL fumigated plywood crate or 20GP / 40HQ container.' },
+  { q: 'What is the MOQ and delivery time?', a: 'MOQ is 1 unit. Standard FX-CC models ship in 7–15 days via LCL fumigated plywood crate or 20GP / 40HQ container.' },
   { q: 'Can it cut both wet green grass and dry corn stalks?', a: 'Yes. Multi-gear feed rollers switch cutting length between 10–50 mm for fresh Napier grass, green silage corn and dry crop straw.' },
   { q: 'Can you match my local voltage or supply diesel drive?', a: 'Yes. Available in 220 V single-phase, 380–415 V three-phase (50/60 Hz), standalone diesel engine or tractor PTO.' },
   { q: 'How are spare blades supplied?', a: 'Heat-treated alloy blades, belts and intake chains are stocked year-round. Order 1 spare blade set inside your initial crate.' },
 ];
 
-const waHref = whatsappUrl('9Z Chaff Cutter factory price and running video');
+const waHref = whatsappUrl('FX-CC Chaff Cutter factory price and running video');
 ---
 
 <!doctype html>
@@ -23,7 +24,7 @@ const waHref = whatsappUrl('9Z Chaff Cutter factory price and running video');
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>9Z Chaff Cutter — Factory Direct Price | Fodderax (Since 1973)</title>
+    <title>FX-CC Chaff Cutter — Factory Direct Price | Fodderax (Since 1973)</title>
     <meta name="description" content="Factory-direct 0.4–6.0 t/h chaff cutters for cattle, dairy and sheep farms. Electric, diesel or PTO. ISO 9001 certified factory since 1973. Get FOB/CIF quote in 12 hours." />
     <meta name="robots" content="noindex, nofollow" />
     <link rel="icon" type="image/png" href="/images/brand/favicon.png" />
@@ -48,7 +49,7 @@ const waHref = whatsappUrl('9Z Chaff Cutter factory price and running video');
       <div class="container lp-hero-grid">
         <div class="lp-hero-left">
           <div class="kick lp-kick">Factory-Direct Forage Machinery · MOQ 1 Unit</div>
-          <h1>9Z Series Chaff Cutter — 0.4 to 6.0 t/h Direct From Our Factory</h1>
+          <h1>FX-CC Series Chaff Cutter — 0.4 to 6.0 t/h Direct From Our Factory</h1>
           <p class="lp-sub">
             Heavy-gauge welded steel body, heat-treated alloy cutting blades and multi-gear length control (10–50 mm) for green Napier grass, whole corn stalks and dry straw.
           </p>
@@ -60,7 +61,7 @@ const waHref = whatsappUrl('9Z Chaff Cutter factory price and running video');
           </ul>
           <div class="lp-hero-visual">
             <div class="lp-vis-main">
-              <img src="/images/products/p01-chaff-hero.png" alt="Fodderax 9Z Series Chaff Cutter" />
+              <img src="/images/products/p01-chaff-hero.png" alt="Fodderax FX-CC Series Chaff Cutter" />
             </div>
             <div class="lp-vis-meta">
               <img src="/images/materials/mat-01-shred.jpg" alt="Chopped 10-50mm green forage output" />
@@ -86,11 +87,12 @@ const waHref = whatsappUrl('9Z Chaff Cutter factory price and running video');
               <input type="text" name="contact" class="field" placeholder="WhatsApp Number or Email *" required />
               <input type="text" name="country" class="field" placeholder="Country &amp; Nearest Port *" required />
               <select name="product" id="lpModelSelect" class="field" aria-label="Model tier">
-                <option value="9Z Chaff Cutter (Need Sizing Help)">Select Capacity Tier (or Ask Engineer)</option>
-                <option value="9Z · Compact (0.4–1.2 t/h)">9Z · Compact (0.4–1.2 t/h)</option>
-                <option value="9Z · Standard (1.5–3.5 t/h)">9Z · Standard (1.5–3.5 t/h)</option>
-                <option value="9Z · Heavy-Duty (3.5–6.0 t/h)">9Z · Heavy-Duty (3.5–6.0 t/h)</option>
-                <option value="9Z Container Dealer Batch">Container Wholesale / Dealer Batch</option>
+                <option value="FX-CC Chaff Cutter (Need Sizing Help)">Select Capacity Tier (or Ask Engineer)</option>
+                <option value="FX-CC04 (0.4–0.8 t/h)">FX-CC04 (0.4–0.8 t/h)</option>
+                <option value="FX-CC12 (1.2–1.8 t/h)">FX-CC12 (1.2–1.8 t/h)</option>
+                <option value="FX-CC25 (2.5–3.5 t/h)">FX-CC25 (2.5–3.5 t/h)</option>
+                <option value="FX-CC45 (4.5–6.0 t/h)">FX-CC45 (4.5–6.0 t/h)</option>
+                <option value="FX-CC Container Dealer Batch">Container Wholesale / Dealer Batch</option>
               </select>
               <select name="power" class="field" aria-label="Power option">
                 <option value="Electric Motor (220-415V)">Power: Electric Motor (220–415 V)</option>
@@ -124,7 +126,7 @@ const waHref = whatsappUrl('9Z Chaff Cutter factory price and running video');
       <div class="container proof-grid">
         <div class="proof-photos">
           <figure>
-            <img src="/images/details/p01-detail-blades.jpg" alt="Heat-treated alloy cutting blades inside 9Z chaff cutter" loading="lazy" />
+            <img src="/images/details/p01-detail-blades.jpg" alt="Heat-treated alloy cutting blades inside FX-CC chaff cutter" loading="lazy" />
             <figcaption>Thickened heat-treated alloy blades stay sharp across tough stalks</figcaption>
           </figure>
           <figure>
@@ -134,7 +136,7 @@ const waHref = whatsappUrl('9Z Chaff Cutter factory price and running video');
         </div>
         <div class="proof-copy">
           <div class="kick">Built for Daily Farm Work</div>
-          <h2>Why Farms &amp; Importers Choose Fodderax 9Z Cutters</h2>
+          <h2>Why Farms &amp; Importers Choose Fodderax FX-CC Cutters</h2>
           <div class="ben-list">
             <div class="ben"><strong>01 · Zero-Jam Gear Feed Rollers</strong><p>Positive toothed intake rollers feed long stalks evenly while keeping operator hands away from the blade chamber.</p></div>
             <div class="ben"><strong>02 · Multi-Gear Cut Length Control</strong><p>Switch cleanly between short 10–20 mm sheep cuts and 25–50 mm dairy cattle fiber without dismantling the rotor.</p></div>
@@ -150,7 +152,7 @@ const waHref = whatsappUrl('9Z Chaff Cutter factory price and running video');
       <div class="container">
         <div class="lp-center">
           <div class="kick">Capacity Tiers</div>
-          <h2>Compare 9Z Series Chaff Cutter Specifications</h2>
+          <h2>Compare FX-CC Series Chaff Cutter Specifications</h2>
         </div>
         <div class="tbl-wrap">
           <table class="lp-table">
@@ -194,9 +196,9 @@ const waHref = whatsappUrl('9Z Chaff Cutter factory price and running video');
         </div>
         <div class="fac4">
           <figure><img src="/images/company/aerial-campus-east.jpg" alt="100,000 m² Fodderax factory" loading="lazy" /><figcaption>100,000 m² Owned Campuses</figcaption></figure>
-          <figure><img src="/images/company/workshop-chaff-line.jpg" alt="9Z chaff cutter assembly line" loading="lazy" /><figcaption>Dedicated 9Z Production Line</figcaption></figure>
-          <figure><img src="/images/company/showroom-lineup.png" alt="Tested stock units in showroom" loading="lazy" /><figcaption>Ready Stock for Fast Dispatch</figcaption></figure>
-          <figure><img src="/images/delivery/del-02-crating.jpg" alt="Fumigated export plywood crating" loading="lazy" /><figcaption>Fumigated Export Crating</figcaption></figure>
+          <figure><img src="/images/company/workshop-chaff-line.jpg" alt="FX-CC chaff cutter assembly line" loading="lazy" /><figcaption>Dedicated FX-CC Production Line</figcaption></figure>
+          <figure><img src="/images/company/showroom-arch-v2.jpg" alt="Tested stock units in Fodderax showroom" loading="lazy" /><figcaption>Ready Stock for Fast Dispatch</figcaption></figure>
+          <figure><img src="/images/delivery/del-v2-02-container-crate.jpg" alt="Fodderax branded plywood export crate loaded into 40HQ container" loading="lazy" /><figcaption>Branded Export Crating &amp; 40HQ</figcaption></figure>
         </div>
       </div>
     </section>
@@ -217,7 +219,7 @@ const waHref = whatsappUrl('9Z Chaff Cutter factory price and running video');
           ))}
         </div>
         <div class="lp-bottom-cta">
-          <a href="#quote-top" class="btn btn-pri">Request Your 9Z Factory Quote ↑</a>
+          <a href="#quote-top" class="btn btn-pri">Request Your FX-CC Factory Quote ↑</a>
           <a href={waHref} target="_blank" rel="noopener" class="btn btn-grn">Chat on WhatsApp Now</a>
         </div>
       </div>

@@ -3,6 +3,15 @@
   RewriteEngine On
   RewriteRule (^|/)\.git(/|$) - [F,L]
   RewriteRule (^|/)\.nojekyll$ - [F,L]
+
+  # 301 Redirects from legacy V1 category & merged model URLs to V2 4-Pillar structure
+  RewriteRule ^products/forage-cutting/?$ /products/cattle-sheep-forage-tmr/ [R=301,L]
+  RewriteRule ^products/baling-silage/?$ /products/cattle-sheep-forage-tmr/ [R=301,L]
+  RewriteRule ^products/wood-biomass/?$ /products/cattle-sheep-forage-tmr/ [R=301,L]
+  RewriteRule ^products/feed-mixing-tmr/?$ /products/cattle-sheep-forage-tmr/ [R=301,L]
+  RewriteRule ^products/feed-pelleting/?$ /products/commercial-feed-mills/ [R=301,L]
+  RewriteRule ^products/grain-processing/?$ /products/poultry-self-mix-workshops/ [R=301,L]
+  RewriteRule ^products/chaff-shredder-all-in-one/?$ /products/straw-rubbing-shredder/ [R=301,L]
 </IfModule>
 
 # Custom Astro 404 page

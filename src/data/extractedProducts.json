@@ -1,1219 +1,31 @@
 [
   {
-    "pid": "p11",
-    "slug": "chaff-cutter",
-    "categorySlug": "forage-cutting",
-    "series": "9Z Series",
-    "title": "Chaff Cutter",
-    "stand": "Clean, uniform cutting of fresh green grass, whole corn stalks and dry straw for daily livestock feeding and seasonal silage storage.",
-    "hero": "/images/catalog/p01-chaff-hero.png",
-    "insets": [
-      {
-        "image": "/images/catalog/p01-detail-blades.jpg",
-        "caption": "Alloy Blades"
-      },
-      {
-        "image": "/images/catalog/p01-detail-chain.jpg",
-        "caption": "Auto Chain Feed"
-      }
-    ],
-    "input": {
-      "image": "/images/catalog/p01-raw-forage.jpg",
-      "tag": "Raw Input",
-      "sub": "Whole stalks & grass"
-    },
-    "output": {
-      "image": "/images/catalog/mat-01-shred.jpg",
-      "tag": "Finished Chaff",
-      "sub": "10–50 mm uniform cut"
-    },
-    "materials": "Materials: Corn stalks, Napier / king grass, green pasture, dry rice & wheat straw, alfalfa hay.",
-    "pills": [
-      "Dairy & Beef Cattle",
-      "Sheep & Goats",
-      "Horses & Deer"
-    ],
-    "uses": [
-      {
-        "title": "Daily Green Feeding",
-        "desc": "Crisp slicing preserves forage juice and lifts herd intake without waste."
-      },
-      {
-        "title": "Silage & TMR Prep",
-        "desc": "Uniform cut length compacts tightly in silage pits and blends smoothly in TMR mixers."
-      }
-    ],
-    "features": [
-      {
-        "title": "Multi-gear length tuning",
-        "desc": "Switch swiftly between fine sheep cuts and longer cattle fiber."
-      },
-      {
-        "title": "Wet & dry versatility",
-        "desc": "High-throw impeller discharges wet stalks and dry hay without clogging."
-      },
-      {
-        "title": "Safe automatic intake",
-        "desc": "Ribbed chain conveyor pulls bundles steadily while keeping hands clear."
-      },
-      {
-        "title": "Serviceable wear parts",
-        "desc": "Heavy welded deck with blades and belts stocked regionally."
-      }
-    ],
-    "specs": [
-      {
-        "label": "Output Range",
-        "value": "0.4–6.0 t/h",
-        "note": "Small family pens to large dairy ranches."
-      },
-      {
-        "label": "Cut Length",
-        "value": "10–50 mm",
-        "note": "Multi-gear tuning by animal species."
-      },
-      {
-        "label": "Drive Options",
-        "value": "Elec / Diesel",
-        "note": "Electric motor, diesel or tractor PTO."
-      },
-      {
-        "label": "Power Supply",
-        "value": "220–415V",
-        "note": "50 / 60 Hz matched to local grid."
-      }
-    ]
-  },
-  {
-    "pid": "p12",
-    "slug": "drum-chaff-cutter",
-    "categorySlug": "forage-cutting",
-    "series": "Drum Series",
-    "title": "Drum Chaff Cutter",
-    "stand": "Enclosed belt-fed drum cutter built for clean, low-splash slicing of green pasture, Napier grass and tender stalks on daily-cut farms.",
-    "hero": "/images/catalog/p04-drum-hero.png",
-    "insets": [
-      {
-        "image": "/images/catalog/p04-d1.jpg",
-        "caption": "Drum Blade Core"
-      },
-      {
-        "image": "/images/catalog/p04-d2.jpg",
-        "caption": "Steel Feed Rollers"
-      }
-    ],
-    "input": {
-      "image": "/images/catalog/p01-raw-forage.jpg",
-      "tag": "Fresh Pasture",
-      "sub": "Green grass & stalks"
-    },
-    "output": {
-      "image": "/images/catalog/mat-01-shred.jpg",
-      "tag": "Crisp Grass Cut",
-      "sub": "Clean 10–40 mm sections"
-    },
-    "materials": "Materials: Fresh Napier grass, elephant grass, green corn stalks, alfalfa, ryegrass & dry hay.",
-    "pills": [
-      "Dairy Cattle",
-      "Sheep & Goats",
-      "Small–Mid Farms"
-    ],
-    "uses": [
-      {
-        "title": "Clean Yard Operation",
-        "desc": "Enclosed drum housing directs chopped forage neatly downward with minimal scatter."
-      },
-      {
-        "title": "Tender Fresh Forage",
-        "desc": "Shearing drum blades slice juicy grass cleanly without mashing leaves into pulp."
-      }
-    ],
-    "features": [
-      {
-        "title": "Belt-conveyor safe feed",
-        "desc": "Wide anti-slip conveyor belt draws grass bundles evenly into the rollers."
-      },
-      {
-        "title": "Quick-open top hood",
-        "desc": "Hinged upper cover opens in seconds for blade sharpening and cleaning."
-      },
-      {
-        "title": "Compact enclosed drive",
-        "desc": "Side belt guard shields pulleys and gears during daily farm handling."
-      },
-      {
-        "title": "Low-vibration stance",
-        "desc": "Balanced drum rotor runs smoothly on concrete or packed yard floors."
-      }
-    ],
-    "specs": [
-      {
-        "label": "Output Range",
-        "value": "0.8–4.5 t/h",
-        "note": "Daily fresh-cut feeding for working barns."
-      },
-      {
-        "label": "Cut Length",
-        "value": "10–40 mm",
-        "note": "Crisp shearing cut without juice loss."
-      },
-      {
-        "label": "Drive Options",
-        "value": "Elec / Diesel",
-        "note": "Electric motor or compact diesel unit."
-      },
-      {
-        "label": "Power Supply",
-        "value": "220–415V",
-        "note": "50 / 60 Hz matched to farm power."
-      }
-    ]
-  },
-  {
-    "pid": "p13",
-    "slug": "chaff-grain-combo",
-    "categorySlug": "forage-cutting",
-    "series": "Dual-Hopper Series",
-    "title": "Chaff & Grain Combo",
-    "stand": "Dual-hopper multi-purpose machine that chops fresh or dry roughage through one intake and grinds corn, grains or dry stalks through the other.",
-    "hero": "/images/catalog/p02-combo-hero.png",
-    "insets": [
-      {
-        "image": "/images/catalog/p02-d1.jpg",
-        "caption": "Dual-Blade Rotor"
-      },
-      {
-        "image": "/images/catalog/p02-d2.jpg",
-        "caption": "Serrated Hammers"
-      }
-    ],
-    "input": {
-      "image": "/images/catalog/p01-raw-forage.jpg",
-      "tag": "Dual Raw Input",
-      "sub": "Stalks & dry grain"
-    },
-    "output": {
-      "image": "/images/catalog/mat-03-grain.jpg",
-      "tag": "Chaff or Meal",
-      "sub": "Chopped grass / ground meal"
-    },
-    "materials": "Materials: Green grass, dry corn stalks, maize kernels, wheat, soybean cake, dried roots & husks.",
-    "pills": [
-      "Small Cattle & Sheep",
-      "Mixed Family Farms",
-      "Poultry Flocks"
-    ],
-    "uses": [
-      {
-        "title": "One Machine, Two Jobs",
-        "desc": "Cuts daily forage for ruminants and grinds grain mash for poultry without swapping machines."
-      },
-      {
-        "title": "Compact Shed Footprint",
-        "desc": "Saves motor power and floor space on diversified smallholder farms."
-      }
-    ],
-    "features": [
-      {
-        "title": "Dual feed hoppers",
-        "desc": "Top funnel grinds dry grains while side chute cuts grass and stalks."
-      },
-      {
-        "title": "Interchangeable screens",
-        "desc": "Swap screen mesh quickly to shift from coarse grits to fine feed meal."
-      },
-      {
-        "title": "High-speed blade-hammer core",
-        "desc": "Combines cutting knives with serrated hammers on one balanced shaft."
-      },
-      {
-        "title": "Easy farm mobility",
-        "desc": "Heavy caster wheels roll easily between grain store and forage yard."
-      }
-    ],
-    "specs": [
-      {
-        "label": "Output Range",
-        "value": "0.5–3.0 t/h",
-        "note": "Forage cutting & dry grain grinding."
-      },
-      {
-        "label": "Grain Screen",
-        "value": "2.0–8.0 mm",
-        "note": "Interchangeable screens for mash size."
-      },
-      {
-        "label": "Drive Options",
-        "value": "Elec / Diesel",
-        "note": "Single/3-phase motor or diesel engine."
-      },
-      {
-        "label": "Power Supply",
-        "value": "220–415V",
-        "note": "50 / 60 Hz matched to local voltage."
-      }
-    ]
-  },
-  {
-    "pid": "p14",
-    "slug": "straw-rubbing-shredder",
-    "categorySlug": "forage-cutting",
-    "series": "9RSZ / 9ZR / 9RC Series",
-    "title": "Straw Rubbing Shredder",
-    "stand": "Cuts and rubs coarse corn stalks, rice straw and dry hay along the fiber into soft, silky filaments that cattle and sheep eat completely.",
-    "hero": "/images/catalog/p03-shredder-hero.png",
-    "insets": [
-      {
-        "image": "/images/catalog/p03-d1.jpg",
-        "caption": "Rubbing Rotor"
-      },
-      {
-        "image": "/images/catalog/p03-d2.jpg",
-        "caption": "Chain Conveyor"
-      }
-    ],
-    "input": {
-      "image": "/images/catalog/p03-raw-straw.jpg",
-      "tag": "Coarse Stalks",
-      "sub": "Hard dry or wet straw"
-    },
-    "output": {
-      "image": "/images/catalog/mat-01-shred.jpg",
-      "tag": "Soft Filaments",
-      "sub": "Split silky forage fiber"
-    },
-    "materials": "Materials: Dry & wet corn stalks, wheat straw, rice straw, peanut vines, bean stalks & pasture hay.",
-    "pills": [
-      "Beef & Dairy Cattle",
-      "Sheep & Goats",
-      "Silage Baling Hubs"
-    ],
-    "uses": [
-      {
-        "title": "Eliminate Stem Rejection",
-        "desc": "Crushes hard stalk nodes so sheep and cattle eat 95%+ of dry crop residue."
-      },
-      {
-        "title": "Higher Silage Density",
-        "desc": "Soft rubbed filaments compress tighter for faster anaerobic baled fermentation."
-      }
-    ],
-    "features": [
-      {
-        "title": "Cut-and-rub dual action",
-        "desc": "Blades slice length first, then hammer-teeth rub stems into soft strips."
-      },
-      {
-        "title": "Anti-wrap intake rollers",
-        "desc": "Heavy spring-loaded rollers feed tangled stalks smoothly under load."
-      },
-      {
-        "title": "High-throw or horizontal exit",
-        "desc": "Available in belt-discharge or tall chute models for trailer loading."
-      },
-      {
-        "title": "Thickened wear liners",
-        "desc": "Hardened internal rubbing plates extend service life on abrasive dry straw."
-      }
-    ],
-    "specs": [
-      {
-        "label": "Output Range",
-        "value": "1.0–6.0 t/h",
-        "note": "Medium ranches to commercial forage hubs."
-      },
-      {
-        "label": "Output Form",
-        "value": "Soft Fiber",
-        "note": "Split filaments ideal for baling & TMR."
-      },
-      {
-        "label": "Drive Options",
-        "value": "Elec / PTO",
-        "note": "3-phase electric, diesel or tractor PTO."
-      },
-      {
-        "label": "Power Supply",
-        "value": "220–415V",
-        "note": "50 / 60 Hz motor matched locally."
-      }
-    ]
-  },
-  {
-    "pid": "p15",
-    "slug": "chaff-shredder-all-in-one",
-    "categorySlug": "forage-cutting",
-    "series": "All-in-One Series",
-    "title": "Chaff-Shredder All-in-One",
-    "stand": "Heavy-duty horizontal processor uniting feed rollers, shearing blades and serrated rubbing hammers in one high-output steel chamber.",
-    "hero": "/images/catalog/p05-allinone-hero.png",
-    "insets": [
-      {
-        "image": "/images/catalog/p05-d1.jpg",
-        "caption": "3-Stage Rotor"
-      },
-      {
-        "image": "/images/catalog/p05-d2.jpg",
-        "caption": "Steel Chain Bed"
-      }
-    ],
-    "input": {
-      "image": "/images/catalog/p03-raw-straw.jpg",
-      "tag": "Heavy Stalks",
-      "sub": "Whole dry & green stems"
-    },
-    "output": {
-      "image": "/images/catalog/mat-01-shred.jpg",
-      "tag": "Shredded Forage",
-      "sub": "Uniform soft cattle fiber"
-    },
-    "materials": "Materials: Whole corn stalks, sorghum stems, dry straw, alfalfa bales, king grass & sugarcane tops.",
-    "pills": [
-      "Commercial Feedlots",
-      "Dairy Ranches",
-      "Sheep & Goat Farms"
-    ],
-    "uses": [
-      {
-        "title": "All-Season Feed Prep",
-        "desc": "Handles green summer harvest and tough winter dry stalks without changing machines."
-      },
-      {
-        "title": "Pre-TMR Conditioning",
-        "desc": "Produces soft, consistent fiber lengths that shorten TMR mixing cycles."
-      }
-    ],
-    "features": [
-      {
-        "title": "Three-stage internal chamber",
-        "desc": "Pre-compression roller, guillotine knives and serrated hammers in line."
-      },
-      {
-        "title": "Heavy steel chain bed",
-        "desc": "All-metal slatted intake conveyor resists sharp dry stalks and heavy bundles."
-      },
-      {
-        "title": "Flip-open service deck",
-        "desc": "Full-width inspection hatch exposes all three stages for rapid maintenance."
-      },
-      {
-        "title": "Reinforced continuous chassis",
-        "desc": "Built for multi-hour shift operation on mid-to-large livestock farms."
-      }
-    ],
-    "specs": [
-      {
-        "label": "Output Range",
-        "value": "1.5–8.0 t/h",
-        "note": "Mid-scale to commercial ranch shifts."
-      },
-      {
-        "label": "Processing",
-        "value": "Cut & Rub",
-        "note": "Dual-mode chopping and fiber softening."
-      },
-      {
-        "label": "Drive Options",
-        "value": "Elec / Diesel",
-        "note": "3-phase motor, diesel or tractor PTO."
-      },
-      {
-        "label": "Power Supply",
-        "value": "380–415V",
-        "note": "Custom 50 / 60 Hz industrial power."
-      }
-    ]
-  },
-  {
-    "pid": "p16",
-    "slug": "disc-chaff-cutter",
-    "categorySlug": "forage-cutting",
-    "series": "Disc Series",
-    "title": "Disc Chaff Cutter",
-    "stand": "High-capacity rotating tub disc cutter engineered to shred whole dry hay bales, loose straw and stalks rapidly via loader or manual top-drop feeding.",
-    "hero": "/images/catalog/p16-disc-hero.png",
-    "insets": [
-      {
-        "image": "/images/catalog/p16-d1.jpg",
-        "caption": "Rotary Feed Tub"
-      },
-      {
-        "image": "/images/catalog/p16-d2.jpg",
-        "caption": "Twin-Motor Drive"
-      }
-    ],
-    "input": {
-      "image": "/images/catalog/p03-raw-straw.jpg",
-      "tag": "Whole Hay / Straw",
-      "sub": "Loose stacks or whole bales"
-    },
-    "output": {
-      "image": "/images/catalog/mat-01-shred.jpg",
-      "tag": "Shredded Forage",
-      "sub": "High-volume TMR roughage"
-    },
-    "materials": "Materials: Whole round & square hay bales, alfalfa bales, dry corn stalks, wheat straw & pasture hay.",
-    "pills": [
-      "Large Dairy Ranches",
-      "Beef Feedlots",
-      "Commercial Forage Stations"
-    ],
-    "uses": [
-      {
-        "title": "Whole-Bale Fast Processing",
-        "desc": "Wide rotating top tub accepts whole dry bales directly without tedious hand untying."
-      },
-      {
-        "title": "Scale Pre-TMR Throughput",
-        "desc": "High hourly output keeps 500+ head feedlots and commercial baling hubs running steadily."
-      }
-    ],
-    "features": [
-      {
-        "title": "Large rotating hopper tub",
-        "desc": "Independent geared tub rotation feeds bales evenly onto the cutting disc."
-      },
-      {
-        "title": "Bottom discharge conveyor",
-        "desc": "Integrated belt/chute transfers shredded forage directly to loaders or mixers."
-      },
-      {
-        "title": "Dual industrial motors",
-        "desc": "Separate tub and main rotor drives protect against overload on dense bales."
-      },
-      {
-        "title": "Heavy structural frame",
-        "desc": "Reinforced square-tube chassis built for loader-fed ranch yards."
-      }
-    ],
-    "specs": [
-      {
-        "label": "Output Range",
-        "value": "3.0–12.0 t/h",
-        "note": "Scale dairy & beef feedlot volume."
-      },
-      {
-        "label": "Intake Type",
-        "value": "Whole Bale",
-        "note": "Wide rotary tub for loader feeding."
-      },
-      {
-        "label": "Drive System",
-        "value": "Dual Electric",
-        "note": "Separate rotor & tub rotation motors."
-      },
-      {
-        "label": "Power Supply",
-        "value": "380–415V",
-        "note": "50 / 60 Hz 3-phase heavy-duty grid."
-      }
-    ]
-  },
-  {
-    "pid": "p17",
-    "slug": "trailed-silage-chopper",
-    "categorySlug": "forage-cutting",
-    "series": "Silage PTO Series",
-    "title": "Trailed Silage Chopper",
-    "stand": "Heavy wheeled high-throw silage chopper built for large-volume field or yard chopping of whole corn stalks directly into trailers and silage pits.",
-    "hero": "/images/catalog/p17-silage-hero.png",
-    "insets": [
-      {
-        "image": "/images/catalog/p17-d1.jpg",
-        "caption": "High-Throw Chute"
-      },
-      {
-        "image": "/images/catalog/p17-d2.jpg",
-        "caption": "Hardened Blades"
-      }
-    ],
-    "input": {
-      "image": "/images/catalog/p01-raw-forage.jpg",
-      "tag": "Whole Corn Stalks",
-      "sub": "Fresh harvest or dry stalks"
-    },
-    "output": {
-      "image": "/images/catalog/mat-01-shred.jpg",
-      "tag": "Silage Chaff",
-      "sub": "High-throw trailer load"
-    },
-    "materials": "Materials: Whole green corn stalks with ears, sorghum stalks, Napier grass, sugar cane tops & dry straw.",
-    "pills": [
-      "Scale Dairy Farms",
-      "Beef Feedlots",
-      "Silage Harvest Teams"
-    ],
-    "uses": [
-      {
-        "title": "Direct Trailer & Pit Loading",
-        "desc": "Tall sweeping discharge chute throws chopped silage straight into dump trucks or silage bunkers."
-      },
-      {
-        "title": "Mobile Yard & Field Duty",
-        "desc": "Four-wheel drawbar chassis tows cleanly between harvest plots and ranch silage yards."
-      }
-    ],
-    "features": [
-      {
-        "title": "Tall sweeping throw chute",
-        "desc": "High-velocity impeller clears wet heavy corn stalks cleanly without plugging."
-      },
-      {
-        "title": "Wide slatted intake trough",
-        "desc": "Handles thick bundles of tall stalks smoothly during peak harvest windows."
-      },
-      {
-        "title": "Shielded belt & gear drive",
-        "desc": "Enclosed side belt guard and heavy flywheel stabilize cutting torque."
-      },
-      {
-        "title": "Towable 4-wheel chassis",
-        "desc": "Steel wheels and front tow bar relocate rapidly across farm sites."
-      }
-    ],
-    "specs": [
-      {
-        "label": "Output Range",
-        "value": "4.0–15.0 t/h",
-        "note": "Peak harvest silage bunker filling."
-      },
-      {
-        "label": "Cut Length",
-        "value": "10–40 mm",
-        "note": "Uniform compaction for pit fermentation."
-      },
-      {
-        "label": "Drive Options",
-        "value": "Elec / PTO",
-        "note": "Heavy 3-phase motor, diesel or tractor PTO."
-      },
-      {
-        "label": "Power Supply",
-        "value": "380–415V",
-        "note": "50 / 60 Hz or 540 rpm tractor PTO."
-      }
-    ]
-  },
-  {
-    "pid": "p18",
-    "slug": "automatic-square-baler",
-    "categorySlug": "baling-silage",
-    "series": "9YFZ-5 Series",
-    "title": "Automatic Square Baler",
-    "stand": "Hydraulic horizontal baler that compresses loose chopped corn silage, straw and hay into dense, stackable square bales for long-term storage.",
-    "hero": "/images/catalog/p06-baler-hero.png",
-    "insets": [
-      {
-        "image": "/images/catalog/p06-d1.jpg",
-        "caption": "Hydraulic Chamber"
-      },
-      {
-        "image": "/images/catalog/p06-d2.jpg",
-        "caption": "Control & Drive"
-      }
-    ],
-    "input": {
-      "image": "/images/catalog/mat-01-shred.jpg",
-      "tag": "Loose Forage",
-      "sub": "Chopped silage or straw"
-    },
-    "output": {
-      "image": "/images/catalog/mat-02-bale.jpg",
-      "tag": "Dense Square Bale",
-      "sub": "Stackable & wrap-ready"
-    },
-    "materials": "Materials: Chopped corn silage, rubbed wheat & rice straw, alfalfa chaff, peanut vines & pasture hay.",
-    "pills": [
-      "Dairy & Beef Ranches",
-      "Sheep Feedlots",
-      "Commercial Forage Hubs"
-    ],
-    "uses": [
-      {
-        "title": "Year-Round Silage Reserve",
-        "desc": "High-pressure compaction expels air to preserve silage nutrition across dry seasons."
-      },
-      {
-        "title": "Resale & Long-Haul Shipping",
-        "desc": "Uniform rectangular bales cut truck volume and stack cleanly in warehouses."
-      }
-    ],
-    "features": [
-      {
-        "title": "Automatic hydraulic cycle",
-        "desc": "PLC-controlled pressing, chamber ejection and return speed up hourly output."
-      },
-      {
-        "title": "High-density compression",
-        "desc": "Heavy twin hydraulic rams pack loose forage into firm, tight-cornered bales."
-      },
-      {
-        "title": "Direct shredder coupling",
-        "desc": "Feed hopper pairs directly beneath a 9RSZ shredder for non-stop baling."
-      },
-      {
-        "title": "Towable wheel chassis",
-        "desc": "Pneumatic tires and drawbar relocate easily between harvest fields and yards."
-      }
-    ],
-    "specs": [
-      {
-        "label": "Output Range",
-        "value": "40–80 bales/h",
-        "note": "Continuous semi-auto or full-auto cycles."
-      },
-      {
-        "label": "Bale Form",
-        "value": "Dense Square",
-        "note": "Compact stackable size for bag or wrap."
-      },
-      {
-        "label": "Press Drive",
-        "value": "Hydraulic",
-        "note": "Heavy-duty cylinder & oil cooling unit."
-      },
-      {
-        "label": "Power Supply",
-        "value": "380–415V",
-        "note": "50 / 60 Hz electric or diesel powerpack."
-      }
-    ]
-  },
-  {
-    "pid": "p19",
-    "slug": "silage-round-baler-wrapper",
-    "categorySlug": "baling-silage",
-    "series": "Round Baler-Wrapper",
-    "title": "Silage Round Baler & Wrapper",
-    "stand": "Integrated round-chamber baler and automatic stretch-film wrapper that seals chopped corn silage and pasture grass into airtight fermented round bales.",
-    "hero": "/images/catalog/p15-roundbaler-hero.png",
-    "insets": [
-      {
-        "image": "/images/catalog/p15-d1.jpg",
-        "caption": "Twin-Belt Wrapper"
-      },
-      {
-        "image": "/images/catalog/p15-d2.jpg",
-        "caption": "PLC Control Box"
-      }
-    ],
-    "input": {
-      "image": "/images/catalog/mat-01-shred.jpg",
-      "tag": "Chopped Silage",
-      "sub": "Fresh rubbed corn stalks"
-    },
-    "output": {
-      "image": "/images/catalog/mat-02-bale.jpg",
-      "tag": "Sealed Silage Bale",
-      "sub": "Airtight anaerobic wrap"
-    },
-    "materials": "Materials: Chopped fresh corn stalks, Napier grass, alfalfa, sorghum silage, peanut vines & wet pasture.",
-    "pills": [
-      "Dairy & Beef Ranches",
-      "Sheep & Goat Farms",
-      "Silage Contractors"
-    ],
-    "uses": [
-      {
-        "title": "2–3 Year Airtight Storage",
-        "desc": "Multi-layer UV stretch film locks out oxygen for clean lactic fermentation without concrete pits."
-      },
-      {
-        "title": "One-Step Bale & Wrap",
-        "desc": "Drops compressed round bales directly onto the twin-belt wrapper to cut harvest labor in half."
-      }
-    ],
-    "features": [
-      {
-        "title": "Steel roller round chamber",
-        "desc": "Ribbed rollers pack chopped forage into uniform, tight-core round bales."
-      },
-      {
-        "title": "Auto net/twine & film wrap",
-        "desc": "Wraps 2–6 layers of stretch film with automatic cut-off and alert beacon."
-      },
-      {
-        "title": "Central PLC control box",
-        "desc": "Clear push-button cabinet automates chamber opening, tying and wrapping."
-      },
-      {
-        "title": "Mobile yard chassis",
-        "desc": "Heavy tubular frame with rubber tires moves cleanly beside shredders."
-      }
-    ],
-    "specs": [
-      {
-        "label": "Output Range",
-        "value": "45–65 bales/h",
-        "note": "Continuous automatic bale-and-wrap."
-      },
-      {
-        "label": "Wrap Layers",
-        "value": "2–6 Layers",
-        "note": "Airtight UV stretch film preservation."
-      },
-      {
-        "label": "Bale Weight",
-        "value": "50–100 kg",
-        "note": "Easy farm handling & resale transport."
-      },
-      {
-        "label": "Power Supply",
-        "value": "380–415V",
-        "note": "50 / 60 Hz electric or diesel option."
-      }
-    ]
-  },
-  {
-    "pid": "p20",
-    "slug": "maize-husker-sheller",
-    "categorySlug": "grain-processing",
-    "series": "5TY Series",
-    "title": "Maize Husker & Sheller",
-    "stand": "Peels dry husks and shells intact yellow maize kernels cleanly at high throughput, preparing dust-free grain for farm grinding and feed mills.",
-    "hero": "/images/catalog/p07-sheller-hero.png",
-    "insets": [
-      {
-        "image": "/images/catalog/p07-d1.jpg",
-        "caption": "Dual-Use Deck"
-      },
-      {
-        "image": "/images/catalog/p07-d2.jpg",
-        "caption": "Shelling Drum"
-      }
-    ],
-    "input": {
-      "image": "/images/catalog/p07-raw-cobs.jpg",
-      "tag": "Harvested Cobs",
-      "sub": "Unhusked or bare ears"
-    },
-    "output": {
-      "image": "/images/catalog/mat2-01-maize.jpg",
-      "tag": "Clean Kernels",
-      "sub": "Whole dry yellow maize"
-    },
-    "materials": "Materials: Sun-dried maize cobs with husk, husked corn ears, sorghum heads & feed-grade cob lots.",
-    "pills": [
-      "Poultry Feed Mills",
-      "Cattle & Sheep Farms",
-      "Grain Cooperatives"
-    ],
-    "uses": [
-      {
-        "title": "Clean Grinder Intake",
-        "desc": "Removes husks, silk and bare cobs before hammer milling to protect screens and quality."
-      },
-      {
-        "title": "Low Kernel Breakage",
-        "desc": "Smooth threshing drum delivers whole kernels suited for bulk silo storage without spoilage."
-      }
-    ],
-    "features": [
-      {
-        "title": "Husk-and-shell combination",
-        "desc": "Available as single sheller, husker, or side-by-side dual-use machine."
-      },
-      {
-        "title": "Built-in winnowing screen",
-        "desc": "Separates dust, silk and light chaff cleanly from finished corn kernels."
-      },
-      {
-        "title": "Gentle high-rate drum",
-        "desc": "Precision-spaced pegs maximize shelling rate while keeping cobs whole."
-      },
-      {
-        "title": "All-steel compact frame",
-        "desc": "Wide flared hopper and smooth belt drive built for seasonal peak loads."
-      }
-    ],
-    "specs": [
-      {
-        "label": "Output Range",
-        "value": "1.5–6.0 t/h",
-        "note": "Family harvest to commercial grain yards."
-      },
-      {
-        "label": "Shelling Rate",
-        "value": "Clean Grain",
-        "note": "Intact kernels with separate cob discharge."
-      },
-      {
-        "label": "Drive Options",
-        "value": "Elec / Diesel",
-        "note": "Electric motor, diesel or tractor PTO."
-      },
-      {
-        "label": "Power Supply",
-        "value": "220–415V",
-        "note": "50 / 60 Hz matched to local supply."
-      }
-    ]
-  },
-  {
-    "pid": "p21",
-    "slug": "hammer-mill-grinder",
-    "categorySlug": "grain-processing",
-    "series": "9FQ Series",
-    "title": "Hammer Mill Grinder",
-    "stand": "High-speed grain and dry-forage hammer mill with cyclone dust collection for uniform poultry mash, cattle meal and pellet-mill pre-grinding.",
-    "hero": "/images/catalog/p08-grinder-hero.png",
-    "insets": [
-      {
-        "image": "/images/catalog/p08-d1.jpg",
-        "caption": "Hammer Rotor"
-      },
-      {
-        "image": "/images/catalog/p08-d2.jpg",
-        "caption": "Heavy Steel Deck"
-      }
-    ],
-    "input": {
-      "image": "/images/catalog/mat2-01-maize.jpg",
-      "tag": "Whole Grains",
-      "sub": "Maize, wheat & oilcakes"
-    },
-    "output": {
-      "image": "/images/catalog/mat-03-grain.jpg",
-      "tag": "Graded Meal",
-      "sub": "1.5–8.0 mm uniform grits"
-    },
-    "materials": "Materials: Shelled maize, wheat, barley, sorghum, soybean meal, dry cassava chips & dried alfalfa.",
-    "pills": [
-      "Layers & Broilers",
-      "Cattle & Sheep",
-      "Feed & Pellet Mills"
-    ],
-    "uses": [
-      {
-        "title": "Controlled Particle Size",
-        "desc": "Coarse uniform grits suit layer hens; fine meal boosts ring-die pellet durability."
-      },
-      {
-        "title": "Clean Dust-Free Sheds",
-        "desc": "Cyclone separator discharges ground meal cleanly into bags or mixer conveyors."
-      }
-    ],
-    "features": [
-      {
-        "title": "Hardened reversible hammers",
-        "desc": "Four-corner heat-treated blades flip for extended wear life before replacement."
-      },
-      {
-        "title": "Fast screen changeover",
-        "desc": "Hinged front door lets operators swap 1.5–8 mm screens in minutes."
-      },
-      {
-        "title": "Integrated cyclone dust unit",
-        "desc": "Captures fine grain dust to protect operator air and cut material loss."
-      },
-      {
-        "title": "Direct mixer connection",
-        "desc": "Outlets pair smoothly with screw augers or vertical mixer intakes."
-      }
-    ],
-    "specs": [
-      {
-        "label": "Output Range",
-        "value": "0.5–5.0 t/h",
-        "note": "On-farm mash sheds to commercial lines."
-      },
-      {
-        "label": "Screen Mesh",
-        "value": "1.5–8.0 mm",
-        "note": "Tuned for layers, broilers or ruminants."
-      },
-      {
-        "label": "Drive Options",
-        "value": "Elec / Diesel",
-        "note": "Direct-coupled motor or diesel drive."
-      },
-      {
-        "label": "Power Supply",
-        "value": "220–415V",
-        "note": "50 / 60 Hz matched to site power."
-      }
-    ]
-  },
-  {
-    "pid": "p22",
-    "slug": "horizontal-ribbon-mixer",
-    "categorySlug": "feed-mixing-tmr",
-    "series": "SLHY Series",
-    "title": "Horizontal Ribbon Mixer",
-    "stand": "304 stainless-steel double-helix ribbon mixer that blends ground grains, soybean meal and trace premixes into uniform mash with minimal residue.",
-    "hero": "/images/catalog/p09-ribbon-hero.png",
-    "insets": [
-      {
-        "image": "/images/catalog/p09-d1.jpg",
-        "caption": "304 SS Ribbon"
-      },
-      {
-        "image": "/images/catalog/p09-d2.jpg",
-        "caption": "Gearmotor Drive"
-      }
-    ],
-    "input": {
-      "image": "/images/catalog/mat-03-grain.jpg",
-      "tag": "Raw Ingredients",
-      "sub": "Ground grain & premix"
-    },
-    "output": {
-      "image": "/images/catalog/mat2-03-mash.jpg",
-      "tag": "Uniform Mash",
-      "sub": "Balanced compound feed"
-    },
-    "materials": "Materials: Ground maize, soybean meal, bran, vitamin-mineral premixes, oil additives & concentrate powder.",
-    "pills": [
-      "Layer & Broiler Farms",
-      "Beef & Dairy Concentrate",
-      "Small Feed Mills"
-    ],
-    "uses": [
-      {
-        "title": "Even Nutrition Per Bite",
-        "desc": "Opposing inner and outer ribbons eliminate dead corners and premix segregation."
-      },
-      {
-        "title": "Corrosion-Free Hygiene",
-        "desc": "Food-grade 304 stainless barrel resists salt, mineral premixes and humid barn air."
-      }
-    ],
-    "features": [
-      {
-        "title": "Double-helix ribbon auger",
-        "desc": "Moves material axially in both directions for rapid batch homogeneity."
-      },
-      {
-        "title": "304 stainless steel drum",
-        "desc": "Smooth polished interior cleans quickly between different flock recipes."
-      },
-      {
-        "title": "Full-seal bottom discharge",
-        "desc": "Manual or pneumatic flap gate empties cleanly with near-zero carryover."
-      },
-      {
-        "title": "Heavy helical gearmotor",
-        "desc": "High-torque reducer starts smoothly even under full dense grain loads."
-      }
-    ],
-    "specs": [
-      {
-        "label": "Batch Capacity",
-        "value": "250–2,000 kg",
-        "note": "On-farm poultry sheds & starter mills."
-      },
-      {
-        "label": "Mix Quality",
-        "value": "Uniform CV",
-        "note": "Fast 3–5 min cycle with low residue."
-      },
-      {
-        "label": "Drum Build",
-        "value": "304 SS Drum",
-        "note": "Corrosion-resistant stainless chamber."
-      },
-      {
-        "label": "Power Supply",
-        "value": "380–415V",
-        "note": "50 / 60 Hz 3-phase industrial drive."
-      }
-    ]
-  },
-  {
-    "pid": "p23",
-    "slug": "twin-shaft-paddle-mixer",
-    "categorySlug": "feed-mixing-tmr",
-    "series": "SLHSJ Series",
-    "title": "Twin-Shaft Paddle Mixer",
-    "stand": "Counter-rotating twin-shaft stainless paddle mixer engineered for rapid 60–90 second cycles and commercial-grade uniformity across high-volume lines.",
-    "hero": "/images/catalog/p10-paddle-hero.png",
-    "insets": [
-      {
-        "image": "/images/catalog/p10-d1.jpg",
-        "caption": "Twin SS Paddles"
-      },
-      {
-        "image": "/images/catalog/p10-d2.jpg",
-        "caption": "Fluidized Zone"
-      }
-    ],
-    "input": {
-      "image": "/images/catalog/mat-03-grain.jpg",
-      "tag": "Batched Formula",
-      "sub": "Meal, fishmeal & micro-mix"
-    },
-    "output": {
-      "image": "/images/catalog/mat2-03-mash.jpg",
-      "tag": "High-CV Blend",
-      "sub": "Commercial-grade accuracy"
-    },
-    "materials": "Materials: Compound poultry mash, aquafeed premixes, mineral concentrates, liquid oil & molasses sprays.",
-    "pills": [
-      "Commercial Feed Mills",
-      "Aquafeed Plants",
-      "Large Poultry Farms"
-    ],
-    "uses": [
-      {
-        "title": "High-Throughput Batching",
-        "desc": "Short 60–90 s cycles keep 3–10 t/h commercial pellet and extruder lines fed steadily."
-      },
-      {
-        "title": "Liquid Spray Ready",
-        "desc": "Optional nozzle manifold coats mash evenly with oil or molasses without clumping."
-      }
-    ],
-    "features": [
-      {
-        "title": "Weightless mixing zone",
-        "desc": "Dual counter-rotating paddles interleave particles across densities."
-      },
-      {
-        "title": "Bomb-bay bottom doors",
-        "desc": "Pneumatic twin doors dump full batches cleanly in under 15 s."
-      },
-      {
-        "title": "Stainless wetted parts",
-        "desc": "Resists corrosive fishmeal, salt and mineral premix formulas."
-      },
-      {
-        "title": "PLC batching ready",
-        "desc": "Mounts directly on load cells under multi-silo weighing hoppers."
-      }
-    ],
-    "specs": [
-      {
-        "label": "Batch Capacity",
-        "value": "500–4,000 kg",
-        "note": "Built for 2–10 t/h commercial plants."
-      },
-      {
-        "label": "Cycle Time",
-        "value": "60–90 s/batch",
-        "note": "High-CV precision with rapid dump."
-      },
-      {
-        "label": "Discharge",
-        "value": "Bomb-Bay",
-        "note": "Full-length pneumatic low-residue door."
-      },
-      {
-        "label": "Power Supply",
-        "value": "380–415V",
-        "note": "50 / 60 Hz with optional PLC panel."
-      }
-    ]
-  },
-  {
-    "pid": "p24",
-    "slug": "horizontal-tmr-mixer",
-    "categorySlug": "feed-mixing-tmr",
-    "series": "TMR-H Series",
-    "title": "Horizontal TMR Mixer",
-    "stand": "Stationary horizontal steel mixing hopper with hydraulic side discharge and electronic weighing for fast, uniform cattle and sheep Total Mixed Rations.",
-    "hero": "/images/catalog/p13-htmr-hero.png",
-    "insets": [
-      {
-        "image": "/images/catalog/p13-d1.jpg",
-        "caption": "Weighing & Gate"
-      },
-      {
-        "image": "/images/catalog/p13-d2.jpg",
-        "caption": "Motor & Control"
-      }
-    ],
-    "input": {
-      "image": "/images/catalog/mat-01-shred.jpg",
-      "tag": "Forage + Grain",
-      "sub": "Silage, chaff & meal"
-    },
-    "output": {
-      "image": "/images/catalog/mat-04-tmr.jpg",
-      "tag": "Uniform TMR",
-      "sub": "Balanced low-height mix"
-    },
-    "materials": "Materials: Chopped corn silage, alfalfa hay, rubbed straw, ground maize, concentrates & mineral premixes.",
-    "pills": [
-      "Dairy Farms",
-      "Beef Feedlots",
-      "Sheep & Goat Ranches"
-    ],
-    "uses": [
-      {
-        "title": "Low Shed Clearance Fit",
-        "desc": "Horizontal body loads smoothly inside standard-height barns where tall vertical drums cannot fit."
-      },
-      {
-        "title": "Fast Even Ration Blending",
-        "desc": "Multi-auger horizontal tumbling blends wet silage and dry concentrates quickly with low power draw."
-      }
-    ],
-    "features": [
-      {
-        "title": "Hydraulic discharge door",
-        "desc": "Side unloading chute opens smoothly via hydraulic ram to fill feed carts."
-      },
-      {
-        "title": "Digital load-cell display",
-        "desc": "Top-mounted electronic scale tracks exact kg of each ration ingredient."
-      },
-      {
-        "title": "Heavy gearbox drive",
-        "desc": "Direct industrial electric drive cuts fuel cost and noise in daily feed sheds."
-      },
-      {
-        "title": "Reinforced welded hopper",
-        "desc": "Thick wear-resistant steel walls and four bolted anchor legs built for daily shifts."
-      }
-    ],
-    "specs": [
-      {
-        "label": "Hopper Volume",
-        "value": "3–16 m³",
-        "note": "Small dairies to large beef feedlots."
-      },
-      {
-        "label": "Weighing",
-        "value": "Load-Cell",
-        "note": "Digital formula control per batch."
-      },
-      {
-        "label": "Discharge",
-        "value": "Hydraulic",
-        "note": "Clean side chute for cart loading."
-      },
-      {
-        "label": "Power Supply",
-        "value": "380–415V",
-        "note": "50 / 60 Hz 3-phase electric drive."
-      }
-    ]
-  },
-  {
-    "pid": "p25",
+    "pid": "p05",
+    "fxCode": "FX-TV",
+    "series": "FX-TV SERIES",
     "slug": "vertical-tmr-mixer",
-    "categorySlug": "feed-mixing-tmr",
-    "series": "TMR-V Series",
+    "categorySlug": "cattle-sheep-forage-tmr",
     "title": "Vertical TMR Mixer",
     "stand": "Stationary heavy-duty vertical conical mixer with hardened auger knives and load-cell weighing for consistent Total Mixed Rations on cattle and sheep ranches.",
-    "hero": "/images/catalog/p11-tmr-hero.png",
+    "pitch": "Stationary vertical conical TMR mixer with load-cell weighing that preserves effective forage fiber.",
+    "hero": "/images/products/p11-tmr-hero.png",
     "insets": [
       {
-        "image": "/images/catalog/p11-d1.jpg",
+        "image": "/images/details/p11-d1.jpg",
         "caption": "Heavy Conical Tub"
       },
       {
-        "image": "/images/catalog/p11-d2.jpg",
+        "image": "/images/details/p11-d2.jpg",
         "caption": "Weighing & Control"
       }
     ],
     "input": {
-      "image": "/images/catalog/mat-01-shred.jpg",
+      "image": "/images/materials/mat-01-shred.jpg",
       "tag": "Forage + Grain",
       "sub": "Silage, hay & concentrates"
     },
     "output": {
-      "image": "/images/catalog/mat-04-tmr.jpg",
+      "image": "/images/materials/mat-04-tmr.jpg",
       "tag": "Balanced TMR",
       "sub": "Even fiber-grain ration"
     },
@@ -1253,222 +65,1716 @@
     ],
     "specs": [
       {
-        "label": "Tub Volume",
+        "label": "FX Models",
+        "value": "FX-TV05–TV16",
+        "note": "4 stationary vertical sizes"
+      },
+      {
+        "label": "Volume",
         "value": "5–20 m³",
-        "note": "Sized for 100 to 1,000+ head herds."
+        "note": "Single or twin auger"
       },
       {
-        "label": "Ration Control",
-        "value": "Weighed TMR",
-        "note": "Integrated digital load-cell scale."
+        "label": "Herd Scale",
+        "value": "80–1,200 cattle",
+        "note": "500–1,500+ sheep"
       },
       {
-        "label": "Installation",
-        "value": "Stationary",
-        "note": "Electric motor drive for low fuel cost."
-      },
-      {
-        "label": "Power Supply",
-        "value": "380–415V",
-        "note": "50 / 60 Hz matched to ranch substation."
+        "label": "Power",
+        "value": "15–55 kW",
+        "note": "380–415V 3-phase · 50/60Hz"
       }
-    ]
+    ],
+    "specTable": {
+      "headers": [
+        "Model",
+        "Chamber Volume",
+        "Herd Scale (2×/day)",
+        "Main Power"
+      ],
+      "rows": [
+        [
+          "FX-TV05",
+          "5 m³ · Single Auger",
+          "80–150 cattle / 500–800 sheep",
+          "15–18.5 kW"
+        ],
+        [
+          "FX-TV08",
+          "8 m³ · Single Auger",
+          "150–300 cattle / 1,000–1,500 sheep",
+          "22–30 kW"
+        ],
+        [
+          "FX-TV12",
+          "12 m³ · Single / Twin",
+          "300–500 cattle",
+          "30–37 kW"
+        ],
+        [
+          "FX-TV16",
+          "16–20 m³ · Twin Auger",
+          "500–1,200 cattle",
+          "45–55 kW"
+        ]
+      ]
+    },
+    "summarySpec": "5–20 m³ · 80–1,200 cattle · 15–55 kW",
+    "animals": [
+      "cattle",
+      "sheep"
+    ],
+    "materialsFilter": [
+      "fresh-grass",
+      "dry-straw",
+      "grain"
+    ],
+    "scales": [
+      "medium",
+      "large"
+    ],
+    "featured": true,
+    "isAuxiliary": false,
+    "heroIsPhoto": false
   },
   {
-    "pid": "p26",
-    "slug": "ring-die-pellet-mill",
-    "categorySlug": "feed-pelleting",
-    "series": "SZLH Series",
-    "title": "Ring-Die Pellet Mill",
-    "stand": "Industrial ring-die pelletizer with stainless variable-speed feeder and steam conditioner for durable poultry, cattle, sheep and commercial compound pellets.",
-    "hero": "/images/catalog/p12-pellet-hero.png",
+    "pid": "p06",
+    "fxCode": "FX-TT",
+    "series": "FX-TT SERIES",
+    "slug": "trailed-tmr-mixer-wagon",
+    "categorySlug": "cattle-sheep-forage-tmr",
+    "title": "Trailed TMR Mixer Wagon",
+    "stand": "Tractor PTO-driven vertical TMR mixer wagon that cuts, blends, hauls and side-discharges weighed dairy and beef rations in one pass.",
+    "pitch": "Tractor PTO trailed TMR wagon that cuts, blends, hauls and side-discharges weighed rations in one pass.",
+    "hero": "/images/products/fx-tt-hero.png",
     "insets": [
       {
-        "image": "/images/catalog/p12-d1.jpg",
-        "caption": "SS Conditioner"
+        "image": "/images/details/fx-tt-d1.jpg",
+        "caption": "Discharge Belt & Ladder"
       },
       {
-        "image": "/images/catalog/p12-d2.jpg",
-        "caption": "Heavy Die Chamber"
+        "image": "/images/details/fx-tt-d2.jpg",
+        "caption": "Tandem Axle & Scale"
       }
     ],
     "input": {
-      "image": "/images/catalog/mat2-03-mash.jpg",
-      "tag": "Blended Mash",
-      "sub": "Conditioned feed meal"
+      "image": "/images/materials/mat-01-shred.jpg",
+      "tag": "Bales & Silage",
+      "sub": "Hay, silage & meal"
     },
     "output": {
-      "image": "/images/catalog/mat2-04-pellets.jpg",
-      "tag": "Dense Pellets",
-      "sub": "Smooth 2.0–8.0 mm feed"
+      "image": "/images/materials/mat-04-tmr.jpg",
+      "tag": "Delivered TMR",
+      "sub": "Weighed aisle ration"
     },
-    "materials": "Materials: Poultry broiler/layer mash, cattle & sheep concentrate-forage blends, rabbit & sinking fish feed.",
+    "materials": "Materials: Corn silage, whole hay bales, alfalfa, straw, grain meal, mineral premix & liquid molasses.",
     "pills": [
-      "Broiler & Duck Farms",
-      "Sheep & Cattle",
-      "Commercial Feed Mills"
+      "Dairy Farms",
+      "Beef Feedlots",
+      "Tractor PTO"
     ],
     "uses": [
       {
-        "title": "Higher Feed Conversion",
-        "desc": "Steam conditioning gelatinizes starch for digestible, low-fines pellets with minimal waste."
+        "title": "Mix & Feed in One Pass",
+        "desc": "Eliminates separate feed trucks on open or wide-aisle ranches with existing farm tractors."
       },
       {
-        "title": "Multi-Species Flexibility",
-        "desc": "Interchangeable ring dies switch output smoothly from 2 mm starter to 8 mm ruminant pellets."
+        "title": "Precision Rationing",
+        "desc": "Multi-cell digital scale logs exact roughage and concentrate weights per feeding group."
       }
     ],
     "features": [
       {
-        "title": "Stainless feeder & conditioner",
-        "desc": "Variable-frequency feeding prevents overload and improves steam ripening."
+        "title": "540 / 1000 rpm PTO drive",
+        "desc": "Shear-pin driveline pairs cleanly with 45–180 HP tractors across off-grid pastures."
       },
       {
-        "title": "Precision alloy ring die",
-        "desc": "Vacuum-hardened stainless dies deliver smooth pellet surfaces and long ton-life."
+        "title": "Hydraulic side conveyor",
+        "desc": "Left, right or cross-conveyor discharge delivers uniform ribbons along concrete bunks."
       },
       {
-        "title": "Overload safety pin & magnet",
-        "desc": "Protects rollers and main gearbox against tramp metal or sudden choke."
+        "title": "Heavy tandem running gear",
+        "desc": "Reinforced chassis, agricultural tires and service ladder built for daily yard hauls."
       },
       {
-        "title": "Line-ready modular frame",
-        "desc": "Connects seamlessly with counterflow coolers, crumblers and bagging scales."
+        "title": "Self-contained hydraulics",
+        "desc": "Optional onboard hydraulic pack operates doors and belts independent of tractor outlets."
       }
     ],
     "specs": [
       {
-        "label": "Output Range",
-        "value": "0.5–8.0 t/h",
-        "note": "On-farm sheds to commercial feed mills."
+        "label": "FX Models",
+        "value": "FX-TT05–TT16",
+        "note": "4 trailed PTO wagons"
       },
       {
-        "label": "Pellet Size",
-        "value": "2.0–8.0 mm",
-        "note": "Interchangeable dies by animal age."
+        "label": "Volume",
+        "value": "5–20 m³",
+        "note": "Single or twin auger"
       },
       {
-        "label": "Conditioning",
-        "value": "Steam / Dry",
-        "note": "Optional boiler steam jacketed barrel."
+        "label": "Drive",
+        "value": "45–180 HP PTO",
+        "note": "540 / 1000 rpm shear-pin"
       },
       {
-        "label": "Power Supply",
-        "value": "380–415V",
-        "note": "50 / 60 Hz 3-phase heavy-duty motor."
+        "label": "Discharge",
+        "value": "Side Belt",
+        "note": "Hydraulic left / right / dual"
       }
-    ]
+    ],
+    "specTable": {
+      "headers": [
+        "Model",
+        "Chamber Volume",
+        "Herd Scale",
+        "Tractor PTO"
+      ],
+      "rows": [
+        [
+          "FX-TT05",
+          "5 m³ · Single Auger",
+          "80–150 cattle",
+          "45–60 HP"
+        ],
+        [
+          "FX-TT08",
+          "8 m³ · Single Auger",
+          "150–350 cattle",
+          "65–85 HP"
+        ],
+        [
+          "FX-TT12",
+          "12 m³ · Single / Twin",
+          "350–600 cattle",
+          "90–115 HP"
+        ],
+        [
+          "FX-TT16",
+          "16–20 m³ · Twin Auger",
+          "600–1,300 cattle",
+          "120–180 HP"
+        ]
+      ]
+    },
+    "summarySpec": "5–20 m³ · 45–180 HP PTO · Hydraulic Belt",
+    "animals": [
+      "cattle",
+      "sheep"
+    ],
+    "materialsFilter": [
+      "fresh-grass",
+      "dry-straw",
+      "grain"
+    ],
+    "scales": [
+      "medium",
+      "large"
+    ],
+    "featured": true,
+    "isAuxiliary": false,
+    "heroIsPhoto": false
   },
   {
-    "pid": "p27",
-    "slug": "vertical-ring-die-pellet-mill",
-    "categorySlug": "feed-pelleting",
-    "series": "Vertical Ring-Die",
-    "title": "Vertical Ring-Die Pellet Mill",
-    "stand": "Vertical gravity-fed ring-die pelletizer engineered for coarse high-fiber grass, alfalfa, straw and compound livestock feed without bridging.",
-    "hero": "/images/catalog/p14-vpellet-hero.png",
+    "pid": "p07",
+    "fxCode": "FX-TH",
+    "series": "FX-TH SERIES",
+    "slug": "horizontal-tmr-mixer",
+    "categorySlug": "cattle-sheep-forage-tmr",
+    "title": "Horizontal TMR Mixer",
+    "stand": "Stationary horizontal steel mixing hopper with hydraulic side discharge and electronic weighing for fast, uniform cattle and sheep Total Mixed Rations.",
+    "pitch": "Low-clearance horizontal auger TMR mixer ideal for sheep sheds and standard-height dairy barns.",
+    "hero": "/images/products/fx-th-hero.png",
     "insets": [
       {
-        "image": "/images/catalog/p14-d1.jpg",
-        "caption": "Top Drive & Hopper"
+        "image": "/images/details/p13-d1.jpg",
+        "caption": "Weighing & Gate"
       },
       {
-        "image": "/images/catalog/p14-d2.jpg",
-        "caption": "Cooling Skirt & Base"
+        "image": "/images/details/p13-d2.jpg",
+        "caption": "Motor & Control"
       }
     ],
     "input": {
-      "image": "/images/catalog/mat2-03-mash.jpg",
-      "tag": "Forage / Mash",
-      "sub": "Alfalfa, straw & grain mix"
+      "image": "/images/materials/mat-01-shred.jpg",
+      "tag": "Forage + Grain",
+      "sub": "Silage, chaff & meal"
     },
     "output": {
-      "image": "/images/catalog/mat2-04-pellets.jpg",
-      "tag": "Dense Pellets",
-      "sub": "Smooth 3.0–8.0 mm feed"
+      "image": "/images/materials/mat-04-tmr.jpg",
+      "tag": "Uniform TMR",
+      "sub": "Balanced low-height mix"
     },
-    "materials": "Materials: Ground alfalfa hay, corn straw powder, grass meal, sheep/cattle concentrate & biomass roughage.",
+    "materials": "Materials: Chopped corn silage, alfalfa hay, rubbed straw, ground maize, concentrates & mineral premixes.",
     "pills": [
+      "Dairy Farms",
+      "Beef Feedlots",
+      "Sheep & Goat Ranches"
+    ],
+    "uses": [
+      {
+        "title": "Low Shed Clearance Fit",
+        "desc": "Horizontal body loads smoothly inside standard-height barns where tall vertical drums cannot fit."
+      },
+      {
+        "title": "Fast Even Ration Blending",
+        "desc": "Multi-auger horizontal tumbling blends wet silage and dry concentrates quickly with low power draw."
+      }
+    ],
+    "features": [
+      {
+        "title": "Hydraulic discharge door",
+        "desc": "Side unloading chute opens smoothly via hydraulic ram to fill feed carts."
+      },
+      {
+        "title": "Digital load-cell display",
+        "desc": "Top-mounted electronic scale tracks exact kg of each ration ingredient."
+      },
+      {
+        "title": "Heavy gearbox drive",
+        "desc": "Direct industrial electric drive cuts fuel cost and noise in daily feed sheds."
+      },
+      {
+        "title": "Reinforced welded hopper",
+        "desc": "Thick wear-resistant steel walls and four bolted anchor legs built for daily shifts."
+      }
+    ],
+    "specs": [
+      {
+        "label": "FX Models",
+        "value": "FX-TH03–TH12",
+        "note": "4 horizontal barn sizes"
+      },
+      {
+        "label": "Volume",
+        "value": "3–16 m³",
+        "note": "Twin or triple auger"
+      },
+      {
+        "label": "Herd Scale",
+        "value": "40–800 cattle",
+        "note": "300–2,000 sheep"
+      },
+      {
+        "label": "Power",
+        "value": "11–55 kW",
+        "note": "Electric / 50–75 HP option"
+      }
+    ],
+    "specTable": {
+      "headers": [
+        "Model",
+        "Chamber Volume",
+        "Herd Scale (Cattle / Sheep)",
+        "Main Power"
+      ],
+      "rows": [
+        [
+          "FX-TH03",
+          "3 m³ · Twin/Triple Auger",
+          "40–80 cattle / 300–500 sheep",
+          "11–15 kW"
+        ],
+        [
+          "FX-TH05",
+          "5 m³ · Triple Auger",
+          "80–150 cattle / 500–1,000 sheep",
+          "18.5 kW / 50 HP"
+        ],
+        [
+          "FX-TH08",
+          "8 m³ · Triple Auger",
+          "150–300 cattle / 1,000–2,000 sheep",
+          "30 kW / 75 HP"
+        ],
+        [
+          "FX-TH12",
+          "12–16 m³ · Triple Auger",
+          "300–800 cattle",
+          "37–55 kW"
+        ]
+      ]
+    },
+    "summarySpec": "3–16 m³ · Low-Height Barn Fit · 11–55 kW",
+    "animals": [
+      "cattle",
+      "sheep"
+    ],
+    "materialsFilter": [
+      "fresh-grass",
+      "dry-straw",
+      "grain"
+    ],
+    "scales": [
+      "small",
+      "medium"
+    ],
+    "featured": false,
+    "isAuxiliary": false,
+    "heroIsPhoto": false
+  },
+  {
+    "pid": "p08",
+    "fxCode": "FX-SC",
+    "series": "FX-SC SERIES",
+    "slug": "trailed-silage-chopper",
+    "categorySlug": "cattle-sheep-forage-tmr",
+    "title": "Trailed Silage Chopper",
+    "stand": "Heavy wheeled high-throw silage chopper built for large-volume field or yard chopping of whole corn stalks directly into trailers and silage pits.",
+    "pitch": "Heavy four-wheel high-throw silage chopper for rapid yard or field chopping directly into trailers and pits.",
+    "hero": "/images/products/fx-sc-hero.png",
+    "insets": [
+      {
+        "image": "/images/details/p17-d1.jpg",
+        "caption": "High-Throw Chute"
+      },
+      {
+        "image": "/images/details/p17-d2.jpg",
+        "caption": "Hardened Blades"
+      }
+    ],
+    "input": {
+      "image": "/images/details/p01-raw-forage.jpg",
+      "tag": "Whole Corn Stalks",
+      "sub": "Fresh harvest or dry stalks"
+    },
+    "output": {
+      "image": "/images/materials/mat-01-shred.jpg",
+      "tag": "Silage Chaff",
+      "sub": "High-throw trailer load"
+    },
+    "materials": "Materials: Whole green corn stalks with ears, sorghum stalks, Napier grass, sugar cane tops & dry straw.",
+    "pills": [
+      "Scale Dairy Farms",
+      "Beef Feedlots",
+      "Silage Harvest Teams"
+    ],
+    "uses": [
+      {
+        "title": "Direct Trailer & Pit Loading",
+        "desc": "Tall sweeping discharge chute throws chopped silage straight into dump trucks or silage bunkers."
+      },
+      {
+        "title": "Mobile Yard & Field Duty",
+        "desc": "Four-wheel drawbar chassis tows cleanly between harvest plots and ranch silage yards."
+      }
+    ],
+    "features": [
+      {
+        "title": "Tall sweeping throw chute",
+        "desc": "High-velocity impeller clears wet heavy corn stalks cleanly without plugging."
+      },
+      {
+        "title": "Wide slatted intake trough",
+        "desc": "Handles thick bundles of tall stalks smoothly during peak harvest windows."
+      },
+      {
+        "title": "Shielded belt & gear drive",
+        "desc": "Enclosed side belt guard and heavy flywheel stabilize cutting torque."
+      },
+      {
+        "title": "Towable 4-wheel chassis",
+        "desc": "Steel wheels and front tow bar relocate rapidly across farm sites."
+      }
+    ],
+    "specs": [
+      {
+        "label": "FX Models",
+        "value": "FX-SC65–SC150",
+        "note": "3 high-capacity models"
+      },
+      {
+        "label": "Fresh Output",
+        "value": "5.0–18.0 t/h",
+        "note": "High-throw 3.2–4.0 m chute"
+      },
+      {
+        "label": "Cut Length",
+        "value": "10–50 mm",
+        "note": "Multi-gear feed rollers"
+      },
+      {
+        "label": "Drive",
+        "value": "7.5–30 kW / PTO",
+        "note": "25–90 HP tractor option"
+      }
+    ],
+    "specTable": {
+      "headers": [
+        "Model",
+        "Cut Length / Throw",
+        "Fresh Silage Output",
+        "Motor / Tractor PTO"
+      ],
+      "rows": [
+        [
+          "FX-SC65",
+          "10–40 mm · ≥ 3.2 m throw",
+          "5.0–7.0 t/h",
+          "7.5–11 kW / 25–35 HP"
+        ],
+        [
+          "FX-SC100",
+          "10–40 mm · ≥ 3.6 m throw",
+          "8.0–12.0 t/h",
+          "15–18.5 kW / 40–60 HP"
+        ],
+        [
+          "FX-SC150",
+          "10–50 mm · ≥ 4.0 m throw",
+          "12.0–18.0 t/h",
+          "22–30 kW / 65–90 HP"
+        ]
+      ]
+    },
+    "summarySpec": "5.0–18.0 t/h · 10–50 mm · Elec / PTO",
+    "animals": [
+      "cattle",
+      "commercial"
+    ],
+    "materialsFilter": [
+      "fresh-grass",
+      "dry-straw"
+    ],
+    "scales": [
+      "large"
+    ],
+    "featured": false,
+    "isAuxiliary": false,
+    "heroIsPhoto": false
+  },
+  {
+    "pid": "p09",
+    "fxCode": "FX-TC",
+    "series": "FX-TC SERIES",
+    "slug": "disc-chaff-cutter",
+    "categorySlug": "cattle-sheep-forage-tmr",
+    "title": "Rotary Tub Hay Cutter",
+    "stand": "High-capacity rotating tub disc cutter engineered to shred whole dry hay bales, loose straw and stalks rapidly via loader or manual top-drop feeding.",
+    "pitch": "High-capacity rotary tub hay cutter that accepts whole round or square bales directly without hand untying.",
+    "hero": "/images/products/p16-disc-hero.png",
+    "insets": [
+      {
+        "image": "/images/details/p16-d1.jpg",
+        "caption": "Rotary Feed Tub"
+      },
+      {
+        "image": "/images/details/p16-d2.jpg",
+        "caption": "Twin-Motor Drive"
+      }
+    ],
+    "input": {
+      "image": "/images/details/p03-raw-straw.jpg",
+      "tag": "Whole Hay / Straw",
+      "sub": "Loose stacks or whole bales"
+    },
+    "output": {
+      "image": "/images/materials/mat-01-shred.jpg",
+      "tag": "Shredded Forage",
+      "sub": "High-volume TMR roughage"
+    },
+    "materials": "Materials: Whole round & square hay bales, alfalfa bales, dry corn stalks, wheat straw & pasture hay.",
+    "pills": [
+      "Large Dairy Ranches",
+      "Beef Feedlots",
+      "Commercial Forage Stations"
+    ],
+    "uses": [
+      {
+        "title": "Whole-Bale Fast Processing",
+        "desc": "Wide rotating top tub accepts whole dry bales directly without tedious hand untying."
+      },
+      {
+        "title": "Scale Pre-TMR Throughput",
+        "desc": "High hourly output keeps 500+ head feedlots and commercial baling hubs running steadily."
+      }
+    ],
+    "features": [
+      {
+        "title": "Large rotating hopper tub",
+        "desc": "Independent geared tub rotation feeds bales evenly onto the cutting disc."
+      },
+      {
+        "title": "Bottom discharge conveyor",
+        "desc": "Integrated belt/chute transfers shredded forage directly to loaders or mixers."
+      },
+      {
+        "title": "Dual industrial motors",
+        "desc": "Separate tub and main rotor drives protect against overload on dense bales."
+      },
+      {
+        "title": "Heavy structural frame",
+        "desc": "Reinforced square-tube chassis built for loader-fed ranch yards."
+      }
+    ],
+    "specs": [
+      {
+        "label": "FX Models",
+        "value": "FX-TC200–TC300",
+        "note": "3 rotary tub diameters"
+      },
+      {
+        "label": "Tub Diameter",
+        "value": "Ø 2.0–3.0 m",
+        "note": "Whole square & round bales"
+      },
+      {
+        "label": "Dry Output",
+        "value": "3.0–16.0 t/h",
+        "note": "Pre-TMR commercial scale"
+      },
+      {
+        "label": "Power",
+        "value": "30–132 kW",
+        "note": "Electric or 160 HP diesel"
+      }
+    ],
+    "specTable": {
+      "headers": [
+        "Model",
+        "Rotary Tub Dia.",
+        "Dry Bale Output",
+        "Main Power"
+      ],
+      "rows": [
+        [
+          "FX-TC200",
+          "Ø 2,000 mm · Small/Square Bales",
+          "3.0–6.0 t/h",
+          "30–37 kW (+3.7 kW)"
+        ],
+        [
+          "FX-TC250",
+          "Ø 2,500 mm · Large Round Bales",
+          "5.0–10.0 t/h",
+          "55–75 kW (+5.2 kW)"
+        ],
+        [
+          "FX-TC300",
+          "Ø 3,000 mm · Heavy Multi-Bale",
+          "10.0–16.0 t/h",
+          "90–132 kW / 160 HP"
+        ]
+      ]
+    },
+    "summarySpec": "3.0–16.0 t/h · Whole Round/Square Bales",
+    "animals": [
+      "cattle",
+      "commercial"
+    ],
+    "materialsFilter": [
+      "dry-straw",
+      "fresh-grass"
+    ],
+    "scales": [
+      "large"
+    ],
+    "featured": false,
+    "isAuxiliary": false,
+    "heroIsPhoto": false
+  },
+  {
+    "pid": "p10",
+    "fxCode": "FX-SR",
+    "series": "FX-SR SERIES",
+    "slug": "straw-rubbing-shredder",
+    "categorySlug": "cattle-sheep-forage-tmr",
+    "title": "Straw Rubbing Shredder",
+    "stand": "Cuts and rubs coarse corn stalks, rice straw and dry hay along the fiber into soft, silky filaments that cattle and sheep eat completely.",
+    "pitch": "Cuts and rubs hard dry corn stalks and straw into soft silky filaments so cattle and sheep eat 95%+ without waste.",
+    "hero": "/images/products/p03-shredder-hero.png",
+    "insets": [
+      {
+        "image": "/images/details/p03-d1.jpg",
+        "caption": "Rubbing Rotor"
+      },
+      {
+        "image": "/images/details/p03-d2.jpg",
+        "caption": "Chain Conveyor"
+      }
+    ],
+    "input": {
+      "image": "/images/details/p03-raw-straw.jpg",
+      "tag": "Coarse Stalks",
+      "sub": "Hard dry or wet straw"
+    },
+    "output": {
+      "image": "/images/materials/mat-01-shred.jpg",
+      "tag": "Soft Filaments",
+      "sub": "Split silky forage fiber"
+    },
+    "materials": "Materials: Dry & wet corn stalks, wheat straw, rice straw, peanut vines, bean stalks & pasture hay.",
+    "pills": [
+      "Beef & Dairy Cattle",
+      "Sheep & Goats",
+      "Silage Baling Hubs"
+    ],
+    "uses": [
+      {
+        "title": "Eliminate Stem Rejection",
+        "desc": "Crushes hard stalk nodes so sheep and cattle eat 95%+ of dry crop residue."
+      },
+      {
+        "title": "Higher Silage Density",
+        "desc": "Soft rubbed filaments compress tighter for faster anaerobic baled fermentation."
+      }
+    ],
+    "features": [
+      {
+        "title": "Cut-and-rub dual action",
+        "desc": "Blades slice length first, then hammer-teeth rub stems into soft strips."
+      },
+      {
+        "title": "Anti-wrap intake rollers",
+        "desc": "Heavy spring-loaded rollers feed tangled stalks smoothly under load."
+      },
+      {
+        "title": "High-throw or horizontal exit",
+        "desc": "Available in belt-discharge or tall chute models for trailer loading."
+      },
+      {
+        "title": "Thickened wear liners",
+        "desc": "Hardened internal rubbing plates extend service life on abrasive dry straw."
+      }
+    ],
+    "specs": [
+      {
+        "label": "FX Models",
+        "value": "FX-SR15–SR100",
+        "note": "Compact to 3-stage heavy"
+      },
+      {
+        "label": "Dry / Wet Output",
+        "value": "0.8–12.0 t/h",
+        "note": "Multi-tier ranch throughput"
+      },
+      {
+        "label": "Output Form",
+        "value": "Soft Filaments",
+        "note": "Crushes hard stalk nodes"
+      },
+      {
+        "label": "Drive",
+        "value": "3–22 kW / Diesel",
+        "note": "10–30 HP · 220–415V"
+      }
+    ],
+    "specTable": {
+      "headers": [
+        "Model",
+        "Configuration",
+        "Output (Dry / Wet)",
+        "Motor / Diesel"
+      ],
+      "rows": [
+        [
+          "FX-SR15",
+          "Compact / High-Throw",
+          "0.8–1.2 / 1.5–2.5 t/h",
+          "3–4.5 kW / 10 HP"
+        ],
+        [
+          "FX-SR40",
+          "Mid Chain-Bed Shredder",
+          "1.8–2.5 / 3.5–4.5 t/h",
+          "7.5 kW / 18 HP"
+        ],
+        [
+          "FX-SR60",
+          "Heavy 3-Stage All-in-One",
+          "2.5–3.5 / 5.0–7.0 t/h",
+          "11–15 kW (+2.2 kW)"
+        ],
+        [
+          "FX-SR100",
+          "Ranch Heavy 3-Stage",
+          "4.5–6.0 / 8.0–12.0 t/h",
+          "22 kW (+3.0 kW)"
+        ]
+      ]
+    },
+    "summarySpec": "0.8–12.0 t/h · Soft Split Fiber · Elec / Diesel",
+    "animals": [
+      "cattle",
+      "sheep"
+    ],
+    "materialsFilter": [
+      "dry-straw",
+      "fresh-grass"
+    ],
+    "scales": [
+      "medium",
+      "large"
+    ],
+    "featured": true,
+    "isAuxiliary": false,
+    "heroIsPhoto": false
+  },
+  {
+    "pid": "p11",
+    "fxCode": "FX-CC",
+    "series": "FX-CC SERIES",
+    "slug": "chaff-cutter",
+    "categorySlug": "cattle-sheep-forage-tmr",
+    "title": "Chaff Cutter",
+    "stand": "Clean, uniform cutting of fresh green grass, whole corn stalks and dry straw for daily livestock feeding and seasonal silage storage.",
+    "pitch": "Clean, uniform multi-gear forage slicing for daily green grass feeding and seasonal silage preparation.",
+    "hero": "/images/products/p01-chaff-hero.png",
+    "insets": [
+      {
+        "image": "/images/details/p01-detail-blades.jpg",
+        "caption": "Alloy Blades"
+      },
+      {
+        "image": "/images/details/p01-detail-chain.jpg",
+        "caption": "Auto Chain Feed"
+      }
+    ],
+    "input": {
+      "image": "/images/details/p01-raw-forage.jpg",
+      "tag": "Raw Input",
+      "sub": "Whole stalks & grass"
+    },
+    "output": {
+      "image": "/images/materials/mat-01-shred.jpg",
+      "tag": "Finished Chaff",
+      "sub": "10–50 mm uniform cut"
+    },
+    "materials": "Materials: Corn stalks, Napier / king grass, green pasture, dry rice & wheat straw, alfalfa hay.",
+    "pills": [
+      "Dairy & Beef Cattle",
+      "Sheep & Goats",
+      "Horses & Deer"
+    ],
+    "uses": [
+      {
+        "title": "Daily Green Feeding",
+        "desc": "Crisp slicing preserves forage juice and lifts herd intake without waste."
+      },
+      {
+        "title": "Silage & TMR Prep",
+        "desc": "Uniform cut length compacts tightly in silage pits and blends smoothly in TMR mixers."
+      }
+    ],
+    "features": [
+      {
+        "title": "Multi-gear length tuning",
+        "desc": "Switch swiftly between fine sheep cuts and longer cattle fiber."
+      },
+      {
+        "title": "Wet & dry versatility",
+        "desc": "High-throw impeller discharges wet stalks and dry hay without clogging."
+      },
+      {
+        "title": "Safe automatic intake",
+        "desc": "Ribbed chain conveyor pulls bundles steadily while keeping hands clear."
+      },
+      {
+        "title": "Serviceable wear parts",
+        "desc": "Heavy welded deck with blades and belts stocked regionally."
+      }
+    ],
+    "specs": [
+      {
+        "label": "FX Models",
+        "value": "FX-CC04–CC45",
+        "note": "4 farm-proven capacities"
+      },
+      {
+        "label": "Fresh Output",
+        "value": "0.4–6.0 t/h",
+        "note": "Auto chain-feed on CC25/45"
+      },
+      {
+        "label": "Cut Length",
+        "value": "10–50 mm",
+        "note": "4-blade heat-treated alloy"
+      },
+      {
+        "label": "Drive",
+        "value": "2.2–7.5 kW",
+        "note": "220–415V or 6.5–15 HP diesel"
+      }
+    ],
+    "specTable": {
+      "headers": [
+        "Model",
+        "Cut Length / Blades",
+        "Fresh Forage Output",
+        "Motor / Engine"
+      ],
+      "rows": [
+        [
+          "FX-CC04",
+          "10–30 mm · 4 Blades",
+          "0.4–0.8 t/h",
+          "2.2–3 kW / 6.5 HP"
+        ],
+        [
+          "FX-CC12",
+          "10–35 mm · 4 Blades",
+          "1.2–1.8 t/h",
+          "3–4 kW / 8 HP"
+        ],
+        [
+          "FX-CC25",
+          "10–45 mm · Chain Feed",
+          "2.5–3.5 t/h",
+          "4–5.5 kW / 12 HP"
+        ],
+        [
+          "FX-CC45",
+          "10–50 mm · Auto Feed",
+          "4.5–6.0 t/h",
+          "7.5 kW / 15 HP"
+        ]
+      ]
+    },
+    "summarySpec": "0.4–6.0 t/h · 10–50 mm · Elec / Diesel",
+    "animals": [
+      "cattle",
+      "sheep"
+    ],
+    "materialsFilter": [
+      "fresh-grass",
+      "dry-straw"
+    ],
+    "scales": [
+      "small",
+      "medium"
+    ],
+    "featured": true,
+    "isAuxiliary": false,
+    "heroIsPhoto": false
+  },
+  {
+    "pid": "p12",
+    "fxCode": "FX-CD",
+    "series": "FX-CD SERIES",
+    "slug": "drum-chaff-cutter",
+    "categorySlug": "cattle-sheep-forage-tmr",
+    "title": "Drum Chaff Cutter",
+    "stand": "Enclosed belt-fed drum cutter built for clean, low-splash slicing of green pasture, Napier grass and tender stalks on daily-cut farms.",
+    "pitch": "Enclosed belt-fed drum cutter built for clean, low-splash slicing of juicy Napier grass and tender stalks.",
+    "hero": "/images/products/p04-drum-hero.png",
+    "insets": [
+      {
+        "image": "/images/details/p04-d1.jpg",
+        "caption": "Drum Blade Core"
+      },
+      {
+        "image": "/images/details/p04-d2.jpg",
+        "caption": "Steel Feed Rollers"
+      }
+    ],
+    "input": {
+      "image": "/images/details/p01-raw-forage.jpg",
+      "tag": "Fresh Pasture",
+      "sub": "Green grass & stalks"
+    },
+    "output": {
+      "image": "/images/materials/mat-01-shred.jpg",
+      "tag": "Crisp Grass Cut",
+      "sub": "Clean 10–40 mm sections"
+    },
+    "materials": "Materials: Fresh Napier grass, elephant grass, green corn stalks, alfalfa, ryegrass & dry hay.",
+    "pills": [
+      "Dairy Cattle",
+      "Sheep & Goats",
+      "Small–Mid Farms"
+    ],
+    "uses": [
+      {
+        "title": "Clean Yard Operation",
+        "desc": "Enclosed drum housing directs chopped forage neatly downward with minimal scatter."
+      },
+      {
+        "title": "Tender Fresh Forage",
+        "desc": "Shearing drum blades slice juicy grass cleanly without mashing leaves into pulp."
+      }
+    ],
+    "features": [
+      {
+        "title": "Belt-conveyor safe feed",
+        "desc": "Wide anti-slip conveyor belt draws grass bundles evenly into the rollers."
+      },
+      {
+        "title": "Quick-open top hood",
+        "desc": "Hinged upper cover opens in seconds for blade sharpening and cleaning."
+      },
+      {
+        "title": "Compact enclosed drive",
+        "desc": "Side belt guard shields pulleys and gears during daily farm handling."
+      },
+      {
+        "title": "Low-vibration stance",
+        "desc": "Balanced drum rotor runs smoothly on concrete or packed yard floors."
+      }
+    ],
+    "specs": [
+      {
+        "label": "FX Models",
+        "value": "FX-CD15–CD45",
+        "note": "3 enclosed drum widths"
+      },
+      {
+        "label": "Fresh Output",
+        "value": "0.8–4.8 t/h",
+        "note": "Clean juice-retaining cut"
+      },
+      {
+        "label": "Drum Width",
+        "value": "400–800 mm",
+        "note": "10–45 mm cut range"
+      },
+      {
+        "label": "Drive",
+        "value": "3–11 kW",
+        "note": "380–415V or 8–18 HP diesel"
+      }
+    ],
+    "specTable": {
+      "headers": [
+        "Model",
+        "Drum Width / Cut",
+        "Fresh Forage Output",
+        "Motor / Diesel"
+      ],
+      "rows": [
+        [
+          "FX-CD15",
+          "400 mm · 10–35 mm",
+          "0.8–1.5 t/h",
+          "3–4 kW / 8 HP"
+        ],
+        [
+          "FX-CD30",
+          "600 mm · 10–40 mm",
+          "2.0–3.2 t/h",
+          "5.5–7.5 kW / 12 HP"
+        ],
+        [
+          "FX-CD45",
+          "800 mm · 10–45 mm",
+          "3.5–4.8 t/h",
+          "7.5–11 kW / 18 HP"
+        ]
+      ]
+    },
+    "summarySpec": "0.8–4.8 t/h · Enclosed Drum · Low Splash",
+    "animals": [
+      "cattle",
+      "sheep"
+    ],
+    "materialsFilter": [
+      "fresh-grass"
+    ],
+    "scales": [
+      "small",
+      "medium"
+    ],
+    "featured": false,
+    "isAuxiliary": false,
+    "heroIsPhoto": false
+  },
+  {
+    "pid": "p13",
+    "fxCode": "FX-CG",
+    "series": "FX-CG SERIES",
+    "slug": "chaff-grain-combo",
+    "categorySlug": "cattle-sheep-forage-tmr",
+    "title": "Chaff & Grain Combo",
+    "stand": "Dual-hopper multi-purpose machine that chops fresh or dry roughage through one intake and grinds corn, grains or dry stalks through the other.",
+    "pitch": "Two jobs in one compact shed footprint: chops roughage on the side and grinds maize or grains on top.",
+    "hero": "/images/products/p02-combo-hero.png",
+    "insets": [
+      {
+        "image": "/images/details/p02-d1.jpg",
+        "caption": "Dual-Blade Rotor"
+      },
+      {
+        "image": "/images/details/p02-d2.jpg",
+        "caption": "Serrated Hammers"
+      }
+    ],
+    "input": {
+      "image": "/images/details/p01-raw-forage.jpg",
+      "tag": "Dual Raw Input",
+      "sub": "Stalks & dry grain"
+    },
+    "output": {
+      "image": "/images/materials/mat-03-grain.jpg",
+      "tag": "Chaff or Meal",
+      "sub": "Chopped grass / ground meal"
+    },
+    "materials": "Materials: Green grass, dry corn stalks, maize kernels, wheat, soybean cake, dried roots & husks.",
+    "pills": [
+      "Small Cattle & Sheep",
+      "Mixed Family Farms",
+      "Poultry Flocks"
+    ],
+    "uses": [
+      {
+        "title": "One Machine, Two Jobs",
+        "desc": "Cuts daily forage for ruminants and grinds grain mash for poultry without swapping machines."
+      },
+      {
+        "title": "Compact Shed Footprint",
+        "desc": "Saves motor power and floor space on diversified smallholder farms."
+      }
+    ],
+    "features": [
+      {
+        "title": "Dual feed hoppers",
+        "desc": "Top funnel grinds dry grains while side chute cuts grass and stalks."
+      },
+      {
+        "title": "Interchangeable screens",
+        "desc": "Swap screen mesh quickly to shift from coarse grits to fine feed meal."
+      },
+      {
+        "title": "High-speed blade-hammer core",
+        "desc": "Combines cutting knives with serrated hammers on one balanced shaft."
+      },
+      {
+        "title": "Easy farm mobility",
+        "desc": "Heavy caster wheels roll easily between grain store and forage yard."
+      }
+    ],
+    "specs": [
+      {
+        "label": "FX Models",
+        "value": "FX-CG08–CG30",
+        "note": "3 dual-purpose combos"
+      },
+      {
+        "label": "Chaff / Grain",
+        "value": "0.5–3.2 / 0.25–1.5 t/h",
+        "note": "Dual independent intakes"
+      },
+      {
+        "label": "Screen Range",
+        "value": "2–10 mm",
+        "note": "Quick-swap perforated mesh"
+      },
+      {
+        "label": "Drive",
+        "value": "2.2–11 kW",
+        "note": "220–415V or 7–18 HP diesel"
+      }
+    ],
+    "specTable": {
+      "headers": [
+        "Model",
+        "Screen Range",
+        "Chaff / Grain Output",
+        "Motor / Diesel"
+      ],
+      "rows": [
+        [
+          "FX-CG08",
+          "2 / 4 / 6 mm Screens",
+          "0.5–0.8 / 0.25–0.4 t/h",
+          "2.2–3 kW / 7 HP"
+        ],
+        [
+          "FX-CG15",
+          "2 / 4 / 6 / 8 mm Screens",
+          "1.2–1.8 / 0.5–0.8 t/h",
+          "4–5.5 kW / 12 HP"
+        ],
+        [
+          "FX-CG30",
+          "2–10 mm Screens",
+          "2.5–3.2 / 1.0–1.5 t/h",
+          "7.5–11 kW / 18 HP"
+        ]
+      ]
+    },
+    "summarySpec": "0.5–3.2 t/h · Dual Hopper · 2–10 mm",
+    "animals": [
+      "cattle",
+      "sheep",
+      "poultry"
+    ],
+    "materialsFilter": [
+      "fresh-grass",
+      "dry-straw",
+      "grain"
+    ],
+    "scales": [
+      "small"
+    ],
+    "featured": false,
+    "isAuxiliary": false,
+    "heroIsPhoto": false
+  },
+  {
+    "pid": "p14",
+    "fxCode": "FX-RB",
+    "series": "FX-RB SERIES",
+    "slug": "silage-round-baler-wrapper",
+    "categorySlug": "cattle-sheep-forage-tmr",
+    "title": "Silage Round Baler & Wrapper",
+    "stand": "Integrated round-chamber baler and automatic stretch-film wrapper that seals chopped corn silage and pasture grass into airtight fermented round bales.",
+    "pitch": "Integrated round baler and automatic stretch-film wrapper sealing fermented silage for 12–24 months outdoor storage.",
+    "hero": "/images/products/p15-roundbaler-hero.png",
+    "insets": [
+      {
+        "image": "/images/details/p15-d1.jpg",
+        "caption": "Twin-Belt Wrapper"
+      },
+      {
+        "image": "/images/details/p15-d2.jpg",
+        "caption": "PLC Control Box"
+      }
+    ],
+    "input": {
+      "image": "/images/materials/mat-01-shred.jpg",
+      "tag": "Chopped Silage",
+      "sub": "Fresh rubbed corn stalks"
+    },
+    "output": {
+      "image": "/images/materials/mat-02-bale.jpg",
+      "tag": "Sealed Silage Bale",
+      "sub": "Airtight anaerobic wrap"
+    },
+    "materials": "Materials: Chopped fresh corn stalks, Napier grass, alfalfa, sorghum silage, peanut vines & wet pasture.",
+    "pills": [
+      "Dairy & Beef Ranches",
       "Sheep & Goat Farms",
-      "Cattle Feedlots",
-      "Forage Pellet Mills"
+      "Silage Contractors"
     ],
     "uses": [
       {
-        "title": "Built for High-Fiber Forage",
-        "desc": "Vertical drop-in chamber feeds fluffy grass and straw powder directly without arching or choking."
+        "title": "2–3 Year Airtight Storage",
+        "desc": "Multi-layer UV stretch film locks out oxygen for clean lactic fermentation without concrete pits."
       },
       {
-        "title": "Compact Vertical Footprint",
-        "desc": "Top-mounted gearmotor and heavy skid base drop cleanly into compact farm workshops."
+        "title": "One-Step Bale & Wrap",
+        "desc": "Drops compressed round bales directly onto the twin-belt wrapper to cut harvest labor in half."
       }
     ],
     "features": [
       {
-        "title": "Direct vertical gravity feed",
-        "desc": "Eliminates bridging on light-density alfalfa and dry straw formulas."
+        "title": "Steel roller round chamber",
+        "desc": "Ribbed rollers pack chopped forage into uniform, tight-core round bales."
       },
       {
-        "title": "Double-layer reversible die",
-        "desc": "Flip the vertical ring die for extended ton-life and dual pellet sizes."
+        "title": "Auto net/twine & film wrap",
+        "desc": "Wraps 2–6 layers of stretch film with automatic cut-off and alert beacon."
       },
       {
-        "title": "Perforated cooling housing",
-        "desc": "Ventilated lower skirt sheds heat and simplifies inspection of drive seals."
+        "title": "Central PLC control box",
+        "desc": "Clear push-button cabinet automates chamber opening, tying and wrapping."
       },
       {
-        "title": "Heavy steel skid frame",
-        "desc": "Rigid welded base minimizes vibration during continuous multi-hour shifts."
+        "title": "Mobile yard chassis",
+        "desc": "Heavy tubular frame with rubber tires moves cleanly beside shredders."
       }
     ],
     "specs": [
       {
-        "label": "Output Range",
-        "value": "0.5–4.0 t/h",
-        "note": "Forage & compound livestock lines."
+        "label": "FX Models",
+        "value": "FX-RB55–RB70",
+        "note": "3 bale diameter tiers"
       },
       {
-        "label": "Pellet Size",
-        "value": "3.0–8.0 mm",
-        "note": "Ideal for sheep, cattle & forage cubes."
+        "label": "Output",
+        "value": "35–65 bales/h",
+        "note": "3–11 t/h anaerobic silage"
       },
       {
-        "label": "Feed Chamber",
-        "value": "Vertical Drop",
-        "note": "Anti-bridging gravity intake for fiber."
+        "label": "Bale Weight",
+        "value": "45–260 kg",
+        "note": "Ø 550–700 mm tight cores"
       },
       {
-        "label": "Power Supply",
-        "value": "380–415V",
-        "note": "50 / 60 Hz 3-phase heavy gearmotor."
+        "label": "Power",
+        "value": "7.2–18 kW",
+        "note": "PLC auto net/film wrap"
       }
-    ]
+    ],
+    "specTable": {
+      "headers": [
+        "Model",
+        "Bale Size (Ø×L)",
+        "Output (Bales/h)",
+        "Total Power"
+      ],
+      "rows": [
+        [
+          "FX-RB55",
+          "Ø550 × 520 mm (45–85 kg)",
+          "50–65 bales/h (3–5 t/h)",
+          "7.2 kW / 18 HP"
+        ],
+        [
+          "FX-RB60",
+          "Ø600 × 520 mm (60–100 kg)",
+          "45–60 bales/h (4–6 t/h)",
+          "9.4 kW / 20 HP"
+        ],
+        [
+          "FX-RB70",
+          "Ø700 × 700 mm (180–260 kg)",
+          "35–50 bales/h (7–11 t/h)",
+          "14–18 kW"
+        ]
+      ]
+    },
+    "summarySpec": "35–65 bales/h · 2–6 Film Layers · 45–260 kg",
+    "animals": [
+      "cattle",
+      "sheep",
+      "commercial"
+    ],
+    "materialsFilter": [
+      "fresh-grass",
+      "dry-straw"
+    ],
+    "scales": [
+      "medium",
+      "large"
+    ],
+    "featured": true,
+    "isAuxiliary": false,
+    "heroIsPhoto": false
   },
   {
-    "pid": "p28",
+    "pid": "p15",
+    "fxCode": "FX-SB",
+    "series": "FX-SB SERIES",
+    "slug": "automatic-square-baler",
+    "categorySlug": "cattle-sheep-forage-tmr",
+    "title": "Automatic Square Baler",
+    "stand": "Hydraulic horizontal baler that compresses loose chopped corn silage, straw and hay into dense, stackable square bales for long-term storage.",
+    "pitch": "Hydraulic horizontal square baler compressing chopped straw, hay and silage into dense stackable bales.",
+    "hero": "/images/products/p06-baler-hero.png",
+    "insets": [
+      {
+        "image": "/images/details/p06-d1.jpg",
+        "caption": "Hydraulic Chamber"
+      },
+      {
+        "image": "/images/details/p06-d2.jpg",
+        "caption": "Control & Drive"
+      }
+    ],
+    "input": {
+      "image": "/images/materials/mat-01-shred.jpg",
+      "tag": "Loose Forage",
+      "sub": "Chopped silage or straw"
+    },
+    "output": {
+      "image": "/images/materials/mat-02-bale.jpg",
+      "tag": "Dense Square Bale",
+      "sub": "Stackable & wrap-ready"
+    },
+    "materials": "Materials: Chopped corn silage, rubbed wheat & rice straw, alfalfa chaff, peanut vines & pasture hay.",
+    "pills": [
+      "Dairy & Beef Ranches",
+      "Sheep Feedlots",
+      "Commercial Forage Hubs"
+    ],
+    "uses": [
+      {
+        "title": "Year-Round Silage Reserve",
+        "desc": "High-pressure compaction expels air to preserve silage nutrition across dry seasons."
+      },
+      {
+        "title": "Resale & Long-Haul Shipping",
+        "desc": "Uniform rectangular bales cut truck volume and stack cleanly in warehouses."
+      }
+    ],
+    "features": [
+      {
+        "title": "Automatic hydraulic cycle",
+        "desc": "PLC-controlled pressing, chamber ejection and return speed up hourly output."
+      },
+      {
+        "title": "High-density compression",
+        "desc": "Heavy twin hydraulic rams pack loose forage into firm, tight-cornered bales."
+      },
+      {
+        "title": "Direct shredder coupling",
+        "desc": "Feed hopper pairs directly beneath an FX-SR shredder for non-stop baling."
+      },
+      {
+        "title": "Towable wheel chassis",
+        "desc": "Pneumatic tires and drawbar relocate easily between harvest fields and yards."
+      }
+    ],
+    "specs": [
+      {
+        "label": "FX Models",
+        "value": "FX-SB40–SB80",
+        "note": "3 hydraulic thrust tiers"
+      },
+      {
+        "label": "Output",
+        "value": "40–85 bales/h",
+        "note": "25–120 kg rectangular bales"
+      },
+      {
+        "label": "Thrust",
+        "value": "40–80 t",
+        "note": "PLC automatic cycle"
+      },
+      {
+        "label": "Power",
+        "value": "7.5–22 kW",
+        "note": "380–415V 3-phase"
+      }
+    ],
+    "specTable": {
+      "headers": [
+        "Model",
+        "Hydraulic Thrust",
+        "Output (Bales/h)",
+        "Main Power"
+      ],
+      "rows": [
+        [
+          "FX-SB40",
+          "40 t · 700×450×350 mm",
+          "40–55 bales/h (25–65 kg)",
+          "7.5–11 kW"
+        ],
+        [
+          "FX-SB60",
+          "60 t · 800×500×400 mm",
+          "50–70 bales/h (35–95 kg)",
+          "15–18.5 kW"
+        ],
+        [
+          "FX-SB80",
+          "80 t · 850×550×450 mm",
+          "65–85 bales/h (50–120 kg)",
+          "22 kW (Air-cooled)"
+        ]
+      ]
+    },
+    "summarySpec": "40–85 bales/h · 40–80 t Hydraulic · Stackable",
+    "animals": [
+      "cattle",
+      "sheep",
+      "commercial"
+    ],
+    "materialsFilter": [
+      "dry-straw",
+      "fresh-grass"
+    ],
+    "scales": [
+      "medium",
+      "large"
+    ],
+    "featured": false,
+    "isAuxiliary": false,
+    "heroIsPhoto": false
+  },
+  {
+    "pid": "p16",
+    "fxCode": "FX-FD",
+    "series": "FX-FD SERIES",
+    "slug": "feed-delivery-dispenser",
+    "categorySlug": "cattle-sheep-forage-tmr",
+    "title": "Feed Delivery Dispenser",
+    "stand": "Dedicated barn-aisle dispenser that receives blended TMR from stationary mixers and lays even feed ribbons along cattle and sheep bunks.",
+    "pitch": "Dedicated barn-aisle feed dispenser that receives blended TMR from stationary mixers and lays even bunk ribbons.",
+    "hero": "/images/products/fx-fd-hero.png",
+    "insets": [
+      {
+        "image": "/images/details/fx-fd-d1.jpg",
+        "caption": "Barn Electric Tricycle"
+      },
+      {
+        "image": "/images/details/fx-fd-d2.jpg",
+        "caption": "Side Belt & Hydraulic"
+      }
+    ],
+    "input": {
+      "image": "/images/materials/mat-04-tmr.jpg",
+      "tag": "Mixed TMR & Silage",
+      "sub": "Loaded from FX-TV / FX-TH"
+    },
+    "output": {
+      "image": "/images/materials/mat-01-shred.jpg",
+      "tag": "Even Bunk Ribbon",
+      "sub": "Left, right or dual-side"
+    },
+    "materials": "Materials: Blended TMR rations, corn silage, chopped green forage & rubbed straw mixes.",
+    "pills": [
+      "Dairy & Beef Barns",
+      "Sheep Sheds",
+      "TMR Companion"
+    ],
+    "uses": [
+      {
+        "title": "1-Operator Rapid Feeding",
+        "desc": "Replaces 3–4 pushcart workers, feeding hundreds of cattle or 1,000+ sheep in 15 min."
+      },
+      {
+        "title": "Barn-Matched Chassis",
+        "desc": "Zero-emission electric tricycles fit 1.6 m sheds; diesel trucks handle outdoor yards."
+      }
+    ],
+    "features": [
+      {
+        "title": "Chain-bed + fluffing roller",
+        "desc": "Floor scraper chains feed packed TMR into a front roller for clump-free throw."
+      },
+      {
+        "title": "Hydraulic side conveyor",
+        "desc": "Left, right or dual-side belt tunes ration flow cleanly down feeding alleys."
+      },
+      {
+        "title": "Lower fuel & upkeep",
+        "desc": "Pairing electric FX-TV mixers with FX-FD cuts diesel spend by 40%+ daily."
+      },
+      {
+        "title": "Tailored bunk height",
+        "desc": "Chute clearance (400–750 mm) matches local concrete troughs or floor curbs."
+      }
+    ],
+    "specs": [
+      {
+        "label": "FX Models",
+        "value": "FX-FD15E–FD50D",
+        "note": "Electric & diesel models"
+      },
+      {
+        "label": "Hopper Volume",
+        "value": "1.5–5.0 m³",
+        "note": "0.7–3.5 t ration payload"
+      },
+      {
+        "label": "Min. Aisle",
+        "value": "≥ 1.6–2.4 m",
+        "note": "Fits narrow sheep & cow alleys"
+      },
+      {
+        "label": "Drive",
+        "value": "60/72V Elec · 24–65 HP",
+        "note": "Left, right or dual side belt"
+      }
+    ],
+    "specTable": {
+      "headers": [
+        "Model",
+        "Hopper Vol. & Load",
+        "Min. Aisle Width",
+        "Drive Power"
+      ],
+      "rows": [
+        [
+          "FX-FD15E",
+          "1.5 m³ · 0.7–1.0 t",
+          "≥ 1.6 m (Narrow Sheep Shed)",
+          "60/72V Electric"
+        ],
+        [
+          "FX-FD30E",
+          "3.0 m³ · 1.5–2.0 t",
+          "≥ 2.0 m (Standard Barn)",
+          "72V Electric"
+        ],
+        [
+          "FX-FD30D",
+          "3.0 m³ · 1.5–2.2 t",
+          "≥ 2.1 m (Outdoor / Ramps)",
+          "24–28 HP Diesel"
+        ],
+        [
+          "FX-FD50D",
+          "5.0 m³ · 2.5–3.5 t",
+          "≥ 2.4 m (Large Feedlot)",
+          "45–65 HP Diesel"
+        ]
+      ]
+    },
+    "summarySpec": "1.5–5.0 m³ · Electric / Diesel · Side Belt",
+    "animals": [
+      "cattle",
+      "sheep"
+    ],
+    "materialsFilter": [
+      "fresh-grass",
+      "dry-straw",
+      "grain"
+    ],
+    "scales": [
+      "small",
+      "medium",
+      "large"
+    ],
+    "featured": false,
+    "isAuxiliary": false,
+    "heroIsPhoto": false
+  },
+  {
+    "pid": "p17",
+    "fxCode": "FX-SU",
+    "series": "FX-SU SERIES",
+    "slug": "silage-pit-unloader",
+    "categorySlug": "cattle-sheep-forage-tmr",
+    "title": "Silage Pit Unloader",
+    "stand": "Self-propelled bunker-silo milling unloader that shaves compacted silage walls flat and loads fresh feed straight into TMR mixers.",
+    "pitch": "Self-propelled bunker-silo milling unloader shaving compacted silage walls flat to cut spoilage by 8–15%.",
+    "hero": "/images/products/fx-su-hero.png",
+    "insets": [
+      {
+        "image": "/images/details/fx-su-d1.jpg",
+        "caption": "Rotary Milling Drum"
+      },
+      {
+        "image": "/images/details/fx-su-d2.jpg",
+        "caption": "Hydraulic Belt Lift"
+      }
+    ],
+    "input": {
+      "image": "/images/materials/mat-02-bale.jpg",
+      "tag": "Compacted Pit Wall",
+      "sub": "Sealed concrete bunker"
+    },
+    "output": {
+      "image": "/images/materials/mat-01-shred.jpg",
+      "tag": "Loose Fresh Silage",
+      "sub": "Clean face, 0 air ingress"
+    },
+    "materials": "Materials: Compacted bunker corn silage, whole-crop wheat/oat silage & compacted alfalfa pits.",
+    "pills": [
+      "Silage Bunker Pits",
+      "200+ Cattle Farms",
+      "Anti-Spoilage"
+    ],
+    "uses": [
+      {
+        "title": "8–15% Less Silage Spoilage",
+        "desc": "Leaves a razor-flat pit face so oxygen cannot enter and trigger secondary mold."
+      },
+      {
+        "title": "Direct TMR Loading",
+        "desc": "Rear inclined conveyor loads fluffed silage into FX-TV / FX-TT mixers cleanly."
+      }
+    ],
+    "features": [
+      {
+        "title": "Bolt-on alloy milling drum",
+        "desc": "Replaceable manganese teeth mill smoothly across 3.5–6.0 m bunker walls."
+      },
+      {
+        "title": "Hydraulic boom lift",
+        "desc": "Dual lift cylinders track pit wall height precisely from the operator station."
+      },
+      {
+        "title": "Cleated rubber conveyor",
+        "desc": "Chevron belt carries acidic wet silage steadily without rust or chain jam."
+      },
+      {
+        "title": "Electric or diesel drive",
+        "desc": "3-phase electric for fixed pits; 4-wheel hydraulic diesel for multi-pit sites."
+      }
+    ],
+    "specs": [
+      {
+        "label": "FX Models",
+        "value": "FX-SU35E–SU60D",
+        "note": "Electric & 4-wheel diesel"
+      },
+      {
+        "label": "Unloading Rate",
+        "value": "3–12 t/h",
+        "note": "Direct inclined TMR loading"
+      },
+      {
+        "label": "Max Reach",
+        "value": "3.5–6.0 m",
+        "note": "1,600–2,200 mm milling drum"
+      },
+      {
+        "label": "Drive",
+        "value": "11–18.5 kW · 45–90 HP",
+        "note": "Hydraulic lift & belt"
+      }
+    ],
+    "specTable": {
+      "headers": [
+        "Model",
+        "Max Reach & Drum",
+        "Unloading Output",
+        "Drive Power"
+      ],
+      "rows": [
+        [
+          "FX-SU35E",
+          "3.5 m · 1,600 mm drum",
+          "3–5 t/h",
+          "11–15 kW Electric"
+        ],
+        [
+          "FX-SU45E",
+          "4.5 m · 1,800 mm drum",
+          "5–8 t/h",
+          "15–18.5 kW Electric"
+        ],
+        [
+          "FX-SU50D",
+          "5.0 m · 2,000 mm drum",
+          "6–10 t/h",
+          "45–65 HP Diesel"
+        ],
+        [
+          "FX-SU60D",
+          "6.0 m · 2,200 mm drum",
+          "8–12 t/h",
+          "75–90 HP Diesel"
+        ]
+      ]
+    },
+    "summarySpec": "3–12 t/h · 3.5–6.0 m Reach · Flat Pit Face",
+    "animals": [
+      "cattle",
+      "commercial"
+    ],
+    "materialsFilter": [
+      "fresh-grass"
+    ],
+    "scales": [
+      "medium",
+      "large"
+    ],
+    "featured": false,
+    "isAuxiliary": false,
+    "heroIsPhoto": false
+  },
+  {
+    "pid": "p18",
+    "fxCode": "FX-WC",
+    "series": "FX-WC MEDIUM SERIES",
     "slug": "wood-sawdust-crusher",
-    "categorySlug": "wood-biomass",
-    "series": "420 Series",
+    "categorySlug": "cattle-sheep-forage-tmr",
     "title": "Wood Sawdust Crusher",
     "stand": "Compact dual-intake blade-and-hammer crusher turning branches, timber offcuts and scrap pallets into clean sawdust for bedding and pellets.",
-    "hero": "/images/catalog/p18-wood420-hero.png",
+    "pitch": "Compact dual-intake blade-and-hammer crusher turning branches, offcuts and pallets into uniform bedding sawdust.",
+    "hero": "/images/products/p18-wood420-hero.png",
     "insets": [
       {
-        "image": "/images/catalog/p18-d1.jpg",
+        "image": "/images/details/p18-d1.jpg",
         "caption": "Screen & Blades"
       },
       {
-        "image": "/images/catalog/p18-d2.jpg",
+        "image": "/images/details/p18-d2.jpg",
         "caption": "Heavy Feed Chute"
       }
     ],
     "input": {
-      "image": "/images/catalog/mat-wood-logs.jpg",
+      "image": "/images/materials/mat-wood-logs.jpg",
       "tag": "Wood & Offcuts",
       "sub": "Branches, slabs & pallets"
     },
     "output": {
-      "image": "/images/catalog/mat-wood-sawdust.jpg",
+      "image": "/images/materials/mat-wood-sawdust.jpg",
       "tag": "Fine Sawdust",
       "sub": "2–12 mm clean wood meal"
     },
@@ -1508,52 +1814,97 @@
     ],
     "specs": [
       {
-        "label": "Output Range",
-        "value": "0.4–2.0 t/h",
-        "note": "Farm bedding sheds & wood workshops."
+        "label": "FX Models",
+        "value": "FX-WC42–WC80",
+        "note": "3 medium farm/shop sizes"
       },
       {
-        "label": "Output Size",
-        "value": "2–12 mm",
-        "note": "Screen-tuned sawdust & fine shavings."
+        "label": "Sawdust Output",
+        "value": "0.4–3.5 t/h",
+        "note": "2–15 mm screen range"
       },
       {
         "label": "Max Log Dia.",
-        "value": "≤ 120 mm",
-        "note": "Branches, slabs & scrap pallet boards."
+        "value": "≤ 120–240 mm",
+        "note": "Branches, slabs & pallets"
       },
       {
-        "label": "Power Supply",
-        "value": "220–415V",
-        "note": "Electric motor or diesel drive option."
+        "label": "Drive",
+        "value": "7.5–37 kW",
+        "note": "Electric or 15–75 HP diesel"
       }
-    ]
+    ],
+    "specTable": {
+      "headers": [
+        "Model",
+        "Max Log Dia. / Screen",
+        "Sawdust Output",
+        "Motor / Diesel"
+      ],
+      "rows": [
+        [
+          "FX-WC42",
+          "≤ 120 mm · 2–10 mm",
+          "0.4–0.8 t/h",
+          "7.5–11 kW / 15 HP"
+        ],
+        [
+          "FX-WC60",
+          "≤ 180 mm · 2–12 mm",
+          "1.0–2.0 t/h",
+          "15–22 kW / 40 HP"
+        ],
+        [
+          "FX-WC80",
+          "≤ 240 mm · 3–15 mm",
+          "2.0–3.5 t/h",
+          "30–37 kW / 75 HP"
+        ]
+      ]
+    },
+    "summarySpec": "0.4–3.5 t/h · ≤ 240 mm Logs · 2–15 mm",
+    "animals": [
+      "biomass",
+      "cattle"
+    ],
+    "materialsFilter": [
+      "wood"
+    ],
+    "scales": [
+      "small",
+      "medium"
+    ],
+    "featured": false,
+    "isAuxiliary": false,
+    "heroIsPhoto": false
   },
   {
-    "pid": "p29",
+    "pid": "p19",
+    "fxCode": "FX-WC",
+    "series": "FX-WC HEAVY SERIES",
     "slug": "heavy-duty-timber-crusher",
-    "categorySlug": "wood-biomass",
-    "series": "1300 Series",
+    "categorySlug": "cattle-sheep-forage-tmr",
     "title": "Heavy-Duty Timber Crusher",
     "stand": "Industrial-scale disc-and-hammer timber crusher built to reduce thick logs, orchard trunks and bulky wood waste into continuous commercial sawdust.",
-    "hero": "/images/catalog/p19-wood1300-hero.png",
+    "pitch": "Industrial-scale disc-and-hammer timber crusher turning thick logs and bulky wood waste into bulk sawdust.",
+    "hero": "/images/products/p19-wood1300-hero.png",
     "insets": [
       {
-        "image": "/images/catalog/p19-d1.jpg",
+        "image": "/images/details/p19-d1.jpg",
         "caption": "Alloy Chipping Disc"
       },
       {
-        "image": "/images/catalog/p19-d2.jpg",
+        "image": "/images/details/p19-d2.jpg",
         "caption": "Heavy Rotor Deck"
       }
     ],
     "input": {
-      "image": "/images/catalog/mat-wood-logs.jpg",
+      "image": "/images/materials/mat-wood-logs.jpg",
       "tag": "Thick Logs & Timber",
       "sub": "Logs, trunks & scrap wood"
     },
     "output": {
-      "image": "/images/catalog/mat-wood-sawdust.jpg",
+      "image": "/images/materials/mat-wood-sawdust.jpg",
       "tag": "Bulk Sawdust",
       "sub": "High-volume uniform meal"
     },
@@ -1593,52 +1944,96 @@
     ],
     "specs": [
       {
-        "label": "Output Range",
-        "value": "2.0–8.0 t/h",
-        "note": "Commercial biomass & bedding plants."
+        "label": "FX Models",
+        "value": "FX-WC130-75–132",
+        "note": "3 heavy industrial builds"
       },
       {
-        "label": "Output Size",
-        "value": "3–20 mm",
-        "note": "Sawdust or fine chips by screen size."
+        "label": "Output",
+        "value": "5.0–10.0+ t/h",
+        "note": "Continuous biomass/bedding"
       },
       {
         "label": "Max Log Dia.",
-        "value": "≤ 300 mm",
-        "note": "Thick trunks, slabs & bulky scrap."
+        "value": "≤ 280–320 mm",
+        "note": "3–20 mm screen aperture"
       },
       {
-        "label": "Power Supply",
-        "value": "380–415V",
-        "note": "50 / 60 Hz heavy 3-phase motor drive."
+        "label": "Power",
+        "value": "75–132 kW",
+        "note": "Soft-start 380–415V 3-phase"
       }
-    ]
+    ],
+    "specTable": {
+      "headers": [
+        "Model",
+        "Max Log Dia. / Screen",
+        "Sawdust / Chip Capacity",
+        "Main Power"
+      ],
+      "rows": [
+        [
+          "FX-WC130-75",
+          "≤ 280 mm · 3–20 mm",
+          "5.0–6.5 t/h",
+          "75 kW (Soft-Start)"
+        ],
+        [
+          "FX-WC130-90",
+          "≤ 300 mm · 3–20 mm",
+          "6.5–8.5 t/h",
+          "90 kW (Soft-Start)"
+        ],
+        [
+          "FX-WC130-132",
+          "≤ 320 mm · 3–20 mm",
+          "8.5–10.0+ t/h",
+          "110–132 kW"
+        ]
+      ]
+    },
+    "summarySpec": "5.0–10.0+ t/h · ≤ 320 mm Timber · 75–132 kW",
+    "animals": [
+      "biomass",
+      "commercial"
+    ],
+    "materialsFilter": [
+      "wood"
+    ],
+    "scales": [
+      "large"
+    ],
+    "featured": false,
+    "isAuxiliary": false,
+    "heroIsPhoto": false
   },
   {
-    "pid": "p30",
+    "pid": "p20",
+    "fxCode": "FX-BC",
+    "series": "FX-BC SERIES",
     "slug": "mobile-branch-shredder",
-    "categorySlug": "wood-biomass",
-    "series": "SH6130 Series",
+    "categorySlug": "cattle-sheep-forage-tmr",
     "title": "Mobile Branch Shredder",
     "stand": "Towable self-feeding mobile branch chipper built to shred freshly pruned orchard limbs and farm brushwood directly on site into clean mulch or bedding.",
-    "hero": "/images/catalog/p20-branch-hero.png",
+    "pitch": "Towable self-feeding mobile branch chipper converting orchard limbs and brushwood into mulch or ranch bedding on site.",
+    "hero": "/images/products/p20-branch-hero.png",
     "insets": [
       {
-        "image": "/images/catalog/p20-d1.jpg",
+        "image": "/images/details/p20-d1.jpg",
         "caption": "Auto Feed Roller"
       },
       {
-        "image": "/images/catalog/p20-d2.jpg",
+        "image": "/images/details/p20-d2.jpg",
         "caption": "Diesel Power Unit"
       }
     ],
     "input": {
-      "image": "/images/catalog/mat-wood-logs.jpg",
+      "image": "/images/materials/mat-wood-logs.jpg",
       "tag": "Pruned Branches",
       "sub": "Green or dry tree limbs"
     },
     "output": {
-      "image": "/images/catalog/mat-wood-chips.jpg",
+      "image": "/images/materials/mat-wood-chips.jpg",
       "tag": "Clean Wood Chips",
       "sub": "Mulch, bedding & compost"
     },
@@ -1678,25 +2073,2642 @@
     ],
     "specs": [
       {
-        "label": "Output Range",
-        "value": "1.5–5.0 t/h",
-        "note": "Orchard clearing & estate brushwood."
+        "label": "FX Models",
+        "value": "FX-BC100–BC250",
+        "note": "3 towable field sizes"
       },
       {
-        "label": "Output Form",
-        "value": "Wood Chips",
-        "note": "Uniform chips for mulch or bedding."
+        "label": "Chip Output",
+        "value": "0.8–6.0 t/h",
+        "note": "Tall sweeping blower chute"
       },
       {
         "label": "Max Branch",
-        "value": "≤ 150 mm",
-        "note": "Fresh green limbs & dry branches."
+        "value": "≤ 120–260 mm",
+        "note": "Hydraulic auto feed rollers"
       },
       {
-        "label": "Drive Options",
-        "value": "Diesel / Elec",
-        "note": "Off-grid diesel engine or electric motor."
+        "label": "Drive",
+        "value": "18–100 HP Diesel",
+        "note": "15–75 kW electric option"
       }
-    ]
+    ],
+    "specTable": {
+      "headers": [
+        "Model",
+        "Max Branch Dia. / Feed",
+        "Chipping Output",
+        "Diesel / Electric"
+      ],
+      "rows": [
+        [
+          "FX-BC100",
+          "≤ 120 mm · Single Roller",
+          "0.8–1.5 t/h",
+          "18–25 HP / 15 kW"
+        ],
+        [
+          "FX-BC150",
+          "≤ 200 mm · Hydraulic Feed",
+          "1.5–3.5 t/h",
+          "32–50 HP / 30 kW"
+        ],
+        [
+          "FX-BC250",
+          "≤ 260 mm · Dual Hydraulic",
+          "3.5–6.0 t/h",
+          "65–100 HP Diesel"
+        ]
+      ]
+    },
+    "summarySpec": "0.8–6.0 t/h · ≤ 260 mm Branches · Diesel / Elec",
+    "animals": [
+      "biomass",
+      "cattle"
+    ],
+    "materialsFilter": [
+      "wood"
+    ],
+    "scales": [
+      "small",
+      "medium",
+      "large"
+    ],
+    "featured": false,
+    "isAuxiliary": false,
+    "heroIsPhoto": false
+  },
+  {
+    "pid": "p23",
+    "fxCode": "FX-PM",
+    "series": "FX-PM SERIES",
+    "slug": "ring-die-pellet-mill",
+    "categorySlug": "commercial-feed-mills",
+    "title": "Ring-Die Pellet Mill",
+    "stand": "Industrial ring-die pelletizer with stainless variable-speed feeder and steam conditioner for durable poultry, cattle, sheep and commercial compound pellets.",
+    "pitch": "Industrial ring-die feed pelletizer with variable-speed feeder and 304 stainless steam conditioner for commercial lines.",
+    "hero": "/images/products/fx-pm-hero.png",
+    "insets": [
+      {
+        "image": "/images/details/p12-d1.jpg",
+        "caption": "SS Conditioner"
+      },
+      {
+        "image": "/images/details/p12-d2.jpg",
+        "caption": "Heavy Die Chamber"
+      }
+    ],
+    "input": {
+      "image": "/images/materials/mat2-03-mash.jpg",
+      "tag": "Blended Mash",
+      "sub": "Conditioned feed meal"
+    },
+    "output": {
+      "image": "/images/materials/mat2-04-pellets.jpg",
+      "tag": "Dense Pellets",
+      "sub": "Smooth 2.0–8.0 mm feed"
+    },
+    "materials": "Materials: Poultry broiler/layer mash, cattle & sheep concentrate-forage blends, rabbit & sinking fish feed.",
+    "pills": [
+      "Broiler & Duck Farms",
+      "Sheep & Cattle",
+      "Commercial Feed Mills"
+    ],
+    "uses": [
+      {
+        "title": "Higher Feed Conversion",
+        "desc": "Steam conditioning gelatinizes starch for digestible, low-fines pellets with minimal waste."
+      },
+      {
+        "title": "Multi-Species Flexibility",
+        "desc": "Interchangeable ring dies switch output smoothly from 2 mm starter to 8 mm ruminant pellets."
+      }
+    ],
+    "features": [
+      {
+        "title": "Stainless feeder & conditioner",
+        "desc": "VFD feeding prevents overload and improves steam ripening."
+      },
+      {
+        "title": "Precision alloy ring die",
+        "desc": "Vacuum-hardened stainless dies deliver smooth pellet surfaces and long ton-life."
+      },
+      {
+        "title": "Overload safety pin & magnet",
+        "desc": "Protects rollers and main gearbox against tramp metal or sudden choke."
+      },
+      {
+        "title": "Line-ready modular frame",
+        "desc": "Pairs directly with counterflow coolers, crumblers and baggers."
+      }
+    ],
+    "specs": [
+      {
+        "label": "FX Models",
+        "value": "FX-PM250–PM420",
+        "note": "4 commercial ring-die sizes"
+      },
+      {
+        "label": "Pellet Output",
+        "value": "1.0–12.0 t/h",
+        "note": "Poultry, cattle, sheep & fish"
+      },
+      {
+        "label": "Ring Die",
+        "value": "Ø 250–420 mm",
+        "note": "Quick-swap Ø 2–12 mm holes"
+      },
+      {
+        "label": "Power",
+        "value": "22–110 kW",
+        "note": "304 SS conditioner + feeder"
+      }
+    ],
+    "specTable": {
+      "headers": [
+        "Model",
+        "Ring Die Dia.",
+        "Pellet Output",
+        "Main Power"
+      ],
+      "rows": [
+        [
+          "FX-PM250",
+          "Ø 250 mm · Ø2–8 mm",
+          "1.0–2.0 t/h",
+          "22 kW (+2.6 kW)"
+        ],
+        [
+          "FX-PM320",
+          "Ø 320 mm · Ø2–10 mm",
+          "2.5–4.0 t/h",
+          "37 kW (+3.7 kW)"
+        ],
+        [
+          "FX-PM350",
+          "Ø 350 mm · Ø2–10 mm",
+          "4.0–6.0 t/h",
+          "55 kW (+5.5 kW)"
+        ],
+        [
+          "FX-PM420",
+          "Ø 420 mm · Ø2.5–12 mm",
+          "8.0–12.0 t/h",
+          "90–110 kW (+9.7 kW)"
+        ]
+      ]
+    },
+    "summarySpec": "1.0–12.0 t/h · Ø 2–12 mm · 304 SS Conditioner",
+    "animals": [
+      "commercial",
+      "poultry",
+      "cattle",
+      "sheep"
+    ],
+    "materialsFilter": [
+      "grain"
+    ],
+    "scales": [
+      "medium",
+      "large"
+    ],
+    "featured": true,
+    "isAuxiliary": false,
+    "heroIsPhoto": false
+  },
+  {
+    "pid": "p24",
+    "fxCode": "FX-PV",
+    "series": "FX-PV SERIES",
+    "slug": "vertical-ring-die-pellet-mill",
+    "categorySlug": "commercial-feed-mills",
+    "title": "Vertical Ring-Die Pellet Mill",
+    "stand": "Vertical gravity-fed ring-die pelletizer engineered for coarse high-fiber grass, alfalfa, straw and compound livestock feed without bridging.",
+    "pitch": "Vertical gravity-fed ring-die pelletizer engineered for high-fiber alfalfa, straw, grass meal and wood biomass without bridging.",
+    "hero": "/images/products/p14-vpellet-hero.png",
+    "insets": [
+      {
+        "image": "/images/details/p14-d1.jpg",
+        "caption": "Top Drive & Hopper"
+      },
+      {
+        "image": "/images/details/p14-d2.jpg",
+        "caption": "Cooling Skirt & Base"
+      }
+    ],
+    "input": {
+      "image": "/images/materials/mat2-03-mash.jpg",
+      "tag": "Forage / Mash",
+      "sub": "Alfalfa, straw & grain mix"
+    },
+    "output": {
+      "image": "/images/materials/mat2-04-pellets.jpg",
+      "tag": "Dense Pellets",
+      "sub": "Smooth 3.0–8.0 mm feed"
+    },
+    "materials": "Materials: Ground alfalfa hay, corn straw powder, grass meal, sheep/cattle concentrate & biomass roughage.",
+    "pills": [
+      "Sheep & Goat Farms",
+      "Cattle Feedlots",
+      "Forage Pellet Mills"
+    ],
+    "uses": [
+      {
+        "title": "Built for High-Fiber Forage",
+        "desc": "Vertical drop-in chamber feeds fluffy grass and straw powder directly without arching or choking."
+      },
+      {
+        "title": "Compact Vertical Footprint",
+        "desc": "Top-mounted gearmotor and heavy skid base drop cleanly into compact farm workshops."
+      }
+    ],
+    "features": [
+      {
+        "title": "Direct vertical gravity feed",
+        "desc": "Eliminates bridging on light-density alfalfa and dry straw formulas."
+      },
+      {
+        "title": "Double-layer reversible die",
+        "desc": "Flip the vertical ring die for extended ton-life and dual pellet sizes."
+      },
+      {
+        "title": "Perforated cooling housing",
+        "desc": "Ventilated lower skirt sheds heat and simplifies inspection of drive seals."
+      },
+      {
+        "title": "Heavy steel skid frame",
+        "desc": "Rigid welded base minimizes vibration during continuous multi-hour shifts."
+      }
+    ],
+    "specs": [
+      {
+        "label": "FX Models",
+        "value": "FX-PV450–PV850",
+        "note": "4 double-layer ring dies"
+      },
+      {
+        "label": "Forage / Wood",
+        "value": "0.8–5.0 t/h",
+        "note": "Dual-layer reversible die"
+      },
+      {
+        "label": "Ring Die",
+        "value": "Ø 450–850 mm",
+        "note": "2–4 heavy press rollers"
+      },
+      {
+        "label": "Power",
+        "value": "55–250 kW",
+        "note": "Heavy vertical gear drive"
+      }
+    ],
+    "specTable": {
+      "headers": [
+        "Model",
+        "Ring Die Dia.",
+        "Forage / Wood Output",
+        "Main Power"
+      ],
+      "rows": [
+        [
+          "FX-PV450",
+          "Ø 450 mm · Dual-Layer",
+          "0.8–1.4 / 0.6–1.0 t/h",
+          "55 kW"
+        ],
+        [
+          "FX-PV560",
+          "Ø 560 mm · Dual-Layer",
+          "1.5–2.2 / 1.0–1.8 t/h",
+          "90–132 kW"
+        ],
+        [
+          "FX-PV680",
+          "Ø 680 mm · 3 Rollers",
+          "2.2–3.2 / 1.8–2.5 t/h",
+          "132–160 kW"
+        ],
+        [
+          "FX-PV850",
+          "Ø 850 mm · 3–4 Rollers",
+          "3.5–5.0 / 2.5–4.0 t/h",
+          "220–250 kW"
+        ]
+      ]
+    },
+    "summarySpec": "0.8–5.0 t/h · Vertical Gravity Drop · 55–250 kW",
+    "animals": [
+      "commercial",
+      "biomass",
+      "sheep"
+    ],
+    "materialsFilter": [
+      "dry-straw",
+      "wood"
+    ],
+    "scales": [
+      "medium",
+      "large"
+    ],
+    "featured": false,
+    "isAuxiliary": false,
+    "heroIsPhoto": false
+  },
+  {
+    "pid": "p25",
+    "fxCode": "FX-EX",
+    "series": "FX-EX SERIES",
+    "slug": "feed-aquafeed-extruder",
+    "categorySlug": "commercial-feed-mills",
+    "title": "Feed & Aquafeed Extruder",
+    "stand": "Single-screw dry and twin-screw wet extrusion systems producing floating fish feed, slow-sinking shrimp pellets and cooked full-fat soybean meal.",
+    "pitch": "Single- and twin-screw extrusion systems producing 12–24 h water-stable floating fish feed, shrimp pellets and cooked soy.",
+    "hero": "/images/products/fx-ex-hero.png",
+    "insets": [
+      {
+        "image": "/images/details/fx-ex-d1.jpg",
+        "caption": "Extrusion Barrel & Cutter"
+      },
+      {
+        "image": "/images/details/fx-ex-d2.jpg",
+        "caption": "Digital Control Cabinet"
+      }
+    ],
+    "input": {
+      "image": "/images/materials/mat2-03-mash.jpg",
+      "tag": "Fine Feed Mash",
+      "sub": "40–60 mesh grain & fishmeal"
+    },
+    "output": {
+      "image": "/images/materials/mat3-03-extruded.jpg",
+      "tag": "Floating Pellets",
+      "sub": "12–24 h water stability"
+    },
+    "materials": "Materials: Fine-milled maize, soybean meal, fishmeal, wheat flour, starch binders & vitamin premixes.",
+    "pills": [
+      "Tilapia & Catfish",
+      "Shrimp & Bass",
+      "Pet & Aqua"
+    ],
+    "uses": [
+      {
+        "title": "High-Float Water Stability",
+        "desc": "110–140°C pressure cooking expands starch so pellets float 12–24 hours without fouling pond water."
+      },
+      {
+        "title": "Dry or Wet Scalability",
+        "desc": "Dry single-screw starts boiler-free; twin-screw wet models extrude micro 0.8–1.5 mm fry feed."
+      }
+    ],
+    "features": [
+      {
+        "title": "38CrMoAl alloy screws",
+        "desc": "Nitrided segmented barrels resist high-pressure wear across abrasive fishmeal recipes."
+      },
+      {
+        "title": "Inverter rotary cutter",
+        "desc": "Stepless blade speed dials exact pellet length while interchangeable dies tune Ø0.8–15 mm."
+      },
+      {
+        "title": "Independent temp cabinet",
+        "desc": "Multi-zone digital PID heating and motor amp gauges simplify operator recipe control."
+      },
+      {
+        "title": "Dryer-line ready",
+        "desc": "Pairs cleanly with Fodderax multi-layer mesh-belt dryers and oil coaters (see P28)."
+      }
+    ],
+    "specs": [
+      {
+        "label": "FX Models",
+        "value": "FX-EX60–EX85T",
+        "note": "Dry single & wet twin screw"
+      },
+      {
+        "label": "Aqua Output",
+        "value": "120–1,000 kg/h",
+        "note": "12–24 h floating stability"
+      },
+      {
+        "label": "Pellet Size",
+        "value": "Ø 0.8–15 mm",
+        "note": "Inverter rotary cutter"
+      },
+      {
+        "label": "Power",
+        "value": "15–90 kW",
+        "note": "PID multi-zone temp cabinet"
+      }
+    ],
+    "specTable": {
+      "headers": [
+        "Model",
+        "Screw & Pellet Size",
+        "Floating Feed Output",
+        "Main Power"
+      ],
+      "rows": [
+        [
+          "FX-EX60",
+          "Single Dry · Ø1.5–10 mm",
+          "120–150 kg/h",
+          "15 kW"
+        ],
+        [
+          "FX-EX80",
+          "Single Dry · Ø1.5–12 mm",
+          "300–350 kg/h",
+          "22 kW"
+        ],
+        [
+          "FX-EX70T",
+          "Twin Screw · Ø0.8–12 mm",
+          "200–350 kg/h",
+          "37–45 kW"
+        ],
+        [
+          "FX-EX85T",
+          "Twin Wet · Ø0.8–15 mm",
+          "500–1,000 kg/h",
+          "75–90 kW"
+        ]
+      ]
+    },
+    "summarySpec": "120–1,000 kg/h · Floating Ø 0.8–15 mm · Single/Twin",
+    "animals": [
+      "commercial"
+    ],
+    "materialsFilter": [
+      "grain"
+    ],
+    "scales": [
+      "medium",
+      "large"
+    ],
+    "featured": true,
+    "isAuxiliary": false,
+    "heroIsPhoto": false
+  },
+  {
+    "pid": "p26",
+    "fxCode": "FX-MP",
+    "series": "FX-MP SERIES",
+    "slug": "twin-shaft-paddle-mixer",
+    "categorySlug": "commercial-feed-mills",
+    "title": "Twin-Shaft Paddle Mixer",
+    "stand": "Counter-rotating twin-shaft stainless paddle mixer engineered for rapid 60–90 second cycles and commercial-grade uniformity across high-volume lines.",
+    "pitch": "Counter-rotating twin-shaft paddle mixer delivering rapid 45–90 second weightless blending with bomb-bay bottom discharge.",
+    "hero": "/images/products/p10-paddle-hero.png",
+    "insets": [
+      {
+        "image": "/images/details/p10-d1.jpg",
+        "caption": "Twin SS Paddles"
+      },
+      {
+        "image": "/images/details/p10-d2.jpg",
+        "caption": "Fluidized Zone"
+      }
+    ],
+    "input": {
+      "image": "/images/materials/mat-03-grain.jpg",
+      "tag": "Batched Formula",
+      "sub": "Meal, fishmeal & micro-mix"
+    },
+    "output": {
+      "image": "/images/materials/mat2-03-mash.jpg",
+      "tag": "High-CV Blend",
+      "sub": "Commercial-grade accuracy"
+    },
+    "materials": "Materials: Compound poultry mash, aquafeed premixes, mineral concentrates, liquid oil & molasses sprays.",
+    "pills": [
+      "Commercial Feed Mills",
+      "Aquafeed Plants",
+      "Large Poultry Farms"
+    ],
+    "uses": [
+      {
+        "title": "High-Throughput Batching",
+        "desc": "Short 60–90 s cycles keep 3–10 t/h commercial pellet and extruder lines fed steadily."
+      },
+      {
+        "title": "Liquid Spray Ready",
+        "desc": "Optional nozzle manifold coats mash evenly with oil or molasses without clumping."
+      }
+    ],
+    "features": [
+      {
+        "title": "Weightless mixing zone",
+        "desc": "Dual counter-rotating paddles interleave particles across densities."
+      },
+      {
+        "title": "Bomb-bay bottom doors",
+        "desc": "Pneumatic twin doors dump full batches cleanly in under 15 s."
+      },
+      {
+        "title": "Stainless wetted parts",
+        "desc": "Resists corrosive fishmeal, salt and mineral premix formulas."
+      },
+      {
+        "title": "PLC batching ready",
+        "desc": "Mounts directly on load cells under multi-silo weighing hoppers."
+      }
+    ],
+    "specs": [
+      {
+        "label": "FX Models",
+        "value": "FX-MP500–MP4000",
+        "note": "4 commercial batch sizes"
+      },
+      {
+        "label": "Batch Capacity",
+        "value": "250–2,000 kg",
+        "note": "0.5–4.0 m³ effective volume"
+      },
+      {
+        "label": "Cycle & CV",
+        "value": "45–90 s · CV ≤ 5%",
+        "note": "Pneumatic bomb-bay doors"
+      },
+      {
+        "label": "Power",
+        "value": "5.5–37 kW",
+        "note": "304 SS + liquid spray option"
+      }
+    ],
+    "specTable": {
+      "headers": [
+        "Model",
+        "Effective Vol. / Cycle",
+        "Batch Capacity",
+        "Main Power"
+      ],
+      "rows": [
+        [
+          "FX-MP500",
+          "0.5 m³ · 45–90 s (CV≤5%)",
+          "250–300 kg/batch",
+          "5.5–7.5 kW"
+        ],
+        [
+          "FX-MP1000",
+          "1.0 m³ · 45–90 s (CV≤5%)",
+          "500–600 kg/batch",
+          "11–15 kW"
+        ],
+        [
+          "FX-MP2000",
+          "2.0 m³ · 60–90 s (CV≤5%)",
+          "1,000–1,200 kg/batch",
+          "18.5–22 kW"
+        ],
+        [
+          "FX-MP4000",
+          "4.0 m³ · 60–90 s (CV≤5%)",
+          "2,000 kg/batch",
+          "30–37 kW"
+        ]
+      ]
+    },
+    "summarySpec": "250–2,000 kg/batch · 45–90 s · CV ≤ 5%",
+    "animals": [
+      "commercial",
+      "poultry"
+    ],
+    "materialsFilter": [
+      "grain"
+    ],
+    "scales": [
+      "medium",
+      "large"
+    ],
+    "featured": false,
+    "isAuxiliary": false,
+    "heroIsPhoto": false
+  },
+  {
+    "pid": "p27",
+    "fxCode": "FX-WD",
+    "series": "FX-WD SERIES",
+    "slug": "water-drop-hammer-mill",
+    "categorySlug": "commercial-feed-mills",
+    "title": "Water-Drop Hammer Mill",
+    "stand": "Industrial teardrop-chamber hammer mill engineered for 1–15 t/h commercial feed lines, delivering 25–40% higher throughput per kilowatt than round grinders.",
+    "pitch": "Industrial teardrop-chamber hammer mill delivering 25–40% higher fine-grinding throughput per kW for 1–15 t/h commercial lines.",
+    "hero": "/images/products/fx-wd-hero.png",
+    "insets": [
+      {
+        "image": "/images/details/fx-wd-d1.jpg",
+        "caption": "Open Screen Chamber"
+      },
+      {
+        "image": "/images/details/fx-wd-d2.jpg",
+        "caption": "Balanced Hammer Rotor"
+      }
+    ],
+    "input": {
+      "image": "/images/materials/mat2-01-maize.jpg",
+      "tag": "Whole Raw Grain",
+      "sub": "Maize, wheat & soy cake"
+    },
+    "output": {
+      "image": "/images/materials/mat-03-grain.jpg",
+      "tag": "Fine Uniform Meal",
+      "sub": "1.5–4.0 mm graded mash"
+    },
+    "materials": "Materials: Dry maize, wheat, barley, sorghum, soybean meal, rapeseed cake & dried alfalfa meal.",
+    "pills": [
+      "1–15 t/h Mills",
+      "Poultry & Aqua",
+      "Continuous Duty"
+    ],
+    "uses": [
+      {
+        "title": "High-Efficiency Fine Milling",
+        "desc": "Secondary U-shaped grinding groove breaks material circulation layers for uniform particle curves."
+      },
+      {
+        "title": "Zero-Dust Line Integration",
+        "desc": "Pairs with top magnetic impeller feeder and negative-pressure pulse bag dust capture (P28)."
+      }
+    ],
+    "features": [
+      {
+        "title": "Reversible balanced rotor",
+        "desc": "Bidirectional rotation utilizes all four tungsten-carbide hammer corners to double wear life."
+      },
+      {
+        "title": "Quick-slide inspection doors",
+        "desc": "Full-width safety-interlocked doors allow fast screen swaps without unbolting the housing."
+      },
+      {
+        "title": "Heavy base & bearings",
+        "desc": "Precision dynamic balancing and oversized pillow-block bearings cut vibration on steel frames."
+      },
+      {
+        "title": "Flexible fineness control",
+        "desc": "Adjustable hammer-to-screen clearance handles coarse layer mash or fine aquafeed meal."
+      }
+    ],
+    "specs": [
+      {
+        "label": "FX Models",
+        "value": "FX-WD5640–66100",
+        "note": "4 commercial teardrop mills"
+      },
+      {
+        "label": "Maize Output",
+        "value": "2.5–20.0 t/h",
+        "note": "At Ø 3 mm commercial screen"
+      },
+      {
+        "label": "Rotor",
+        "value": "Ø 560–660 mm",
+        "note": "Reversible 4-corner hammers"
+      },
+      {
+        "label": "Power",
+        "value": "30–132 kW",
+        "note": "Full-width quick screen doors"
+      }
+    ],
+    "specTable": {
+      "headers": [
+        "Model",
+        "Rotor Dia. × Width",
+        "Maize Output (Ø3 mm)",
+        "Main Power"
+      ],
+      "rows": [
+        [
+          "FX-WD5640",
+          "Ø560 × 400 mm · 40–48 H",
+          "2.5–5.0 t/h",
+          "30–37 kW"
+        ],
+        [
+          "FX-WD6660",
+          "Ø660 × 600 mm · 60–72 H",
+          "6.0–10.0 t/h",
+          "55–75 kW"
+        ],
+        [
+          "FX-WD6680",
+          "Ø660 × 800 mm · 80–96 H",
+          "9.0–14.0 t/h",
+          "75–110 kW"
+        ],
+        [
+          "FX-WD66100",
+          "Ø660 × 1000 mm · 100–120 H",
+          "13.0–20.0 t/h",
+          "110–132 kW"
+        ]
+      ]
+    },
+    "summarySpec": "2.5–20.0 t/h · Teardrop Chamber · 30–132 kW",
+    "animals": [
+      "commercial",
+      "poultry"
+    ],
+    "materialsFilter": [
+      "grain"
+    ],
+    "scales": [
+      "medium",
+      "large"
+    ],
+    "featured": true,
+    "isAuxiliary": false,
+    "heroIsPhoto": false
+  },
+  {
+    "pid": "p31",
+    "fxCode": "FX-MR",
+    "series": "FX-MR SERIES",
+    "slug": "horizontal-ribbon-mixer",
+    "categorySlug": "poultry-self-mix-workshops",
+    "title": "Horizontal Ribbon Mixer",
+    "stand": "304 stainless-steel double-helix ribbon mixer that blends ground grains, soybean meal and trace premixes into uniform mash with minimal residue.",
+    "pitch": "304 stainless steel double-helix ribbon mixer blending ground grains, soybean meal and mineral premixes cleanly on farm.",
+    "hero": "/images/products/p09-ribbon-hero.png",
+    "insets": [
+      {
+        "image": "/images/details/p09-d1.jpg",
+        "caption": "304 SS Ribbon"
+      },
+      {
+        "image": "/images/details/p09-d2.jpg",
+        "caption": "Gearmotor Drive"
+      }
+    ],
+    "input": {
+      "image": "/images/materials/mat-03-grain.jpg",
+      "tag": "Raw Ingredients",
+      "sub": "Ground grain & premix"
+    },
+    "output": {
+      "image": "/images/materials/mat2-03-mash.jpg",
+      "tag": "Uniform Mash",
+      "sub": "Balanced compound feed"
+    },
+    "materials": "Materials: Ground maize, soybean meal, bran, vitamin-mineral premixes, oil additives & concentrate powder.",
+    "pills": [
+      "Layer & Broiler Farms",
+      "Beef & Dairy Concentrate",
+      "Small Feed Mills"
+    ],
+    "uses": [
+      {
+        "title": "Even Nutrition Per Bite",
+        "desc": "Opposing inner and outer ribbons eliminate dead corners and premix segregation."
+      },
+      {
+        "title": "Corrosion-Free Hygiene",
+        "desc": "Food-grade 304 stainless barrel resists salt, mineral premixes and humid barn air."
+      }
+    ],
+    "features": [
+      {
+        "title": "Double-helix ribbon auger",
+        "desc": "Moves material axially in both directions for rapid batch homogeneity."
+      },
+      {
+        "title": "304 stainless steel drum",
+        "desc": "Smooth polished interior cleans quickly between different flock recipes."
+      },
+      {
+        "title": "Full-seal bottom discharge",
+        "desc": "Manual or pneumatic flap gate empties cleanly with near-zero carryover."
+      },
+      {
+        "title": "Heavy helical gearmotor",
+        "desc": "High-torque reducer starts smoothly even under full dense grain loads."
+      }
+    ],
+    "specs": [
+      {
+        "label": "FX Models",
+        "value": "FX-MR250–MR2000",
+        "note": "4 on-farm stainless sizes"
+      },
+      {
+        "label": "Batch Capacity",
+        "value": "250–2,000 kg",
+        "note": "0.5–4.0 m³ 304 SS drum"
+      },
+      {
+        "label": "Mix Cycle",
+        "value": "3–8 min/batch",
+        "note": "Zero dead-corner dual ribbon"
+      },
+      {
+        "label": "Power",
+        "value": "4.0–22 kW",
+        "note": "Helical gearmotor drive"
+      }
+    ],
+    "specTable": {
+      "headers": [
+        "Model",
+        "Volume / Cycle",
+        "Batch Capacity",
+        "Main Power"
+      ],
+      "rows": [
+        [
+          "FX-MR250",
+          "0.5 m³ · 3–5 min",
+          "250–300 kg/batch",
+          "4.0–5.5 kW"
+        ],
+        [
+          "FX-MR500",
+          "1.0 m³ · 3–5 min",
+          "500–600 kg/batch",
+          "7.5 kW"
+        ],
+        [
+          "FX-MR1000",
+          "2.0 m³ · 4–6 min",
+          "1,000 kg/batch",
+          "11–15 kW"
+        ],
+        [
+          "FX-MR2000",
+          "4.0 m³ · 5–8 min",
+          "2,000 kg/batch",
+          "18.5–22 kW"
+        ]
+      ]
+    },
+    "summarySpec": "250–2,000 kg/batch · 304 SS Drum · 3–8 min",
+    "animals": [
+      "poultry",
+      "sheep",
+      "cattle"
+    ],
+    "materialsFilter": [
+      "grain"
+    ],
+    "scales": [
+      "small",
+      "medium"
+    ],
+    "featured": true,
+    "isAuxiliary": false,
+    "heroIsPhoto": false
+  },
+  {
+    "pid": "p32",
+    "fxCode": "FX-HM",
+    "series": "FX-HM SERIES",
+    "slug": "hammer-mill-grinder",
+    "categorySlug": "poultry-self-mix-workshops",
+    "title": "Cyclone Hammer Mill Grinder",
+    "stand": "High-speed grain and dry-forage hammer mill with cyclone dust collection for uniform poultry mash, cattle meal and pellet-mill pre-grinding.",
+    "pitch": "High-speed grain and dry-forage hammer mill with integrated cyclone dust collector for clean poultry mash and farm milling.",
+    "hero": "/images/products/p08-grinder-hero.png",
+    "insets": [
+      {
+        "image": "/images/details/p08-d1.jpg",
+        "caption": "Hammer Rotor"
+      },
+      {
+        "image": "/images/details/p08-d2.jpg",
+        "caption": "Heavy Steel Deck"
+      }
+    ],
+    "input": {
+      "image": "/images/materials/mat2-01-maize.jpg",
+      "tag": "Whole Grains",
+      "sub": "Maize, wheat & oilcakes"
+    },
+    "output": {
+      "image": "/images/materials/mat-03-grain.jpg",
+      "tag": "Graded Meal",
+      "sub": "1.5–8.0 mm uniform grits"
+    },
+    "materials": "Materials: Shelled maize, wheat, barley, sorghum, soybean meal, dry cassava chips & dried alfalfa.",
+    "pills": [
+      "Layers & Broilers",
+      "Cattle & Sheep",
+      "Feed & Pellet Mills"
+    ],
+    "uses": [
+      {
+        "title": "Controlled Particle Size",
+        "desc": "Coarse uniform grits suit layer hens; fine meal boosts ring-die pellet durability."
+      },
+      {
+        "title": "Clean Dust-Free Sheds",
+        "desc": "Cyclone separator discharges ground meal cleanly into bags or mixer conveyors."
+      }
+    ],
+    "features": [
+      {
+        "title": "Hardened reversible hammers",
+        "desc": "Four-corner heat-treated blades flip for extended wear life before replacement."
+      },
+      {
+        "title": "Fast screen changeover",
+        "desc": "Hinged front door lets operators swap 1.5–8 mm screens in minutes."
+      },
+      {
+        "title": "Integrated cyclone dust unit",
+        "desc": "Captures fine grain dust to protect operator air and cut material loss."
+      },
+      {
+        "title": "Direct mixer connection",
+        "desc": "Outlets pair smoothly with screw augers or vertical mixer intakes."
+      }
+    ],
+    "specs": [
+      {
+        "label": "FX Models",
+        "value": "FX-HM36–HM60",
+        "note": "4 cyclone farm grinders"
+      },
+      {
+        "label": "Maize Output",
+        "value": "0.4–3.5 t/h",
+        "note": "At Ø 3–4 mm poultry mesh"
+      },
+      {
+        "label": "Screens",
+        "value": "1.5–8.0 mm",
+        "note": "Hinged fast screen swap"
+      },
+      {
+        "label": "Drive",
+        "value": "4–22 kW / Diesel",
+        "note": "10–32 HP · 220–415V"
+      }
+    ],
+    "specTable": {
+      "headers": [
+        "Model",
+        "Rotor Dia. / Hammers",
+        "Maize Output (Ø3–4 mm)",
+        "Motor / Diesel"
+      ],
+      "rows": [
+        [
+          "FX-HM36",
+          "Ø 360 mm · 16 Hammers",
+          "0.4–0.7 t/h",
+          "4–5.5 kW / 10 HP"
+        ],
+        [
+          "FX-HM40",
+          "Ø 400 mm · 20–24 Hammers",
+          "0.8–1.3 t/h",
+          "7.5–11 kW / 15 HP"
+        ],
+        [
+          "FX-HM50",
+          "Ø 500 mm · 24–28 Hammers",
+          "1.5–2.2 t/h",
+          "11–15 kW / 24 HP"
+        ],
+        [
+          "FX-HM60",
+          "Ø 600 mm · 32–36 Hammers",
+          "2.5–3.5 t/h",
+          "18.5–22 kW / 32 HP"
+        ]
+      ]
+    },
+    "summarySpec": "0.4–3.5 t/h · Integrated Cyclone · 1.5–8 mm",
+    "animals": [
+      "poultry",
+      "cattle",
+      "sheep"
+    ],
+    "materialsFilter": [
+      "grain",
+      "dry-straw"
+    ],
+    "scales": [
+      "small",
+      "medium"
+    ],
+    "featured": true,
+    "isAuxiliary": false,
+    "heroIsPhoto": false
+  },
+  {
+    "pid": "p33",
+    "fxCode": "FX-PF",
+    "series": "FX-PF SERIES",
+    "slug": "flat-die-pellet-mill",
+    "categorySlug": "poultry-self-mix-workshops",
+    "title": "Flat-Die Feed Pellet Mill",
+    "stand": "Boiler-free compact pellet mill designed for poultry farms, sheep barns and small feed workshops to turn farm-blended mash into dense pellets on site.",
+    "pitch": "Boiler-free compact flat-die pellet mill turning farm-blended mash into dense poultry, sheep and rabbit pellets on site.",
+    "hero": "/images/products/fx-pf-hero.png",
+    "insets": [
+      {
+        "image": "/images/details/fx-pf-d1.jpg",
+        "caption": "SS Hopper & Die Head"
+      },
+      {
+        "image": "/images/details/fx-pf-d2.jpg",
+        "caption": "Heavy Gearbox Units"
+      }
+    ],
+    "input": {
+      "image": "/images/materials/mat2-03-mash.jpg",
+      "tag": "Mixed Feed Mash",
+      "sub": "13–16% moisture blend"
+    },
+    "output": {
+      "image": "/images/materials/mat2-04-pellets.jpg",
+      "tag": "Farm Feed Pellets",
+      "sub": "Ø 2.5–8.0 mm dense cylinders"
+    },
+    "materials": "Materials: Maize meal, soybean meal, wheat bran, premix, dried grass powder & rabbit or sheep feed mixes.",
+    "pills": [
+      "Broilers & Ducks",
+      "Sheep & Rabbits",
+      "No Steam Boiler"
+    ],
+    "uses": [
+      {
+        "title": "Plug-and-Pellet Simplicity",
+        "desc": "Requires zero steam boiler — natural roller friction reaches 65–75°C to bind nutritious pellets."
+      },
+      {
+        "title": "Quick Recipe & Die Changes",
+        "desc": "Swap reversible Ø2.5–8 mm alloy flat dies in minutes for chicks, growers, ducks or sheep."
+      }
+    ],
+    "features": [
+      {
+        "title": "Reversible alloy flat die",
+        "desc": "Double-sided heat-treated steel die flips when worn to halve consumable cost per ton."
+      },
+      {
+        "title": "Automotive-grade bevel box",
+        "desc": "Heavy cast-iron oil-bath gearbox delivers steady high torque under continuous farm loads."
+      },
+      {
+        "title": "Stainless feed & chute",
+        "desc": "304 stainless top funnel and discharge chute prevent corrosion from mineral premixes."
+      },
+      {
+        "title": "Electric, diesel or PTO",
+        "desc": "Available in 220/380V electric, off-grid diesel engine or tractor PTO configurations."
+      }
+    ],
+    "specs": [
+      {
+        "label": "FX Models",
+        "value": "FX-PF150–PF300",
+        "note": "4 boiler-free farm sizes"
+      },
+      {
+        "label": "Pellet Output",
+        "value": "90–1,100 kg/h",
+        "note": "Natural 65–75 °C friction cook"
+      },
+      {
+        "label": "Flat Die",
+        "value": "Ø 150–300 mm",
+        "note": "Reversible Ø 2.5–10 mm alloy"
+      },
+      {
+        "label": "Drive",
+        "value": "4–30 kW / Diesel",
+        "note": "8–36 HP · 220/380V or PTO"
+      }
+    ],
+    "specTable": {
+      "headers": [
+        "Model",
+        "Flat Die Dia. / Pellets",
+        "Feed Pellet Output",
+        "Motor / Diesel"
+      ],
+      "rows": [
+        [
+          "FX-PF150",
+          "Ø 150 mm · Ø2.5–6 mm",
+          "90–150 kg/h",
+          "4–4.5 kW / 8 HP"
+        ],
+        [
+          "FX-PF200",
+          "Ø 200 mm · Ø2.5–8 mm",
+          "200–300 kg/h",
+          "7.5 kW / 15 HP"
+        ],
+        [
+          "FX-PF260",
+          "Ø 260 mm · Ø3.0–8 mm",
+          "400–550 kg/h",
+          "15 kW / 28 HP"
+        ],
+        [
+          "FX-PF300",
+          "Ø 300 mm · Ø3.0–10 mm",
+          "600–1,100 kg/h (to PF400)",
+          "22–30 kW / 36 HP"
+        ]
+      ]
+    },
+    "summarySpec": "90–1,100 kg/h · No Boiler Needed · Ø 2.5–10 mm",
+    "animals": [
+      "poultry",
+      "sheep",
+      "cattle"
+    ],
+    "materialsFilter": [
+      "grain",
+      "dry-straw"
+    ],
+    "scales": [
+      "small",
+      "medium"
+    ],
+    "featured": true,
+    "isAuxiliary": false,
+    "heroIsPhoto": false
+  },
+  {
+    "pid": "p34",
+    "fxCode": "FX-MS",
+    "series": "FX-MS SERIES",
+    "slug": "maize-husker-sheller",
+    "categorySlug": "poultry-self-mix-workshops",
+    "title": "Maize Husker & Sheller",
+    "stand": "Peels dry husks and shells intact yellow maize kernels cleanly at high throughput, preparing dust-free grain for farm grinding and feed mills.",
+    "pitch": "Peels dry corn husks and shells intact yellow maize kernels cleanly with built-in winnowing screen for grinding and storage.",
+    "hero": "/images/products/p07-sheller-hero.png",
+    "insets": [
+      {
+        "image": "/images/details/p07-d1.jpg",
+        "caption": "Dual-Use Deck"
+      },
+      {
+        "image": "/images/details/p07-d2.jpg",
+        "caption": "Shelling Drum"
+      }
+    ],
+    "input": {
+      "image": "/images/details/p07-raw-cobs.jpg",
+      "tag": "Harvested Cobs",
+      "sub": "Unhusked or bare ears"
+    },
+    "output": {
+      "image": "/images/materials/mat2-01-maize.jpg",
+      "tag": "Clean Kernels",
+      "sub": "Whole dry yellow maize"
+    },
+    "materials": "Materials: Sun-dried maize cobs with husk, husked corn ears, sorghum heads & feed-grade cob lots.",
+    "pills": [
+      "Poultry Feed Mills",
+      "Cattle & Sheep Farms",
+      "Grain Cooperatives"
+    ],
+    "uses": [
+      {
+        "title": "Clean Grinder Intake",
+        "desc": "Removes husks, silk and bare cobs before hammer milling to protect screens and quality."
+      },
+      {
+        "title": "Low Kernel Breakage",
+        "desc": "Smooth threshing drum delivers whole kernels suited for bulk silo storage without spoilage."
+      }
+    ],
+    "features": [
+      {
+        "title": "Husk-and-shell combination",
+        "desc": "Available as single sheller, husker, or side-by-side dual-use machine."
+      },
+      {
+        "title": "Built-in winnowing screen",
+        "desc": "Separates dust, silk and light chaff cleanly from finished corn kernels."
+      },
+      {
+        "title": "Gentle high-rate drum",
+        "desc": "Precision-spaced pegs maximize shelling rate while keeping cobs whole."
+      },
+      {
+        "title": "All-steel compact frame",
+        "desc": "Wide flared hopper and smooth belt drive built for seasonal peak loads."
+      }
+    ],
+    "specs": [
+      {
+        "label": "FX Models",
+        "value": "FX-MS15–MS50",
+        "note": "Single, dual-side & auto-feed"
+      },
+      {
+        "label": "Dry Maize",
+        "value": "1.0–6.0 t/h",
+        "note": "≥ 98% clean low-breakage"
+      },
+      {
+        "label": "Function",
+        "value": "Husk + Shell",
+        "note": "Built-in chaff winnowing"
+      },
+      {
+        "label": "Drive",
+        "value": "2.2–7.5 kW",
+        "note": "5–15 HP diesel option"
+      }
+    ],
+    "specTable": {
+      "headers": [
+        "Model",
+        "Function / Purity",
+        "Dry Maize Output",
+        "Motor / Diesel"
+      ],
+      "rows": [
+        [
+          "FX-MS15",
+          "Shelling + Blower (≥98%)",
+          "1.0–1.5 t/h",
+          "2.2 kW / 5 HP"
+        ],
+        [
+          "FX-MS30C",
+          "Dual Husk & Shell (≥98%)",
+          "1.5–2.5 t/h",
+          "3–4 kW / 8 HP"
+        ],
+        [
+          "FX-MS50",
+          "Auto-Feed High Output (≥99%)",
+          "4.0–6.0 t/h",
+          "5.5–7.5 kW / 15 HP"
+        ]
+      ]
+    },
+    "summarySpec": "1.0–6.0 t/h · ≥ 98% Clean Kernel · Elec / Diesel",
+    "animals": [
+      "poultry",
+      "cattle",
+      "commercial"
+    ],
+    "materialsFilter": [
+      "grain"
+    ],
+    "scales": [
+      "small",
+      "medium"
+    ],
+    "featured": false,
+    "isAuxiliary": false,
+    "heroIsPhoto": false
+  },
+  {
+    "pid": "aux01",
+    "fxCode": "FX-SL63",
+    "series": "FX-SL CLEAN SERIES",
+    "slug": "drum-pre-cleaner-magnetic-separator",
+    "categorySlug": "commercial-feed-mills",
+    "isAuxiliary": true,
+    "heroIsPhoto": true,
+    "title": "Drum Pre-Cleaner & Magnetic Separator",
+    "stand": "Upstream raw-grain rotary drum pre-cleaner and permanent magnetic iron separator removing twine, stalks, stones and tramp metal before grinding and pelleting.",
+    "pitch": "Protects hammer mill screens and ring dies by stripping coarse debris and ≥98% of ferrous metal at line intake.",
+    "hero": "/images/products/fx-slclean-hero.jpg",
+    "insets": [
+      {
+        "image": "/images/details/fx-slclean-d1.jpg",
+        "caption": "304 SS Enclosed Chutes & Valves"
+      },
+      {
+        "image": "/images/details/fx-slclean-d2.jpg",
+        "caption": "Elevated Intake Pre-Clean Deck"
+      }
+    ],
+    "input": {
+      "image": "/images/materials/mat2-01-maize.jpg",
+      "tag": "Raw Bulk Grain",
+      "sub": "With stalks, strings & tramp iron"
+    },
+    "output": {
+      "image": "/images/materials/mat-03-grain.jpg",
+      "tag": "Clean Feedstock",
+      "sub": "Debris- & iron-free grain"
+    },
+    "materials": "Materials: Raw maize, wheat, soybean meal, sorghum, rice bran and incoming bulk feed ingredients.",
+    "pills": [
+      "1–10 t/h Feed Mills",
+      "Hammer Mill Protection",
+      "Zero-Power Magnet"
+    ],
+    "uses": [
+      {
+        "title": "Protect Screens & Ring Dies",
+        "desc": "Removes stones, bolts, nails and sack strings before raw grain enters high-speed FX-WD hammers or FX-PM dies."
+      },
+      {
+        "title": "Continuous Low-Power Cleaning",
+        "desc": "Rotary drum requires just 0.55–0.75 kW while permanent magnetic drum operates power-free with ≥3,000 GS pull."
+      }
+    ],
+    "features": [
+      {
+        "title": "Cantilever rotary screen drum",
+        "desc": "High open-area perforated cylinder separates large stalks, cobs and twine cleanly without choking."
+      },
+      {
+        "title": "Quick-open inspection doors",
+        "desc": "Side access panels allow rapid screen brushing and drum replacement during shift changes."
+      },
+      {
+        "title": "High-gauss permanent magnet",
+        "desc": "304 stainless magnetic cylinder captures ≥98% of iron fragments with pull-out cleaning handle."
+      },
+      {
+        "title": "Enclosed dust-tight flanges",
+        "desc": "Bolted top and bottom intake flanges connect cleanly to FX-SLE elevators and FX-DF dust ducts."
+      }
+    ],
+    "specs": [
+      {
+        "label": "FX Models",
+        "value": "FX-SL63 / SL80 / SLM",
+        "note": "Pre-cleaner & magnet suite"
+      },
+      {
+        "label": "Throughput",
+        "value": "10–70 t/h",
+        "note": "Matches 1–15 t/h mill intake"
+      },
+      {
+        "label": "Iron Removal",
+        "value": "≥ 98% (≥ 3,000 GS)",
+        "note": "Zero-power stainless magnet"
+      },
+      {
+        "label": "Drive Power",
+        "value": "0.55–0.75 kW / 0 kW",
+        "note": "380–415V 3-phase · 50/60Hz"
+      }
+    ],
+    "specTable": {
+      "headers": [
+        "Model",
+        "Equipment Type",
+        "Intake Capacity",
+        "Power / Spec"
+      ],
+      "rows": [
+        [
+          "FX-SL63",
+          "Ø630 mm Drum Pre-Cleaner",
+          "10–20 t/h",
+          "0.55 kW · Dust-tight housing"
+        ],
+        [
+          "FX-SL80",
+          "Ø800 mm Drum Pre-Cleaner",
+          "20–35 t/h",
+          "0.75 kW · Quick-swap drum"
+        ],
+        [
+          "FX-SLM25",
+          "Ø250 mm Permanent Magnet",
+          "30–45 t/h",
+          "0 kW · ≥ 3,000 GS · 304 SS"
+        ],
+        [
+          "FX-SLM30",
+          "Ø300 mm Permanent Magnet",
+          "45–70 t/h",
+          "0 kW · ≥ 3,200 GS · 304 SS"
+        ]
+      ]
+    },
+    "summarySpec": "10–70 t/h · Debris & ≥ 98% Iron Removal · 0.55–0.75 kW",
+    "animals": [
+      "commercial",
+      "poultry",
+      "cattle"
+    ],
+    "materialsFilter": [
+      "grain"
+    ],
+    "scales": [
+      "medium",
+      "large"
+    ],
+    "featured": false
+  },
+  {
+    "pid": "aux02",
+    "fxCode": "FX-FE",
+    "series": "FX-FE SERIES",
+    "slug": "uniform-impeller-screw-feeder",
+    "categorySlug": "commercial-feed-mills",
+    "isAuxiliary": true,
+    "heroIsPhoto": false,
+    "title": "Impeller & Screw Uniform Feeder",
+    "stand": "Variable-frequency impeller and screw metering feeder mounted above hammer mills and pellet mills to regulate steady material load and prevent motor current spikes.",
+    "pitch": "Stabilizes FX-WD grinder and FX-PM pellet mill amperage with stepless VFD feed control and built-in magnetic iron trap.",
+    "hero": "/images/products/fx-fe-hero.png",
+    "insets": [
+      {
+        "image": "/images/details/fx-fe-d1.jpg",
+        "caption": "304 SS Star Impeller Rotor"
+      },
+      {
+        "image": "/images/details/fx-fe-d2.jpg",
+        "caption": "Magnet Door, Handwheel & VFD Motor"
+      }
+    ],
+    "input": {
+      "image": "/images/materials/mat2-01-maize.jpg",
+      "tag": "Surge Bin Flow",
+      "sub": "Uneven bulk gravity head"
+    },
+    "output": {
+      "image": "/images/materials/mat-03-grain.jpg",
+      "tag": "Metered Feed",
+      "sub": "Even full-width load stream"
+    },
+    "materials": "Materials: Shelled maize, wheat, soybean meal, blended feed mash and pre-crushed dry forage.",
+    "pills": [
+      "VFD Speed Control",
+      "Anti-Overload",
+      "Built-in Magnet Plate"
+    ],
+    "uses": [
+      {
+        "title": "Maximize Hammer Mill Efficiency",
+        "desc": "Spreads raw grain evenly across the full rotor width of FX-WD grinders, raising output 10–15% while preventing stalling."
+      },
+      {
+        "title": "Integrated Final Iron Trap",
+        "desc": "Front pull-out stainless magnetic plate catches residual iron before material drops into high-speed grinding chambers."
+      }
+    ],
+    "features": [
+      {
+        "title": "304 stainless star impeller",
+        "desc": "Precision multi-vane rotor meters free-flowing grain uniformly without bridging or surging."
+      },
+      {
+        "title": "VFD geared motor drive",
+        "desc": "Stepless speed regulation links directly to the FX-PL main motor ammeter for automatic load control."
+      },
+      {
+        "title": "Pull-out magnet & flow gate",
+        "desc": "Front stainless magnetic inspection door and manual slide-gate handwheel simplify daily checks."
+      },
+      {
+        "title": "Direct flange mounting",
+        "desc": "Pre-drilled top and bottom transition flanges bolt cleanly between surge bins and grinders."
+      }
+    ],
+    "specs": [
+      {
+        "label": "FX Models",
+        "value": "FX-FE20–FE50S",
+        "note": "Impeller & screw feed tiers"
+      },
+      {
+        "label": "Metering Range",
+        "value": "1.5–20.0 t/h",
+        "note": "Matches 1–15 t/h commercial lines"
+      },
+      {
+        "label": "Control Mode",
+        "value": "VFD Inverter",
+        "note": "Auto-links to main mill amps"
+      },
+      {
+        "label": "Drive Power",
+        "value": "0.75–2.2 kW",
+        "note": "380–415V 3-phase · 50/60Hz"
+      }
+    ],
+    "specTable": {
+      "headers": [
+        "Model",
+        "Rotor / Screw Type",
+        "Feeding Capacity",
+        "Drive Power"
+      ],
+      "rows": [
+        [
+          "FX-FE20",
+          "Impeller · 400 mm Width",
+          "1.5–4.0 t/h",
+          "0.75 kW VFD Gearmotor"
+        ],
+        [
+          "FX-FE30",
+          "Impeller · 600 mm Width",
+          "4.0–10.0 t/h",
+          "1.1 kW VFD Gearmotor"
+        ],
+        [
+          "FX-FE40",
+          "Impeller · 800 mm Width",
+          "10.0–20.0 t/h",
+          "1.5 kW VFD Gearmotor"
+        ],
+        [
+          "FX-FE50S",
+          "Variable-Pitch Screw Feeder",
+          "1.0–12.0 t/h (Mash)",
+          "1.5–2.2 kW VFD (304 SS)"
+        ]
+      ]
+    },
+    "summarySpec": "1.5–20 t/h · VFD Anti-Overload Control · 0.75–2.2 kW",
+    "animals": [
+      "commercial",
+      "poultry",
+      "cattle"
+    ],
+    "materialsFilter": [
+      "grain"
+    ],
+    "scales": [
+      "medium",
+      "large"
+    ],
+    "featured": false
+  },
+  {
+    "pid": "aux03",
+    "fxCode": "FX-SLC",
+    "series": "FX-SLC SERIES",
+    "slug": "screw-drag-feed-conveyor",
+    "categorySlug": "commercial-feed-mills",
+    "isAuxiliary": true,
+    "heroIsPhoto": false,
+    "title": "Screw & Drag Feed Conveyor",
+    "stand": "Enclosed U-trough screw augers for powder/mash transfer and gentle chain-flight drag conveyors for finished pellets — built for dust-free horizontal and inclined line linking.",
+    "pitch": "Connects silos, grinders, mixers and pellet mills cleanly with stainless helical augers and low-breakage drag flights.",
+    "hero": "/images/products/fx-slc-hero.png",
+    "insets": [
+      {
+        "image": "/images/details/fx-slc-d1.jpg",
+        "caption": "304 SS Helical Auger & Open Hatch"
+      },
+      {
+        "image": "/images/details/fx-slc-d2.jpg",
+        "caption": "Safety Grate Hopper & Flange"
+      }
+    ],
+    "input": {
+      "image": "/images/materials/mat2-03-mash.jpg",
+      "tag": "Bulk Mash / Pellets",
+      "sub": "Bin, grinder or mixer discharge"
+    },
+    "output": {
+      "image": "/images/materials/mat2-04-pellets.jpg",
+      "tag": "Enclosed Transfer",
+      "sub": "Dust-free, zero-spill delivery"
+    },
+    "materials": "Materials: Ground grain meal, compound mash, mineral premixes, finished feed pellets and biomass meal.",
+    "pills": [
+      "5–30 t/h Transfer",
+      "304 SS Auger Option",
+      "Dust-Tight Trough"
+    ],
+    "uses": [
+      {
+        "title": "Dust-Free Powder & Mash Conveying",
+        "desc": "Enclosed U-trough screw augers move ground meal and premix cleanly between bins and mixers."
+      },
+      {
+        "title": "Low-Breakage Pellet Transfer",
+        "desc": "Wear-pad drag chain conveyors move cooled pellets horizontally without cracking finished feed."
+      }
+    ],
+    "features": [
+      {
+        "title": "Thickened helical flighting",
+        "desc": "Precision cold-rolled carbon or 304 stainless screw blades minimize residue and resist abrasive grain wear."
+      },
+      {
+        "title": "Quick-clamp inspection lids",
+        "desc": "Hinged top covers open fast for wash-down between different feed recipes or medicated batches."
+      },
+      {
+        "title": "Heavy helical gearmotor drive",
+        "desc": "Compact sealed drive with guarded belt/chain transmission and outboard pillow-block bearings."
+      },
+      {
+        "title": "Custom length & incline",
+        "desc": "Fabricated from 2 m to 18 m lengths with adjustable A-frame supports or suspended ceiling hangers."
+      }
+    ],
+    "specs": [
+      {
+        "label": "FX Models",
+        "value": "FX-SLC200–320 / TG",
+        "note": "Screw auger & drag chain"
+      },
+      {
+        "label": "Conveying Rate",
+        "value": "5–30 t/h",
+        "note": "Horizontal or 0–45° incline"
+      },
+      {
+        "label": "Trough Size",
+        "value": "Ø 200–320 mm",
+        "note": "Carbon steel or 304 stainless"
+      },
+      {
+        "label": "Drive Power",
+        "value": "1.5–5.5 kW",
+        "note": "380–415V 3-phase · 50/60Hz"
+      }
+    ],
+    "specTable": {
+      "headers": [
+        "Model",
+        "Conveyor Type & Size",
+        "Conveying Capacity",
+        "Typical Power"
+      ],
+      "rows": [
+        [
+          "FX-SLC200",
+          "Ø200 mm Enclosed Screw Auger",
+          "5–10 t/h",
+          "1.5–3.0 kW"
+        ],
+        [
+          "FX-SLC250",
+          "Ø250 mm Enclosed Screw Auger",
+          "10–18 t/h",
+          "3.0–4.0 kW"
+        ],
+        [
+          "FX-SLC320",
+          "Ø320 mm Heavy Screw Auger",
+          "18–30 t/h",
+          "4.0–5.5 kW"
+        ],
+        [
+          "FX-SLC-TG25",
+          "250 mm Anti-Break Drag Conveyor",
+          "15–30 t/h (Pellets)",
+          "2.2–5.5 kW"
+        ]
+      ]
+    },
+    "summarySpec": "5–30 t/h · Ø200–320 mm Screw / Drag · 1.5–5.5 kW",
+    "animals": [
+      "commercial",
+      "poultry",
+      "cattle"
+    ],
+    "materialsFilter": [
+      "grain"
+    ],
+    "scales": [
+      "small",
+      "medium",
+      "large"
+    ],
+    "featured": false
+  },
+  {
+    "pid": "aux04",
+    "fxCode": "FX-SLE",
+    "series": "FX-SLE SERIES",
+    "slug": "feed-bucket-elevator",
+    "categorySlug": "commercial-feed-mills",
+    "isAuxiliary": true,
+    "heroIsPhoto": true,
+    "title": "Commercial Feed Bucket Elevator",
+    "stand": "Enclosed vertical belt-and-bucket elevator lifting raw grain, ground mash and finished pellets cleanly from 6 m to 20 m across multi-floor commercial feed towers.",
+    "pitch": "Vertical backbone of 1–10 t/h feed mills with anti-backstop drive, belt alignment sensors and explosion-vent hood.",
+    "hero": "/images/products/fx-sle-hero.jpg",
+    "insets": [
+      {
+        "image": "/images/details/fx-sle-d1.jpg",
+        "caption": "Four-Elevator Steel Platform Line"
+      },
+      {
+        "image": "/images/details/fx-sle-d2.jpg",
+        "caption": "Head Drive & Service Platform"
+      }
+    ],
+    "input": {
+      "image": "/images/materials/mat2-01-maize.jpg",
+      "tag": "Ground Intake Boot",
+      "sub": "Receiving pit or discharge chute"
+    },
+    "output": {
+      "image": "/images/materials/mat2-04-pellets.jpg",
+      "tag": "6–20 m Vertical Lift",
+      "sub": "To silos, mixers or coolers"
+    },
+    "materials": "Materials: Whole maize, wheat, soybean meal, fine feed mash, cooled pellets and extruded aquafeed.",
+    "pills": [
+      "10–40 t/h Vertical Lift",
+      "6–20 m Custom Height",
+      "Backstop Safety Drive"
+    ],
+    "uses": [
+      {
+        "title": "Compact Multi-Tier Plant Flow",
+        "desc": "Lifts material vertically into overhead surge bins, FX-MP mixers and FX-CL coolers inside tight footprints."
+      },
+      {
+        "title": "Gentle Zero-Spill Elevation",
+        "desc": "Deep-drawn polymer or steel buckets lift cooled pellets smoothly without crushing or dust leakage."
+      }
+    ],
+    "features": [
+      {
+        "title": "Anti-backstop head drive",
+        "desc": "Shaft-mounted gearmotor with mechanical backstop prevents reverse belt drop during sudden power outages."
+      },
+      {
+        "title": "Bolt-flanged rigid leg trunking",
+        "desc": "Precision folded steel casing with sealed joints resists torsion up to 20 m discharge height."
+      },
+      {
+        "title": "Speed & misalignment protection",
+        "desc": "Optional off-track sensors, zero-speed switch and roof explosion-relief panel protect mill safety."
+      },
+      {
+        "title": "Bottom clean-out boot",
+        "desc": "Screw tensioners and dual hinged clean-out doors simplify seasonal inspection and recipe cleanout."
+      }
+    ],
+    "specs": [
+      {
+        "label": "FX Models",
+        "value": "FX-SLE18–SLE32",
+        "note": "3 vertical capacity tiers"
+      },
+      {
+        "label": "Lifting Capacity",
+        "value": "10–40 t/h",
+        "note": "Grain, mash & finished pellets"
+      },
+      {
+        "label": "Lift Height",
+        "value": "6–20 m Custom",
+        "note": "Sized to workshop roof height"
+      },
+      {
+        "label": "Drive Power",
+        "value": "2.2–7.5 kW",
+        "note": "380–415V with backstop"
+      }
+    ],
+    "specTable": {
+      "headers": [
+        "Model",
+        "Bucket Spec",
+        "Lifting Capacity",
+        "Motor Power (6–20 m)"
+      ],
+      "rows": [
+        [
+          "FX-SLE18",
+          "180 mm Deep Bucket",
+          "10–18 t/h",
+          "2.2–4.0 kW"
+        ],
+        [
+          "FX-SLE23",
+          "230 mm Deep Bucket",
+          "18–28 t/h",
+          "4.0–5.5 kW"
+        ],
+        [
+          "FX-SLE32",
+          "320 mm Heavy Bucket",
+          "28–40 t/h",
+          "5.5–7.5 kW"
+        ]
+      ]
+    },
+    "summarySpec": "10–40 t/h · 6–20 m Lift Height · 2.2–7.5 kW",
+    "animals": [
+      "commercial",
+      "poultry",
+      "cattle"
+    ],
+    "materialsFilter": [
+      "grain"
+    ],
+    "scales": [
+      "medium",
+      "large"
+    ],
+    "featured": false
+  },
+  {
+    "pid": "aux05",
+    "fxCode": "FX-SLB",
+    "series": "FX-SLB SERIES",
+    "slug": "galvanized-feed-silo",
+    "categorySlug": "commercial-feed-mills",
+    "isAuxiliary": true,
+    "heroIsPhoto": false,
+    "title": "Galvanized Feed Storage & Batching Silo",
+    "stand": "Hot-dip galvanized corrugated steel hopper-bottom silos (5–50 t) for weatherproof bulk raw grain storage, macro-batching and finished feed surge buffering.",
+    "pitch": "275 g/m² hot-dip galvanized corrugated walls on heavy 60° navy hopper legs — keeps bulk grain dry and pest-free.",
+    "hero": "/images/products/fx-slb-hero.png",
+    "insets": [
+      {
+        "image": "/images/details/fx-slb-d1.jpg",
+        "caption": "275 g/m² Corrugated Roof & Wall"
+      },
+      {
+        "image": "/images/details/fx-slb-d2.jpg",
+        "caption": "60° Hopper Cone & Auger Boot"
+      }
+    ],
+    "input": {
+      "image": "/images/materials/mat2-01-maize.jpg",
+      "tag": "Bulk Grain / Feed",
+      "sub": "Pneumatic truck or elevator fill"
+    },
+    "output": {
+      "image": "/images/materials/mat3-04-bagged.jpg",
+      "tag": "Dry Metered Buffer",
+      "sub": "Weatherproof gravity discharge"
+    },
+    "materials": "Materials: Whole corn, wheat, soybean meal, finished poultry/ruminant pellets and batching ingredients.",
+    "pills": [
+      "5–50 t / Silo",
+      "275 g/m² Galvanized",
+      "60° Anti-Bridge Cone"
+    ],
+    "uses": [
+      {
+        "title": "Outdoor Raw Grain & Finished Feed Storage",
+        "desc": "Eliminates bagged warehouse labor, rodent loss and rainy-season clumping on commercial farms and mills."
+      },
+      {
+        "title": "Multi-Bin Automated Batching Clusters",
+        "desc": "Combines 4 to 9 conical bins above FX-SLC augers and FX-PL load cells for automated formula weighing."
+      }
+    ],
+    "features": [
+      {
+        "title": "275 g/m² hot-dip galvanized wall",
+        "desc": "Heavy zinc-coated corrugated sheets resist coastal humidity, sun and outdoor weather for 15+ years."
+      },
+      {
+        "title": "Steep 60° smooth hopper cone",
+        "desc": "Baked deep-blue structural cone prevents bridging so mash and pellets flow smoothly into augers."
+      },
+      {
+        "title": "Complete safety & level kit",
+        "desc": "Caged access ladder, roof guardrails, inspection manhole hatch and optional high/low level switches."
+      },
+      {
+        "title": "Container-friendly knock-down kit",
+        "desc": "Bolted curved sheets and leg frames pack flat inside 20GP/40HQ containers for low ocean freight."
+      }
+    ],
+    "specs": [
+      {
+        "label": "FX Models",
+        "value": "FX-SLB05–SLB50",
+        "note": "5 to 50 ton capacities"
+      },
+      {
+        "label": "Storage Volume",
+        "value": "5–50 t / Silo",
+        "note": "Single or multi-bin cluster"
+      },
+      {
+        "label": "Zinc Coating",
+        "value": "275 g/m² Hot-Dip",
+        "note": "Weatherproof corrugated wall"
+      },
+      {
+        "label": "Hopper Cone",
+        "value": "45° / 60° Cone",
+        "note": "Slide gate + auger boot"
+      }
+    ],
+    "specTable": {
+      "headers": [
+        "Model",
+        "Capacity (Maize / Pellets)",
+        "Silo Diameter",
+        "Cone Angle & Unload"
+      ],
+      "rows": [
+        [
+          "FX-SLB05",
+          "5–8 t (9–13 m³)",
+          "Ø 2.2 m",
+          "60° Cone · Slide gate / Auger"
+        ],
+        [
+          "FX-SLB15",
+          "12–18 t (20–28 m³)",
+          "Ø 2.75 m",
+          "60° Cone · Slide gate / Auger"
+        ],
+        [
+          "FX-SLB30",
+          "25–35 t (42–55 m³)",
+          "Ø 3.66 m",
+          "45°/60° · FX-SLC Screw Out"
+        ],
+        [
+          "FX-SLB50",
+          "45–55 t (72–85 m³)",
+          "Ø 4.58 m",
+          "45°/60° · FX-SLC Screw Out"
+        ]
+      ]
+    },
+    "summarySpec": "5–50 t / Silo · 275 g/m² Galvanized · 60° Anti-Bridge Cone",
+    "animals": [
+      "commercial",
+      "poultry",
+      "cattle"
+    ],
+    "materialsFilter": [
+      "grain"
+    ],
+    "scales": [
+      "medium",
+      "large"
+    ],
+    "featured": false
+  },
+  {
+    "pid": "aux06",
+    "fxCode": "FX-DF",
+    "series": "FX-DF SERIES",
+    "slug": "pulse-jet-dust-collector",
+    "categorySlug": "commercial-feed-mills",
+    "isAuxiliary": true,
+    "heroIsPhoto": true,
+    "title": "Pulse-Jet & Cyclone Dust Collector",
+    "stand": "Negative-pressure pulse-jet baghouse and high-efficiency cyclone dust collection system protecting feed mill air quality, cutting dust explosion risk and recovering fine meal.",
+    "pitch": "Captures fine airborne grain dust at intake pits, FX-WD hammer mills and coolers with automatic pulse bag cleaning.",
+    "hero": "/images/products/fx-df-hero.jpg",
+    "insets": [
+      {
+        "image": "/images/details/fx-df-d1.jpg",
+        "caption": "Cyclone Cone & Exhaust Fan"
+      },
+      {
+        "image": "/images/details/fx-df-d2.jpg",
+        "caption": "Negative-Pressure Dust Headers"
+      }
+    ],
+    "input": {
+      "image": "/images/materials/mat2-03-mash.jpg",
+      "tag": "Dust-Laden Exhaust",
+      "sub": "Intake pit & grinder airflow"
+    },
+    "output": {
+      "image": "/images/materials/mat-03-grain.jpg",
+      "tag": "Clean Air + Recovered Meal",
+      "sub": "99%+ dust capture efficiency"
+    },
+    "materials": "Materials: Airborne maize dust, soybean meal fines, wheat bran dust, pelleting fines and biomass dust.",
+    "pills": [
+      "2,500–12,000 m³/h",
+      "Auto Pulse Cleaning",
+      "Explosion Safety"
+    ],
+    "uses": [
+      {
+        "title": "Negative-Pressure Hammer Mill Assist",
+        "desc": "Pulls fine meal smoothly through FX-WD grinder screens, raising grinding throughput 15–20% while keeping mills clean."
+      },
+      {
+        "title": "Intake Pit & Multi-Point Dedusting",
+        "desc": "Eliminates operator dust clouds during raw sack dumping and protects electrical panels from fine feed buildup."
+      }
+    ],
+    "features": [
+      {
+        "title": "High-pressure pulse-jet cleaning",
+        "desc": "Programmable solenoid valves blast compressed air into filter bags automatically with zero manual shaking."
+      },
+      {
+        "title": "Anti-static polyester filter bags",
+        "desc": "High-permeability bags trap fine flour down to micron scale while lowering static dust explosion hazards."
+      },
+      {
+        "title": "Rotary airlock discharge",
+        "desc": "Continuous sealed airlock returns collected valuable feed fines straight back into the production stream."
+      },
+      {
+        "title": "Quick-access bag replacement",
+        "desc": "Side or top service hatches allow filter bags and cages to be inspected and replaced cleanly."
+      }
+    ],
+    "specs": [
+      {
+        "label": "FX Models",
+        "value": "FX-DF24–DF52",
+        "note": "24 to 52 pulse filter bags"
+      },
+      {
+        "label": "Airflow Capacity",
+        "value": "2,500–12,000 m³/h",
+        "note": "Matches 1–10 t/h feed lines"
+      },
+      {
+        "label": "Filter Area",
+        "value": "14–42 m²",
+        "note": "Anti-static pulse-jet bags"
+      },
+      {
+        "label": "Fan Power",
+        "value": "3.0–15.0 kW",
+        "note": "380–415V + 0.5 MPa pulse air"
+      }
+    ],
+    "specTable": {
+      "headers": [
+        "Model",
+        "Filter Bags / Area",
+        "Airflow Volume",
+        "Exhaust Fan Power"
+      ],
+      "rows": [
+        [
+          "FX-DF24",
+          "24 Bags · 14–18 m²",
+          "2,500–4,500 m³/h",
+          "3.0–5.5 kW (1–3 t/h line)"
+        ],
+        [
+          "FX-DF36",
+          "36 Bags · 22–28 m²",
+          "4,500–7,500 m³/h",
+          "5.5–7.5 kW (3–6 t/h line)"
+        ],
+        [
+          "FX-DF52",
+          "52 Bags · 32–42 m²",
+          "7,500–12,000 m³/h",
+          "11–15 kW (6–10 t/h plant)"
+        ]
+      ]
+    },
+    "summarySpec": "2,500–12,000 m³/h · 24–52 Pulse Bags · 3–15 kW",
+    "animals": [
+      "commercial",
+      "poultry",
+      "cattle"
+    ],
+    "materialsFilter": [
+      "grain",
+      "dry-straw"
+    ],
+    "scales": [
+      "medium",
+      "large"
+    ],
+    "featured": false
+  },
+  {
+    "pid": "aux07",
+    "fxCode": "FX-DR",
+    "series": "FX-DR SERIES",
+    "slug": "feed-belt-rotary-dryer",
+    "categorySlug": "commercial-feed-mills",
+    "isAuxiliary": true,
+    "heroIsPhoto": true,
+    "title": "Multi-Layer Belt & Rotary Feed Dryer",
+    "stand": "Multi-layer 304 stainless mesh-belt dryers for gentle floating aquafeed dehydration (to ≤10% moisture) and rotary drum dryers for high-moisture forage, grass and biomass.",
+    "pitch": "Precision staged thermal drying preserving extruded fish pellet integrity or preparing wet grass for FX-PV pelleting.",
+    "hero": "/images/products/fx-dr-hero.jpg",
+    "insets": [
+      {
+        "image": "/images/details/fx-dr-d1.jpg",
+        "caption": "304 SS Mesh Belt With Extruded Feed"
+      },
+      {
+        "image": "/images/details/fx-dr-d2.jpg",
+        "caption": "Hot-Air Circulation Ducts & Hood"
+      }
+    ],
+    "input": {
+      "image": "/images/materials/mat3-03-extruded.jpg",
+      "tag": "Wet Extruded / Forage",
+      "sub": "26–28% aqua or 45–60% grass"
+    },
+    "output": {
+      "image": "/images/materials/mat2-04-pellets.jpg",
+      "tag": "Dry Shelf-Stable Feed",
+      "sub": "≤10% aqua / ≤15% forage"
+    },
+    "materials": "Materials: Floating & sinking extruded fish feed, pet kibble, wet alfalfa, chopped grass, distiller's grains and wood sawdust.",
+    "pills": [
+      "Floating Aquafeed",
+      "Wet Forage / Biomass",
+      "Electric / Gas / Steam"
+    ],
+    "uses": [
+      {
+        "title": "Gentle Aquafeed Mesh-Belt Drying (FX-DRB)",
+        "desc": "Pellets rest steadily on 5-layer stainless mesh belts under 50–140 °C hot air, cutting moisture to ≤10% with zero breakage."
+      },
+      {
+        "title": "High-Volume Wet Forage Drying (FX-DRR)",
+        "desc": "Rotary drum dryers reduce 40–60% wet grass, straw or sawdust down to ~15% ready for FX-PV vertical ring-die pelleting."
+      }
+    ],
+    "features": [
+      {
+        "title": "Multi-zone thermal efficiency",
+        "desc": "Insulated double-wall oven chambers and circulating hot-air blowers cut energy spend per ton dried."
+      },
+      {
+        "title": "304 stainless woven mesh belts",
+        "desc": "Corrosion-resistant belts with stepless VFD retention-time adjustment adapt cleanly to Ø 1–12 mm pellets."
+      },
+      {
+        "title": "Flexible heat source options",
+        "desc": "Available with electric heating banks, natural gas/LPG burners, diesel burners, steam coils or biomass furnaces."
+      },
+      {
+        "title": "Automated PID temperature cabinet",
+        "desc": "Zone-by-zone temperature readouts and moisture exhaust dampers maintain uniform final dryness."
+      }
+    ],
+    "specs": [
+      {
+        "label": "FX Models",
+        "value": "FX-DRB35–58 / DRR12–18",
+        "note": "Belt (aqua) & rotary (forage)"
+      },
+      {
+        "label": "Aqua / Forage Rate",
+        "value": "0.15–1.0 / 1.5–6.0 t/h",
+        "note": "Matched to FX-EX or FX-PV"
+      },
+      {
+        "label": "Target Moisture",
+        "value": "≤ 10% / ≤ 15%",
+        "note": "Prevents storage mold"
+      },
+      {
+        "label": "Heat Source",
+        "value": "Elec / Gas / Steam / Bio",
+        "note": "Matched to local energy cost"
+      }
+    ],
+    "specTable": {
+      "headers": [
+        "Model",
+        "Dryer Type",
+        "Matched Capacity",
+        "Heat Source / Blower Power"
+      ],
+      "rows": [
+        [
+          "FX-DRB35",
+          "5-Layer 5 m SS Mesh Belt",
+          "150–350 kg/h Aquafeed",
+          "Elec / Gas / Steam · 6–10 kW drive"
+        ],
+        [
+          "FX-DRB58",
+          "5-Layer 8 m SS Mesh Belt",
+          "500–1,000 kg/h Aquafeed",
+          "Gas / Diesel / Steam · 12–18 kW drive"
+        ],
+        [
+          "FX-DRR12",
+          "Ø1.2×12 m Rotary Drum",
+          "1.5–3.0 t/h Dry Forage/Wood",
+          "Biomass / Gas Furnace · 15–22 kW"
+        ],
+        [
+          "FX-DRR18",
+          "Ø1.8×15 m Rotary Drum",
+          "3.5–6.0 t/h Dry Forage/Wood",
+          "Biomass / Gas Furnace · 30–45 kW"
+        ]
+      ]
+    },
+    "summarySpec": "Belt (150–1,000 kg/h Aqua) & Rotary (1.5–6 t/h Forage)",
+    "animals": [
+      "commercial",
+      "biomass"
+    ],
+    "materialsFilter": [
+      "grain",
+      "fresh-grass",
+      "wood"
+    ],
+    "scales": [
+      "medium",
+      "large"
+    ],
+    "featured": false
+  },
+  {
+    "pid": "aux08",
+    "fxCode": "FX-CL",
+    "series": "FX-CL SERIES",
+    "slug": "counterflow-pellet-cooler",
+    "categorySlug": "commercial-feed-mills",
+    "isAuxiliary": true,
+    "heroIsPhoto": true,
+    "title": "Counterflow Pellet Cooler",
+    "stand": "Industrial counterflow ambient-air cooler reducing hot 80–90 °C pellets smoothly down to room temperature +3–5 °C and ≤12.5% moisture to prevent bag condensation and mold.",
+    "pitch": "Essential post-pelleting step after FX-PM / FX-PV mills — hardens pellets without thermal cracking.",
+    "hero": "/images/products/fx-cl-hero.jpg",
+    "insets": [
+      {
+        "image": "/images/details/fx-cl-d1.jpg",
+        "caption": "Sight Window & Reciprocating Grid"
+      },
+      {
+        "image": "/images/details/fx-cl-d2.jpg",
+        "caption": "Octagonal Bin & Rotary Airlock"
+      }
+    ],
+    "input": {
+      "image": "/images/materials/mat2-04-pellets.jpg",
+      "tag": "Hot Soft Pellets",
+      "sub": "80–90 °C · 16–17% moisture"
+    },
+    "output": {
+      "image": "/images/materials/mat2-04-pellets.jpg",
+      "tag": "Cool Hard Pellets",
+      "sub": "Room +3–5 °C · ≤ 12.5% moisture"
+    },
+    "materials": "Materials: Hot poultry, cattle, sheep, rabbit, sinking fish and biomass pellets straight from ring-die mills.",
+    "pills": [
+      "1.5–12 t/h Cooling",
+      "Zero Thermal Shock",
+      "Auto Level Control"
+    ],
+    "uses": [
+      {
+        "title": "Prevent Bag Mold & Clumping",
+        "desc": "Hot steam-conditioned pellets sweat inside sacks if bagged directly; counterflow air removes 3–4% moisture safely."
+      },
+      {
+        "title": "Eliminate Surface Pellet Cracks",
+        "desc": "Cold air enters from the bottom and warms gradually as it rises, avoiding cold-air shock on hot incoming pellets."
+      }
+    ],
+    "features": [
+      {
+        "title": "True counterflow heat exchange",
+        "desc": "Coldest air meets coolest pellets at the bottom while warmed air meets hot top pellets — zero thermal cracking."
+      },
+      {
+        "title": "Octagonal dead-corner-free bin",
+        "desc": "Evenly spreads incoming pellets via rotary distributor cone for uniform 8–12 min residence time."
+      },
+      {
+        "title": "Smooth reciprocating grid discharger",
+        "desc": "Electric or hydraulic slat mechanism empties cooled pellets gently with low fines generation."
+      },
+      {
+        "title": "Automated level-sensor discharge",
+        "desc": "Upper/lower level switches automatically regulate discharge speed to match real pellet mill output."
+      }
+    ],
+    "specs": [
+      {
+        "label": "FX Models",
+        "value": "FX-CL15 / CL30 / CL60",
+        "note": "1.5, 3.0 & 6.0 m³ bins"
+      },
+      {
+        "label": "Cooling Capacity",
+        "value": "1.5–12.0 t/h",
+        "note": "Matches 1–12 t/h pellet mills"
+      },
+      {
+        "label": "Final Temp / Moist",
+        "value": "Room +3–5 °C · ≤12.5%",
+        "note": "8–12 min cooling cycle"
+      },
+      {
+        "label": "Total Power",
+        "value": "5.5–14.0 kW",
+        "note": "Airlock + discharge + fan"
+      }
+    ],
+    "specTable": {
+      "headers": [
+        "Model",
+        "Cooling Bin Volume",
+        "Pellet Capacity",
+        "Airlock + Discharge + Fan"
+      ],
+      "rows": [
+        [
+          "FX-CL15",
+          "1.5 m³ Octagonal Bin",
+          "1.5–3.0 t/h",
+          "0.75 + 0.75 + 4.0 kW Fan"
+        ],
+        [
+          "FX-CL30",
+          "3.0 m³ Octagonal Bin",
+          "3.0–6.0 t/h",
+          "1.1 + 1.1 + 7.5 kW Fan"
+        ],
+        [
+          "FX-CL60",
+          "6.0 m³ Octagonal Bin",
+          "6.0–12.0 t/h",
+          "1.5 + 1.5 + 11.0 kW Fan"
+        ]
+      ]
+    },
+    "summarySpec": "1.5–12 t/h · Room +3–5 °C · ≤ 12.5% Final Moisture",
+    "animals": [
+      "commercial",
+      "poultry",
+      "cattle",
+      "sheep"
+    ],
+    "materialsFilter": [
+      "grain",
+      "dry-straw"
+    ],
+    "scales": [
+      "medium",
+      "large"
+    ],
+    "featured": false
+  },
+  {
+    "pid": "aux09",
+    "fxCode": "FX-CR",
+    "series": "FX-CR SERIES",
+    "slug": "pellet-crumbler-grading-sieve",
+    "categorySlug": "commercial-feed-mills",
+    "isAuxiliary": true,
+    "heroIsPhoto": true,
+    "title": "Pellet Crumbler & Rotary Grading Sieve",
+    "stand": "Post-cooling twin-roll pellet crumbler (producing 1–2 mm starter chick crumbles) and multi-deck rotary/vibrating grading sieve removing fines and oversize before bagging.",
+    "pitch": "Delivers clean, dust-free commercial pellets and uniform baby-chick starter crumbles without changing ring dies.",
+    "hero": "/images/products/fx-cr-hero.jpg",
+    "insets": [
+      {
+        "image": "/images/details/fx-cr-d1.jpg",
+        "caption": "Twin-Roll Crumbler Gap Wheels"
+      },
+      {
+        "image": "/images/details/fx-cr-d2.jpg",
+        "caption": "Stainless Grading Mesh & Pellets"
+      }
+    ],
+    "input": {
+      "image": "/images/materials/mat2-04-pellets.jpg",
+      "tag": "Cooled Bulk Pellets",
+      "sub": "Ø 3–4 mm pellets + fines"
+    },
+    "output": {
+      "image": "/images/materials/mat2-04-pellets.jpg",
+      "tag": "Graded Pellets / Crumbles",
+      "sub": "Dust-free finish or 1–2 mm starter"
+    },
+    "materials": "Materials: Cooled broiler/layer pellets, chick starter crumbles, rabbit, cattle, sheep and aqua pellets.",
+    "pills": [
+      "Chick Starter Crumbles",
+      "Dust-Free Grading",
+      "Fines Return Loop"
+    ],
+    "uses": [
+      {
+        "title": "Economical Chick Starter Crumbles (FX-CR50/100)",
+        "desc": "Crumbles standard Ø 3–4 mm pellets into uniform 1–2 mm starter feed without running low-output tiny die holes."
+      },
+      {
+        "title": "Clean Dust-Free Bagging (FX-CR80S/110S)",
+        "desc": "Separates finished pellets from fine powder and uncrumbled tails, returning fines cleanly back to the pellet mill."
+      }
+    ],
+    "features": [
+      {
+        "title": "Hardened grooved twin rolls",
+        "desc": "Differential-speed alloy rollers with precision gap handwheels crumble pellets evenly with minimal powder."
+      },
+      {
+        "title": "Instant bypass flap gate",
+        "desc": "Switch smoothly between crumbled starter feed and whole grower/finisher pellets in seconds."
+      },
+      {
+        "title": "Smooth rotary / vibrating screen",
+        "desc": "Balanced counterweights and quick-release 304 stainless screens separate 3 grades quietly without blinding."
+      },
+      {
+        "title": "Direct under-cooler footprint",
+        "desc": "Mounts cleanly directly beneath FX-CL counterflow coolers to save vertical tower height."
+      }
+    ],
+    "specs": [
+      {
+        "label": "FX Models",
+        "value": "FX-CR50/100 · CR80S/110S",
+        "note": "Crumblers & grading sieves"
+      },
+      {
+        "label": "Throughput",
+        "value": "2.0–16.0 t/h",
+        "note": "Matches 1–12 t/h feed lines"
+      },
+      {
+        "label": "Crumble Size",
+        "value": "1.0–2.5 mm Adjustable",
+        "note": "Plus instant whole-pellet bypass"
+      },
+      {
+        "label": "Drive Power",
+        "value": "1.5–11.0 kW",
+        "note": "1.5–3 kW sieve · 4–11 kW crumbler"
+      }
+    ],
+    "specTable": {
+      "headers": [
+        "Model",
+        "Machine Function",
+        "Capacity Range",
+        "Main Motor Power"
+      ],
+      "rows": [
+        [
+          "FX-CR50",
+          "Twin-Roll Pellet Crumbler",
+          "2.0–4.0 t/h",
+          "4.0–5.5 kW"
+        ],
+        [
+          "FX-CR100",
+          "Heavy Twin-Roll Crumbler",
+          "5.0–10.0 t/h",
+          "7.5–11.0 kW"
+        ],
+        [
+          "FX-CR80S",
+          "2-Deck Rotary Grading Sieve",
+          "3.0–8.0 t/h",
+          "1.5–2.2 kW"
+        ],
+        [
+          "FX-CR110S",
+          "Large Rotary Grading Sieve",
+          "8.0–16.0 t/h",
+          "2.2–3.0 kW"
+        ]
+      ]
+    },
+    "summarySpec": "2–16 t/h · 1–2.5 mm Crumbles & 3-Grade Screening",
+    "animals": [
+      "commercial",
+      "poultry",
+      "cattle",
+      "sheep"
+    ],
+    "materialsFilter": [
+      "grain"
+    ],
+    "scales": [
+      "medium",
+      "large"
+    ],
+    "featured": false
+  },
+  {
+    "pid": "aux10",
+    "fxCode": "FX-BG",
+    "series": "FX-BG SERIES",
+    "slug": "automatic-bagging-scale",
+    "categorySlug": "commercial-feed-mills",
+    "isAuxiliary": true,
+    "heroIsPhoto": true,
+    "title": "Automatic Quantitative Bagging Scale",
+    "stand": "High-accuracy single- and twin-hopper quantitative bagging scale with pneumatic bag clamping, belt conveyor and automatic sack stitcher for 10–50 kg feed bags.",
+    "pitch": "Packs 240–650 sacks/hour at ±0.2% accuracy with 304 stainless contact hoppers and digital weight controller.",
+    "hero": "/images/products/fx-bg-hero.jpg",
+    "insets": [
+      {
+        "image": "/images/details/fx-bg-d1.jpg",
+        "caption": "Pneumatic Clamp & Sack Belt"
+      },
+      {
+        "image": "/images/details/fx-bg-d2.jpg",
+        "caption": "Overhead Surge Bin & Scale"
+      }
+    ],
+    "input": {
+      "image": "/images/materials/mat2-04-pellets.jpg",
+      "tag": "Graded Bulk Feed",
+      "sub": "From finished product surge bin"
+    },
+    "output": {
+      "image": "/images/materials/mat3-04-bagged.jpg",
+      "tag": "10–50 kg Sealed Bags",
+      "sub": "±0.2% stitched commercial sacks"
+    },
+    "materials": "Materials: Poultry/livestock pellets, compound mash feed, floating fish feed, mineral premixes and grain.",
+    "pills": [
+      "10–50 kg / Bag",
+      "±0.2% Accuracy",
+      "240–650 Bags/h"
+    ],
+    "uses": [
+      {
+        "title": "Eliminate Manual Scale Errors",
+        "desc": "Coarse-and-fine dual-stage pneumatic feeding locks sack weight to ±0.2%, preventing costly product giveaway."
+      },
+      {
+        "title": "1–2 Operator End-of-Line Packing",
+        "desc": "Automated bag clamping, timed release, belt transfer and column sewing slash manual bagging labor."
+      }
+    ],
+    "features": [
+      {
+        "title": "304 stainless weighing hopper",
+        "desc": "Corrosion-resistant contact hopper and high-sensitivity load cells ensure repeatable accuracy across humid shifts."
+      },
+      {
+        "title": "Dual-speed pneumatic feed gate",
+        "desc": "Fast bulk fill followed by fine dribble fill balances high bagging speed with ±0.2% weight precision."
+      },
+      {
+        "title": "Integrated belt & sewing column",
+        "desc": "Height-adjustable industrial sack stitcher and 3 m flat conveyor handle woven PP and kraft paper bags."
+      },
+      {
+        "title": "Digital controller & shift tally",
+        "desc": "Clear LED weight readout stores preset bag weights, automatic tare and cumulative shift bag counts."
+      }
+    ],
+    "specs": [
+      {
+        "label": "FX Models",
+        "value": "FX-BG50 / FX-BG50D",
+        "note": "Single & high-speed twin hopper"
+      },
+      {
+        "label": "Bagging Speed",
+        "value": "240–650 bags/h",
+        "note": "10–50 kg woven PP / paper bags"
+      },
+      {
+        "label": "Weigh Accuracy",
+        "value": "±0.2% FS",
+        "note": "Coarse + fine dual-stage fill"
+      },
+      {
+        "label": "Power & Air",
+        "value": "1.5–3.0 kW + 0.5 MPa",
+        "note": "Includes conveyor & stitcher"
+      }
+    ],
+    "specTable": {
+      "headers": [
+        "Model",
+        "Hopper Configuration",
+        "Bag Range & Accuracy",
+        "Packing Speed / Power"
+      ],
+      "rows": [
+        [
+          "FX-BG50",
+          "Single Weigh Hopper (304 SS)",
+          "10–50 kg · ±0.2%",
+          "240–360 bags/h · 1.5–2.2 kW"
+        ],
+        [
+          "FX-BG50D",
+          "Twin High-Speed Hoppers (304 SS)",
+          "10–50 kg · ±0.2%",
+          "450–650 bags/h · 2.5–3.0 kW"
+        ]
+      ]
+    },
+    "summarySpec": "10–50 kg · ±0.2% · 240–650 Bags/h · 304 SS Hopper",
+    "animals": [
+      "commercial",
+      "poultry",
+      "cattle"
+    ],
+    "materialsFilter": [
+      "grain"
+    ],
+    "scales": [
+      "medium",
+      "large"
+    ],
+    "featured": false
   }
 ]

@@ -2,15 +2,21 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageBanner from '../../components/PageBanner.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { RICH_SOLUTIONS, PROJECT_CASES } from '../../data/solutions';
+import { RICH_SOLUTIONS, PROJECT_CASES, DOMESTIC_BENCHMARK_CASES } from '../../data/solutions';
 import { whatsappUrl } from '../../data/site';
 
 const regions = [
-  { key: 'all', label: 'All Regions', count: PROJECT_CASES.length },
+  { key: 'all', label: 'All Export Regions', count: PROJECT_CASES.length },
   { key: 'central-asia', label: 'Central Asia & Russia', count: PROJECT_CASES.filter((c) => c.regionKey === 'central-asia').length },
   { key: 'se-asia', label: 'Southeast Asia', count: PROJECT_CASES.filter((c) => c.regionKey === 'se-asia').length },
   { key: 'south-asia', label: 'South Asia', count: PROJECT_CASES.filter((c) => c.regionKey === 'south-asia').length },
   { key: 'africa-me', label: 'Africa & Middle East', count: PROJECT_CASES.filter((c) => c.regionKey === 'africa-me').length },
+];
+
+const benchGroups = [
+  { key: 'all', label: 'All Commissioned Sites', count: DOMESTIC_BENCHMARK_CASES.length },
+  { key: 'feed-mill', label: 'Commercial Feed Mills', count: DOMESTIC_BENCHMARK_CASES.filter((b) => b.group === 'feed-mill').length },
+  { key: 'ranch', label: 'Cattle & Sheep Ranches', count: DOMESTIC_BENCHMARK_CASES.filter((b) => b.group === 'ranch').length },
 ];
 
 const waCustom = whatsappUrl('a custom feed or forage processing solution');
@@ -78,6 +84,7 @@ const waCustom = whatsappUrl('a custom feed or forage processing solution');
 
             <div class="sol-acts">
               <a href={`/solutions/${sol.slug}/`} class="btn btn-pri">View Process &amp; Sizing →</a>
+              <a href={`/products/${sol.pillarSlug}/`} class="btn">Pillar {sol.num} Machines</a>
               <button type="button" class="btn" data-open-quote data-product={sol.name}>
                 Get Proposal
               </button>
@@ -148,6 +155,51 @@ const waCustom = whatsappUrl('a custom feed or forage processing solution');
     </div>
   </section>
 
+  <!-- 14 Real Commissioned China Installations (V2 44P Catalogue Benchmarks) -->
+  <section class="bench-sec" id="installations">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="kick">Working Field Installations · 14 Reference Sites</div>
+          <h2>Commissioned Feed Mills &amp; Ranches Across China</h2>
+          <p class="sec-sub">Every export line shares the same CAD engineering, factory testing and steel fabrication proven across hundreds of working Chinese feed mills and dairy ranches.</p>
+        </div>
+        <a href="/about/#factory" class="btn btn-sm">Launch 360° Factory Tour →</a>
+      </div>
+
+      <div class="region-bar" role="tablist" aria-label="Filter commissioned installations">
+        {benchGroups.map((bg, i) => (
+          <button
+            type="button"
+            role="tab"
+            class:list={['r-pill', i === 0 && 'on']}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            data-bench-group={bg.key}
+          >
+            {bg.label} <span>({bg.count})</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="bench-grid" id="benchGrid">
+        {DOMESTIC_BENCHMARK_CASES.map((b) => (
+          <article class="bench-card" data-bgroup={b.group}>
+            <div class="bench-img">
+              <img src={b.image} alt={b.title} loading="lazy" />
+              <span class="bench-badge">{b.badge}</span>
+            </div>
+            <div class="bench-body">
+              <div class="bench-loc">{b.location}</div>
+              <h3>{b.title}</h3>
+              <div class="bench-eq">{b.equipment}</div>
+              <p>{b.summary}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <CtaBand
     kicker="Custom Turnkey Proposal"
     heading="Not Sure Which Equipment Combination Fits Your Farm?"
@@ -172,6 +224,35 @@ const waCustom = whatsappUrl('a custom feed or forage processing solution');
           const r = card.getAttribute('data-region');
           const show = key === 'all' || r === key;
           (card as HTMLElement).hidden = !show;
+          if (show) {
+            card.classList.add('fx-in');
+            card.classList.remove('fx-swap');
+            void (card as HTMLElement).offsetWidth;
+            card.classList.add('fx-swap');
+          }
+        });
+      });
+    });
+    const bBtns = document.querySelectorAll('[data-bench-group]');
+    const bCards = document.querySelectorAll('#benchGrid .bench-card');
+    bBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-bench-group') || 'all';
+        bBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('on', active);
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        bCards.forEach((card) => {
+          const g = card.getAttribute('data-bgroup');
+          const show = key === 'all' || g === key;
+          (card as HTMLElement).hidden = !show;
+          if (show) {
+            card.classList.add('fx-in');
+            card.classList.remove('fx-swap');
+            void (card as HTMLElement).offsetWidth;
+            card.classList.add('fx-swap');
+          }
         });
       });
     });
@@ -557,17 +638,105 @@ const waCustom = whatsappUrl('a custom feed or forage processing solution');
   }
   .quote-link:hover { text-decoration: underline; }
 
+  .case-card[hidden],
+  .bench-card[hidden] {
+    display: none !important;
+  }
+
+  /* 14 Commissioned China Benchmark Installations */
+  .bench-sec {
+    padding: 64px 0 72px;
+    background: var(--white);
+    border-top: 1px solid var(--g2);
+  }
+  .bench-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .bench-card {
+    border: 1px solid var(--g2);
+    border-top: 3px solid var(--navy);
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--white);
+    display: flex;
+    flex-direction: column;
+  }
+  .bench-img {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    background: var(--g1);
+  }
+  .bench-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.25s ease;
+  }
+  .bench-card:hover .bench-img img { transform: scale(1.03); }
+  .bench-badge {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    background: rgba(27, 47, 69, 0.9);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 3px;
+    border-left: 3px solid var(--green);
+  }
+  .bench-body {
+    padding: 15px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .bench-loc {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--green-ink);
+    margin-bottom: 4px;
+  }
+  .bench-body h3 {
+    margin: 0 0 6px;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.28;
+    color: var(--ink);
+  }
+  .bench-eq {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--navy);
+    background: #EDF3F9;
+    padding: 6px 8px;
+    border-radius: 3px;
+    margin-bottom: 8px;
+    line-height: 1.38;
+  }
+  .bench-body p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--g6);
+    line-height: 1.48;
+  }
+
   @media (max-width: 1024px) {
     .sol-row { grid-template-columns: 1fr; gap: 24px; }
     .sol-row.rev .sol-media, .sol-row.rev .sol-body { order: initial; }
-    .cases-grid { grid-template-columns: repeat(2, 1fr); }
+    .cases-grid, .bench-grid { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 767px) {
     .jump-bar { top: 64px; }
     .jump-inner .btn { display: none; }
     .sol-flow { grid-template-columns: repeat(2, 1fr); }
     .sf-arr { display: none; }
-    .cases-grid { grid-template-columns: 1fr; }
+    .cases-grid, .bench-grid { grid-template-columns: 1fr; }
     .sol-body h2 { font-size: 23px; }
     .sec-head h2 { font-size: 24px; }
   }

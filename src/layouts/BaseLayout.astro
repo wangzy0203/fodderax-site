@@ -65,6 +65,7 @@ const orgSchema = {
     <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
   </head>
   <body>
+    <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
     <Header activeNav={activeNav} quoteContext={quoteContext} />
     <main>
       <slot />
@@ -72,5 +73,149 @@ const orgSchema = {
     <Footer />
     {!hideFloating && <FloatingActions quoteContext={quoteContext} />}
     <QuoteModal />
+
+    <script>
+      (() => {
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // 1. Sticky Header scrolled elevation + Top reading progress bar
+        const header = document.getElementById('siteHeader');
+        const bar = document.getElementById('scrollProgressBar');
+        let ticking = false;
+        function syncScrollUI() {
+          ticking = false;
+          const y = window.scrollY || 0;
+          header?.classList.toggle('scrolled', y > 32);
+          if (bar) {
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            if (max > 220) {
+              const pct = Math.min(1, Math.max(0, y / max));
+              bar.style.transform = `scaleX(${pct})`;
+              bar.classList.toggle('active', y > 60);
+            } else {
+              bar.classList.remove('active');
+            }
+          }
+        }
+        window.addEventListener(
+          'scroll',
+          () => {
+            if (!ticking) {
+              ticking = true;
+              requestAnimationFrame(syncScrollUI);
+            }
+          },
+          { passive: true }
+        );
+        syncScrollUI();
+
+        if (reduced || typeof IntersectionObserver === 'undefined') return;
+
+        // 2. Safe Below-the-Fold Scroll Reveal + Staggered Grid Cards
+        const vh = window.innerHeight || 800;
+        const cardSelector = [
+          '.pcard', '.prod-card', '.cat-card', '.sol-row', '.case-card',
+          '.chal-card', '.flow-card', '.eq-card', '.phase-card', '.dl-card',
+          '.hist-card', '.honor-card', '.qc-card', '.art-card', '.news-card',
+          '.c-card', '.adv-card', '.step-card', '.tl-card', '.p-card',
+          '.rc-card', '.rel-card', '.kpi-box', '.m-card', '.val-card', '.why-item'
+        ].join(',');
+
+        const revealSet = new Set();
+
+        // Explicit [data-reveal] & secondary sections below the first fold
+        document.querySelectorAll('[data-reveal], main > section:not(:first-child)').forEach((sec) => {
+          const rect = sec.getBoundingClientRect();
+          if (rect.top > vh * 0.96) {
+            // If section contains many cards, stagger cards rather than hiding whole huge section
+            const cards = sec.querySelectorAll(cardSelector);
+            if (cards.length >= 2) {
+              const head = sec.querySelector('.sec-head, .cs-head');
+              if (head) revealSet.add(head);
+              cards.forEach((card, i) => {
+                (card as HTMLElement).style.setProperty('--fx-delay', `${Math.min(i % 4, 4) * 55}ms`);
+                revealSet.add(card);
+              });
+            } else {
+              revealSet.add(sec);
+            }
+          }
+        });
+
+        // Also catch cards directly inside first non-hero sections below fold
+        document.querySelectorAll(cardSelector).forEach((card, idx) => {
+          const rect = card.getBoundingClientRect();
+          if (rect.top > vh * 0.96 && !revealSet.has(card)) {
+            (card as HTMLElement).style.setProperty('--fx-delay', `${(idx % 4) * 55}ms`);
+            revealSet.add(card);
+          }
+        });
+
+        const revealObs = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('fx-in');
+                revealObs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.06, rootMargin: '0px 0px -4% 0px' }
+        );
+
+        revealSet.forEach((el) => {
+          el.classList.add('fx-reveal');
+          revealObs.observe(el);
+        });
+
+        // 3. Smooth Viewport Count-Up for KPI / Factory Metrics
+        function animateCount(el: HTMLElement) {
+          const target = Number(el.getAttribute('data-count-target') || 0);
+          if (!target) return;
+          const from = Number(el.getAttribute('data-count-from') || 0);
+          const suffix = el.getAttribute('data-count-suffix') || '';
+          const prefix = el.getAttribute('data-count-prefix') || '';
+          const noComma = el.hasAttribute('data-count-nocomma');
+          const duration = 880;
+          const start = performance.now();
+
+          function frame(now: number) {
+            const p = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - p, 3);
+            const val = Math.round(from + (target - from) * eased);
+            const formatted = noComma ? String(val) : val.toLocaleString('en-US');
+            el.textContent = `${prefix}${formatted}${suffix}`;
+            if (p < 1) {
+              requestAnimationFrame(frame);
+            }
+          }
+          requestAnimationFrame(frame);
+        }
+
+        const countEls = document.querySelectorAll<HTMLElement>('[data-count-target]');
+        if (countEls.length) {
+          const countObs = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  const el = entry.target as HTMLElement;
+                  if (!el.dataset.counted) {
+                    el.dataset.counted = '1';
+                    animateCount(el);
+                  }
+                  countObs.unobserve(el);
+                }
+              });
+            },
+            { threshold: 0.35 }
+          );
+          countEls.forEach((el) => {
+            if (Number(el.getAttribute('data-count-target') || 0) > 0) {
+              countObs.observe(el);
+            }
+          });
+        }
+      })();
+    </script>
   </body>
 </html>
