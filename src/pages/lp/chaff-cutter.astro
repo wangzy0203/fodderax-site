@@ -1,5 +1,6 @@
 ---
 import '../../styles/global.css';
+import AnalyticsHead from '../../components/AnalyticsHead.astro';
 import { SITE, whatsappUrl } from '../../data/site';
 
 const MODELS = [
@@ -28,6 +29,7 @@ const waHref = whatsappUrl('FX-CC Chaff Cutter factory price and running video')
     <meta name="description" content="Factory-direct 0.4–6.0 t/h chaff cutters for cattle, dairy and sheep farms. Electric, diesel or PTO. ISO 9001 certified factory since 1973. Get FOB/CIF quote in 12 hours." />
     <meta name="robots" content="noindex, nofollow" />
     <link rel="icon" type="image/png" href="/images/brand/favicon.png" />
+    <AnalyticsHead />
   </head>
   <body>
     <!-- Simplified Conversion Header (No Main Nav Leaks) -->
@@ -268,7 +270,27 @@ const waHref = whatsappUrl('FX-CC Chaff Cutter factory price and running video')
           try {
             const res = await fetch(form.action, { method: 'POST', body: data });
             if (res.ok) {
-              window.location.href = '/thank-you/';
+              const goThankYou = () => {
+                window.location.href = '/thank-you/';
+              };
+              const fxTrack = (
+                window as unknown as {
+                  fxTrack?: (name: string, params?: Record<string, unknown>, cb?: () => void) => void;
+                }
+              ).fxTrack;
+              if (typeof fxTrack === 'function') {
+                fxTrack(
+                  'form_submit',
+                  {
+                    form_source: String(data.get('source') || 'lp-chaff-cutter'),
+                    product: String(data.get('product') || 'FX-CC Chaff Cutter').trim() || 'FX-CC Chaff Cutter',
+                    tracked_by: 'fodderax',
+                  },
+                  goThankYou
+                );
+              } else {
+                goThankYou();
+              }
               return;
             }
           } catch {}

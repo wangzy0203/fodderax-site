@@ -123,7 +123,27 @@ import { SITE, PRODUCT_CATEGORIES, ALL_PRODUCTS } from '../data/site';
         try {
           const res = await fetch(form.action, { method: 'POST', body: data });
           if (res.ok) {
-            window.location.href = '/thank-you/';
+            const goThankYou = () => {
+              window.location.href = '/thank-you/';
+            };
+            const fxTrack = (
+              window as unknown as {
+                fxTrack?: (name: string, params?: Record<string, unknown>, cb?: () => void) => void;
+              }
+            ).fxTrack;
+            if (typeof fxTrack === 'function') {
+              fxTrack(
+                'form_submit',
+                {
+                  form_source: String(data.get('source') || 'website'),
+                  product: String(data.get('product') || 'general').trim() || 'general',
+                  tracked_by: 'fodderax',
+                },
+                goThankYou
+              );
+            } else {
+              goThankYou();
+            }
             return;
           }
         } catch {

@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import FloatingActions from '../components/FloatingActions.astro';
 import QuoteModal from '../components/QuoteModal.astro';
+import AnalyticsHead from '../components/AnalyticsHead.astro';
 import { SITE } from '../data/site';
 
 export interface Props {
@@ -63,6 +64,7 @@ const orgSchema = {
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
     <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
+    <AnalyticsHead />
   </head>
   <body>
     <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>

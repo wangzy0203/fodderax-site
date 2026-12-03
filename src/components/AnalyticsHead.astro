@@ -1,0 +1,138 @@
+---
+import { SITE } from '../data/site';
+
+const { ga4Id, clarityId } = SITE;
+---
+
+{ga4Id && (
+  <script async src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`}></script>
+)}
+{(ga4Id || clarityId) && (
+  <script is:inline define:vars={{ ga4Id, clarityId }}>
+    (() => {
+      if (ga4Id) {
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+          window.dataLayer.push(arguments);
+        }
+        window.gtag = gtag;
+        gtag('js', new Date());
+        gtag('config', ga4Id);
+      }
+
+      if (clarityId) {
+        (function (c, l, a, r, i, t, y) {
+          c[a] =
+            c[a] ||
+            function () {
+              (c[a].q = c[a].q || []).push(arguments);
+            };
+          t = l.createElement(r);
+          t.async = 1;
+          t.src = 'https://www.clarity.ms/tag/' + i;
+          y = l.getElementsByTagName(r)[0];
+          y.parentNode.insertBefore(t, y);
+        })(window, document, 'clarity', 'script', clarityId);
+      }
+
+      window.fxTrack = function (eventName, params, callback) {
+        var done = false;
+        var finish = function () {
+          if (done) return;
+          done = true;
+          if (typeof callback === 'function') callback();
+        };
+
+        if (typeof window.clarity === 'function') {
+          try {
+            window.clarity('event', eventName);
+          } catch (_err) {}
+        }
+
+        if (typeof window.gtag === 'function') {
+          var payload = Object.assign(
+            {
+              page_path: window.location.pathname,
+              transport_type: 'beacon',
+            },
+            params || {}
+          );
+          if (typeof callback === 'function') {
+            payload.event_callback = finish;
+            setTimeout(finish, 350);
+          }
+          window.gtag('event', eventName, payload);
+        } else {
+          finish();
+        }
+      };
+
+      if (!window.__fxTrackingBound) {
+        window.__fxTrackingBound = true;
+
+        var getClickLocation = function (el) {
+          if (el.closest('header, .lp-header')) return 'header';
+          if (el.closest('footer, .lp-footer')) return 'footer';
+          if (el.closest('.float-rail')) return 'floating_rail';
+          if (el.closest('.mobile-bar')) return 'mobile_bar';
+          if (el.closest('.hero, .lp-hero')) return 'hero';
+          return 'content';
+        };
+
+        document.addEventListener(
+          'click',
+          function (e) {
+            var target = e.target instanceof Element ? e.target.closest('a[href]') : null;
+            if (!target) return;
+
+            var rawHref = (target.getAttribute('href') || '').trim();
+            var absHref = target.href || rawHref;
+            var loc = getClickLocation(target);
+            var linkText = (
+              target.textContent ||
+              target.getAttribute('title') ||
+              target.getAttribute('aria-label') ||
+              ''
+            )
+              .replace(/\s+/g, ' ')
+              .trim()
+              .slice(0, 80);
+
+            if (/^https?:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(absHref)) {
+              window.fxTrack('whatsapp_click', {
+                link_url: absHref,
+                link_text: linkText,
+                click_location: loc,
+              });
+              return;
+            }
+
+            if (/^mailto:/i.test(rawHref)) {
+              window.fxTrack('email_click', {
+                email_address: rawHref.replace(/^mailto:/i, '').split('?')[0],
+                link_text: linkText,
+                click_location: loc,
+              });
+              return;
+            }
+
+            if (
+              /\/downloads\/.+\.pdf($|[?#])/i.test(rawHref) ||
+              (target.hasAttribute('download') && /\.pdf($|[?#])/i.test(rawHref))
+            ) {
+              var cleanPath = rawHref.split('#')[0].split('?')[0];
+              var fileName = cleanPath.split('/').pop() || cleanPath;
+              window.fxTrack('catalogue_download', {
+                file_name: fileName,
+                link_url: absHref,
+                link_text: linkText,
+                click_location: loc,
+              });
+            }
+          },
+          true
+        );
+      }
+    })();
+  </script>
+)}

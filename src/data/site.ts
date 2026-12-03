@@ -46,6 +46,8 @@ export const SITE = {
   cataloguePdf: '/downloads/fodderax-catalogue-2026-en.pdf',
   catalogueCover: '/images/brand/catalogue-cover.jpg',
   inquiryAction: '/api/inquiry.php',
+  ga4Id: 'G-D2Z69CJNWH',
+  clarityId: 'zn6513q2ho',
   socials: [
     { label: 'Facebook', href: 'https://www.facebook.com/fodderax' },
     { label: 'YouTube', href: 'https://www.youtube.com/@fodderax' },
