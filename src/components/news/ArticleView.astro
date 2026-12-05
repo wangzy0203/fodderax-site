@@ -4,6 +4,8 @@ import CtaBand from '../../components/CtaBand.astro';
 import { NEWS_ARTICLES, type NewsArticle } from '../../data/news';
 import { getProductBySlug } from '../../data/products';
 import { SITE } from '../../data/site';
+import { imgSize } from '../../utils/img';
+import { clampDesc } from '../../utils/seo';
 
 export interface Props {
   article: NewsArticle;
@@ -29,7 +31,7 @@ const articleLd = {
     name: SITE.brand,
     logo: { '@type': 'ImageObject', url: `${SITE.url}/images/brand/logo-light.png` },
   },
-  image: `${SITE.url}${article.cover}`,
+  image: `${SITE.url}/images/og/news-${article.slug}.jpg`,
   mainEntityOfPage: `${SITE.url}/news/${article.slug}/`,
 };
 
@@ -43,13 +45,26 @@ const breadcrumbLd = {
     { '@type': 'ListItem', position: 4, name: article.title, item: `${SITE.url}/news/${article.slug}/` },
   ],
 };
+
+const ARTICLE_TITLES: Record<string, string> = {
+  'how-to-choose-chaff-cutter-vs-straw-shredder': 'Chaff Cutter vs. Straw Shredder Guide | Fodderax',
+  'two-40hq-containers-shipped-central-asia': '2× 40HQ TMR & Shredder Dispatch to Central Asia | Fodderax',
+  'on-farm-poultry-feed-workshop-economics': '0.5–3 t/h Poultry Feed Workshop Payback Math | Fodderax',
+  'vertical-vs-horizontal-tmr-mixer-guide': 'Vertical vs. Horizontal TMR Mixer Guide | Fodderax',
+  'factory-test-base-iso-quality-control': 'Inside Fodderax Factory Test Base & QA | Fodderax',
+  'wrapped-round-bale-silage-best-practices': 'Wrapped Round Bale Silage Moisture Guide | Fodderax',
+};
+const seoTitle = ARTICLE_TITLES[article.slug] || `${article.title} | Fodderax`;
+const seoDesc = clampDesc(article.excerpt, 154);
 ---
 
 <BaseLayout
-  title={`${article.title} | Fodderax`}
-  description={article.excerpt}
+  title={seoTitle}
+  description={seoDesc}
   activeNav="news"
   quoteContext={recProd?.title || article.title}
+  ogImage={`/images/og/news-${article.slug}.jpg`}
+  preloadImage={article.cover}
 >
   <script type="application/ld+json" set:html={JSON.stringify(articleLd)} />
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
@@ -86,7 +101,7 @@ const breadcrumbLd = {
         </div>
 
         <figure class="art-cover">
-          <img src={article.cover} alt={article.title} />
+          <img src={article.cover} alt={article.title} {...imgSize(article.cover)} fetchpriority="high" decoding="async" />
         </figure>
 
         <!-- Structured Body Sections -->
@@ -130,7 +145,7 @@ const breadcrumbLd = {
         {recProd && (
           <div class="rec-card">
             <a href={`/products/${recProd.slug}/`} class="rec-img">
-              <img src={recProd.hero} alt={recProd.title} loading="lazy" />
+              <img src={recProd.hero} alt={recProd.title} {...imgSize(recProd.hero)} loading="lazy" decoding="async" />
             </a>
             <div class="rec-body">
               <div class="kick">Recommended Equipment</div>
@@ -185,7 +200,7 @@ const breadcrumbLd = {
             <div class="mini-prods">
               {relProds.map((p) => p && (
                 <a href={`/products/${p.slug}/`} class="mp-row">
-                  <img src={p.hero} alt={p.title} loading="lazy" />
+                  <img src={p.hero} alt={p.title} {...imgSize(p.hero)} loading="lazy" decoding="async" />
                   <div>
                     <strong>{p.title}</strong>
                     <span>{p.summarySpec}</span>
@@ -202,9 +217,9 @@ const breadcrumbLd = {
           <form action={SITE.inquiryAction} method="POST" data-inquiry-form class="mini-form">
             <input type="hidden" name="source" value={`article-${article.slug}`} />
             <input type="hidden" name="product" value={recProd?.title || article.title} />
-            <input type="text" name="name" class="field" placeholder="Your Name *" required />
-            <input type="text" name="contact" class="field" placeholder="Email / WhatsApp *" required />
-            <textarea name="message" class="field" placeholder="Your raw material & target capacity..."></textarea>
+            <input type="text" name="name" class="field" placeholder="Your Name *" aria-label="Your name" required />
+            <input type="text" name="contact" class="field" placeholder="Email / WhatsApp *" aria-label="Email or WhatsApp" required />
+            <textarea name="message" class="field" placeholder="Your raw material & target capacity..." aria-label="Raw material and target capacity"></textarea>
             <button type="submit" class="btn btn-pri btn-block">Send Question</button>
             <div class="form-msg" data-form-msg aria-live="polite"></div>
           </form>
@@ -227,7 +242,7 @@ const breadcrumbLd = {
         {relArticles.map((a) => (
           <a href={`/news/${a.slug}/`} class="rel-card">
             <div class="rel-img">
-              <img src={a.cover} alt={a.title} loading="lazy" />
+              <img src={a.cover} alt={a.title} {...imgSize(a.cover)} loading="lazy" decoding="async" />
               <span>{a.categoryLabel}</span>
             </div>
             <div class="rel-body">

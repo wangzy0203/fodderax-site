@@ -2,6 +2,7 @@
 import '../../styles/global.css';
 import AnalyticsHead from '../../components/AnalyticsHead.astro';
 import { SITE, whatsappUrl } from '../../data/site';
+import { imgSize } from '../../utils/img';
 
 const MODELS = [
   { model: 'FX-CC04', capacity: '0.4–0.8 t/h', herd: '10–30 cattle / 40–100 sheep', cutLen: '10–30 mm · 4 Blades', power: '2.2–3 kW (220V/380V) or 6.5 HP Diesel' },
@@ -25,9 +26,15 @@ const waHref = whatsappUrl('FX-CC Chaff Cutter factory price and running video')
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>FX-CC Chaff Cutter — Factory Direct Price | Fodderax (Since 1973)</title>
-    <meta name="description" content="Factory-direct 0.4–6.0 t/h chaff cutters for cattle, dairy and sheep farms. Electric, diesel or PTO. ISO 9001 certified factory since 1973. Get FOB/CIF quote in 12 hours." />
+    <title>FX-CC Chaff Cutter — Factory Direct Price | Fodderax</title>
+    <meta name="description" content="Factory-direct 0.4–6.0 t/h chaff cutters for cattle, dairy and sheep farms. Electric, diesel or PTO drive. Request FOB/CIF pricing within 12 hours." />
     <meta name="robots" content="noindex, nofollow" />
+    <meta property="og:title" content="FX-CC Chaff Cutter — Factory Direct Price | Fodderax" />
+    <meta property="og:description" content="Factory-direct 0.4–6.0 t/h chaff cutters for cattle, dairy and sheep farms. Electric, diesel or PTO drive. Request FOB/CIF pricing within 12 hours." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={`${SITE.url}/images/og/prod-chaff-cutter.jpg`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={`${SITE.url}/images/og/prod-chaff-cutter.jpg`} />
     <link rel="icon" type="image/png" href="/images/brand/favicon.png" />
     <AnalyticsHead />
   </head>
@@ -63,10 +70,10 @@ const waHref = whatsappUrl('FX-CC Chaff Cutter factory price and running video')
           </ul>
           <div class="lp-hero-visual">
             <div class="lp-vis-main">
-              <img src="/images/products/p01-chaff-hero.png" alt="Fodderax FX-CC Series Chaff Cutter" />
+              <img src="/images/products/p01-chaff-hero.webp" alt="Fodderax FX-CC Series Chaff Cutter" {...imgSize('/images/products/p01-chaff-hero.webp')} fetchpriority="high" decoding="async" />
             </div>
             <div class="lp-vis-meta">
-              <img src="/images/materials/mat-01-shred.jpg" alt="Chopped 10-50mm green forage output" />
+              <img src="/images/materials/mat-01-shred.webp" alt="Chopped 10-50mm green forage output" {...imgSize('/images/materials/mat-01-shred.webp')} loading="lazy" decoding="async" />
               <div class="lp-vis-specs">
                 <div><strong>0.4–6.0 t/h</strong><span>Output Range</span></div>
                 <div><strong>10–50 mm</strong><span>Multi-Gear Cut</span></div>
@@ -85,9 +92,9 @@ const waHref = whatsappUrl('FX-CC Chaff Cutter factory price and running video')
             <input type="hidden" name="source" value="lp-chaff-cutter" />
             <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
             <div class="lp-fields">
-              <input type="text" name="name" class="field" placeholder="Your Name *" required />
-              <input type="text" name="contact" class="field" placeholder="WhatsApp Number or Email *" required />
-              <input type="text" name="country" class="field" placeholder="Country &amp; Nearest Port *" required />
+              <input type="text" name="name" class="field" placeholder="Your Name *" aria-label="Your name" required />
+              <input type="text" name="contact" class="field" placeholder="WhatsApp Number or Email *" aria-label="WhatsApp number or email" required />
+              <input type="text" name="country" class="field" placeholder="Country &amp; Nearest Port *" aria-label="Country and nearest port" required />
               <select name="product" id="lpModelSelect" class="field" aria-label="Model tier">
                 <option value="FX-CC Chaff Cutter (Need Sizing Help)">Select Capacity Tier (or Ask Engineer)</option>
                 <option value="FX-CC04 (0.4–0.8 t/h)">FX-CC04 (0.4–0.8 t/h)</option>
@@ -101,7 +108,7 @@ const waHref = whatsappUrl('FX-CC Chaff Cutter factory price and running video')
                 <option value="Diesel Engine">Power: Diesel Engine</option>
                 <option value="Tractor PTO">Power: Tractor PTO</option>
               </select>
-              <textarea name="message" class="field" placeholder="Optional: herd size, raw crop (Napier grass / corn stalks) or spare blade request..."></textarea>
+              <textarea name="message" class="field" placeholder="Optional: herd size, raw crop (Napier grass / corn stalks) or spare blade request..." aria-label="Optional herd size or crop requirements"></textarea>
               <button type="submit" class="btn btn-grn btn-block lp-submit">Get Factory Quote &amp; Video →</button>
               <div class="form-msg" data-form-msg aria-live="polite"></div>
               <div class="lp-or">
@@ -128,11 +135,11 @@ const waHref = whatsappUrl('FX-CC Chaff Cutter factory price and running video')
       <div class="container proof-grid">
         <div class="proof-photos">
           <figure>
-            <img src="/images/details/p01-detail-blades.jpg" alt="Heat-treated alloy cutting blades inside FX-CC chaff cutter" loading="lazy" />
+            <img src="/images/details/p01-detail-blades.webp" alt="Heat-treated alloy cutting blades inside FX-CC chaff cutter" {...imgSize('/images/details/p01-detail-blades.webp')} loading="lazy" decoding="async" />
             <figcaption>Thickened heat-treated alloy blades stay sharp across tough stalks</figcaption>
           </figure>
           <figure>
-            <img src="/images/materials/mat-01-shred.jpg" alt="Uniform chopped cattle and sheep forage output" loading="lazy" />
+            <img src="/images/materials/mat-01-shred.webp" alt="Uniform chopped cattle and sheep forage output" {...imgSize('/images/materials/mat-01-shred.webp')} loading="lazy" decoding="async" />
             <figcaption>Uniform 10–50 mm cuts improve intake and compact cleanly for silage</figcaption>
           </figure>
         </div>
@@ -197,10 +204,10 @@ const waHref = whatsappUrl('FX-CC Chaff Cutter factory price and running video')
           <h2>Real Workshops, Stock &amp; Export Packing — Not a Trading Broker</h2>
         </div>
         <div class="fac4">
-          <figure><img src="/images/company/aerial-campus-east.jpg" alt="100,000 m² Fodderax factory" loading="lazy" /><figcaption>100,000 m² Owned Campuses</figcaption></figure>
-          <figure><img src="/images/company/workshop-chaff-line.jpg" alt="FX-CC chaff cutter assembly line" loading="lazy" /><figcaption>Dedicated FX-CC Production Line</figcaption></figure>
-          <figure><img src="/images/company/showroom-arch-v2.jpg" alt="Tested stock units in Fodderax showroom" loading="lazy" /><figcaption>Ready Stock for Fast Dispatch</figcaption></figure>
-          <figure><img src="/images/delivery/del-v2-02-container-crate.jpg" alt="Fodderax branded plywood export crate loaded into 40HQ container" loading="lazy" /><figcaption>Branded Export Crating &amp; 40HQ</figcaption></figure>
+          <figure><img src="/images/company/aerial-campus-east.webp" alt="100,000 m² Fodderax factory" {...imgSize('/images/company/aerial-campus-east.webp')} loading="lazy" decoding="async" /><figcaption>100,000 m² Owned Campuses</figcaption></figure>
+          <figure><img src="/images/company/workshop-chaff-line.webp" alt="FX-CC chaff cutter assembly line" {...imgSize('/images/company/workshop-chaff-line.webp')} loading="lazy" decoding="async" /><figcaption>Dedicated FX-CC Production Line</figcaption></figure>
+          <figure><img src="/images/company/showroom-arch-v2.webp" alt="Tested stock units in Fodderax showroom" {...imgSize('/images/company/showroom-arch-v2.webp')} loading="lazy" decoding="async" /><figcaption>Ready Stock for Fast Dispatch</figcaption></figure>
+          <figure><img src="/images/delivery/del-v2-02-container-crate.webp" alt="Fodderax branded plywood export crate loaded into 40HQ container" {...imgSize('/images/delivery/del-v2-02-container-crate.webp')} loading="lazy" decoding="async" /><figcaption>Branded Export Crating &amp; 40HQ</figcaption></figure>
         </div>
       </div>
     </section>

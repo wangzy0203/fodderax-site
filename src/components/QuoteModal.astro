@@ -15,10 +15,10 @@ import { SITE, PRODUCT_CATEGORIES, ALL_PRODUCTS } from '../data/site';
     <form class="quote-form" action={SITE.inquiryAction} method="POST" data-inquiry-form>
       <input type="hidden" name="source" value="quote-modal" />
       <div class="form-grid">
-        <input type="text" name="name" class="field" placeholder="Name *" required />
-        <input type="email" name="email" class="field" placeholder="Email *" required />
-        <input type="text" name="whatsapp" class="field" placeholder="WhatsApp / Phone" />
-        <input type="text" name="country" class="field" placeholder="Country" />
+        <input type="text" name="name" class="field" placeholder="Name *" aria-label="Your name" required />
+        <input type="email" name="email" class="field" placeholder="Email *" aria-label="Email address" required />
+        <input type="text" name="whatsapp" class="field" placeholder="WhatsApp / Phone" aria-label="WhatsApp or phone number" />
+        <input type="text" name="country" class="field" placeholder="Country" aria-label="Country" />
         <select name="product" id="quoteProductSelect" class="field full" aria-label="Product">
           <option value="">Select FX machine or business pillar (optional)</option>
           <optgroup label="Core FX Machines (25 Models)">
@@ -39,7 +39,7 @@ import { SITE, PRODUCT_CATEGORIES, ALL_PRODUCTS } from '../data/site';
             <option value="Distributor Partnership">Distributor Partnership</option>
           </optgroup>
         </select>
-        <textarea name="message" class="field full" placeholder="Your requirements: raw material, target capacity (t/h), local voltage (e.g. 380V 50Hz)..."></textarea>
+        <textarea name="message" class="field full" placeholder="Your requirements: raw material, target capacity (t/h), local voltage (e.g. 380V 50Hz)..." aria-label="Inquiry requirements"></textarea>
         <div class="full quote-foot">
           <button type="submit" class="btn btn-pri">Send Inquiry</button>
           <span class="quote-hint">Redirects to confirmation page on production server.</span>

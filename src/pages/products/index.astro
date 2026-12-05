@@ -8,6 +8,7 @@ import {
   RETROFIT_STAGES,
   getProductsByCategory,
 } from '../../data/products';
+import { imgSize } from '../../utils/img';
 
 const totalCount = CATEGORIES.reduce((sum, c) => sum + getProductsByCategory(c.slug).length, 0);
 const coreTotal = CATEGORIES.reduce((sum, c) => sum + getProductsByCategory(c.slug).filter((p) => !p.isAuxiliary).length, 0);
@@ -15,9 +16,10 @@ const auxTotal = totalCount - coreTotal;
 ---
 
 <BaseLayout
-  title={`Fodder & Feed Machinery — 4 Business Pillars & ${totalCount} FX Models | Fodderax`}
-  description={`Browse all ${totalCount} Fodderax FX-series machines (${coreTotal} core farm & mill models + ${auxTotal} commercial feed-line auxiliaries) across 4 business pillars: Cattle & Sheep Forage/TMR/Bedding, Commercial Feed Mills (1–10 t/h), Poultry Self-Mix Workshops (0.3–3 t/h), and Smart Retrofit Upgrades.`}
+  title={`Feed & Forage Machinery — ${totalCount} FX Models | Fodderax`}
+  description="Explore 35 FX-series machines across 4 pillars: cattle & sheep forage/TMR, 1–10 t/h commercial feed mills, poultry self-mix lines and smart retrofits."
   activeNav="products"
+  preloadImage="/images/company/showroom-arch-v2.webp"
 >
   <PageBanner
     title="Products &amp; 4 Business Pillars"
@@ -26,7 +28,7 @@ const auxTotal = totalCount - coreTotal;
       { label: 'Home', href: '/' },
       { label: 'Products' },
     ]}
-    backgroundImage="/images/company/showroom-arch-v2.jpg"
+    backgroundImage="/images/company/showroom-arch-v2.webp"
   />
 
   <!-- ① Sticky 4-Pillar Quick-Jump & Instant Filter Bar -->
@@ -91,9 +93,9 @@ const auxTotal = totalCount - coreTotal;
                         >
                           <a href={`/products/${p.slug}/`} class:list={['pcard-stage', p.heroIsPhoto && 'is-photo']}>
                             <span class="fx-tag">{p.fxCode}</span>
-                            <img class="img-main" src={p.hero} alt={`${p.fxCode} ${p.title}`} loading="lazy" />
+                            <img class="img-main" src={p.hero} alt={`${p.fxCode} ${p.title}`} {...imgSize(p.hero)} loading="lazy" decoding="async" />
                             {p.insets[0] && (
-                              <img class="img-detail" src={p.insets[0].image} alt={`${p.title} — ${p.insets[0].caption}`} loading="lazy" />
+                              <img class="img-detail" src={p.insets[0].image} alt={`${p.title} — ${p.insets[0].caption}`} {...imgSize(p.insets[0].image)} loading="lazy" decoding="async" />
                             )}
                             {p.insets[0] && <span class="detail-pill">Detail: {p.insets[0].caption}</span>}
                           </a>
@@ -122,7 +124,7 @@ const auxTotal = totalCount - coreTotal;
                         <p>From raw grain pre-cleaning, VFD uniform feeding, screw/drag conveying, vertical elevation, galvanized storage silos and pulse dust control to drying, counterflow cooling, crumbling/grading and automated bagging.</p>
                       </div>
                       <div class="aux-banner-img">
-                        <img src="/images/solutions/aux-line-panorama-v2.jpg" alt="Integrated Fodderax commercial feed mill auxiliary suite" loading="lazy" />
+                        <img src="/images/solutions/aux-line-panorama-v2.webp" alt="Integrated Fodderax commercial feed mill auxiliary suite" {...imgSize('/images/solutions/aux-line-panorama-v2.webp')} loading="lazy" decoding="async" />
                       </div>
                     </div>
 
@@ -134,9 +136,9 @@ const auxTotal = totalCount - coreTotal;
                         >
                           <a href={`/products/${p.slug}/`} class:list={['pcard-stage', p.heroIsPhoto && 'is-photo']}>
                             <span class="fx-tag aux">{p.fxCode}</span>
-                            <img class="img-main" src={p.hero} alt={`${p.fxCode} ${p.title}`} loading="lazy" />
+                            <img class="img-main" src={p.hero} alt={`${p.fxCode} ${p.title}`} {...imgSize(p.hero)} loading="lazy" decoding="async" />
                             {p.insets[0] && (
-                              <img class="img-detail" src={p.insets[0].image} alt={`${p.title} — ${p.insets[0].caption}`} loading="lazy" />
+                              <img class="img-detail" src={p.insets[0].image} alt={`${p.title} — ${p.insets[0].caption}`} {...imgSize(p.insets[0].image)} loading="lazy" decoding="async" />
                             )}
                             {p.insets[0] && <span class="detail-pill">Detail: {p.insets[0].caption}</span>}
                           </a>
@@ -166,9 +168,9 @@ const auxTotal = totalCount - coreTotal;
                     >
                       <a href={`/products/${p.slug}/`} class:list={['pcard-stage', p.heroIsPhoto && 'is-photo']}>
                         <span class="fx-tag">{p.fxCode}</span>
-                        <img class="img-main" src={p.hero} alt={`${p.fxCode} ${p.title}`} loading="lazy" />
+                        <img class="img-main" src={p.hero} alt={`${p.fxCode} ${p.title}`} {...imgSize(p.hero)} loading="lazy" decoding="async" />
                         {p.insets[0] && (
-                          <img class="img-detail" src={p.insets[0].image} alt={`${p.title} — ${p.insets[0].caption}`} loading="lazy" />
+                          <img class="img-detail" src={p.insets[0].image} alt={`${p.title} — ${p.insets[0].caption}`} {...imgSize(p.insets[0].image)} loading="lazy" decoding="async" />
                         )}
                         {p.insets[0] && <span class="detail-pill">Detail: {p.insets[0].caption}</span>}
                       </a>
@@ -193,7 +195,7 @@ const auxTotal = totalCount - coreTotal;
                 {RETROFIT_STAGES.map((st) => (
                   <article class="retro-card">
                     <div class="retro-img">
-                      <img src={st.image} alt={st.title} loading="lazy" />
+                      <img src={st.image} alt={st.title} {...imgSize(st.image)} loading="lazy" decoding="async" />
                       <span class="retro-badge">{st.stage} · {st.code}</span>
                     </div>
                     <div class="retro-body">
@@ -251,10 +253,10 @@ const auxTotal = totalCount - coreTotal;
             <option>Maize / Soybean Meal / Aquafeed</option>
             <option>Logs / Branches / Bedding Sawdust</option>
           </select>
-          <input type="text" name="capacity" class="field" placeholder="Target Capacity (e.g. 2 t/h or 300 cattle)" />
-          <input type="text" name="voltage" class="field" placeholder="Local Voltage / Diesel / Tractor PTO" />
-          <input type="text" name="name" class="field" placeholder="Your Name *" required />
-          <input type="text" name="contact" class="field" placeholder="Email / WhatsApp *" required />
+          <input type="text" name="capacity" class="field" placeholder="Target Capacity (e.g. 2 t/h or 300 cattle)" aria-label="Target capacity" />
+          <input type="text" name="voltage" class="field" placeholder="Local Voltage / Diesel / Tractor PTO" aria-label="Local power or drive type" />
+          <input type="text" name="name" class="field" placeholder="Your Name *" aria-label="Your name" required />
+          <input type="text" name="contact" class="field" placeholder="Email / WhatsApp *" aria-label="Email or WhatsApp" required />
           <div class="full">
             <button type="submit" class="btn btn-pri">Get Model Recommendation</button>
           </div>

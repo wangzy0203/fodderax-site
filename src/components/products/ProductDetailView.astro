@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SITE, whatsappUrl } from '../../data/site';
+import { imgSize } from '../../utils/img';
+import { clampDesc } from '../../utils/seo';
 import {
   getProductBySlug,
   getSolutionBySlug,
@@ -30,17 +32,6 @@ const gallery = [
   { src: product.output.image, label: `${product.output.tag}: ${product.output.sub}`, isCutout: false },
 ];
 
-const productSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Product',
-  name: `${product.title} (${product.series})`,
-  description: product.stand,
-  image: `${SITE.url}${product.hero}`,
-  brand: { '@type': 'Brand', name: SITE.brand },
-  manufacturer: { '@type': 'Organization', name: SITE.legalName },
-  category: product.categoryName,
-};
-
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -61,15 +52,23 @@ const crumbSchema = {
     { '@type': 'ListItem', position: 4, name: product.title, item: `${SITE.url}/products/${product.slug}/` },
   ],
 };
+
+const seriesCode = product.series.replace(/\s+SERIES$/i, '');
+const seoTitle =
+  product.slug === 'drum-pre-cleaner-magnetic-separator'
+    ? 'Drum Pre-Cleaner & Magnetic Separator (FX-SL) | Fodderax'
+    : `${product.title} (${seriesCode}) | Fodderax`;
+const seoDesc = clampDesc(`${product.title} (${seriesCode}): ${product.summarySpec}. ${product.stand}`, 154);
 ---
 
 <BaseLayout
-  title={`${product.title} (${product.series}) — Specifications & Quote | Fodderax`}
-  description={`${product.stand} ${product.summarySpec}. Factory-direct manufacturer since 1973.`}
+  title={seoTitle}
+  description={seoDesc}
   activeNav="products"
   quoteContext={product.title}
+  ogImage={`/images/og/prod-${product.slug}.jpg`}
+  preloadImage={gallery[0].src}
 >
-  <script type="application/ld+json" set:html={JSON.stringify(productSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(crumbSchema)} />
 
@@ -90,23 +89,22 @@ const crumbSchema = {
     <div class="container pd-hero-grid">
       <div class="pd-gallery">
         <button type="button" class:list={['pd-main-stage', !product.heroIsPhoto && 'is-cutout']} id="pdMainStage" aria-label="Click to zoom image">
-          <img id="pdMainImg" src={gallery[0].src} alt={gallery[0].label} />
+          <img id="pdMainImg" src={gallery[0].src} alt={gallery[0].label} {...imgSize(gallery[0].src)} fetchpriority="high" decoding="async" />
           <span class="pd-stage-cap" id="pdMainCap">{gallery[0].label}</span>
           <span class="pd-zoom-hint">⤢ Zoom</span>
         </button>
 
-        <div class="pd-thumbs" role="tablist" aria-label="Product gallery thumbnails">
+        <div class="pd-thumbs" role="group" aria-label="Product gallery thumbnails">
           {gallery.map((g, idx) => (
             <button
               type="button"
-              role="tab"
               class:list={['pd-thumb', idx === 0 && 'on', g.isCutout && 'cutout']}
-              aria-selected={idx === 0 ? 'true' : 'false'}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
               data-gal-src={g.src}
               data-gal-cap={g.label}
               data-gal-cutout={g.isCutout ? '1' : '0'}
             >
-              <img src={g.src} alt={g.label} />
+              <img src={g.src} alt={g.label} {...imgSize(g.src)} loading="lazy" decoding="async" />
             </button>
           ))}
         </div>
@@ -170,9 +168,9 @@ const crumbSchema = {
         <h2>Raw Input to Finished Output</h2>
         <div class="ba-box">
           <div class="ba-viewport">
-            <img class="ba-img" src={product.output.image} alt={product.output.tag} />
+            <img class="ba-img" src={product.output.image} alt={product.output.tag} {...imgSize(product.output.image)} loading="lazy" decoding="async" />
             <div class="ba-before" id="pdBaBefore">
-              <img class="ba-img" src={product.input.image} alt={product.input.tag} />
+              <img class="ba-img" src={product.input.image} alt={product.input.tag} {...imgSize(product.input.image)} loading="lazy" decoding="async" />
             </div>
             <div class="ba-line" id="pdBaLine"><span>↔</span></div>
             <div class="ba-lbl left"><strong>{product.input.tag}</strong><small>{product.input.sub}</small></div>
@@ -217,7 +215,7 @@ const crumbSchema = {
       <div class="detail-duo">
         {product.insets.map((ins, i) => (
           <div class="dd-card">
-            <img src={ins.image} alt={`${product.title} — ${ins.caption}`} loading="lazy" />
+            <img src={ins.image} alt={`${product.title} — ${ins.caption}`} {...imgSize(ins.image)} loading="lazy" decoding="async" />
             <div class="dd-cap">
               <span>DETAIL 0{i + 1}</span>
               <strong>{ins.caption}</strong>
@@ -298,7 +296,7 @@ const crumbSchema = {
         {product.uses.map((u, idx) => (
           <div class="app-card">
             <div class="app-thumb">
-              <img src={idx === 0 ? product.input.image : product.output.image} alt={u.title} loading="lazy" />
+              <img src={idx === 0 ? product.input.image : product.output.image} alt={u.title} {...imgSize(idx === 0 ? product.input.image : product.output.image)} loading="lazy" decoding="async" />
             </div>
             <div class="app-body">
               <span class="tag-g">Use Case 0{idx + 1}</span>
@@ -309,7 +307,7 @@ const crumbSchema = {
         ))}
 
         <div class="video-card">
-          <img src="/images/company/workshop-assembly-hall.jpg" alt="Fodderax factory running trial" loading="lazy" />
+          <img src="/images/company/workshop-assembly-hall.webp" alt="Fodderax factory running trial" {...imgSize('/images/company/workshop-assembly-hall.webp')} loading="lazy" decoding="async" />
           <div class="vc-overlay">
             <span class="vc-pill">▶ Live Trial Available</span>
             <h3>Watch It Run on Your Material</h3>
@@ -333,9 +331,9 @@ const crumbSchema = {
       </div>
 
       <div class="pack-grid">
-        <div class="pack-img"><img src="/images/delivery/del-v2-01-crane-loading.jpg" alt="Factory overhead crane loading stretch-wrapped Fodderax machine" loading="lazy" /><span>Factory Crane Loading &amp; Rust Wrap</span></div>
-        <div class="pack-img"><img src="/images/delivery/del-v2-02-container-crate.jpg" alt="Forklift loading Fodderax branded plywood export crate into 40HQ container" loading="lazy" /><span>Fodderax Export Crates &amp; 40HQ Loading</span></div>
-        <div class="pack-img"><img src="/images/delivery/del-v2-03-tmr-trailer.jpg" alt="Multi-unit Fodderax machinery braced on flatbed trailer for port transfer" loading="lazy" /><span>Flatbed Dispatch &amp; Ocean / Rail Freight</span></div>
+        <div class="pack-img"><img src="/images/delivery/del-v2-01-crane-loading.webp" alt="Factory overhead crane loading stretch-wrapped Fodderax machine" {...imgSize('/images/delivery/del-v2-01-crane-loading.webp')} loading="lazy" decoding="async" /><span>Factory Crane Loading &amp; Rust Wrap</span></div>
+        <div class="pack-img"><img src="/images/delivery/del-v2-02-container-crate.webp" alt="Forklift loading Fodderax branded plywood export crate into 40HQ container" {...imgSize('/images/delivery/del-v2-02-container-crate.webp')} loading="lazy" decoding="async" /><span>Fodderax Export Crates &amp; 40HQ Loading</span></div>
+        <div class="pack-img"><img src="/images/delivery/del-v2-03-tmr-trailer.webp" alt="Multi-unit Fodderax machinery braced on flatbed trailer for port transfer" {...imgSize('/images/delivery/del-v2-03-tmr-trailer.webp')} loading="lazy" decoding="async" /><span>Flatbed Dispatch &amp; Ocean / Rail Freight</span></div>
         <div class="pack-specs">
           <h3>Export Terms</h3>
           <ul>
@@ -372,12 +370,12 @@ const crumbSchema = {
         <p class="inq-sub">Share your feedstock, hourly output and local voltage — our engineers reply within 12 hours.</p>
         <form class="form-grid" action={SITE.inquiryAction} method="POST" data-inquiry-form>
           <input type="hidden" name="source" value={`product-${product.slug}`} />
-          <input type="text" name="name" class="field" placeholder="Name *" required />
-          <input type="email" name="email" class="field" placeholder="Email *" required />
-          <input type="text" name="whatsapp" class="field" placeholder="WhatsApp / Phone" />
-          <input type="text" name="country" class="field" placeholder="Country &amp; Voltage" />
-          <input type="text" name="product" class="field full" value={`${product.title} (${product.series})`} readonly />
-          <textarea name="message" class="field full" placeholder="Target capacity (t/h), raw materials, electric / diesel / PTO preference..."></textarea>
+          <input type="text" name="name" class="field" placeholder="Name *" aria-label="Your name" required />
+          <input type="email" name="email" class="field" placeholder="Email *" aria-label="Email address" required />
+          <input type="text" name="whatsapp" class="field" placeholder="WhatsApp / Phone" aria-label="WhatsApp or phone number" />
+          <input type="text" name="country" class="field" placeholder="Country &amp; Voltage" aria-label="Country and local voltage" />
+          <input type="text" name="product" class="field full" value={`${product.title} (${product.series})`} aria-label="Selected machine" readonly />
+          <textarea name="message" class="field full" placeholder="Target capacity (t/h), raw materials, electric / diesel / PTO preference..." aria-label="Target capacity, raw materials and power requirements"></textarea>
           <div class="full inq-acts">
             <button type="submit" class="btn btn-pri">Send Machine Inquiry</button>
             <a href={waHref} target="_blank" rel="noopener" class="btn btn-grn">Chat on WhatsApp</a>
@@ -403,7 +401,7 @@ const crumbSchema = {
         {relatedProducts.map((rp) => (
           <article class="rcard">
             <a href={`/products/${rp.slug}/`} class:list={['rcard-stage', rp.heroIsPhoto && 'is-photo']}>
-              <img src={rp.hero} alt={rp.title} loading="lazy" />
+              <img src={rp.hero} alt={rp.title} {...imgSize(rp.hero)} loading="lazy" decoding="async" />
             </a>
             <div class="rcard-body">
               <span class="rcard-cat">{rp.categoryShort}</span>
@@ -444,10 +442,10 @@ const crumbSchema = {
       btn.addEventListener('click', () => {
         thumbs.forEach((t) => {
           t.classList.remove('on');
-          t.setAttribute('aria-selected', 'false');
+          t.setAttribute('aria-pressed', 'false');
         });
         btn.classList.add('on');
-        btn.setAttribute('aria-selected', 'true');
+        btn.setAttribute('aria-pressed', 'true');
         const src = btn.getAttribute('data-gal-src') || '';
         const cap = btn.getAttribute('data-gal-cap') || '';
         const isCutout = btn.getAttribute('data-gal-cutout') === '1';
@@ -976,7 +974,7 @@ const crumbSchema = {
     align-items: flex-start;
   }
   .vc-pill {
-    background: rgba(55, 174, 79, 0.9);
+    background: rgba(32, 122, 51, 0.94);
     padding: 3px 9px;
     border-radius: 3px;
     font-size: 11px;

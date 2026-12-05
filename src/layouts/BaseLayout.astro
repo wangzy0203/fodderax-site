@@ -12,6 +12,8 @@ export interface Props {
   description?: string;
   activeNav?: 'home' | 'products' | 'solutions' | 'service' | 'about' | 'news' | 'contact' | '';
   quoteContext?: string;
+  ogImage?: string;
+  preloadImage?: string;
   lang?: string;
   dir?: 'ltr' | 'rtl';
   noindex?: boolean;
@@ -23,6 +25,8 @@ const {
   description = SITE.tagline,
   activeNav = '',
   quoteContext = '',
+  ogImage = '/images/og/default.jpg',
+  preloadImage = '',
   lang = 'en',
   dir = 'ltr',
   noindex = false,
@@ -30,6 +34,7 @@ const {
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site || SITE.url).toString();
+const ogImageUrl = new URL(ogImage, Astro.site || SITE.url).toString();
 const orgSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
@@ -56,14 +61,25 @@ const orgSchema = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalUrl} />
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
     <link rel="icon" type="image/png" href="/images/brand/favicon.png" />
+    <link rel="preload" href="/fonts/Figtree-VF.ttf" as="font" type="font/ttf" crossorigin />
+    {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
     {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:site_name" content={SITE.brand} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
     <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
+    <slot name="head" />
     <AnalyticsHead />
   </head>
   <body>

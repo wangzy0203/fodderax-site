@@ -4,6 +4,8 @@ import CtaBand from '../../components/CtaBand.astro';
 import { PROJECT_CASES } from '../../data/solutions';
 import { getProductBySlug } from '../../data/products';
 import { SITE, whatsappUrl } from '../../data/site';
+import { imgSize } from '../../utils/img';
+import { clampDesc } from '../../utils/seo';
 
 export function getStaticPaths() {
   return PROJECT_CASES.map((item, idx) => ({
@@ -33,13 +35,25 @@ const breadcrumbLd = {
     { '@type': 'ListItem', position: 3, name: item.title, item: `${SITE.url}/cases/${item.slug}/` },
   ],
 };
+const CASE_TITLES: Record<string, string> = {
+  'kazakhstan-dairy-tmr': '500-Head Dairy TMR & Silage Line, Kazakhstan | Fodderax',
+  'indonesia-poultry-feed-mill': '3 t/h On-Farm Poultry Feed Mill, Indonesia | Fodderax',
+  'india-chaff-dealer-batch': '40HQ FX-CC Chaff Cutter Container, India | Fodderax',
+  'south-africa-silage-baling': 'Diesel Silage Shredding & Baling, South Africa | Fodderax',
+  'uzbekistan-beef-forage': '800-Head Beef Feedlot TMR Setup, Uzbekistan | Fodderax',
+  'vietnam-commercial-pellet-line': '5 t/h Ring-Die Feed Pellet Line, Vietnam | Fodderax',
+};
+const seoTitle = CASE_TITLES[item.slug] || `${item.country} Case | Fodderax`;
+const seoDesc = clampDesc(item.summary, 154);
 ---
 
 <BaseLayout
-  title={`${item.title} | Fodderax Project Case`}
-  description={item.summary}
+  title={seoTitle}
+  description={seoDesc}
   activeNav="solutions"
   quoteContext={item.title}
+  ogImage={`/images/og/case-${item.slug}.jpg`}
+  preloadImage={item.heroImage}
 >
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
 
@@ -71,7 +85,7 @@ const breadcrumbLd = {
         <p class="hero-summary">{item.summary}</p>
 
         <div class="hero-photo">
-          <img src={item.heroImage} alt={item.title} />
+          <img src={item.heroImage} alt={item.title} {...imgSize(item.heroImage)} fetchpriority="high" decoding="async" />
         </div>
 
         <div class="outcome-strip">
@@ -151,7 +165,7 @@ const breadcrumbLd = {
         {item.timeline.map((t, i) => (
           <figure class="tl-card">
             <div class="tl-img">
-              <img src={t.img} alt={`${t.stage} — ${t.caption}`} loading="lazy" />
+              <img src={t.img} alt={`${t.stage} — ${t.caption}`} {...imgSize(t.img)} loading="lazy" decoding="async" />
               <span class="tl-num">0{i + 1}</span>
             </div>
             <figcaption>
@@ -178,7 +192,7 @@ const breadcrumbLd = {
         {products.map(({ qty, prod }) => prod && (
           <article class="p-card">
             <a href={`/products/${prod.slug}/`} class="p-img">
-              <img src={prod.hero} alt={prod.title} loading="lazy" />
+              <img src={prod.hero} alt={prod.title} {...imgSize(prod.hero)} loading="lazy" decoding="async" />
               <span class="p-qty">{qty}</span>
             </a>
             <div class="p-body">
@@ -208,7 +222,7 @@ const breadcrumbLd = {
       <div class="gal-grid">
         {item.gallery.map((img, i) => (
           <button type="button" class="gal-btn" data-case-zoom={img} aria-label={`Enlarge project photo ${i + 1}`}>
-            <img src={img} alt={`${item.title} photo ${i + 1}`} loading="lazy" />
+            <img src={img} alt={`${item.title} photo ${i + 1}`} {...imgSize(img)} loading="lazy" decoding="async" />
           </button>
         ))}
       </div>
@@ -245,7 +259,7 @@ const breadcrumbLd = {
         {related.map((c) => (
           <a href={`/cases/${c.slug}/`} class="rel-card">
             <div class="rel-img">
-              <img src={c.heroImage} alt={c.title} loading="lazy" />
+              <img src={c.heroImage} alt={c.title} {...imgSize(c.heroImage)} loading="lazy" decoding="async" />
               <span>{c.country}</span>
             </div>
             <div class="rel-body">

@@ -8,24 +8,24 @@
     "title": "Vertical TMR Mixer",
     "stand": "Stationary heavy-duty vertical conical mixer with hardened auger knives and load-cell weighing for consistent Total Mixed Rations on cattle and sheep ranches.",
     "pitch": "Stationary vertical conical TMR mixer with load-cell weighing that preserves effective forage fiber.",
-    "hero": "/images/products/p11-tmr-hero.png",
+    "hero": "/images/products/p11-tmr-hero.webp",
     "insets": [
       {
-        "image": "/images/details/p11-d1.jpg",
+        "image": "/images/details/p11-d1.webp",
         "caption": "Heavy Conical Tub"
       },
       {
-        "image": "/images/details/p11-d2.jpg",
+        "image": "/images/details/p11-d2.webp",
         "caption": "Weighing & Control"
       }
     ],
     "input": {
-      "image": "/images/materials/mat-01-shred.jpg",
+      "image": "/images/materials/mat-01-shred.webp",
       "tag": "Forage + Grain",
       "sub": "Silage, hay & concentrates"
     },
     "output": {
-      "image": "/images/materials/mat-04-tmr.jpg",
+      "image": "/images/materials/mat-04-tmr.webp",
       "tag": "Balanced TMR",
       "sub": "Even fiber-grain ration"
     },
@@ -146,24 +146,24 @@
     "title": "Trailed TMR Mixer Wagon",
     "stand": "Tractor PTO-driven vertical TMR mixer wagon that cuts, blends, hauls and side-discharges weighed dairy and beef rations in one pass.",
     "pitch": "Tractor PTO trailed TMR wagon that cuts, blends, hauls and side-discharges weighed rations in one pass.",
-    "hero": "/images/products/fx-tt-hero.png",
+    "hero": "/images/products/fx-tt-hero.webp",
     "insets": [
       {
-        "image": "/images/details/fx-tt-d1.jpg",
+        "image": "/images/details/fx-tt-d1.webp",
         "caption": "Discharge Belt & Ladder"
       },
       {
-        "image": "/images/details/fx-tt-d2.jpg",
+        "image": "/images/details/fx-tt-d2.webp",
         "caption": "Tandem Axle & Scale"
       }
     ],
     "input": {
-      "image": "/images/materials/mat-01-shred.jpg",
+      "image": "/images/materials/mat-01-shred.webp",
       "tag": "Bales & Silage",
       "sub": "Hay, silage & meal"
     },
     "output": {
-      "image": "/images/materials/mat-04-tmr.jpg",
+      "image": "/images/materials/mat-04-tmr.webp",
       "tag": "Delivered TMR",
       "sub": "Weighed aisle ration"
     },
@@ -284,24 +284,24 @@
     "title": "Horizontal TMR Mixer",
     "stand": "Stationary horizontal steel mixing hopper with hydraulic side discharge and electronic weighing for fast, uniform cattle and sheep Total Mixed Rations.",
     "pitch": "Low-clearance horizontal auger TMR mixer ideal for sheep sheds and standard-height dairy barns.",
-    "hero": "/images/products/fx-th-hero.png",
+    "hero": "/images/products/fx-th-hero.webp",
     "insets": [
       {
-        "image": "/images/details/p13-d1.jpg",
+        "image": "/images/details/p13-d1.webp",
         "caption": "Weighing & Gate"
       },
       {
-        "image": "/images/details/p13-d2.jpg",
+        "image": "/images/details/p13-d2.webp",
         "caption": "Motor & Control"
       }
     ],
     "input": {
-      "image": "/images/materials/mat-01-shred.jpg",
+      "image": "/images/materials/mat-01-shred.webp",
       "tag": "Forage + Grain",
       "sub": "Silage, chaff & meal"
     },
     "output": {
-      "image": "/images/materials/mat-04-tmr.jpg",
+      "image": "/images/materials/mat-04-tmr.webp",
       "tag": "Uniform TMR",
       "sub": "Balanced low-height mix"
     },
@@ -422,24 +422,24 @@
     "title": "Trailed Silage Chopper",
     "stand": "Heavy wheeled high-throw silage chopper built for large-volume field or yard chopping of whole corn stalks directly into trailers and silage pits.",
     "pitch": "Heavy four-wheel high-throw silage chopper for rapid yard or field chopping directly into trailers and pits.",
-    "hero": "/images/products/fx-sc-hero.png",
+    "hero": "/images/products/fx-sc-hero.webp",
     "insets": [
       {
-        "image": "/images/details/p17-d1.jpg",
+        "image": "/images/details/p17-d1.webp",
         "caption": "High-Throw Chute"
       },
       {
-        "image": "/images/details/p17-d2.jpg",
+        "image": "/images/details/p17-d2.webp",
         "caption": "Hardened Blades"
       }
     ],
     "input": {
-      "image": "/images/details/p01-raw-forage.jpg",
+      "image": "/images/details/p01-raw-forage.webp",
       "tag": "Whole Corn Stalks",
       "sub": "Fresh harvest or dry stalks"
     },
     "output": {
-      "image": "/images/materials/mat-01-shred.jpg",
+      "image": "/images/materials/mat-01-shred.webp",
       "tag": "Silage Chaff",
       "sub": "High-throw trailer load"
     },
@@ -552,24 +552,24 @@
     "title": "Rotary Tub Hay Cutter",
     "stand": "High-capacity rotating tub disc cutter engineered to shred whole dry hay bales, loose straw and stalks rapidly via loader or manual top-drop feeding.",
     "pitch": "High-capacity rotary tub hay cutter that accepts whole round or square bales directly without hand untying.",
-    "hero": "/images/products/p16-disc-hero.png",
+    "hero": "/images/products/p16-disc-hero.webp",
     "insets": [
       {
-        "image": "/images/details/p16-d1.jpg",
+        "image": "/images/details/p16-d1.webp",
         "caption": "Rotary Feed Tub"
       },
       {
-        "image": "/images/details/p16-d2.jpg",
+        "image": "/images/details/p16-d2.webp",
         "caption": "Twin-Motor Drive"
       }
     ],
     "input": {
-      "image": "/images/details/p03-raw-straw.jpg",
+      "image": "/images/details/p03-raw-straw.webp",
       "tag": "Whole Hay / Straw",
       "sub": "Loose stacks or whole bales"
     },
     "output": {
-      "image": "/images/materials/mat-01-shred.jpg",
+      "image": "/images/materials/mat-01-shred.webp",
       "tag": "Shredded Forage",
       "sub": "High-volume TMR roughage"
     },
@@ -682,24 +682,24 @@
     "title": "Straw Rubbing Shredder",
     "stand": "Cuts and rubs coarse corn stalks, rice straw and dry hay along the fiber into soft, silky filaments that cattle and sheep eat completely.",
     "pitch": "Cuts and rubs hard dry corn stalks and straw into soft silky filaments so cattle and sheep eat 95%+ without waste.",
-    "hero": "/images/products/p03-shredder-hero.png",
+    "hero": "/images/products/p03-shredder-hero.webp",
     "insets": [
       {
-        "image": "/images/details/p03-d1.jpg",
+        "image": "/images/details/p03-d1.webp",
         "caption": "Rubbing Rotor"
       },
       {
-        "image": "/images/details/p03-d2.jpg",
+        "image": "/images/details/p03-d2.webp",
         "caption": "Chain Conveyor"
       }
     ],
     "input": {
-      "image": "/images/details/p03-raw-straw.jpg",
+      "image": "/images/details/p03-raw-straw.webp",
       "tag": "Coarse Stalks",
       "sub": "Hard dry or wet straw"
     },
     "output": {
-      "image": "/images/materials/mat-01-shred.jpg",
+      "image": "/images/materials/mat-01-shred.webp",
       "tag": "Soft Filaments",
       "sub": "Split silky forage fiber"
     },
@@ -819,24 +819,24 @@
     "title": "Chaff Cutter",
     "stand": "Clean, uniform cutting of fresh green grass, whole corn stalks and dry straw for daily livestock feeding and seasonal silage storage.",
     "pitch": "Clean, uniform multi-gear forage slicing for daily green grass feeding and seasonal silage preparation.",
-    "hero": "/images/products/p01-chaff-hero.png",
+    "hero": "/images/products/p01-chaff-hero.webp",
     "insets": [
       {
-        "image": "/images/details/p01-detail-blades.jpg",
+        "image": "/images/details/p01-detail-blades.webp",
         "caption": "Alloy Blades"
       },
       {
-        "image": "/images/details/p01-detail-chain.jpg",
+        "image": "/images/details/p01-detail-chain.webp",
         "caption": "Auto Chain Feed"
       }
     ],
     "input": {
-      "image": "/images/details/p01-raw-forage.jpg",
+      "image": "/images/details/p01-raw-forage.webp",
       "tag": "Raw Input",
       "sub": "Whole stalks & grass"
     },
     "output": {
-      "image": "/images/materials/mat-01-shred.jpg",
+      "image": "/images/materials/mat-01-shred.webp",
       "tag": "Finished Chaff",
       "sub": "10–50 mm uniform cut"
     },
@@ -956,24 +956,24 @@
     "title": "Drum Chaff Cutter",
     "stand": "Enclosed belt-fed drum cutter built for clean, low-splash slicing of green pasture, Napier grass and tender stalks on daily-cut farms.",
     "pitch": "Enclosed belt-fed drum cutter built for clean, low-splash slicing of juicy Napier grass and tender stalks.",
-    "hero": "/images/products/p04-drum-hero.png",
+    "hero": "/images/products/p04-drum-hero.webp",
     "insets": [
       {
-        "image": "/images/details/p04-d1.jpg",
+        "image": "/images/details/p04-d1.webp",
         "caption": "Drum Blade Core"
       },
       {
-        "image": "/images/details/p04-d2.jpg",
+        "image": "/images/details/p04-d2.webp",
         "caption": "Steel Feed Rollers"
       }
     ],
     "input": {
-      "image": "/images/details/p01-raw-forage.jpg",
+      "image": "/images/details/p01-raw-forage.webp",
       "tag": "Fresh Pasture",
       "sub": "Green grass & stalks"
     },
     "output": {
-      "image": "/images/materials/mat-01-shred.jpg",
+      "image": "/images/materials/mat-01-shred.webp",
       "tag": "Crisp Grass Cut",
       "sub": "Clean 10–40 mm sections"
     },
@@ -1086,24 +1086,24 @@
     "title": "Chaff & Grain Combo",
     "stand": "Dual-hopper multi-purpose machine that chops fresh or dry roughage through one intake and grinds corn, grains or dry stalks through the other.",
     "pitch": "Two jobs in one compact shed footprint: chops roughage on the side and grinds maize or grains on top.",
-    "hero": "/images/products/p02-combo-hero.png",
+    "hero": "/images/products/p02-combo-hero.webp",
     "insets": [
       {
-        "image": "/images/details/p02-d1.jpg",
+        "image": "/images/details/p02-d1.webp",
         "caption": "Dual-Blade Rotor"
       },
       {
-        "image": "/images/details/p02-d2.jpg",
+        "image": "/images/details/p02-d2.webp",
         "caption": "Serrated Hammers"
       }
     ],
     "input": {
-      "image": "/images/details/p01-raw-forage.jpg",
+      "image": "/images/details/p01-raw-forage.webp",
       "tag": "Dual Raw Input",
       "sub": "Stalks & dry grain"
     },
     "output": {
-      "image": "/images/materials/mat-03-grain.jpg",
+      "image": "/images/materials/mat-03-grain.webp",
       "tag": "Chaff or Meal",
       "sub": "Chopped grass / ground meal"
     },
@@ -1218,24 +1218,24 @@
     "title": "Silage Round Baler & Wrapper",
     "stand": "Integrated round-chamber baler and automatic stretch-film wrapper that seals chopped corn silage and pasture grass into airtight fermented round bales.",
     "pitch": "Integrated round baler and automatic stretch-film wrapper sealing fermented silage for 12–24 months outdoor storage.",
-    "hero": "/images/products/p15-roundbaler-hero.png",
+    "hero": "/images/products/p15-roundbaler-hero.webp",
     "insets": [
       {
-        "image": "/images/details/p15-d1.jpg",
+        "image": "/images/details/p15-d1.webp",
         "caption": "Twin-Belt Wrapper"
       },
       {
-        "image": "/images/details/p15-d2.jpg",
+        "image": "/images/details/p15-d2.webp",
         "caption": "PLC Control Box"
       }
     ],
     "input": {
-      "image": "/images/materials/mat-01-shred.jpg",
+      "image": "/images/materials/mat-01-shred.webp",
       "tag": "Chopped Silage",
       "sub": "Fresh rubbed corn stalks"
     },
     "output": {
-      "image": "/images/materials/mat-02-bale.jpg",
+      "image": "/images/materials/mat-02-bale.webp",
       "tag": "Sealed Silage Bale",
       "sub": "Airtight anaerobic wrap"
     },
@@ -1350,24 +1350,24 @@
     "title": "Automatic Square Baler",
     "stand": "Hydraulic horizontal baler that compresses loose chopped corn silage, straw and hay into dense, stackable square bales for long-term storage.",
     "pitch": "Hydraulic horizontal square baler compressing chopped straw, hay and silage into dense stackable bales.",
-    "hero": "/images/products/p06-baler-hero.png",
+    "hero": "/images/products/p06-baler-hero.webp",
     "insets": [
       {
-        "image": "/images/details/p06-d1.jpg",
+        "image": "/images/details/p06-d1.webp",
         "caption": "Hydraulic Chamber"
       },
       {
-        "image": "/images/details/p06-d2.jpg",
+        "image": "/images/details/p06-d2.webp",
         "caption": "Control & Drive"
       }
     ],
     "input": {
-      "image": "/images/materials/mat-01-shred.jpg",
+      "image": "/images/materials/mat-01-shred.webp",
       "tag": "Loose Forage",
       "sub": "Chopped silage or straw"
     },
     "output": {
-      "image": "/images/materials/mat-02-bale.jpg",
+      "image": "/images/materials/mat-02-bale.webp",
       "tag": "Dense Square Bale",
       "sub": "Stackable & wrap-ready"
     },
@@ -1482,24 +1482,24 @@
     "title": "Feed Delivery Dispenser",
     "stand": "Dedicated barn-aisle dispenser that receives blended TMR from stationary mixers and lays even feed ribbons along cattle and sheep bunks.",
     "pitch": "Dedicated barn-aisle feed dispenser that receives blended TMR from stationary mixers and lays even bunk ribbons.",
-    "hero": "/images/products/fx-fd-hero.png",
+    "hero": "/images/products/fx-fd-hero.webp",
     "insets": [
       {
-        "image": "/images/details/fx-fd-d1.jpg",
+        "image": "/images/details/fx-fd-d1.webp",
         "caption": "Barn Electric Tricycle"
       },
       {
-        "image": "/images/details/fx-fd-d2.jpg",
+        "image": "/images/details/fx-fd-d2.webp",
         "caption": "Side Belt & Hydraulic"
       }
     ],
     "input": {
-      "image": "/images/materials/mat-04-tmr.jpg",
+      "image": "/images/materials/mat-04-tmr.webp",
       "tag": "Mixed TMR & Silage",
       "sub": "Loaded from FX-TV / FX-TH"
     },
     "output": {
-      "image": "/images/materials/mat-01-shred.jpg",
+      "image": "/images/materials/mat-01-shred.webp",
       "tag": "Even Bunk Ribbon",
       "sub": "Left, right or dual-side"
     },
@@ -1621,24 +1621,24 @@
     "title": "Silage Pit Unloader",
     "stand": "Self-propelled bunker-silo milling unloader that shaves compacted silage walls flat and loads fresh feed straight into TMR mixers.",
     "pitch": "Self-propelled bunker-silo milling unloader shaving compacted silage walls flat to cut spoilage by 8–15%.",
-    "hero": "/images/products/fx-su-hero.png",
+    "hero": "/images/products/fx-su-hero.webp",
     "insets": [
       {
-        "image": "/images/details/fx-su-d1.jpg",
+        "image": "/images/details/fx-su-d1.webp",
         "caption": "Rotary Milling Drum"
       },
       {
-        "image": "/images/details/fx-su-d2.jpg",
+        "image": "/images/details/fx-su-d2.webp",
         "caption": "Hydraulic Belt Lift"
       }
     ],
     "input": {
-      "image": "/images/materials/mat-02-bale.jpg",
+      "image": "/images/materials/mat-02-bale.webp",
       "tag": "Compacted Pit Wall",
       "sub": "Sealed concrete bunker"
     },
     "output": {
-      "image": "/images/materials/mat-01-shred.jpg",
+      "image": "/images/materials/mat-01-shred.webp",
       "tag": "Loose Fresh Silage",
       "sub": "Clean face, 0 air ingress"
     },
@@ -1757,24 +1757,24 @@
     "title": "Wood Sawdust Crusher",
     "stand": "Compact dual-intake blade-and-hammer crusher turning branches, timber offcuts and scrap pallets into clean sawdust for bedding and pellets.",
     "pitch": "Compact dual-intake blade-and-hammer crusher turning branches, offcuts and pallets into uniform bedding sawdust.",
-    "hero": "/images/products/p18-wood420-hero.png",
+    "hero": "/images/products/p18-wood420-hero.webp",
     "insets": [
       {
-        "image": "/images/details/p18-d1.jpg",
+        "image": "/images/details/p18-d1.webp",
         "caption": "Screen & Blades"
       },
       {
-        "image": "/images/details/p18-d2.jpg",
+        "image": "/images/details/p18-d2.webp",
         "caption": "Heavy Feed Chute"
       }
     ],
     "input": {
-      "image": "/images/materials/mat-wood-logs.jpg",
+      "image": "/images/materials/mat-wood-logs.webp",
       "tag": "Wood & Offcuts",
       "sub": "Branches, slabs & pallets"
     },
     "output": {
-      "image": "/images/materials/mat-wood-sawdust.jpg",
+      "image": "/images/materials/mat-wood-sawdust.webp",
       "tag": "Fine Sawdust",
       "sub": "2–12 mm clean wood meal"
     },
@@ -1887,24 +1887,24 @@
     "title": "Heavy-Duty Timber Crusher",
     "stand": "Industrial-scale disc-and-hammer timber crusher built to reduce thick logs, orchard trunks and bulky wood waste into continuous commercial sawdust.",
     "pitch": "Industrial-scale disc-and-hammer timber crusher turning thick logs and bulky wood waste into bulk sawdust.",
-    "hero": "/images/products/p19-wood1300-hero.png",
+    "hero": "/images/products/p19-wood1300-hero.webp",
     "insets": [
       {
-        "image": "/images/details/p19-d1.jpg",
+        "image": "/images/details/p19-d1.webp",
         "caption": "Alloy Chipping Disc"
       },
       {
-        "image": "/images/details/p19-d2.jpg",
+        "image": "/images/details/p19-d2.webp",
         "caption": "Heavy Rotor Deck"
       }
     ],
     "input": {
-      "image": "/images/materials/mat-wood-logs.jpg",
+      "image": "/images/materials/mat-wood-logs.webp",
       "tag": "Thick Logs & Timber",
       "sub": "Logs, trunks & scrap wood"
     },
     "output": {
-      "image": "/images/materials/mat-wood-sawdust.jpg",
+      "image": "/images/materials/mat-wood-sawdust.webp",
       "tag": "Bulk Sawdust",
       "sub": "High-volume uniform meal"
     },
@@ -2016,24 +2016,24 @@
     "title": "Mobile Branch Shredder",
     "stand": "Towable self-feeding mobile branch chipper built to shred freshly pruned orchard limbs and farm brushwood directly on site into clean mulch or bedding.",
     "pitch": "Towable self-feeding mobile branch chipper converting orchard limbs and brushwood into mulch or ranch bedding on site.",
-    "hero": "/images/products/p20-branch-hero.png",
+    "hero": "/images/products/p20-branch-hero.webp",
     "insets": [
       {
-        "image": "/images/details/p20-d1.jpg",
+        "image": "/images/details/p20-d1.webp",
         "caption": "Auto Feed Roller"
       },
       {
-        "image": "/images/details/p20-d2.jpg",
+        "image": "/images/details/p20-d2.webp",
         "caption": "Diesel Power Unit"
       }
     ],
     "input": {
-      "image": "/images/materials/mat-wood-logs.jpg",
+      "image": "/images/materials/mat-wood-logs.webp",
       "tag": "Pruned Branches",
       "sub": "Green or dry tree limbs"
     },
     "output": {
-      "image": "/images/materials/mat-wood-chips.jpg",
+      "image": "/images/materials/mat-wood-chips.webp",
       "tag": "Clean Wood Chips",
       "sub": "Mulch, bedding & compost"
     },
@@ -2147,24 +2147,24 @@
     "title": "Ring-Die Pellet Mill",
     "stand": "Industrial ring-die pelletizer with stainless variable-speed feeder and steam conditioner for durable poultry, cattle, sheep and commercial compound pellets.",
     "pitch": "Industrial ring-die feed pelletizer with variable-speed feeder and 304 stainless steam conditioner for commercial lines.",
-    "hero": "/images/products/fx-pm-hero.png",
+    "hero": "/images/products/fx-pm-hero.webp",
     "insets": [
       {
-        "image": "/images/details/p12-d1.jpg",
+        "image": "/images/details/p12-d1.webp",
         "caption": "SS Conditioner"
       },
       {
-        "image": "/images/details/p12-d2.jpg",
+        "image": "/images/details/p12-d2.webp",
         "caption": "Heavy Die Chamber"
       }
     ],
     "input": {
-      "image": "/images/materials/mat2-03-mash.jpg",
+      "image": "/images/materials/mat2-03-mash.webp",
       "tag": "Blended Mash",
       "sub": "Conditioned feed meal"
     },
     "output": {
-      "image": "/images/materials/mat2-04-pellets.jpg",
+      "image": "/images/materials/mat2-04-pellets.webp",
       "tag": "Dense Pellets",
       "sub": "Smooth 2.0–8.0 mm feed"
     },
@@ -2285,24 +2285,24 @@
     "title": "Vertical Ring-Die Pellet Mill",
     "stand": "Vertical gravity-fed ring-die pelletizer engineered for coarse high-fiber grass, alfalfa, straw and compound livestock feed without bridging.",
     "pitch": "Vertical gravity-fed ring-die pelletizer engineered for high-fiber alfalfa, straw, grass meal and wood biomass without bridging.",
-    "hero": "/images/products/p14-vpellet-hero.png",
+    "hero": "/images/products/p14-vpellet-hero.webp",
     "insets": [
       {
-        "image": "/images/details/p14-d1.jpg",
+        "image": "/images/details/p14-d1.webp",
         "caption": "Top Drive & Hopper"
       },
       {
-        "image": "/images/details/p14-d2.jpg",
+        "image": "/images/details/p14-d2.webp",
         "caption": "Cooling Skirt & Base"
       }
     ],
     "input": {
-      "image": "/images/materials/mat2-03-mash.jpg",
+      "image": "/images/materials/mat2-03-mash.webp",
       "tag": "Forage / Mash",
       "sub": "Alfalfa, straw & grain mix"
     },
     "output": {
-      "image": "/images/materials/mat2-04-pellets.jpg",
+      "image": "/images/materials/mat2-04-pellets.webp",
       "tag": "Dense Pellets",
       "sub": "Smooth 3.0–8.0 mm feed"
     },
@@ -2423,24 +2423,24 @@
     "title": "Feed & Aquafeed Extruder",
     "stand": "Single-screw dry and twin-screw wet extrusion systems producing floating fish feed, slow-sinking shrimp pellets and cooked full-fat soybean meal.",
     "pitch": "Single- and twin-screw extrusion systems producing 12–24 h water-stable floating fish feed, shrimp pellets and cooked soy.",
-    "hero": "/images/products/fx-ex-hero.png",
+    "hero": "/images/products/fx-ex-hero.webp",
     "insets": [
       {
-        "image": "/images/details/fx-ex-d1.jpg",
+        "image": "/images/details/fx-ex-d1.webp",
         "caption": "Extrusion Barrel & Cutter"
       },
       {
-        "image": "/images/details/fx-ex-d2.jpg",
+        "image": "/images/details/fx-ex-d2.webp",
         "caption": "Digital Control Cabinet"
       }
     ],
     "input": {
-      "image": "/images/materials/mat2-03-mash.jpg",
+      "image": "/images/materials/mat2-03-mash.webp",
       "tag": "Fine Feed Mash",
       "sub": "40–60 mesh grain & fishmeal"
     },
     "output": {
-      "image": "/images/materials/mat3-03-extruded.jpg",
+      "image": "/images/materials/mat3-03-extruded.webp",
       "tag": "Floating Pellets",
       "sub": "12–24 h water stability"
     },
@@ -2558,24 +2558,24 @@
     "title": "Twin-Shaft Paddle Mixer",
     "stand": "Counter-rotating twin-shaft stainless paddle mixer engineered for rapid 60–90 second cycles and commercial-grade uniformity across high-volume lines.",
     "pitch": "Counter-rotating twin-shaft paddle mixer delivering rapid 45–90 second weightless blending with bomb-bay bottom discharge.",
-    "hero": "/images/products/p10-paddle-hero.png",
+    "hero": "/images/products/p10-paddle-hero.webp",
     "insets": [
       {
-        "image": "/images/details/p10-d1.jpg",
+        "image": "/images/details/p10-d1.webp",
         "caption": "Twin SS Paddles"
       },
       {
-        "image": "/images/details/p10-d2.jpg",
+        "image": "/images/details/p10-d2.webp",
         "caption": "Fluidized Zone"
       }
     ],
     "input": {
-      "image": "/images/materials/mat-03-grain.jpg",
+      "image": "/images/materials/mat-03-grain.webp",
       "tag": "Batched Formula",
       "sub": "Meal, fishmeal & micro-mix"
     },
     "output": {
-      "image": "/images/materials/mat2-03-mash.jpg",
+      "image": "/images/materials/mat2-03-mash.webp",
       "tag": "High-CV Blend",
       "sub": "Commercial-grade accuracy"
     },
@@ -2694,24 +2694,24 @@
     "title": "Water-Drop Hammer Mill",
     "stand": "Industrial teardrop-chamber hammer mill engineered for 1–15 t/h commercial feed lines, delivering 25–40% higher throughput per kilowatt than round grinders.",
     "pitch": "Industrial teardrop-chamber hammer mill delivering 25–40% higher fine-grinding throughput per kW for 1–15 t/h commercial lines.",
-    "hero": "/images/products/fx-wd-hero.png",
+    "hero": "/images/products/fx-wd-hero.webp",
     "insets": [
       {
-        "image": "/images/details/fx-wd-d1.jpg",
+        "image": "/images/details/fx-wd-d1.webp",
         "caption": "Open Screen Chamber"
       },
       {
-        "image": "/images/details/fx-wd-d2.jpg",
+        "image": "/images/details/fx-wd-d2.webp",
         "caption": "Balanced Hammer Rotor"
       }
     ],
     "input": {
-      "image": "/images/materials/mat2-01-maize.jpg",
+      "image": "/images/materials/mat2-01-maize.webp",
       "tag": "Whole Raw Grain",
       "sub": "Maize, wheat & soy cake"
     },
     "output": {
-      "image": "/images/materials/mat-03-grain.jpg",
+      "image": "/images/materials/mat-03-grain.webp",
       "tag": "Fine Uniform Meal",
       "sub": "1.5–4.0 mm graded mash"
     },
@@ -2830,24 +2830,24 @@
     "title": "Horizontal Ribbon Mixer",
     "stand": "304 stainless-steel double-helix ribbon mixer that blends ground grains, soybean meal and trace premixes into uniform mash with minimal residue.",
     "pitch": "304 stainless steel double-helix ribbon mixer blending ground grains, soybean meal and mineral premixes cleanly on farm.",
-    "hero": "/images/products/p09-ribbon-hero.png",
+    "hero": "/images/products/p09-ribbon-hero.webp",
     "insets": [
       {
-        "image": "/images/details/p09-d1.jpg",
+        "image": "/images/details/p09-d1.webp",
         "caption": "304 SS Ribbon"
       },
       {
-        "image": "/images/details/p09-d2.jpg",
+        "image": "/images/details/p09-d2.webp",
         "caption": "Gearmotor Drive"
       }
     ],
     "input": {
-      "image": "/images/materials/mat-03-grain.jpg",
+      "image": "/images/materials/mat-03-grain.webp",
       "tag": "Raw Ingredients",
       "sub": "Ground grain & premix"
     },
     "output": {
-      "image": "/images/materials/mat2-03-mash.jpg",
+      "image": "/images/materials/mat2-03-mash.webp",
       "tag": "Uniform Mash",
       "sub": "Balanced compound feed"
     },
@@ -2967,24 +2967,24 @@
     "title": "Cyclone Hammer Mill Grinder",
     "stand": "High-speed grain and dry-forage hammer mill with cyclone dust collection for uniform poultry mash, cattle meal and pellet-mill pre-grinding.",
     "pitch": "High-speed grain and dry-forage hammer mill with integrated cyclone dust collector for clean poultry mash and farm milling.",
-    "hero": "/images/products/p08-grinder-hero.png",
+    "hero": "/images/products/p08-grinder-hero.webp",
     "insets": [
       {
-        "image": "/images/details/p08-d1.jpg",
+        "image": "/images/details/p08-d1.webp",
         "caption": "Hammer Rotor"
       },
       {
-        "image": "/images/details/p08-d2.jpg",
+        "image": "/images/details/p08-d2.webp",
         "caption": "Heavy Steel Deck"
       }
     ],
     "input": {
-      "image": "/images/materials/mat2-01-maize.jpg",
+      "image": "/images/materials/mat2-01-maize.webp",
       "tag": "Whole Grains",
       "sub": "Maize, wheat & oilcakes"
     },
     "output": {
-      "image": "/images/materials/mat-03-grain.jpg",
+      "image": "/images/materials/mat-03-grain.webp",
       "tag": "Graded Meal",
       "sub": "1.5–8.0 mm uniform grits"
     },
@@ -3105,24 +3105,24 @@
     "title": "Flat-Die Feed Pellet Mill",
     "stand": "Boiler-free compact pellet mill designed for poultry farms, sheep barns and small feed workshops to turn farm-blended mash into dense pellets on site.",
     "pitch": "Boiler-free compact flat-die pellet mill turning farm-blended mash into dense poultry, sheep and rabbit pellets on site.",
-    "hero": "/images/products/fx-pf-hero.png",
+    "hero": "/images/products/fx-pf-hero.webp",
     "insets": [
       {
-        "image": "/images/details/fx-pf-d1.jpg",
+        "image": "/images/details/fx-pf-d1.webp",
         "caption": "SS Hopper & Die Head"
       },
       {
-        "image": "/images/details/fx-pf-d2.jpg",
+        "image": "/images/details/fx-pf-d2.webp",
         "caption": "Heavy Gearbox Units"
       }
     ],
     "input": {
-      "image": "/images/materials/mat2-03-mash.jpg",
+      "image": "/images/materials/mat2-03-mash.webp",
       "tag": "Mixed Feed Mash",
       "sub": "13–16% moisture blend"
     },
     "output": {
-      "image": "/images/materials/mat2-04-pellets.jpg",
+      "image": "/images/materials/mat2-04-pellets.webp",
       "tag": "Farm Feed Pellets",
       "sub": "Ø 2.5–8.0 mm dense cylinders"
     },
@@ -3243,24 +3243,24 @@
     "title": "Maize Husker & Sheller",
     "stand": "Peels dry husks and shells intact yellow maize kernels cleanly at high throughput, preparing dust-free grain for farm grinding and feed mills.",
     "pitch": "Peels dry corn husks and shells intact yellow maize kernels cleanly with built-in winnowing screen for grinding and storage.",
-    "hero": "/images/products/p07-sheller-hero.png",
+    "hero": "/images/products/p07-sheller-hero.webp",
     "insets": [
       {
-        "image": "/images/details/p07-d1.jpg",
+        "image": "/images/details/p07-d1.webp",
         "caption": "Dual-Use Deck"
       },
       {
-        "image": "/images/details/p07-d2.jpg",
+        "image": "/images/details/p07-d2.webp",
         "caption": "Shelling Drum"
       }
     ],
     "input": {
-      "image": "/images/details/p07-raw-cobs.jpg",
+      "image": "/images/details/p07-raw-cobs.webp",
       "tag": "Harvested Cobs",
       "sub": "Unhusked or bare ears"
     },
     "output": {
-      "image": "/images/materials/mat2-01-maize.jpg",
+      "image": "/images/materials/mat2-01-maize.webp",
       "tag": "Clean Kernels",
       "sub": "Whole dry yellow maize"
     },
@@ -3376,24 +3376,24 @@
     "title": "Drum Pre-Cleaner & Magnetic Separator",
     "stand": "Upstream raw-grain rotary drum pre-cleaner and permanent magnetic iron separator removing twine, stalks, stones and tramp metal before grinding and pelleting.",
     "pitch": "Protects hammer mill screens and ring dies by stripping coarse debris and ≥98% of ferrous metal at line intake.",
-    "hero": "/images/products/fx-slclean-hero.jpg",
+    "hero": "/images/products/fx-slclean-hero.webp",
     "insets": [
       {
-        "image": "/images/details/fx-slclean-d1.jpg",
+        "image": "/images/details/fx-slclean-d1.webp",
         "caption": "304 SS Enclosed Chutes & Valves"
       },
       {
-        "image": "/images/details/fx-slclean-d2.jpg",
+        "image": "/images/details/fx-slclean-d2.webp",
         "caption": "Elevated Intake Pre-Clean Deck"
       }
     ],
     "input": {
-      "image": "/images/materials/mat2-01-maize.jpg",
+      "image": "/images/materials/mat2-01-maize.webp",
       "tag": "Raw Bulk Grain",
       "sub": "With stalks, strings & tramp iron"
     },
     "output": {
-      "image": "/images/materials/mat-03-grain.jpg",
+      "image": "/images/materials/mat-03-grain.webp",
       "tag": "Clean Feedstock",
       "sub": "Debris- & iron-free grain"
     },
@@ -3513,24 +3513,24 @@
     "title": "Impeller & Screw Uniform Feeder",
     "stand": "Variable-frequency impeller and screw metering feeder mounted above hammer mills and pellet mills to regulate steady material load and prevent motor current spikes.",
     "pitch": "Stabilizes FX-WD grinder and FX-PM pellet mill amperage with stepless VFD feed control and built-in magnetic iron trap.",
-    "hero": "/images/products/fx-fe-hero.png",
+    "hero": "/images/products/fx-fe-hero.webp",
     "insets": [
       {
-        "image": "/images/details/fx-fe-d1.jpg",
+        "image": "/images/details/fx-fe-d1.webp",
         "caption": "304 SS Star Impeller Rotor"
       },
       {
-        "image": "/images/details/fx-fe-d2.jpg",
+        "image": "/images/details/fx-fe-d2.webp",
         "caption": "Magnet Door, Handwheel & VFD Motor"
       }
     ],
     "input": {
-      "image": "/images/materials/mat2-01-maize.jpg",
+      "image": "/images/materials/mat2-01-maize.webp",
       "tag": "Surge Bin Flow",
       "sub": "Uneven bulk gravity head"
     },
     "output": {
-      "image": "/images/materials/mat-03-grain.jpg",
+      "image": "/images/materials/mat-03-grain.webp",
       "tag": "Metered Feed",
       "sub": "Even full-width load stream"
     },
@@ -3650,24 +3650,24 @@
     "title": "Screw & Drag Feed Conveyor",
     "stand": "Enclosed U-trough screw augers for powder/mash transfer and gentle chain-flight drag conveyors for finished pellets — built for dust-free horizontal and inclined line linking.",
     "pitch": "Connects silos, grinders, mixers and pellet mills cleanly with stainless helical augers and low-breakage drag flights.",
-    "hero": "/images/products/fx-slc-hero.png",
+    "hero": "/images/products/fx-slc-hero.webp",
     "insets": [
       {
-        "image": "/images/details/fx-slc-d1.jpg",
+        "image": "/images/details/fx-slc-d1.webp",
         "caption": "304 SS Helical Auger & Open Hatch"
       },
       {
-        "image": "/images/details/fx-slc-d2.jpg",
+        "image": "/images/details/fx-slc-d2.webp",
         "caption": "Safety Grate Hopper & Flange"
       }
     ],
     "input": {
-      "image": "/images/materials/mat2-03-mash.jpg",
+      "image": "/images/materials/mat2-03-mash.webp",
       "tag": "Bulk Mash / Pellets",
       "sub": "Bin, grinder or mixer discharge"
     },
     "output": {
-      "image": "/images/materials/mat2-04-pellets.jpg",
+      "image": "/images/materials/mat2-04-pellets.webp",
       "tag": "Enclosed Transfer",
       "sub": "Dust-free, zero-spill delivery"
     },
@@ -3788,24 +3788,24 @@
     "title": "Commercial Feed Bucket Elevator",
     "stand": "Enclosed vertical belt-and-bucket elevator lifting raw grain, ground mash and finished pellets cleanly from 6 m to 20 m across multi-floor commercial feed towers.",
     "pitch": "Vertical backbone of 1–10 t/h feed mills with anti-backstop drive, belt alignment sensors and explosion-vent hood.",
-    "hero": "/images/products/fx-sle-hero.jpg",
+    "hero": "/images/products/fx-sle-hero.webp",
     "insets": [
       {
-        "image": "/images/details/fx-sle-d1.jpg",
+        "image": "/images/details/fx-sle-d1.webp",
         "caption": "Four-Elevator Steel Platform Line"
       },
       {
-        "image": "/images/details/fx-sle-d2.jpg",
+        "image": "/images/details/fx-sle-d2.webp",
         "caption": "Head Drive & Service Platform"
       }
     ],
     "input": {
-      "image": "/images/materials/mat2-01-maize.jpg",
+      "image": "/images/materials/mat2-01-maize.webp",
       "tag": "Ground Intake Boot",
       "sub": "Receiving pit or discharge chute"
     },
     "output": {
-      "image": "/images/materials/mat2-04-pellets.jpg",
+      "image": "/images/materials/mat2-04-pellets.webp",
       "tag": "6–20 m Vertical Lift",
       "sub": "To silos, mixers or coolers"
     },
@@ -3919,24 +3919,24 @@
     "title": "Galvanized Feed Storage & Batching Silo",
     "stand": "Hot-dip galvanized corrugated steel hopper-bottom silos (5–50 t) for weatherproof bulk raw grain storage, macro-batching and finished feed surge buffering.",
     "pitch": "275 g/m² hot-dip galvanized corrugated walls on heavy 60° navy hopper legs — keeps bulk grain dry and pest-free.",
-    "hero": "/images/products/fx-slb-hero.png",
+    "hero": "/images/products/fx-slb-hero.webp",
     "insets": [
       {
-        "image": "/images/details/fx-slb-d1.jpg",
+        "image": "/images/details/fx-slb-d1.webp",
         "caption": "275 g/m² Corrugated Roof & Wall"
       },
       {
-        "image": "/images/details/fx-slb-d2.jpg",
+        "image": "/images/details/fx-slb-d2.webp",
         "caption": "60° Hopper Cone & Auger Boot"
       }
     ],
     "input": {
-      "image": "/images/materials/mat2-01-maize.jpg",
+      "image": "/images/materials/mat2-01-maize.webp",
       "tag": "Bulk Grain / Feed",
       "sub": "Pneumatic truck or elevator fill"
     },
     "output": {
-      "image": "/images/materials/mat3-04-bagged.jpg",
+      "image": "/images/materials/mat3-04-bagged.webp",
       "tag": "Dry Metered Buffer",
       "sub": "Weatherproof gravity discharge"
     },
@@ -4056,24 +4056,24 @@
     "title": "Pulse-Jet & Cyclone Dust Collector",
     "stand": "Negative-pressure pulse-jet baghouse and high-efficiency cyclone dust collection system protecting feed mill air quality, cutting dust explosion risk and recovering fine meal.",
     "pitch": "Captures fine airborne grain dust at intake pits, FX-WD hammer mills and coolers with automatic pulse bag cleaning.",
-    "hero": "/images/products/fx-df-hero.jpg",
+    "hero": "/images/products/fx-df-hero.webp",
     "insets": [
       {
-        "image": "/images/details/fx-df-d1.jpg",
+        "image": "/images/details/fx-df-d1.webp",
         "caption": "Cyclone Cone & Exhaust Fan"
       },
       {
-        "image": "/images/details/fx-df-d2.jpg",
+        "image": "/images/details/fx-df-d2.webp",
         "caption": "Negative-Pressure Dust Headers"
       }
     ],
     "input": {
-      "image": "/images/materials/mat2-03-mash.jpg",
+      "image": "/images/materials/mat2-03-mash.webp",
       "tag": "Dust-Laden Exhaust",
       "sub": "Intake pit & grinder airflow"
     },
     "output": {
-      "image": "/images/materials/mat-03-grain.jpg",
+      "image": "/images/materials/mat-03-grain.webp",
       "tag": "Clean Air + Recovered Meal",
       "sub": "99%+ dust capture efficiency"
     },
@@ -4188,24 +4188,24 @@
     "title": "Multi-Layer Belt & Rotary Feed Dryer",
     "stand": "Multi-layer 304 stainless mesh-belt dryers for gentle floating aquafeed dehydration (to ≤10% moisture) and rotary drum dryers for high-moisture forage, grass and biomass.",
     "pitch": "Precision staged thermal drying preserving extruded fish pellet integrity or preparing wet grass for FX-PV pelleting.",
-    "hero": "/images/products/fx-dr-hero.jpg",
+    "hero": "/images/products/fx-dr-hero.webp",
     "insets": [
       {
-        "image": "/images/details/fx-dr-d1.jpg",
+        "image": "/images/details/fx-dr-d1.webp",
         "caption": "304 SS Mesh Belt With Extruded Feed"
       },
       {
-        "image": "/images/details/fx-dr-d2.jpg",
+        "image": "/images/details/fx-dr-d2.webp",
         "caption": "Hot-Air Circulation Ducts & Hood"
       }
     ],
     "input": {
-      "image": "/images/materials/mat3-03-extruded.jpg",
+      "image": "/images/materials/mat3-03-extruded.webp",
       "tag": "Wet Extruded / Forage",
       "sub": "26–28% aqua or 45–60% grass"
     },
     "output": {
-      "image": "/images/materials/mat2-04-pellets.jpg",
+      "image": "/images/materials/mat2-04-pellets.webp",
       "tag": "Dry Shelf-Stable Feed",
       "sub": "≤10% aqua / ≤15% forage"
     },
@@ -4326,24 +4326,24 @@
     "title": "Counterflow Pellet Cooler",
     "stand": "Industrial counterflow ambient-air cooler reducing hot 80–90 °C pellets smoothly down to room temperature +3–5 °C and ≤12.5% moisture to prevent bag condensation and mold.",
     "pitch": "Essential post-pelleting step after FX-PM / FX-PV mills — hardens pellets without thermal cracking.",
-    "hero": "/images/products/fx-cl-hero.jpg",
+    "hero": "/images/products/fx-cl-hero.webp",
     "insets": [
       {
-        "image": "/images/details/fx-cl-d1.jpg",
+        "image": "/images/details/fx-cl-d1.webp",
         "caption": "Sight Window & Reciprocating Grid"
       },
       {
-        "image": "/images/details/fx-cl-d2.jpg",
+        "image": "/images/details/fx-cl-d2.webp",
         "caption": "Octagonal Bin & Rotary Airlock"
       }
     ],
     "input": {
-      "image": "/images/materials/mat2-04-pellets.jpg",
+      "image": "/images/materials/mat2-04-pellets.webp",
       "tag": "Hot Soft Pellets",
       "sub": "80–90 °C · 16–17% moisture"
     },
     "output": {
-      "image": "/images/materials/mat2-04-pellets.jpg",
+      "image": "/images/materials/mat2-04-pellets.webp",
       "tag": "Cool Hard Pellets",
       "sub": "Room +3–5 °C · ≤ 12.5% moisture"
     },
@@ -4459,24 +4459,24 @@
     "title": "Pellet Crumbler & Rotary Grading Sieve",
     "stand": "Post-cooling twin-roll pellet crumbler (producing 1–2 mm starter chick crumbles) and multi-deck rotary/vibrating grading sieve removing fines and oversize before bagging.",
     "pitch": "Delivers clean, dust-free commercial pellets and uniform baby-chick starter crumbles without changing ring dies.",
-    "hero": "/images/products/fx-cr-hero.jpg",
+    "hero": "/images/products/fx-cr-hero.webp",
     "insets": [
       {
-        "image": "/images/details/fx-cr-d1.jpg",
+        "image": "/images/details/fx-cr-d1.webp",
         "caption": "Twin-Roll Crumbler Gap Wheels"
       },
       {
-        "image": "/images/details/fx-cr-d2.jpg",
+        "image": "/images/details/fx-cr-d2.webp",
         "caption": "Stainless Grading Mesh & Pellets"
       }
     ],
     "input": {
-      "image": "/images/materials/mat2-04-pellets.jpg",
+      "image": "/images/materials/mat2-04-pellets.webp",
       "tag": "Cooled Bulk Pellets",
       "sub": "Ø 3–4 mm pellets + fines"
     },
     "output": {
-      "image": "/images/materials/mat2-04-pellets.jpg",
+      "image": "/images/materials/mat2-04-pellets.webp",
       "tag": "Graded Pellets / Crumbles",
       "sub": "Dust-free finish or 1–2 mm starter"
     },
@@ -4597,24 +4597,24 @@
     "title": "Automatic Quantitative Bagging Scale",
     "stand": "High-accuracy single- and twin-hopper quantitative bagging scale with pneumatic bag clamping, belt conveyor and automatic sack stitcher for 10–50 kg feed bags.",
     "pitch": "Packs 240–650 sacks/hour at ±0.2% accuracy with 304 stainless contact hoppers and digital weight controller.",
-    "hero": "/images/products/fx-bg-hero.jpg",
+    "hero": "/images/products/fx-bg-hero.webp",
     "insets": [
       {
-        "image": "/images/details/fx-bg-d1.jpg",
+        "image": "/images/details/fx-bg-d1.webp",
         "caption": "Pneumatic Clamp & Sack Belt"
       },
       {
-        "image": "/images/details/fx-bg-d2.jpg",
+        "image": "/images/details/fx-bg-d2.webp",
         "caption": "Overhead Surge Bin & Scale"
       }
     ],
     "input": {
-      "image": "/images/materials/mat2-04-pellets.jpg",
+      "image": "/images/materials/mat2-04-pellets.webp",
       "tag": "Graded Bulk Feed",
       "sub": "From finished product surge bin"
     },
     "output": {
-      "image": "/images/materials/mat3-04-bagged.jpg",
+      "image": "/images/materials/mat3-04-bagged.webp",
       "tag": "10–50 kg Sealed Bags",
       "sub": "±0.2% stitched commercial sacks"
     },

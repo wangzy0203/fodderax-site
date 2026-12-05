@@ -4,6 +4,7 @@ import PageBanner from '../../components/PageBanner.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import FactoryTour360 from '../../components/FactoryTour360.astro';
 import { SITE, whatsappUrl } from '../../data/site';
+import { imgSize } from '../../utils/img';
 
 const KPIS = [
   { val: '1973', target: 1973, from: 1940, suffix: '', nocomma: true, label: 'Founded in Henan · 50+ years in machinery manufacturing' },
@@ -26,21 +27,21 @@ const HONOR_BOARDS = [
     count: '15 Certificates',
     title: 'ISO Management & AAA Enterprise Credit',
     desc: 'ISO 9001:2015, ISO 14001 and ISO 45001 (English & Chinese) alongside AAA Enterprise Credit, Integrity Supplier and Quality-Service honors.',
-    img: '/images/honors/board-01-iso-credit.jpg',
+    img: '/images/honors/board-01-iso-credit.webp',
   },
   {
     num: '02',
     count: '12 National Patents',
     title: 'Invention & Utility Model Patents',
     desc: '3 CNIPA National Invention Patents and 9 Utility Model Patents covering feed, crushing, rotor and process equipment engineering.',
-    img: '/images/honors/board-02-patents.jpg',
+    img: '/images/honors/board-02-patents.webp',
   },
   {
     num: '03',
     count: '11 Original Plaques',
     title: 'Historical Factory Honor Plaques (1987–1999)',
     desc: 'Ministry of Agriculture TQM Qualified, Top 100 Industrial Enterprise, Continuous Contract-Honoring (1987–1991), Top Taxpayer and Provincial Key Protected Unit.',
-    img: '/images/honors/board-03-plaques.jpg',
+    img: '/images/honors/board-03-plaques.webp',
   },
 ];
 
@@ -55,10 +56,11 @@ const waAudit = whatsappUrl('booking a factory visit or live WhatsApp video audi
 ---
 
 <BaseLayout
-  title="About Fodderax | Feed & Forage Machinery Manufacturer Since 1973"
-  description="Founded in 1973 in Zhengzhou, Henan: 3 manufacturing campuses across 100,000 m², 400+ staff (>20% R&D), ISO 9001/14001/45001 certified, exporting to 50+ countries."
+  title="About Fodderax — Feed Machinery Manufacturer Since 1973"
+  description="Founded in 1973 in Zhengzhou, Henan: 3 campuses across 100,000 m², 400+ staff, ISO 9001/14001/45001 certified, exporting feed lines to 50+ countries."
   activeNav="about"
   quoteContext="Factory Audit / Company Inquiry"
+  preloadImage="/images/company/aerial-campus-west.webp"
 >
   <PageBanner
     title="About Fodderax — Making Feed Machinery Since 1973"
@@ -67,7 +69,7 @@ const waAudit = whatsappUrl('booking a factory visit or live WhatsApp video audi
       { label: 'Home', href: '/' },
       { label: 'About Us' },
     ]}
-    backgroundImage="/images/company/aerial-campus-west.jpg"
+    backgroundImage="/images/company/aerial-campus-west.webp"
   />
 
   <!-- Sticky Section Anchors -->
@@ -99,7 +101,7 @@ const waAudit = whatsappUrl('booking a factory visit or live WhatsApp video audi
         </div>
         <div class="profile-media">
           <div class="profile-img-wrap">
-            <img src="/images/company/aerial-campus-west.jpg" alt="Aerial view of Fodderax manufacturing campuses in Henan, China" />
+            <img src="/images/company/aerial-campus-west.webp" alt="Aerial view of Fodderax manufacturing campuses in Henan, China" {...imgSize('/images/company/aerial-campus-west.webp')} fetchpriority="high" decoding="async" />
           </div>
           <div class="media-cap">Three owned campuses in Zhengzhou, Henan (100,000 m²): CNC blanking, assembly halls, independent test base &amp; showroom stock.</div>
         </div>
@@ -176,13 +178,13 @@ const waAudit = whatsappUrl('booking a factory visit or live WhatsApp video audi
       <div class="qc-photos-row">
         <figure>
           <div class="qc-img-wrap">
-            <img src="/images/service/service-02-production.jpg" alt="Fodderax engineers reviewing mechanical drawings and production quality tolerances" loading="lazy" style="object-position: center 22%;" />
+            <img src="/images/service/service-02-production.webp" alt="Fodderax engineers reviewing mechanical drawings and production quality tolerances" {...imgSize('/images/service/service-02-production.webp')} loading="lazy" decoding="async" style="object-position: center 22%;" />
           </div>
           <figcaption><strong>01 · Engineering &amp; Blueprint Verification</strong> — In-house drawing sign-off, tolerance inspection and electrical configuration review.</figcaption>
         </figure>
         <figure>
           <div class="qc-img-wrap">
-            <img src="/images/company/showroom-arch-v2.jpg" alt="Completed Fodderax FX-series machinery aligned inside the factory showroom" loading="lazy" />
+            <img src="/images/company/showroom-arch-v2.webp" alt="Completed Fodderax FX-series machinery aligned inside the factory showroom" {...imgSize('/images/company/showroom-arch-v2.webp')} loading="lazy" decoding="async" />
           </div>
           <figcaption><strong>02 · Finished Showroom &amp; Pre-Dispatch Inspection</strong> — Standardized FX-series units lined up for loaded running trials and export crating.</figcaption>
         </figure>
@@ -229,7 +231,7 @@ const waAudit = whatsappUrl('booking a factory visit or live WhatsApp video audi
         {HONOR_BOARDS.map((b) => (
           <article class="honor-board">
             <div class="honor-board-img">
-              <img src={b.img} alt={`${b.title} — ${b.count}`} loading="lazy" />
+              <img src={b.img} alt={`${b.title} — ${b.count}`} {...imgSize(b.img)} loading="lazy" decoding="async" />
             </div>
             <div class="honor-board-meta">
               <div class="hb-top">
@@ -263,7 +265,7 @@ const waAudit = whatsappUrl('booking a factory visit or live WhatsApp video audi
       </div>
       <div class="team-photo">
         <div class="team-img-wrap">
-          <img src="/images/service/service-03-aftersales.jpg" alt="Fodderax sheet-metal, assembly and after-sales technical team outside workshop bay" loading="lazy" />
+          <img src="/images/service/service-03-aftersales.webp" alt="Fodderax sheet-metal, assembly and after-sales technical team outside workshop bay" {...imgSize('/images/service/service-03-aftersales.webp')} loading="lazy" decoding="async" />
         </div>
         <div class="media-cap">Over 400 manufacturing, R&amp;D, quality control and after-sales specialists in Zhengzhou, Henan.</div>
       </div>

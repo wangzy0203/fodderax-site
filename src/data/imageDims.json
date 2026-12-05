@@ -1,0 +1,762 @@
+{
+  "/images/banners/showroom-banner.webp": [
+    1476,
+    1142
+  ],
+  "/images/brand/catalogue-cover.webp": [
+    720,
+    1020
+  ],
+  "/images/brand/favicon.png": [
+    164,
+    181
+  ],
+  "/images/brand/logo-dark.png": [
+    360,
+    101
+  ],
+  "/images/brand/logo-light.png": [
+    360,
+    101
+  ],
+  "/images/cases/case-01-henan-plant.webp": [
+    1440,
+    670
+  ],
+  "/images/cases/case-02-shandong-elevators.webp": [
+    1140,
+    760
+  ],
+  "/images/cases/case-03-hebei-compact.webp": [
+    1140,
+    760
+  ],
+  "/images/cases/case-04-im-9silos.webp": [
+    1140,
+    760
+  ],
+  "/images/cases/case-05-jiangsu-stainless.webp": [
+    1140,
+    760
+  ],
+  "/images/cases/case-06-sichuan-cooler.webp": [
+    1140,
+    760
+  ],
+  "/images/cases/case-07-gansu-mezzanine.webp": [
+    1140,
+    760
+  ],
+  "/images/cases/case-08-im-dual-tmr.webp": [
+    1440,
+    670
+  ],
+  "/images/cases/case-09-xinjiang-towed.webp": [
+    1140,
+    760
+  ],
+  "/images/cases/case-10-hlj-dairy.webp": [
+    1140,
+    760
+  ],
+  "/images/cases/case-11-ningxia-discharge.webp": [
+    1140,
+    760
+  ],
+  "/images/cases/case-12-shanxi-tower.webp": [
+    1140,
+    760
+  ],
+  "/images/cases/case-13-anhui-compact.webp": [
+    1140,
+    760
+  ],
+  "/images/cases/case-14-zz-dispatch-silos.webp": [
+    1140,
+    760
+  ],
+  "/images/company/aerial-campus-east.webp": [
+    1600,
+    883
+  ],
+  "/images/company/aerial-campus-west.webp": [
+    1600,
+    883
+  ],
+  "/images/company/heritage-red-gate-1973.webp": [
+    1376,
+    768
+  ],
+  "/images/company/mfg-01-cutting.webp": [
+    1376,
+    768
+  ],
+  "/images/company/showroom-arch-v2.webp": [
+    1476,
+    1142
+  ],
+  "/images/company/showroom-wide-shredder.webp": [
+    1600,
+    1198
+  ],
+  "/images/company/workshop-assembly-hall.webp": [
+    1024,
+    766
+  ],
+  "/images/company/workshop-chaff-line.webp": [
+    766,
+    1024
+  ],
+  "/images/delivery/del-v2-01-crane-loading.webp": [
+    1440,
+    959
+  ],
+  "/images/delivery/del-v2-02-container-crate.webp": [
+    1440,
+    900
+  ],
+  "/images/delivery/del-v2-03-tmr-trailer.webp": [
+    1440,
+    900
+  ],
+  "/images/delivery/del-v2-04-crusher-fleet.webp": [
+    1440,
+    900
+  ],
+  "/images/delivery/del-v2-05-silos-truck.webp": [
+    1440,
+    900
+  ],
+  "/images/details/fx-bg-d1.webp": [
+    600,
+    450
+  ],
+  "/images/details/fx-bg-d2.webp": [
+    600,
+    450
+  ],
+  "/images/details/fx-cl-d1.webp": [
+    600,
+    450
+  ],
+  "/images/details/fx-cl-d2.webp": [
+    600,
+    450
+  ],
+  "/images/details/fx-cr-d1.webp": [
+    600,
+    450
+  ],
+  "/images/details/fx-cr-d2.webp": [
+    600,
+    450
+  ],
+  "/images/details/fx-df-d1.webp": [
+    600,
+    450
+  ],
+  "/images/details/fx-df-d2.webp": [
+    600,
+    450
+  ],
+  "/images/details/fx-dr-d1.webp": [
+    600,
+    450
+  ],
+  "/images/details/fx-dr-d2.webp": [
+    600,
+    450
+  ],
+  "/images/details/fx-ex-d1.webp": [
+    600,
+    450
+  ],
+  "/images/details/fx-ex-d2.webp": [
+    600,
+    450
+  ],
+  "/images/details/fx-fd-d1.webp": [
+    600,
+    450
+  ],
+  "/images/details/fx-fd-d2.webp": [
+    600,
+    450
+  ],
+  "/images/details/fx-fe-d1.webp": [
+    600,
+    450
+  ],
+  "/images/details/fx-fe-d2.webp": [
+    600,
+    450
+  ],
+  "/images/details/fx-pf-d1.webp": [
+    600,
+    450
+  ],
+  "/images/details/fx-pf-d2.webp": [
+    600,
+    450
+  ],
+  "/images/details/fx-slb-d1.webp": [
+    600,
+    450
+  ],
+  "/images/details/fx-slb-d2.webp": [
+    600,
+    450
+  ],
+  "/images/details/fx-slc-d1.webp": [
+    600,
+    450
+  ],
+  "/images/details/fx-slc-d2.webp": [
+    600,
+    450
+  ],
+  "/images/details/fx-slclean-d1.webp": [
+    600,
+    450
+  ],
+  "/images/details/fx-slclean-d2.webp": [
+    600,
+    450
+  ],
+  "/images/details/fx-sle-d1.webp": [
+    600,
+    450
+  ],
+  "/images/details/fx-sle-d2.webp": [
+    600,
+    450
+  ],
+  "/images/details/fx-su-d1.webp": [
+    600,
+    450
+  ],
+  "/images/details/fx-su-d2.webp": [
+    600,
+    450
+  ],
+  "/images/details/fx-tt-d1.webp": [
+    600,
+    450
+  ],
+  "/images/details/fx-tt-d2.webp": [
+    600,
+    450
+  ],
+  "/images/details/fx-wd-d1.webp": [
+    600,
+    450
+  ],
+  "/images/details/fx-wd-d2.webp": [
+    600,
+    450
+  ],
+  "/images/details/p01-detail-blades.webp": [
+    600,
+    450
+  ],
+  "/images/details/p01-detail-chain.webp": [
+    600,
+    450
+  ],
+  "/images/details/p01-raw-forage.webp": [
+    600,
+    600
+  ],
+  "/images/details/p02-d1.webp": [
+    600,
+    450
+  ],
+  "/images/details/p02-d2.webp": [
+    600,
+    450
+  ],
+  "/images/details/p03-d1.webp": [
+    600,
+    450
+  ],
+  "/images/details/p03-d2.webp": [
+    600,
+    450
+  ],
+  "/images/details/p03-raw-straw.webp": [
+    600,
+    600
+  ],
+  "/images/details/p04-d1.webp": [
+    600,
+    450
+  ],
+  "/images/details/p04-d2.webp": [
+    600,
+    450
+  ],
+  "/images/details/p06-d1.webp": [
+    600,
+    450
+  ],
+  "/images/details/p06-d2.webp": [
+    600,
+    450
+  ],
+  "/images/details/p07-d1.webp": [
+    600,
+    450
+  ],
+  "/images/details/p07-d2.webp": [
+    600,
+    450
+  ],
+  "/images/details/p07-raw-cobs.webp": [
+    600,
+    600
+  ],
+  "/images/details/p08-d1.webp": [
+    600,
+    450
+  ],
+  "/images/details/p08-d2.webp": [
+    600,
+    450
+  ],
+  "/images/details/p09-d1.webp": [
+    600,
+    450
+  ],
+  "/images/details/p09-d2.webp": [
+    600,
+    450
+  ],
+  "/images/details/p10-d1.webp": [
+    600,
+    450
+  ],
+  "/images/details/p10-d2.webp": [
+    600,
+    450
+  ],
+  "/images/details/p11-d1.webp": [
+    600,
+    450
+  ],
+  "/images/details/p11-d2.webp": [
+    600,
+    450
+  ],
+  "/images/details/p12-d1.webp": [
+    600,
+    450
+  ],
+  "/images/details/p12-d2.webp": [
+    600,
+    450
+  ],
+  "/images/details/p13-d1.webp": [
+    600,
+    450
+  ],
+  "/images/details/p13-d2.webp": [
+    600,
+    450
+  ],
+  "/images/details/p14-d1.webp": [
+    600,
+    450
+  ],
+  "/images/details/p14-d2.webp": [
+    600,
+    450
+  ],
+  "/images/details/p15-d1.webp": [
+    600,
+    450
+  ],
+  "/images/details/p15-d2.webp": [
+    600,
+    450
+  ],
+  "/images/details/p16-d1.webp": [
+    600,
+    450
+  ],
+  "/images/details/p16-d2.webp": [
+    600,
+    450
+  ],
+  "/images/details/p17-d1.webp": [
+    600,
+    450
+  ],
+  "/images/details/p17-d2.webp": [
+    600,
+    450
+  ],
+  "/images/details/p18-d1.webp": [
+    600,
+    450
+  ],
+  "/images/details/p18-d2.webp": [
+    600,
+    450
+  ],
+  "/images/details/p19-d1.webp": [
+    600,
+    450
+  ],
+  "/images/details/p19-d2.webp": [
+    600,
+    450
+  ],
+  "/images/details/p20-d1.webp": [
+    600,
+    450
+  ],
+  "/images/details/p20-d2.webp": [
+    600,
+    450
+  ],
+  "/images/honors/board-01-iso-credit.webp": [
+    1200,
+    960
+  ],
+  "/images/honors/board-02-patents.webp": [
+    1200,
+    960
+  ],
+  "/images/honors/board-03-plaques.webp": [
+    1200,
+    960
+  ],
+  "/images/materials/mat-01-shred.webp": [
+    500,
+    500
+  ],
+  "/images/materials/mat-02-bale.webp": [
+    500,
+    500
+  ],
+  "/images/materials/mat-03-grain.webp": [
+    500,
+    500
+  ],
+  "/images/materials/mat-04-tmr.webp": [
+    500,
+    500
+  ],
+  "/images/materials/mat-wood-chips.webp": [
+    600,
+    600
+  ],
+  "/images/materials/mat-wood-logs.webp": [
+    600,
+    600
+  ],
+  "/images/materials/mat-wood-sawdust.webp": [
+    600,
+    600
+  ],
+  "/images/materials/mat2-01-maize.webp": [
+    500,
+    500
+  ],
+  "/images/materials/mat2-03-mash.webp": [
+    500,
+    500
+  ],
+  "/images/materials/mat2-04-pellets.webp": [
+    500,
+    500
+  ],
+  "/images/materials/mat3-03-extruded.webp": [
+    600,
+    600
+  ],
+  "/images/materials/mat3-04-bagged.webp": [
+    600,
+    600
+  ],
+  "/images/panoramas/pano-01-heritage.webp": [
+    4096,
+    2048
+  ],
+  "/images/panoramas/pano-02-showroom.webp": [
+    4096,
+    2048
+  ],
+  "/images/panoramas/pano-03-assembly.webp": [
+    4096,
+    2048
+  ],
+  "/images/panoramas/pano-04-fabrication.webp": [
+    4096,
+    2048
+  ],
+  "/images/panoramas/pano-05-machining.webp": [
+    4096,
+    2048
+  ],
+  "/images/panoramas/pano-06-headquarters.webp": [
+    4096,
+    2048
+  ],
+  "/images/panoramas/thumb-01-heritage.webp": [
+    640,
+    360
+  ],
+  "/images/panoramas/thumb-02-showroom.webp": [
+    640,
+    360
+  ],
+  "/images/panoramas/thumb-03-assembly.webp": [
+    640,
+    360
+  ],
+  "/images/panoramas/thumb-04-fabrication.webp": [
+    640,
+    360
+  ],
+  "/images/panoramas/thumb-05-machining.webp": [
+    640,
+    360
+  ],
+  "/images/panoramas/thumb-06-headquarters.webp": [
+    640,
+    360
+  ],
+  "/images/products/fx-bg-hero.webp": [
+    960,
+    720
+  ],
+  "/images/products/fx-cl-hero.webp": [
+    960,
+    720
+  ],
+  "/images/products/fx-cr-hero.webp": [
+    960,
+    720
+  ],
+  "/images/products/fx-df-hero.webp": [
+    960,
+    720
+  ],
+  "/images/products/fx-dr-hero.webp": [
+    960,
+    720
+  ],
+  "/images/products/fx-ex-hero.webp": [
+    1000,
+    718
+  ],
+  "/images/products/fx-fd-hero.webp": [
+    1000,
+    608
+  ],
+  "/images/products/fx-fe-hero.webp": [
+    899,
+    986
+  ],
+  "/images/products/fx-pf-hero.webp": [
+    783,
+    1000
+  ],
+  "/images/products/fx-pm-hero.webp": [
+    827,
+    950
+  ],
+  "/images/products/fx-sc-hero.webp": [
+    812,
+    1000
+  ],
+  "/images/products/fx-slb-hero.webp": [
+    797,
+    976
+  ],
+  "/images/products/fx-slc-hero.webp": [
+    1000,
+    784
+  ],
+  "/images/products/fx-slclean-hero.webp": [
+    960,
+    720
+  ],
+  "/images/products/fx-sle-hero.webp": [
+    960,
+    720
+  ],
+  "/images/products/fx-su-hero.webp": [
+    985,
+    763
+  ],
+  "/images/products/fx-th-hero.webp": [
+    918,
+    631
+  ],
+  "/images/products/fx-tt-hero.webp": [
+    1000,
+    492
+  ],
+  "/images/products/fx-wd-hero.webp": [
+    946,
+    1000
+  ],
+  "/images/products/p01-chaff-hero.webp": [
+    652,
+    761
+  ],
+  "/images/products/p02-combo-hero.webp": [
+    668,
+    788
+  ],
+  "/images/products/p03-shredder-hero.webp": [
+    798,
+    524
+  ],
+  "/images/products/p04-drum-hero.webp": [
+    1000,
+    954
+  ],
+  "/images/products/p06-baler-hero.webp": [
+    780,
+    639
+  ],
+  "/images/products/p07-sheller-hero.webp": [
+    783,
+    566
+  ],
+  "/images/products/p08-grinder-hero.webp": [
+    671,
+    736
+  ],
+  "/images/products/p09-ribbon-hero.webp": [
+    616,
+    690
+  ],
+  "/images/products/p10-paddle-hero.webp": [
+    881,
+    556
+  ],
+  "/images/products/p11-tmr-hero.webp": [
+    775,
+    691
+  ],
+  "/images/products/p14-vpellet-hero.webp": [
+    581,
+    1000
+  ],
+  "/images/products/p15-roundbaler-hero.webp": [
+    783,
+    850
+  ],
+  "/images/products/p16-disc-hero.webp": [
+    933,
+    1000
+  ],
+  "/images/products/p18-wood420-hero.webp": [
+    725,
+    630
+  ],
+  "/images/products/p19-wood1300-hero.webp": [
+    730,
+    752
+  ],
+  "/images/products/p20-branch-hero.webp": [
+    759,
+    578
+  ],
+  "/images/service/service-01-presales.webp": [
+    735,
+    412
+  ],
+  "/images/service/service-02-production.webp": [
+    978,
+    554
+  ],
+  "/images/service/service-03-aftersales.webp": [
+    1024,
+    580
+  ],
+  "/images/solutions/aux-line-panorama-v2.webp": [
+    1200,
+    620
+  ],
+  "/images/solutions/home-hero-ranch.webp": [
+    1376,
+    768
+  ],
+  "/images/solutions/mod3-02-dryer.webp": [
+    730,
+    500
+  ],
+  "/images/solutions/mod3-03-silos.webp": [
+    730,
+    500
+  ],
+  "/images/solutions/mod3-04-bagger.webp": [
+    730,
+    500
+  ],
+  "/images/solutions/mod4-01-convey.webp": [
+    540,
+    600
+  ],
+  "/images/solutions/mod4-02-plc.webp": [
+    540,
+    600
+  ],
+  "/images/solutions/mod4-03-scale.webp": [
+    540,
+    600
+  ],
+  "/images/solutions/mod4-04-app.webp": [
+    438,
+    877
+  ],
+  "/images/solutions/sol01-ranch-4grid.webp": [
+    983,
+    576
+  ],
+  "/images/solutions/sol01-ruminant-hero.webp": [
+    1600,
+    960
+  ],
+  "/images/solutions/sol02-poultry-4grid.webp": [
+    992,
+    580
+  ],
+  "/images/solutions/sol02-poultry-hero.webp": [
+    1600,
+    893
+  ],
+  "/images/solutions/sol03-commercial-4grid.webp": [
+    999,
+    582
+  ],
+  "/images/solutions/sol03-commercial-hero.webp": [
+    1600,
+    1000
+  ],
+  "/images/solutions/sol04-retrofit-smart-4grid-v2.webp": [
+    1200,
+    690
+  ],
+  "/images/solutions/sol04-smart-hero.webp": [
+    1600,
+    1000
+  ],
+  "/images/solutions/sol4-c1-l1.webp": [
+    600,
+    600
+  ],
+  "/images/solutions/sol4-c2-l2.webp": [
+    600,
+    600
+  ],
+  "/images/solutions/sol4-c3-l3.webp": [
+    600,
+    600
+  ]
+}

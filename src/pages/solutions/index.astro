@@ -4,6 +4,7 @@ import PageBanner from '../../components/PageBanner.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { RICH_SOLUTIONS, PROJECT_CASES, DOMESTIC_BENCHMARK_CASES } from '../../data/solutions';
 import { whatsappUrl } from '../../data/site';
+import { imgSize } from '../../utils/img';
 
 const regions = [
   { key: 'all', label: 'All Export Regions', count: PROJECT_CASES.length },
@@ -27,6 +28,7 @@ const waCustom = whatsappUrl('a custom feed or forage processing solution');
   description="Turnkey fodder, TMR, poultry feed, commercial pelleting and smart retrofit solutions backed by real farm deliveries across 50+ countries."
   activeNav="solutions"
   quoteContext="Complete Feed / Forage Line"
+  preloadImage="/images/solutions/sol01-ruminant-hero.webp"
 >
   <PageBanner
     title="Solutions & Project Cases"
@@ -35,7 +37,7 @@ const waCustom = whatsappUrl('a custom feed or forage processing solution');
       { label: 'Home', href: '/' },
       { label: 'Solutions & Cases' },
     ]}
-    backgroundImage="/images/solutions/sol01-ruminant-hero.jpg"
+    backgroundImage="/images/solutions/sol01-ruminant-hero.webp"
   />
 
   <!-- Sticky Jump Bar -->
@@ -60,7 +62,7 @@ const waCustom = whatsappUrl('a custom feed or forage processing solution');
       {RICH_SOLUTIONS.map((sol, idx) => (
         <article id={`sol-${sol.slug}`} class:list={['sol-row', idx % 2 === 1 && 'rev']}>
           <div class="sol-media">
-            <img src={sol.heroImage} alt={sol.name} loading={idx === 0 ? 'eager' : 'lazy'} />
+            <img src={sol.heroImage} alt={sol.name} {...imgSize(sol.heroImage)} loading={idx === 0 ? 'eager' : 'lazy'} fetchpriority={idx === 0 ? 'high' : undefined} decoding="async" />
             <span class="sol-num-badge">Solution {sol.num}</span>
           </div>
           <div class="sol-body">
@@ -109,13 +111,12 @@ const waCustom = whatsappUrl('a custom feed or forage processing solution');
         </button>
       </div>
 
-      <div class="region-bar" role="tablist" aria-label="Filter cases by region">
+      <div class="region-bar" role="group" aria-label="Filter cases by region">
         {regions.map((r, i) => (
           <button
             type="button"
-            role="tab"
             class:list={['r-pill', i === 0 && 'on']}
-            aria-selected={i === 0 ? 'true' : 'false'}
+            aria-pressed={i === 0 ? 'true' : 'false'}
             data-case-region={r.key}
           >
             {r.label} <span>({r.count})</span>
@@ -127,7 +128,7 @@ const waCustom = whatsappUrl('a custom feed or forage processing solution');
         {PROJECT_CASES.map((c) => (
           <article class="case-card" data-region={c.regionKey}>
             <a href={`/cases/${c.slug}/`} class="case-img">
-              <img src={c.heroImage} alt={c.title} loading="lazy" />
+              <img src={c.heroImage} alt={c.title} {...imgSize(c.heroImage)} loading="lazy" decoding="async" />
               <span class="case-country">{c.country}</span>
               <span class="case-sol">{c.solutionName}</span>
             </a>
@@ -167,13 +168,12 @@ const waCustom = whatsappUrl('a custom feed or forage processing solution');
         <a href="/about/#factory" class="btn btn-sm">Launch 360° Factory Tour →</a>
       </div>
 
-      <div class="region-bar" role="tablist" aria-label="Filter commissioned installations">
+      <div class="region-bar" role="group" aria-label="Filter commissioned installations">
         {benchGroups.map((bg, i) => (
           <button
             type="button"
-            role="tab"
             class:list={['r-pill', i === 0 && 'on']}
-            aria-selected={i === 0 ? 'true' : 'false'}
+            aria-pressed={i === 0 ? 'true' : 'false'}
             data-bench-group={bg.key}
           >
             {bg.label} <span>({bg.count})</span>
@@ -185,7 +185,7 @@ const waCustom = whatsappUrl('a custom feed or forage processing solution');
         {DOMESTIC_BENCHMARK_CASES.map((b) => (
           <article class="bench-card" data-bgroup={b.group}>
             <div class="bench-img">
-              <img src={b.image} alt={b.title} loading="lazy" />
+              <img src={b.image} alt={b.title} {...imgSize(b.image)} loading="lazy" decoding="async" />
               <span class="bench-badge">{b.badge}</span>
             </div>
             <div class="bench-body">
@@ -218,7 +218,7 @@ const waCustom = whatsappUrl('a custom feed or forage processing solution');
         btns.forEach((b) => {
           const active = b === btn;
           b.classList.toggle('on', active);
-          b.setAttribute('aria-selected', active ? 'true' : 'false');
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
         });
         cards.forEach((card) => {
           const r = card.getAttribute('data-region');
@@ -241,7 +241,7 @@ const waCustom = whatsappUrl('a custom feed or forage processing solution');
         bBtns.forEach((b) => {
           const active = b === btn;
           b.classList.toggle('on', active);
-          b.setAttribute('aria-selected', active ? 'true' : 'false');
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
         });
         bCards.forEach((card) => {
           const g = card.getAttribute('data-bgroup');
@@ -304,7 +304,7 @@ const waCustom = whatsappUrl('a custom feed or forage processing solution');
     background: var(--white);
   }
   .j-num {
-    color: var(--green);
+    color: var(--green-ink);
     font-weight: 800;
   }
   .j-cases {
@@ -418,7 +418,7 @@ const waCustom = whatsappUrl('a custom feed or forage processing solution');
   .sf-num {
     font-size: 10.5px;
     font-weight: 800;
-    color: var(--green);
+    color: var(--green-ink);
   }
   .sf-step strong {
     font-size: 12.5px;

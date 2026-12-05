@@ -51,8 +51,8 @@ const PRESETS = [
     <form class="cta-form" action={SITE.inquiryAction} method="POST" data-inquiry-form>
       <input type="hidden" name="source" value="cta-band" />
       <div class="form-grid">
-        <input type="text" name="name" class="field" placeholder="Name *" required />
-        <input type="text" name="contact" class="field" placeholder="Email / WhatsApp *" required />
+        <input type="text" name="name" class="field" placeholder="Name *" aria-label="Your name" required />
+        <input type="text" name="contact" class="field" placeholder="Email / WhatsApp *" aria-label="Email or WhatsApp" required />
         <select name="product" class="field" aria-label="Product of interest" data-cta-product>
           <option value="">Product of interest</option>
           <optgroup label="4 Business Pillars &amp; Complete Lines">
@@ -77,8 +77,8 @@ const PRESETS = [
             ))}
           </optgroup>
         </select>
-        <input type="text" name="country" class="field" placeholder="Country &amp; Voltage" />
-        <input type="text" name="message" class="field full" placeholder="Short note (optional): herd size, raw material, or click a quick tag on the left" data-cta-note />
+        <input type="text" name="country" class="field" placeholder="Country &amp; Voltage" aria-label="Country and local voltage" />
+        <input type="text" name="message" class="field full" placeholder="Short note (optional): herd size, raw material, or click a quick tag on the left" aria-label="Additional requirements" data-cta-note />
         <div class="full cta-submit-row">
           <button type="submit" class="btn btn-grn">Send Inquiry</button>
           <span class="cta-note">We reply within 12 hours. Never shared with third parties.</span>
@@ -159,8 +159,8 @@ const PRESETS = [
     transition: all 0.15s;
   }
   .preset-chip:hover, .preset-chip.on {
-    background: var(--green);
-    border-color: var(--green);
+    background: var(--green-btn);
+    border-color: var(--green-btn);
     color: var(--white);
   }
   .cta-facts {

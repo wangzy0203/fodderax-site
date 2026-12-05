@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageBanner from '../PageBanner.astro';
 import CtaBand from '../CtaBand.astro';
 import { SITE, whatsappUrl } from '../../data/site';
+import { imgSize } from '../../utils/img';
 import {
   CATEGORIES,
   RETROFIT_STAGES,
@@ -35,16 +36,54 @@ const faqSchema = {
   })),
 };
 
+const crumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Products', item: `${SITE.url}/products/` },
+    { '@type': 'ListItem', position: 3, name: category.name, item: `${SITE.url}/products/${category.slug}/` },
+  ],
+};
+
+const CATEGORY_SEO: Record<string, { title: string; desc: string }> = {
+  'cattle-sheep-forage-tmr': {
+    title: 'Cattle & Sheep Forage, TMR & Bedding Machines | Fodderax',
+    desc: 'Compare 16 FX-series cattle & sheep machines: chaff cutters, straw shredders, silage balers, TMR mixers, feed dispensers and wood bedding crushers.',
+  },
+  'commercial-feed-mills': {
+    title: 'Commercial Feed Mill & Pellet Lines (1–10 t/h) | Fodderax',
+    desc: 'Compare 15 FX-series commercial feed mill machines: hammer mills, paddle mixers, ring-die pellet mills, extruders and matched conveying & bagging units.',
+  },
+  'poultry-self-mix-workshops': {
+    title: 'Poultry Self-Mix Feed Workshops (0.3–3 t/h) | Fodderax',
+    desc: 'Compact 0.3–3 t/h on-farm poultry feed workshops: cyclone hammer mills, maize shellers, 304 SS ribbon mixers and flat-die pellet mills from China.',
+  },
+  'retrofit-smart-upgrade': {
+    title: 'Ranch & Feed Mill Smart Retrofit Upgrades | Fodderax',
+    desc: 'Phased L1–L3 upgrades for existing farms and feed mills: mechanical conveying, dust control, PLC batch weighing and digital silo monitoring.',
+  },
+};
+
+const seoMeta = CATEGORY_SEO[category.slug] || {
+  title: `${category.name} | Fodderax`,
+  desc: category.description,
+};
+const bannerBg = category.isEngineeringPillar
+  ? '/images/solutions/sol04-smart-hero.webp'
+  : '/images/company/showroom-arch-v2.webp';
 const waHref = whatsappUrl(category.name);
 ---
 
 <BaseLayout
-  title={`${category.name} Machines — Factory Direct | Fodderax`}
-  description={`${category.description} Compare ${products.length} Fodderax ${category.name.toLowerCase()} models built and load-tested in our own factory since 1973.`}
+  title={seoMeta.title}
+  description={seoMeta.desc}
   activeNav="products"
   quoteContext={category.name}
+  preloadImage={bannerBg}
 >
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(crumbSchema)} />
 
   <PageBanner
     title={`Pillar ${category.num} · ${category.name}`}
@@ -54,7 +93,7 @@ const waHref = whatsappUrl(category.name);
       { label: 'Products', href: '/products/' },
       { label: category.shortName },
     ]}
-    backgroundImage={category.isEngineeringPillar ? '/images/solutions/sol04-smart-hero.jpg' : '/images/company/showroom-arch-v2.jpg'}
+    backgroundImage={bannerBg}
   />
 
   <!-- ① Sidebar + Pillar Content -->
@@ -62,7 +101,7 @@ const waHref = whatsappUrl(category.name);
     <div class="container cat-layout">
       <aside class="cat-side">
         <div class="side-box">
-          <h3>4 Business Pillars</h3>
+          <p class="side-title">4 Business Pillars</p>
           <ul class="cat-tree">
             {CATEGORIES.map((c) => {
               const cnt = getProductsByCategory(c.slug).length;
@@ -82,7 +121,7 @@ const waHref = whatsappUrl(category.name);
         {showFilters && (
           <div class="side-box">
             <div class="filter-head">
-              <h3>Filter Models</h3>
+              <p class="side-title">Filter Models</p>
               <button type="button" class="reset-btn" id="resetCatFilters">Reset</button>
             </div>
 
@@ -103,7 +142,7 @@ const waHref = whatsappUrl(category.name);
         )}
 
         <div class="side-help">
-          <h3>Need Help Choosing?</h3>
+          <p class="side-help-title">Need Help Choosing?</p>
           <p>Tell us your livestock, feedstock and local voltage — our engineers recommend the exact model within 12 hours.</p>
           <div class="sh-acts">
             <a href={waHref} target="_blank" rel="noopener" class="btn btn-grn btn-sm btn-block">WhatsApp Us</a>
@@ -154,9 +193,9 @@ const waHref = whatsappUrl(category.name);
                       >
                         <a href={`/products/${p.slug}/`} class:list={['pcard-stage', p.heroIsPhoto && 'is-photo']}>
                           <span class="fx-chip">{p.fxCode}</span>
-                          <img class="img-main" src={p.hero} alt={`${p.fxCode} ${p.title}`} loading="lazy" />
+                          <img class="img-main" src={p.hero} alt={`${p.fxCode} ${p.title}`} {...imgSize(p.hero)} loading="lazy" decoding="async" />
                           {p.insets[0] && (
-                            <img class="img-detail" src={p.insets[0].image} alt={`${p.title} — ${p.insets[0].caption}`} loading="lazy" />
+                            <img class="img-detail" src={p.insets[0].image} alt={`${p.title} — ${p.insets[0].caption}`} {...imgSize(p.insets[0].image)} loading="lazy" decoding="async" />
                           )}
                           {p.insets[0] && <span class="detail-pill">Detail: {p.insets[0].caption}</span>}
                         </a>
@@ -194,7 +233,7 @@ const waHref = whatsappUrl(category.name);
                   </div>
 
                   <div class="aux-hero-frame">
-                    <img src="/images/solutions/aux-line-panorama-v2.jpg" alt="Integrated Fodderax commercial feed mill auxiliary stage: elevators, cooler, screener and bagging" loading="lazy" />
+                    <img src="/images/solutions/aux-line-panorama-v2.webp" alt="Integrated Fodderax commercial feed mill auxiliary stage: elevators, cooler, screener and bagging" {...imgSize('/images/solutions/aux-line-panorama-v2.webp')} loading="lazy" decoding="async" />
                   </div>
 
                   <div class="cat-grid" data-cat-grid>
@@ -206,9 +245,9 @@ const waHref = whatsappUrl(category.name);
                       >
                         <a href={`/products/${p.slug}/`} class:list={['pcard-stage', p.heroIsPhoto && 'is-photo']}>
                           <span class="fx-chip aux">{p.fxCode}</span>
-                          <img class="img-main" src={p.hero} alt={`${p.fxCode} ${p.title}`} loading="lazy" />
+                          <img class="img-main" src={p.hero} alt={`${p.fxCode} ${p.title}`} {...imgSize(p.hero)} loading="lazy" decoding="async" />
                           {p.insets[0] && (
-                            <img class="img-detail" src={p.insets[0].image} alt={`${p.title} — ${p.insets[0].caption}`} loading="lazy" />
+                            <img class="img-detail" src={p.insets[0].image} alt={`${p.title} — ${p.insets[0].caption}`} {...imgSize(p.insets[0].image)} loading="lazy" decoding="async" />
                           )}
                           {p.insets[0] && <span class="detail-pill">Detail: {p.insets[0].caption}</span>}
                         </a>
@@ -244,15 +283,15 @@ const waHref = whatsappUrl(category.name);
                   >
                     <a href={`/products/${p.slug}/`} class:list={['pcard-stage', p.heroIsPhoto && 'is-photo']}>
                       <span class="fx-chip">{p.fxCode}</span>
-                      <img class="img-main" src={p.hero} alt={`${p.fxCode} ${p.title}`} loading="lazy" />
+                      <img class="img-main" src={p.hero} alt={`${p.fxCode} ${p.title}`} {...imgSize(p.hero)} loading="lazy" decoding="async" />
                       {p.insets[0] && (
-                        <img class="img-detail" src={p.insets[0].image} alt={`${p.title} — ${p.insets[0].caption}`} loading="lazy" />
+                        <img class="img-detail" src={p.insets[0].image} alt={`${p.title} — ${p.insets[0].caption}`} {...imgSize(p.insets[0].image)} loading="lazy" decoding="async" />
                       )}
                       {p.insets[0] && <span class="detail-pill">Detail: {p.insets[0].caption}</span>}
                     </a>
                     <div class="pcard-body">
                       <span class="pcard-series">{p.series}</span>
-                      <h3><a href={`/products/${p.slug}/`}>{p.title}</a></h3>
+                      <h2><a href={`/products/${p.slug}/`}>{p.title}</a></h2>
                       <p class="pcard-stand">{p.stand}</p>
                       <div class="pcard-specs">
                         {p.specs.slice(0, 3).map((s) => (
@@ -280,18 +319,18 @@ const waHref = whatsappUrl(category.name);
         ) : (
           <div class="retrofit-pillar">
             <div class="rf-hero-4grid">
-              <img src="/images/solutions/sol04-retrofit-smart-4grid-v2.jpg" alt="Fodderax 3-stage ranch & feed mill retrofit and smart dashboard" />
+              <img src="/images/solutions/sol04-retrofit-smart-4grid-v2.webp" alt="Fodderax 3-stage ranch & feed mill retrofit and smart dashboard" {...imgSize('/images/solutions/sol04-retrofit-smart-4grid-v2.webp')} loading="lazy" decoding="async" />
             </div>
 
             <div class="rf-stages">
               {RETROFIT_STAGES.map((st, i) => (
                 <article class="rf-stage-card" id={`l${i + 1}`}>
                   <div class="rf-stage-img">
-                    <img src={st.image} alt={st.title} loading="lazy" />
+                    <img src={st.image} alt={st.title} {...imgSize(st.image)} loading="lazy" decoding="async" />
                     <span class="rf-badge">{st.stage} · {st.code}</span>
                   </div>
                   <div class="rf-stage-body">
-                    <h3>{st.title}</h3>
+                    <h2>{st.title}</h2>
                     <p class="rf-outcome">{st.outcome}</p>
                     <p class="rf-hw"><strong>Included Hardware &amp; Software:</strong> {st.hardware}</p>
                     <div class="rf-foot">
@@ -307,12 +346,12 @@ const waHref = whatsappUrl(category.name);
 
             <div class="rf-mod-head">
               <div class="kick">Modular Upgrade Packages</div>
-              <h3>Install Individually or Step by Step</h3>
+              <h2>Install Individually or Step by Step</h2>
             </div>
             <div class="rf-mod-grid">
               {RETROFIT_MODULAR_CARDS.map((mc) => (
                 <div class="rf-mod-card">
-                  <div class="rf-mod-img"><img src={mc.image} alt={mc.title} loading="lazy" /></div>
+                  <div class="rf-mod-img"><img src={mc.image} alt={mc.title} {...imgSize(mc.image)} loading="lazy" decoding="async" /></div>
                   <div class="rf-mod-meta">
                     <span>{mc.label}</span>
                     <strong>{mc.title}</strong>
@@ -410,7 +449,7 @@ const waHref = whatsappUrl(category.name);
 
       <div class="rel-sol-card">
         <div class="rsc-img">
-          <img src={relatedSolution.image} alt={relatedSolution.name} loading="lazy" />
+          <img src={relatedSolution.image} alt={relatedSolution.name} {...imgSize(relatedSolution.image)} loading="lazy" decoding="async" />
         </div>
         <div class="rsc-body">
           <div class="kick">Related Complete Solution</div>
@@ -521,7 +560,7 @@ const waHref = whatsappUrl(category.name);
     background: var(--white);
     padding: 16px;
   }
-  .side-box h3 {
+  .side-box .side-title {
     margin: 0 0 10px;
     font-size: 14.5px;
     font-weight: 800;
@@ -567,7 +606,7 @@ const waHref = whatsappUrl(category.name);
     align-items: center;
     margin-bottom: 10px;
   }
-  .filter-head h3 { margin: 0; }
+  .filter-head .side-title { margin: 0; }
   .reset-btn {
     border: 0;
     background: transparent;
@@ -605,7 +644,7 @@ const waHref = whatsappUrl(category.name);
     border-radius: 5px;
     padding: 18px;
   }
-  .side-help h3 { margin: 0 0 6px; font-size: 15.5px; font-weight: 800; }
+  .side-help .side-help-title { margin: 0 0 6px; font-size: 15.5px; font-weight: 800; }
   .side-help p { margin: 0 0 14px; font-size: 12.5px; color: #C9D8E8; }
   .sh-acts { display: flex; flex-direction: column; gap: 8px; }
 
@@ -758,12 +797,12 @@ const waHref = whatsappUrl(category.name);
     color: var(--green-ink);
     margin-bottom: 3px;
   }
-  .pcard-body h3 {
+  .pcard-body h3, .pcard-body h2 {
     margin: 0 0 6px;
     font-size: 16.5px;
     font-weight: 800;
   }
-  .pcard-body h3 a:hover { color: var(--navy); }
+  .pcard-body h3 a:hover, .pcard-body h2 a:hover { color: var(--navy); }
   .pcard-stand {
     display: none;
     margin: 0 0 10px;

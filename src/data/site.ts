@@ -44,7 +44,7 @@ export const SITE = {
   address: 'Zhengzhou, Henan, China',
   hours: 'Mon–Sat 8:00–18:00 (GMT+8)',
   cataloguePdf: '/downloads/fodderax-catalogue-2026-en.pdf',
-  catalogueCover: '/images/brand/catalogue-cover.jpg',
+  catalogueCover: '/images/brand/catalogue-cover.webp',
   inquiryAction: '/api/inquiry.php',
   ga4Id: 'G-D2Z69CJNWH',
   clarityId: 'zn6513q2ho',
@@ -93,7 +93,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     audience: 'Dairy Farms · Beef Feedlots · Sheep & Goat Ranches · Forage Hubs',
     description:
       'Complete closed-loop ranch equipment from silage unloading, forage cutting, straw rubbing and baling to weighed vertical, trailed and horizontal TMR mixing, barn feed dispensing and sawdust bedding.',
-    heroImage: '/images/products/p11-tmr-hero.png',
+    heroImage: '/images/products/p11-tmr-hero.webp',
     solutionSlug: 'ruminant-forage-tmr',
     products: mapProductsForCategory('cattle-sheep-forage-tmr'),
   },
@@ -105,7 +105,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     audience: 'Regional Commercial Feed Mills · Aquafeed Plants · Biomass & Grass Pellet Plants',
     description:
       'Industrial turnkey feed processing lines combining 5 core processing flagships (FX-WD, FX-MP, FX-PM, FX-PV, FX-EX) with 10 matched upstream-to-downstream auxiliary & handling systems (FX-SL63 to FX-BG).',
-    heroImage: '/images/products/fx-pm-hero.png',
+    heroImage: '/images/products/fx-pm-hero.webp',
     solutionSlug: 'commercial-feed-aqua',
     products: mapProductsForCategory('commercial-feed-mills'),
   },
@@ -117,7 +117,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     audience: 'Layer & Broiler Farms · Duck Farms · On-Farm Concentrate Workshops',
     description:
       'Compact, low-footprint on-farm feed workshops featuring maize shelling, cyclone hammer milling, 304 stainless steel ribbon mixing and boiler-free flat-die pelleting for daily fresh feed production.',
-    heroImage: '/images/products/fx-pf-hero.png',
+    heroImage: '/images/products/fx-pf-hero.webp',
     solutionSlug: 'on-farm-poultry-feed',
     products: mapProductsForCategory('poultry-self-mix-workshops'),
   },
@@ -129,7 +129,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     audience: 'Existing Ranches & Feed Workshops Modernizing Legacy Standalone Machines',
     description:
       'Phased three-stage modernization without scrapping working machines: L1 enclosed conveying & dust capture, L2 FX-PL industrial PLC weighing & batching, and L3 smart silo & mobile ranch monitoring.',
-    heroImage: '/images/solutions/mod4-04-app.png',
+    heroImage: '/images/solutions/mod4-04-app.webp',
     solutionSlug: 'retrofit-smart-upgrade',
     isEngineeringPillar: true,
     products: [],
@@ -147,10 +147,10 @@ export const SOLUTIONS = [
     audience: 'Dairy Cattle · Beef Feedlots · Sheep & Goat Ranches',
     summary:
       'Closed-loop forage cutting, straw rubbing, anaerobic silage baling, pit unloading, weighed TMR mixing, bunk dispensing and sawdust bedding.',
-    image: '/images/solutions/sol01-ruminant-hero.jpg',
-    beforeImg: '/images/details/p03-raw-straw.jpg',
+    image: '/images/solutions/sol01-ruminant-hero.webp',
+    beforeImg: '/images/details/p03-raw-straw.webp',
     beforeLabel: 'Raw Dry Corn Stalks',
-    afterImg: '/images/materials/mat-01-shred.jpg',
+    afterImg: '/images/materials/mat-01-shred.webp',
     afterLabel: 'Soft 1–5 cm Forage Fiber',
     steps: [
       { step: '01', label: 'Cut & Rub', machine: 'FX-SR Straw Shredder', slug: 'straw-rubbing-shredder' },
@@ -167,10 +167,10 @@ export const SOLUTIONS = [
     audience: 'Commercial Feed Mills · Floating Aquafeed Plants · Forage Pellet Hubs (1–10 t/h)',
     summary:
       'Industrial 1–10 t/h turnkey lines combining FX-WD teardrop grinding, FX-MP twin-shaft mixing, FX-PM/PV pelleting or FX-EX extrusion, cooling and automated bagging.',
-    image: '/images/solutions/sol03-commercial-hero.jpg',
-    beforeImg: '/images/materials/mat2-03-mash.jpg',
+    image: '/images/solutions/sol03-commercial-hero.webp',
+    beforeImg: '/images/materials/mat2-03-mash.webp',
     beforeLabel: 'Mixed Raw Mash',
-    afterImg: '/images/materials/mat3-04-bagged.jpg',
+    afterImg: '/images/materials/mat3-04-bagged.webp',
     afterLabel: '25–50 kg Bagged Feed',
     steps: [
       { step: '01', label: 'Fine Grind', machine: 'FX-WD Water-Drop Mill', slug: 'water-drop-hammer-mill' },
@@ -187,10 +187,10 @@ export const SOLUTIONS = [
     audience: 'Layer Farms · Broiler Houses · On-Farm Concentrate Workshops (0.3–3 t/h)',
     summary:
       'Turn local maize, soybean meal and premix into fresh uniform mash or boiler-free pellets right inside a compact farm shed.',
-    image: '/images/solutions/sol02-poultry-hero.jpg',
-    beforeImg: '/images/materials/mat2-01-maize.jpg',
+    image: '/images/solutions/sol02-poultry-hero.webp',
+    beforeImg: '/images/materials/mat2-01-maize.webp',
     beforeLabel: 'Local Whole Maize',
-    afterImg: '/images/materials/mat2-04-pellets.jpg',
+    afterImg: '/images/materials/mat2-04-pellets.webp',
     afterLabel: 'Graded Poultry Pellets',
     steps: [
       { step: '01', label: 'Shell Maize', machine: 'FX-MS Husker & Sheller', slug: 'maize-husker-sheller' },
@@ -207,10 +207,10 @@ export const SOLUTIONS = [
     audience: 'Existing Farms & Feed Workshops Expanding Efficiency Step by Step',
     summary:
       'Upgrade working equipment in 3 budget-friendly phases: L1 enclosed conveying & dust capture, L2 FX-PL PLC weighing & batch logs, L3 smart ranch & silo monitoring.',
-    image: '/images/solutions/sol04-smart-hero.jpg',
-    beforeImg: '/images/details/p01-raw-forage.jpg',
+    image: '/images/solutions/sol04-smart-hero.webp',
+    beforeImg: '/images/details/p01-raw-forage.webp',
     beforeLabel: 'Manual Standalone Feed',
-    afterImg: '/images/materials/mat-04-tmr.jpg',
+    afterImg: '/images/materials/mat-04-tmr.webp',
     afterLabel: 'PLC-Weighed Uniform Ration',
     steps: [
       { step: 'L1', label: 'Convey & Dedust', machine: 'FX-SLC Augers & FX-DF Filters', slug: 'screw-drag-feed-conveyor' },

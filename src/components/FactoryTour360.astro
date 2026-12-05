@@ -1,4 +1,6 @@
 ---
+import { imgSize } from '../utils/img';
+
 export interface PanoScene {
   id: string;
   num: string;
@@ -22,8 +24,8 @@ const PANO_SCENES: PanoScene[] = [
     title: 'Original 1973 Heritage Campus',
     shortTitle: '1973 Heritage',
     caption: 'Our original Henan machinery campus founded in 1973 — marking over five decades of continuous manufacturing.',
-    pano: `${BASE}/images/panoramas/pano-01-heritage.jpg`,
-    thumb: `${BASE}/images/panoramas/thumb-01-heritage.jpg`,
+    pano: `${BASE}/images/panoramas/pano-01-heritage.webp`,
+    thumb: `${BASE}/images/panoramas/thumb-01-heritage.webp`,
     yaw: -98,
     pitch: 20,
     hfov: 106,
@@ -35,8 +37,8 @@ const PANO_SCENES: PanoScene[] = [
     title: 'Main Machinery Showroom',
     shortTitle: 'Showroom Hall',
     caption: 'Completed chaff cutters, straw shredders, TMR mixers and ring-die pellet mills staged for buyer inspection and dispatch.',
-    pano: `${BASE}/images/panoramas/pano-02-showroom.jpg`,
-    thumb: `${BASE}/images/panoramas/thumb-02-showroom.jpg`,
+    pano: `${BASE}/images/panoramas/pano-02-showroom.webp`,
+    thumb: `${BASE}/images/panoramas/thumb-02-showroom.webp`,
     yaw: 0,
     pitch: -2,
     hfov: 100,
@@ -48,8 +50,8 @@ const PANO_SCENES: PanoScene[] = [
     title: 'Heavy Assembly & Packing Hall',
     shortTitle: 'Assembly & Packing',
     caption: 'High-bay assembly lines under 25-ton overhead cranes alongside export plywood crating and container prep stations.',
-    pano: `${BASE}/images/panoramas/pano-03-assembly.jpg`,
-    thumb: `${BASE}/images/panoramas/thumb-03-assembly.jpg`,
+    pano: `${BASE}/images/panoramas/pano-03-assembly.webp`,
+    thumb: `${BASE}/images/panoramas/thumb-03-assembly.webp`,
     yaw: -22,
     pitch: -2,
     hfov: 100,
@@ -61,8 +63,8 @@ const PANO_SCENES: PanoScene[] = [
     title: 'Steel Fabrication & Welding Bay',
     shortTitle: 'Welding Bay',
     caption: 'Structural frame welding, thickened steel deck assembly and twin overhead bridge cranes serving heavy feed machinery builds.',
-    pano: `${BASE}/images/panoramas/pano-04-fabrication.jpg`,
-    thumb: `${BASE}/images/panoramas/thumb-04-fabrication.jpg`,
+    pano: `${BASE}/images/panoramas/pano-04-fabrication.webp`,
+    thumb: `${BASE}/images/panoramas/thumb-04-fabrication.webp`,
     yaw: 0,
     pitch: 0,
     hfov: 100,
@@ -74,8 +76,8 @@ const PANO_SCENES: PanoScene[] = [
     title: 'Precision Machining & Lathe Workshop',
     shortTitle: 'Machining Shop',
     caption: 'In-house turning, boring and dynamic balancing of drive pulleys, heavy shafts, bearing housings and cutting rotors.',
-    pano: `${BASE}/images/panoramas/pano-05-machining.jpg`,
-    thumb: `${BASE}/images/panoramas/thumb-05-machining.jpg`,
+    pano: `${BASE}/images/panoramas/pano-05-machining.webp`,
+    thumb: `${BASE}/images/panoramas/thumb-05-machining.webp`,
     yaw: -16,
     pitch: -3,
     hfov: 98,
@@ -87,8 +89,8 @@ const PANO_SCENES: PanoScene[] = [
     title: 'Headquarters & Office Plaza',
     shortTitle: 'Headquarters',
     caption: 'Engineering, quality archive and international export team offices at our Zhengzhou, Henan manufacturing campus.',
-    pano: `${BASE}/images/panoramas/pano-06-headquarters.jpg`,
-    thumb: `${BASE}/images/panoramas/thumb-06-headquarters.jpg`,
+    pano: `${BASE}/images/panoramas/pano-06-headquarters.webp`,
+    thumb: `${BASE}/images/panoramas/thumb-06-headquarters.webp`,
     yaw: -6,
     pitch: 8,
     hfov: 104,
@@ -153,18 +155,17 @@ const PANO_SCENES: PanoScene[] = [
   </div>
 
   <!-- 6 Rectilinear Perspective Scene Switcher Cards -->
-  <div class="tour-strip" role="tablist" aria-label="Select factory 360° scene">
+  <div class="tour-strip" role="group" aria-label="Select factory 360° scene">
     {PANO_SCENES.map((s, idx) => (
       <button
         type="button"
-        role="tab"
         class:list={['scene-card', idx === 0 && 'on']}
-        aria-selected={idx === 0 ? 'true' : 'false'}
+        aria-pressed={idx === 0 ? 'true' : 'false'}
         data-scene-id={s.id}
         data-scene-idx={idx}
       >
         <div class="sc-thumb">
-          <img src={s.thumb} alt={`${s.title} — 360° preview`} loading={idx < 3 ? 'eager' : 'lazy'} />
+          <img src={s.thumb} alt={`${s.title} — 360° preview`} {...imgSize(s.thumb)} loading={idx < 3 ? 'eager' : 'lazy'} decoding="async" />
           <span class="sc-tag">360°</span>
         </div>
         <div class="sc-meta">
@@ -210,7 +211,7 @@ const PANO_SCENES: PanoScene[] = [
       tabs.forEach((t, i) => {
         const active = i === idx;
         t.classList.toggle('on', active);
-        t.setAttribute('aria-selected', active ? 'true' : 'false');
+        t.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
     }
 
@@ -475,7 +476,7 @@ const PANO_SCENES: PanoScene[] = [
     color: var(--white);
   }
   .tc-btn.on {
-    background: var(--green);
+    background: var(--green-btn);
     color: var(--white);
   }
   .tc-sep {

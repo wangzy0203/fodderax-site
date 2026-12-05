@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageBanner from '../../components/PageBanner.astro';
 import { SITE, ALL_PRODUCTS, whatsappUrl } from '../../data/site';
+import { imgSize } from '../../utils/img';
 
 const SERVICE_METRICS = [
   { num: '12 Months', label: 'Whole-machine quality warranty from dispatch (excluding wear parts)' },
@@ -14,7 +15,7 @@ const PHASES = [
   {
     num: '01',
     title: 'Before Order — Selection & Layout',
-    img: '/images/service/service-01-presales.jpg',
+    img: '/images/service/service-01-presales.webp',
     imgAlt: 'Fodderax sales & engineering team reviewing project specifications with overseas buyers',
     items: [
       'Free FX-model matching based on livestock species, raw crop moisture and hourly target.',
@@ -26,7 +27,7 @@ const PHASES = [
   {
     num: '02',
     title: 'During Production — Testing & Packing',
-    img: '/images/service/service-02-production.jpg',
+    img: '/images/service/service-02-production.webp',
     imgAlt: 'Fodderax engineers wearing fodderaX helmets verifying engineering blueprints and build QA',
     items: [
       'Engineering blueprint sign-off and progress photos across cutting, welding and baked paint.',
@@ -38,7 +39,7 @@ const PHASES = [
   {
     num: '03',
     title: 'After Delivery — Commissioning & Parts',
-    img: '/images/service/service-03-aftersales.jpg',
+    img: '/images/service/service-03-aftersales.webp',
     imgAlt: 'Fodderax technical manufacturing and after-sales support team in branded uniforms and helmets',
     items: [
       'English operation manuals, wiring diagrams and maintenance schedules packed with every unit.',
@@ -112,9 +113,10 @@ const waSupport = whatsappUrl('technical support or spare parts');
 
 <BaseLayout
   title="Service, Global Delivery & Spare Parts | Fodderax"
-  description="12-month warranty, 48-hour technical fault response, stocked wear parts, FOB/CIF/DDP global shipping and English documentation direct from our Henan factory."
+  description="12-month warranty, 48-hour remote technical support, stocked wear parts and FOB/CIF/DDP shipping direct from our Zhengzhou feed machinery factory."
   activeNav="service"
   quoteContext="Service & Spare Parts Support"
+  preloadImage="/images/delivery/del-v2-02-container-crate.webp"
 >
   <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
 
@@ -125,7 +127,7 @@ const waSupport = whatsappUrl('technical support or spare parts');
       { label: 'Home', href: '/' },
       { label: 'Service & Support' },
     ]}
-    backgroundImage="/images/delivery/del-v2-02-container-crate.jpg"
+    backgroundImage="/images/delivery/del-v2-02-container-crate.webp"
   />
 
   <!-- 4 Service Metrics Strip -->
@@ -155,7 +157,7 @@ const waSupport = whatsappUrl('technical support or spare parts');
         {PHASES.map((p) => (
           <div class="phase-card">
             <div class="phase-photo">
-              <img src={p.img} alt={p.imgAlt} loading="lazy" />
+              <img src={p.img} alt={p.imgAlt} {...imgSize(p.img)} loading="lazy" decoding="async" />
               <span class="phase-num">{p.num}</span>
             </div>
             <div class="phase-body">
@@ -183,15 +185,15 @@ const waSupport = whatsappUrl('technical support or spare parts');
 
       <div class="del-photos">
         <figure>
-          <img src="/images/delivery/del-v2-01-crane-loading.jpg" alt="Factory overhead crane loading stretch-wrapped Fodderax machinery onto truck" loading="lazy" />
+          <img src="/images/delivery/del-v2-01-crane-loading.webp" alt="Factory overhead crane loading stretch-wrapped Fodderax machinery onto truck" {...imgSize('/images/delivery/del-v2-01-crane-loading.webp')} loading="lazy" decoding="async" />
           <figcaption><strong>01 · Factory Crane Loading</strong> — Stretch-wrapped Fodderax assemblies rigged by overhead crane at our Zhengzhou bay.</figcaption>
         </figure>
         <figure>
-          <img src="/images/delivery/del-v2-02-container-crate.jpg" alt="Forklift loading Fodderax branded plywood export crate into 40HQ shipping container" loading="lazy" />
+          <img src="/images/delivery/del-v2-02-container-crate.webp" alt="Forklift loading Fodderax branded plywood export crate into 40HQ shipping container" {...imgSize('/images/delivery/del-v2-02-container-crate.webp')} loading="lazy" decoding="async" />
           <figcaption><strong>02 · Branded Crating &amp; 40HQ Loading</strong> — Pre-shipment test run, rust wrap &amp; Fodderax plywood cases loaded into 20GP / 40HQ containers.</figcaption>
         </figure>
         <figure>
-          <img src="/images/delivery/del-v2-03-tmr-trailer.jpg" alt="Multi-unit Fodderax TMR mixers braced on heavy flatbed semi-trailer for dispatch" loading="lazy" />
+          <img src="/images/delivery/del-v2-03-tmr-trailer.webp" alt="Multi-unit Fodderax TMR mixers braced on heavy flatbed semi-trailer for dispatch" {...imgSize('/images/delivery/del-v2-03-tmr-trailer.webp')} loading="lazy" decoding="async" />
           <figcaption><strong>03 · Heavy Fleet &amp; Port Dispatch</strong> — Flatbed bracing for multi-unit TMR &amp; silos heading to Qingdao, Shanghai, Tianjin or overland rail.</figcaption>
         </figure>
       </div>
@@ -309,13 +311,12 @@ const waSupport = whatsappUrl('technical support or spare parts');
         </div>
       </div>
 
-      <div class="faq-tabs" role="tablist" aria-label="FAQ categories">
+      <div class="faq-tabs" role="group" aria-label="FAQ categories">
         {FAQ_TOPICS.map((t, i) => (
           <button
             type="button"
-            role="tab"
             class:list={['ftab', i === 0 && 'on']}
-            aria-selected={i === 0 ? 'true' : 'false'}
+            aria-pressed={i === 0 ? 'true' : 'false'}
             data-faq-tab={t.key}
           >
             {t.label}
@@ -353,9 +354,9 @@ const waSupport = whatsappUrl('technical support or spare parts');
       <form class="sup-form" action={SITE.inquiryAction} method="POST" data-inquiry-form>
         <input type="hidden" name="source" value="service-support" />
         <div class="form-grid">
-          <input type="text" name="name" class="field" placeholder="Your Name *" required />
-          <input type="text" name="contact" class="field" placeholder="Email or WhatsApp *" required />
-          <input type="text" name="country" class="field" placeholder="Country" />
+          <input type="text" name="name" class="field" placeholder="Your Name *" aria-label="Your name" required />
+          <input type="text" name="contact" class="field" placeholder="Email or WhatsApp *" aria-label="Email or WhatsApp" required />
+          <input type="text" name="country" class="field" placeholder="Country" aria-label="Country" />
           <select name="request_type" class="field" aria-label="Request Type">
             <option value="Spare Parts Order">Spare Parts Order</option>
             <option value="Technical Troubleshooting">Technical Troubleshooting</option>
@@ -367,7 +368,7 @@ const waSupport = whatsappUrl('technical support or spare parts');
             {ALL_PRODUCTS.map((p) => <option value={p.name}>{p.name}</option>)}
             <option value="Complete Feed / Forage Line">Complete Feed / Forage Line</option>
           </select>
-          <textarea name="message" class="field full" placeholder="Machine serial number (if applicable), required spare part (blade/screen/die/belt) or fault description..."></textarea>
+          <textarea name="message" class="field full" placeholder="Machine serial number (if applicable), required spare part (blade/screen/die/belt) or fault description..." aria-label="Serial number, spare part or fault description"></textarea>
           <div class="full sup-submit">
             <button type="submit" class="btn btn-grn">Submit Support Request</button>
             <span>Replied by Fodderax engineers within 48 hours.</span>
@@ -389,7 +390,7 @@ const waSupport = whatsappUrl('technical support or spare parts');
         tabs.forEach((t) => {
           const on = t === tab;
           t.classList.toggle('on', on);
-          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.setAttribute('aria-pressed', on ? 'true' : 'false');
         });
         panels.forEach((p) => {
           const match = p.getAttribute('data-faq-panel') === key;

@@ -4,6 +4,8 @@ import CtaBand from '../../components/CtaBand.astro';
 import { RICH_SOLUTIONS, getProjectCase } from '../../data/solutions';
 import { getProductBySlug } from '../../data/products';
 import { SITE, whatsappUrl } from '../../data/site';
+import { imgSize } from '../../utils/img';
+import { clampDesc } from '../../utils/seo';
 
 export function getStaticPaths() {
   return RICH_SOLUTIONS.map((sol) => ({
@@ -37,13 +39,23 @@ const faqLd = {
     acceptedAnswer: { '@type': 'Answer', text: f.a },
   })),
 };
+const SOL_TITLES: Record<string, string> = {
+  'ruminant-forage-tmr': 'Cattle & Sheep Forage & TMR Turnkey Solution | Fodderax',
+  'commercial-feed-aqua': 'Commercial Feed Mill Solutions (1–10 t/h) | Fodderax',
+  'on-farm-poultry-feed': 'Poultry Self-Mix Feed Solution (0.3–3 t/h) | Fodderax',
+  'retrofit-smart-upgrade': 'Ranch & Feed Mill Smart Retrofit Solution | Fodderax',
+};
+const seoTitle = SOL_TITLES[sol.slug] || `${sol.shortName} Solution | Fodderax`;
+const seoDesc = clampDesc(sol.summary, 154);
 ---
 
 <BaseLayout
-  title={`${sol.name} Solution | Fodderax Feed & Forage Machinery`}
-  description={sol.summary}
+  title={seoTitle}
+  description={seoDesc}
   activeNav="solutions"
   quoteContext={sol.name}
+  ogImage={`/images/og/sol-${sol.slug}.jpg`}
+  preloadImage={sol.heroImage}
 >
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
   <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
@@ -119,7 +131,7 @@ const faqLd = {
         {sol.steps.map((st, idx) => (
           <div class="flow-card">
             <div class="flow-img">
-              <img src={st.matImage} alt={st.outputForm} loading="lazy" />
+              <img src={st.matImage} alt={st.outputForm} {...imgSize(st.matImage)} loading="lazy" decoding="async" />
               <span class="flow-step">Step {st.step}</span>
             </div>
             <div class="flow-body">
@@ -200,7 +212,7 @@ const faqLd = {
         {equipment.map((p) => p && (
           <article class="eq-card">
             <a href={`/products/${p.slug}/`} class:list={['eq-photo', p.heroIsPhoto && 'is-photo']}>
-              <img src={p.hero} alt={p.title} loading="lazy" />
+              <img src={p.hero} alt={p.title} {...imgSize(p.hero)} loading="lazy" decoding="async" />
             </a>
             <div class="eq-body">
               <div class="eq-cat">{p.categoryShort}</div>
@@ -233,11 +245,11 @@ const faqLd = {
       </div>
       <div class="tk-photos">
         <figure>
-          <img src="/images/company/workshop-assembly-hall.jpg" alt="Fodderax assembly and test hall" loading="lazy" />
+          <img src="/images/company/workshop-assembly-hall.webp" alt="Fodderax assembly and test hall" {...imgSize('/images/company/workshop-assembly-hall.webp')} loading="lazy" decoding="async" />
           <figcaption>Pre-shipment mechanical assembly &amp; running test at our Zhengzhou campus</figcaption>
         </figure>
         <figure>
-          <img src="/images/delivery/del-v2-02-container-crate.jpg" alt="Fodderax branded plywood export crate loaded into 40HQ container" loading="lazy" />
+          <img src="/images/delivery/del-v2-02-container-crate.webp" alt="Fodderax branded plywood export crate loaded into 40HQ container" {...imgSize('/images/delivery/del-v2-02-container-crate.webp')} loading="lazy" decoding="async" />
           <figcaption>Fodderax-marked plywood export crating and 40HQ loading for sea and rail freight</figcaption>
         </figure>
       </div>
@@ -259,7 +271,7 @@ const faqLd = {
           {relatedCases.map((c) => c && (
             <a href={`/cases/${c.slug}/`} class="rc-card">
               <div class="rc-img">
-                <img src={c.heroImage} alt={c.title} loading="lazy" />
+                <img src={c.heroImage} alt={c.title} {...imgSize(c.heroImage)} loading="lazy" decoding="async" />
                 <span class="rc-country">{c.country}</span>
               </div>
               <div class="rc-body">
@@ -345,7 +357,7 @@ const faqLd = {
     margin-bottom: 12px;
   }
   .badge-num {
-    background: var(--green);
+    background: var(--green-btn);
     color: var(--white);
     font-size: 11.5px;
     font-weight: 800;
@@ -518,7 +530,7 @@ const faqLd = {
     width: 24px;
     height: 24px;
     border-radius: 50%;
-    background: var(--green);
+    background: var(--green-btn);
     color: var(--white);
     font-size: 13px;
     font-weight: 800;
@@ -773,7 +785,7 @@ const faqLd = {
     transition: border-color 0.15s;
   }
   .os-item:hover { border-color: var(--navy); }
-  .os-num { font-size: 12px; font-weight: 800; color: var(--green); }
+  .os-num { font-size: 12px; font-weight: 800; color: var(--green-ink); }
   .os-item strong { display: block; font-size: 13.5px; color: var(--ink); }
   .os-item span { font-size: 12px; color: var(--g5); }
   .os-pdf { margin-top: 6px; }

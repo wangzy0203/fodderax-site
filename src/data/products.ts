@@ -107,7 +107,7 @@ export const LINE_AUXILIARIES: LineAuxiliaryModule[] = [
     name: 'Multi-Layer Belt & Rotary Drying',
     desc: 'Multi-layer stainless mesh-belt dryers for floating aquafeed (moisture ≤ 10%) and rotary drum dryers for wet forage & biomass.',
     slug: 'feed-belt-rotary-dryer',
-    image: '/images/solutions/mod3-02-dryer.jpg',
+    image: '/images/solutions/mod3-02-dryer.webp',
   },
   {
     code: 'FX-CL',
@@ -115,7 +115,7 @@ export const LINE_AUXILIARIES: LineAuxiliaryModule[] = [
     name: 'Counterflow Pellet Cooling',
     desc: 'Uniform ambient-air cooling drops hot pellets from 85 °C to room +5 °C and ≤ 12.5% moisture to prevent bag mold and breakage.',
     slug: 'counterflow-pellet-cooler',
-    image: '/images/cases/case-06-sichuan-cooler.jpg',
+    image: '/images/cases/case-06-sichuan-cooler.webp',
   },
   {
     code: 'FX-CR',
@@ -130,7 +130,7 @@ export const LINE_AUXILIARIES: LineAuxiliaryModule[] = [
     name: 'Pre-Cleaning, Silos & Conveyors',
     desc: 'Drum pre-cleaners, permanent magnetic separators, galvanized steel silos, bucket elevators, screw augers and drag conveyors.',
     slug: 'galvanized-feed-silo',
-    image: '/images/solutions/mod3-03-silos.jpg',
+    image: '/images/solutions/mod3-03-silos.webp',
   },
   {
     code: 'FX-DF',
@@ -145,7 +145,7 @@ export const LINE_AUXILIARIES: LineAuxiliaryModule[] = [
     name: 'Automatic Bagging & Sewing Unit',
     desc: 'Single- and twin-hopper quantitative scales pack 10–50 kg sacks at ±0.2% accuracy with belt conveyor and automatic stitcher.',
     slug: 'automatic-bagging-scale',
-    image: '/images/solutions/mod3-04-bagger.jpg',
+    image: '/images/solutions/mod3-04-bagger.webp',
   },
 ];
 
@@ -157,7 +157,7 @@ export const RETROFIT_STAGES: RetrofitStage[] = [
     outcome: 'Eliminate manual sack carrying and shed dust without replacing working machines.',
     hardware: 'Enclosed screw augers, bucket elevators, buffer hoppers, cyclone & pulse bag collectors, motor interlocks.',
     cutover: '1–2 day weekend tie-in',
-    image: '/images/solutions/sol4-c1-l1.jpg',
+    image: '/images/solutions/sol4-c1-l1.webp',
   },
   {
     stage: 'Stage L2',
@@ -166,7 +166,7 @@ export const RETROFIT_STAGES: RetrofitStage[] = [
     outcome: 'Replace operator guesswork with repeatable weighed recipes, batch logs and shift reports.',
     hardware: 'FX-PL industrial PLC touchscreen desk, multi-bin load-cell scales, TMR ration tracking & recipe memory.',
     cutover: 'Pre-wired factory cabinet',
-    image: '/images/solutions/sol4-c2-l2.jpg',
+    image: '/images/solutions/sol4-c2-l2.webp',
   },
   {
     stage: 'Stage L3',
@@ -175,15 +175,15 @@ export const RETROFIT_STAGES: RetrofitStage[] = [
     outcome: '24/7 remote visibility over silo inventory, barn climate and production uptime from phone or web.',
     hardware: 'Silo level sensors, temp/RH/NH₃ environmental probes, auto fan/curtain control & English mobile dashboard.',
     cutover: 'Modular cloud / LAN link',
-    image: '/images/solutions/sol4-c3-l3.jpg',
+    image: '/images/solutions/sol4-c3-l3.webp',
   },
 ];
 
 export const RETROFIT_MODULAR_CARDS = [
-  { label: 'L1 Mechanical', title: 'Enclosed Convey & Dust', image: '/images/solutions/mod4-01-convey.jpg' },
-  { label: 'FX-PL · L2 Control', title: 'PLC Batching Desk', image: '/images/solutions/mod4-02-plc.jpg' },
-  { label: 'L2 TMR Scale', title: 'Load-Cell Ration Logging', image: '/images/solutions/mod4-03-scale.jpg' },
-  { label: 'L3 IoT & Mobile', title: 'Smart Ranch Dashboard & App', image: '/images/solutions/mod4-04-app.png' },
+  { label: 'L1 Mechanical', title: 'Enclosed Convey & Dust', image: '/images/solutions/mod4-01-convey.webp' },
+  { label: 'FX-PL · L2 Control', title: 'PLC Batching Desk', image: '/images/solutions/mod4-02-plc.webp' },
+  { label: 'L2 TMR Scale', title: 'Load-Cell Ration Logging', image: '/images/solutions/mod4-03-scale.webp' },
+  { label: 'L3 IoT & Mobile', title: 'Smart Ranch Dashboard & App', image: '/images/solutions/mod4-04-app.webp' },
 ];
 
 const CATEGORY_DETAILS: Record<

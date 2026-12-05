@@ -20,7 +20,7 @@ const waHref = whatsappUrl();
       </div>
 
       <div>
-        <h4>Products</h4>
+        <p class="footer-col-title">Products</p>
         <ul>
           {PRODUCT_CATEGORIES.map((cat) => (
             <li><a href={`/products/${cat.slug}/`}>{cat.shortName}</a></li>
@@ -29,7 +29,7 @@ const waHref = whatsappUrl();
       </div>
 
       <div>
-        <h4>Solutions</h4>
+        <p class="footer-col-title">Solutions</p>
         <ul>
           {SOLUTIONS.map((sol) => (
             <li><a href={`/solutions/${sol.slug}/`}>{sol.shortName}</a></li>
@@ -39,7 +39,7 @@ const waHref = whatsappUrl();
       </div>
 
       <div>
-        <h4>Company</h4>
+        <p class="footer-col-title">Company</p>
         <ul>
           <li><a href="/about/">About Us</a></li>
           <li><a href="/service/">Service &amp; Support</a></li>
@@ -50,7 +50,7 @@ const waHref = whatsappUrl();
       </div>
 
       <div>
-        <h4>Contact</h4>
+        <p class="footer-col-title">Contact</p>
         <ul class="footer-contact">
           <li><a href={waHref} target="_blank" rel="noopener">WhatsApp: {SITE.whatsappDisplay}</a></li>
           <li><a href={`mailto:${SITE.email}`}>Email: {SITE.email}</a></li>
@@ -113,7 +113,7 @@ const waHref = whatsappUrl();
   .footer-socials a:hover {
     color: #8FD49D;
   }
-  .site-footer h4 {
+  .site-footer .footer-col-title {
     color: var(--white);
     margin: 0 0 12px;
     font-size: 13.5px;
@@ -146,7 +146,7 @@ const waHref = whatsappUrl();
     flex-wrap: wrap;
     gap: 12px;
     font-size: 12px;
-    color: #8FA2B6;
+    color: #A8B9CB;
   }
   .footer-legal {
     display: flex;
