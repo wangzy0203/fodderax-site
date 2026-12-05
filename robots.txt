@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /thank-you/
+Disallow: /t00-global/
+Disallow: /lp/
+
+Sitemap: https://www.fodderax.com/sitemap-index.xml
