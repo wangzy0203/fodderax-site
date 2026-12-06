@@ -53,11 +53,23 @@ const crumbSchema = {
   ],
 };
 
+const PRODUCT_TITLE_OVERRIDES: Record<string, string> = {
+  'drum-pre-cleaner-magnetic-separator': 'Drum Pre-Cleaner & Magnetic Separator (FX-SL) | Fodderax',
+  'ring-die-pellet-mill': 'Ring-Die Feed Pellet Mill (FX-PM) | Fodderax',
+  'water-drop-hammer-mill': 'Water-Drop Feed Hammer Mill (FX-WD) | Fodderax',
+  'silage-pit-unloader': 'Silage Pit Unloader & Defacer (FX-SU) | Fodderax',
+  'trailed-tmr-mixer-wagon': 'Trailed PTO TMR Feed Mixer Wagon (FX-TT) | Fodderax',
+  'automatic-square-baler': 'Automatic Silage & Hay Square Baler (FX-SB) | Fodderax',
+  'disc-chaff-cutter': 'Rotary Tub Hay Grinder & Cutter (FX-TC) | Fodderax',
+  'feed-delivery-dispenser': 'TMR Feed Delivery Wagon & Dispenser (FX-FD) | Fodderax',
+  'automatic-bagging-scale': 'Automatic Feed Bagging & Packing Scale (FX-BG) | Fodderax',
+  'chaff-grain-combo': 'Chaff Cutter & Grain Crusher Combo (FX-CG) | Fodderax',
+  'wood-sawdust-crusher': 'Wood Sawdust Crusher for Bedding (FX-WC) | Fodderax',
+  'horizontal-ribbon-mixer': '304 SS Horizontal Ribbon Feed Mixer (FX-MR) | Fodderax',
+};
+
 const seriesCode = product.series.replace(/\s+SERIES$/i, '');
-const seoTitle =
-  product.slug === 'drum-pre-cleaner-magnetic-separator'
-    ? 'Drum Pre-Cleaner & Magnetic Separator (FX-SL) | Fodderax'
-    : `${product.title} (${seriesCode}) | Fodderax`;
+const seoTitle = PRODUCT_TITLE_OVERRIDES[product.slug] || `${product.title} (${seriesCode}) | Fodderax`;
 const seoDesc = clampDesc(`${product.title} (${seriesCode}): ${product.summarySpec}. ${product.stand}`, 154);
 ---
 

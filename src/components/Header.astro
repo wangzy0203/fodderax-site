@@ -22,6 +22,12 @@ const searchItems = [
     href: `/solutions/${s.slug}/`,
     type: `Pillar ${s.num}`,
   })),
+  {
+    title: '1–5 t/h Animal Feed Pellet Production Line',
+    sub: 'Starter & commercial poultry, cattle, sheep pellet lines (50/60 Hz, 1–2× 40HQ)',
+    href: '/solutions/1-5-tph-feed-pellet-production-line/',
+    type: 'Line Guide',
+  },
 ];
 const totalModels = ALL_PRODUCTS.length;
 const coreCount = ALL_PRODUCTS.filter((p) => !p.isAuxiliary).length;
@@ -138,6 +144,10 @@ const auxCount = ALL_PRODUCTS.filter((p) => p.isAuxiliary).length;
               <span>{sol.summary}</span>
             </a>
           ))}
+          <a href="/solutions/1-5-tph-feed-pellet-production-line/" class="drop-link">
+            <strong>1–5 t/h Feed Pellet Production Line</strong>
+            <span>Equipment tiers, 50/60 Hz customization &amp; 40HQ guide</span>
+          </a>
           <div class="drop-divider"></div>
           <a href="/solutions/#cases" class="drop-link">
             <strong>Project Cases</strong>
@@ -224,6 +234,7 @@ const auxCount = ALL_PRODUCTS.filter((p) => p.isAuxiliary).length;
           {SOLUTIONS.map((sol) => (
             <a href={`/solutions/${sol.slug}/`}>{sol.name}</a>
           ))}
+          <a href="/solutions/1-5-tph-feed-pellet-production-line/">1–5 t/h Feed Pellet Production Line</a>
         </div>
       </details>
 

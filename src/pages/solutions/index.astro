@@ -86,6 +86,11 @@ const waCustom = whatsappUrl('a custom feed or forage processing solution');
 
             <div class="sol-acts">
               <a href={`/solutions/${sol.slug}/`} class="btn btn-pri">View Process &amp; Sizing →</a>
+              {sol.slug === 'commercial-feed-aqua' && (
+                <a href="/solutions/1-5-tph-feed-pellet-production-line/" class="btn btn-grn">
+                  1–5 t/h Pellet Line →
+                </a>
+              )}
               <a href={`/products/${sol.pillarSlug}/`} class="btn">Pillar {sol.num} Machines</a>
               <button type="button" class="btn" data-open-quote data-product={sol.name}>
                 Get Proposal

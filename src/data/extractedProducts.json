@@ -144,7 +144,7 @@
     "slug": "trailed-tmr-mixer-wagon",
     "categorySlug": "cattle-sheep-forage-tmr",
     "title": "Trailed TMR Mixer Wagon",
-    "stand": "Tractor PTO-driven vertical TMR mixer wagon that cuts, blends, hauls and side-discharges weighed dairy and beef rations in one pass.",
+    "stand": "Tractor PTO-driven vertical TMR feed mixer wagon that cuts, blends, hauls and side-discharges weighed dairy and beef rations in one pass.",
     "pitch": "Tractor PTO trailed TMR wagon that cuts, blends, hauls and side-discharges weighed rations in one pass.",
     "hero": "/images/products/fx-tt-hero.webp",
     "insets": [
@@ -550,7 +550,7 @@
     "slug": "disc-chaff-cutter",
     "categorySlug": "cattle-sheep-forage-tmr",
     "title": "Rotary Tub Hay Cutter",
-    "stand": "High-capacity rotating tub disc cutter engineered to shred whole dry hay bales, loose straw and stalks rapidly via loader or manual top-drop feeding.",
+    "stand": "High-capacity rotary tub hay grinder and bale cutter engineered to shred whole dry hay bales, loose straw and stalks rapidly via loader or manual top-drop feeding.",
     "pitch": "High-capacity rotary tub hay cutter that accepts whole round or square bales directly without hand untying.",
     "hero": "/images/products/p16-disc-hero.webp",
     "insets": [
@@ -1480,7 +1480,7 @@
     "slug": "feed-delivery-dispenser",
     "categorySlug": "cattle-sheep-forage-tmr",
     "title": "Feed Delivery Dispenser",
-    "stand": "Dedicated barn-aisle dispenser that receives blended TMR from stationary mixers and lays even feed ribbons along cattle and sheep bunks.",
+    "stand": "Dedicated barn-aisle TMR feed delivery wagon and dispenser that receives blended rations from stationary mixers and lays even feed ribbons along cattle and sheep bunks.",
     "pitch": "Dedicated barn-aisle feed dispenser that receives blended TMR from stationary mixers and lays even bunk ribbons.",
     "hero": "/images/products/fx-fd-hero.webp",
     "insets": [
@@ -1619,7 +1619,7 @@
     "slug": "silage-pit-unloader",
     "categorySlug": "cattle-sheep-forage-tmr",
     "title": "Silage Pit Unloader",
-    "stand": "Self-propelled bunker-silo milling unloader that shaves compacted silage walls flat and loads fresh feed straight into TMR mixers.",
+    "stand": "Self-propelled bunker-silo milling unloader and silage defacer that shaves compacted pit walls flat and loads fresh feed straight into TMR mixers.",
     "pitch": "Self-propelled bunker-silo milling unloader shaving compacted silage walls flat to cut spoilage by 8–15%.",
     "hero": "/images/products/fx-su-hero.webp",
     "insets": [
@@ -1755,7 +1755,7 @@
     "slug": "wood-sawdust-crusher",
     "categorySlug": "cattle-sheep-forage-tmr",
     "title": "Wood Sawdust Crusher",
-    "stand": "Compact dual-intake blade-and-hammer crusher turning branches, timber offcuts and scrap pallets into clean sawdust for bedding and pellets.",
+    "stand": "Compact dual-intake blade-and-hammer crusher turning branches, timber offcuts and scrap pallets into clean sawdust for dairy cow bedding and biomass pellets.",
     "pitch": "Compact dual-intake blade-and-hammer crusher turning branches, offcuts and pallets into uniform bedding sawdust.",
     "hero": "/images/products/p18-wood420-hero.webp",
     "insets": [
@@ -4595,7 +4595,7 @@
     "isAuxiliary": true,
     "heroIsPhoto": true,
     "title": "Automatic Quantitative Bagging Scale",
-    "stand": "High-accuracy single- and twin-hopper quantitative bagging scale with pneumatic bag clamping, belt conveyor and automatic sack stitcher for 10–50 kg feed bags.",
+    "stand": "High-accuracy automatic animal feed bagging and packing machine with pneumatic bag clamping, belt conveyor and sack stitcher for 10–50 kg bags.",
     "pitch": "Packs 240–650 sacks/hour at ±0.2% accuracy with 304 stainless contact hoppers and digital weight controller.",
     "hero": "/images/products/fx-bg-hero.webp",
     "insets": [

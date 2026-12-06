@@ -41,7 +41,7 @@ const faqLd = {
 };
 const SOL_TITLES: Record<string, string> = {
   'ruminant-forage-tmr': 'Cattle & Sheep Forage & TMR Turnkey Solution | Fodderax',
-  'commercial-feed-aqua': 'Commercial Feed Mill Solutions (1–10 t/h) | Fodderax',
+  'commercial-feed-aqua': 'Feed Mill & Pellet Production Lines (1–10 t/h) | Fodderax',
   'on-farm-poultry-feed': 'Poultry Self-Mix Feed Solution (0.3–3 t/h) | Fodderax',
   'retrofit-smart-upgrade': 'Ranch & Feed Mill Smart Retrofit Solution | Fodderax',
 };
@@ -85,6 +85,11 @@ const seoDesc = clampDesc(sol.summary, 154);
           WhatsApp an Engineer
         </a>
         <a href="#sizing" class="btn btn-ghost">Compare Scale Configurations ↓</a>
+        {sol.slug === 'commercial-feed-aqua' && (
+          <a href="/solutions/1-5-tph-feed-pellet-production-line/" class="btn btn-ghost">
+            1–5 t/h Pellet Line Guide →
+          </a>
+        )}
       </div>
     </div>
   </section>
@@ -304,6 +309,15 @@ const seoDesc = clampDesc(sol.summary, 154);
       </div>
       <aside class="other-sols">
         <h3>Explore Other Solutions</h3>
+        {sol.slug === 'commercial-feed-aqua' && (
+          <a href="/solutions/1-5-tph-feed-pellet-production-line/" class="os-item">
+            <span class="os-num">P1</span>
+            <div>
+              <strong>1–5 t/h Feed Pellet Production Line</strong>
+              <span>Equipment list, 50/60 Hz &amp; 40HQ container guide</span>
+            </div>
+          </a>
+        )}
         {otherSolutions.map((o) => (
           <a href={`/solutions/${o.slug}/`} class="os-item">
             <span class="os-num">{o.num}</span>
