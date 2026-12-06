@@ -221,6 +221,41 @@ export const SOLUTIONS = [
   },
 ] as const;
 
+export const DEDICATED_GUIDES = [
+  {
+    code: 'P1',
+    name: '1–5 t/h Feed Pellet Production Line',
+    shortName: '1–5 t/h Pellet Line',
+    slug: '1-5-tph-feed-pellet-production-line',
+    summary: 'Starter & commercial poultry, cattle, sheep pellet lines (50/60 Hz, 1–2× 40HQ)',
+    pillars: ['commercial-feed-aqua', 'on-farm-poultry-feed'],
+  },
+  {
+    code: 'P2',
+    name: 'Saudi Arabia Cattle TMR & Feed Plants',
+    shortName: 'Saudi Arabia (60Hz)',
+    slug: 'cattle-tmr-feed-plant-saudi-arabia',
+    summary: '380V/60Hz cattle & sheep TMR mixers, silage balers & SABER support (Jeddah / Dammam)',
+    pillars: ['ruminant-forage-tmr', 'commercial-feed-aqua'],
+  },
+  {
+    code: 'P3',
+    name: 'Indonesia Poultry & Aquafeed Plants',
+    shortName: 'Indonesia Feed Mill',
+    slug: 'poultry-aquafeed-mill-indonesia',
+    summary: 'Halal poultry pellet lines & floating fish feed extruders (380V/50Hz, Jakarta / Surabaya)',
+    pillars: ['commercial-feed-aqua', 'on-farm-poultry-feed'],
+  },
+  {
+    code: 'P4',
+    name: 'Alfalfa & High-Fiber Grass Pellet Line',
+    shortName: 'Alfalfa Pellet Line',
+    slug: 'alfalfa-grass-pellet-line',
+    summary: '0.8–5 t/h FX-PV vertical ring-die hay, alfalfa & straw pelletizing without steam boilers',
+    pillars: ['ruminant-forage-tmr', 'commercial-feed-aqua'],
+  },
+] as const;
+
 export const ALL_PRODUCTS = PRODUCT_CATEGORIES.flatMap((c) =>
   c.products.map((p) => ({
     ...p,

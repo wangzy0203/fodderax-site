@@ -1,5 +1,5 @@
 ---
-import { SITE, PRODUCT_CATEGORIES, SOLUTIONS, whatsappUrl } from '../data/site';
+import { SITE, PRODUCT_CATEGORIES, SOLUTIONS, DEDICATED_GUIDES, whatsappUrl } from '../data/site';
 
 const waHref = whatsappUrl();
 ---
@@ -34,7 +34,9 @@ const waHref = whatsappUrl();
           {SOLUTIONS.map((sol) => (
             <li><a href={`/solutions/${sol.slug}/`}>{sol.shortName}</a></li>
           ))}
-          <li><a href="/solutions/1-5-tph-feed-pellet-production-line/">1–5 t/h Pellet Line</a></li>
+          {DEDICATED_GUIDES.map((g) => (
+            <li><a href={`/solutions/${g.slug}/`}>{g.shortName}</a></li>
+          ))}
           <li><a href="/solutions/#cases">Project Cases</a></li>
         </ul>
       </div>

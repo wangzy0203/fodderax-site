@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageBanner from '../../components/PageBanner.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { RICH_SOLUTIONS, PROJECT_CASES, DOMESTIC_BENCHMARK_CASES } from '../../data/solutions';
-import { whatsappUrl } from '../../data/site';
+import { DEDICATED_GUIDES, whatsappUrl } from '../../data/site';
 import { imgSize } from '../../utils/img';
 
 const regions = [
@@ -99,6 +99,29 @@ const waCustom = whatsappUrl('a custom feed or forage processing solution');
           </div>
         </article>
       ))}
+    </div>
+  </section>
+
+  <!-- Dedicated Line & Country Guides -->
+  <section class="guides-strip" id="guides">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="kick">Focused Line &amp; Country Guides</div>
+          <h2>Dedicated Turnkey &amp; Export Configurations</h2>
+          <p class="sec-sub">Direct engineering breakdowns tailored to hourly pelleting scales, desert 60 Hz ranches, tropical poultry/aquafeed mills and pure alfalfa forage lines.</p>
+        </div>
+      </div>
+      <div class="guides-grid">
+        {DEDICATED_GUIDES.map((g) => (
+          <a href={`/solutions/${g.slug}/`} class="guide-card">
+            <span class="guide-code">{g.code} Guide</span>
+            <h3>{g.name}</h3>
+            <p>{g.summary}</p>
+            <span class="guide-cta">View Line Config &amp; Quote →</span>
+          </a>
+        ))}
+      </div>
     </div>
   </section>
 
@@ -731,17 +754,69 @@ const waCustom = whatsappUrl('a custom feed or forage processing solution');
     line-height: 1.48;
   }
 
+  .guides-strip {
+    background: var(--cream);
+    border-top: 1px solid #EAE0C8;
+    padding: 46px 0;
+  }
+  .guides-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .guide-card {
+    background: var(--white);
+    border: 1px solid #E5DAC0;
+    border-top: 3px solid var(--green);
+    border-radius: 6px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .guide-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+  }
+  .guide-code {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--green-ink);
+    margin-bottom: 6px;
+  }
+  .guide-card h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.28;
+    color: var(--ink);
+  }
+  .guide-card p {
+    margin: 0 0 12px;
+    font-size: 13px;
+    color: var(--g6);
+    line-height: 1.5;
+    flex: 1;
+  }
+  .guide-cta {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
   @media (max-width: 1024px) {
     .sol-row { grid-template-columns: 1fr; gap: 24px; }
     .sol-row.rev .sol-media, .sol-row.rev .sol-body { order: initial; }
-    .cases-grid, .bench-grid { grid-template-columns: repeat(2, 1fr); }
+    .cases-grid, .bench-grid, .guides-grid { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 767px) {
     .jump-bar { top: 64px; }
     .jump-inner .btn { display: none; }
     .sol-flow { grid-template-columns: repeat(2, 1fr); }
     .sf-arr { display: none; }
-    .cases-grid, .bench-grid { grid-template-columns: 1fr; }
+    .cases-grid, .bench-grid, .guides-grid { grid-template-columns: 1fr; }
     .sol-body h2 { font-size: 23px; }
     .sec-head h2 { font-size: 24px; }
   }

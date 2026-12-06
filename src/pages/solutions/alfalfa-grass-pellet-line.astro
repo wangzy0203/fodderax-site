@@ -1,0 +1,275 @@
+---
+import DedicatedLandingPage from '../../components/solutions/DedicatedLandingPage.astro';
+---
+
+<DedicatedLandingPage
+  title="Alfalfa & Grass Pellet Production Line | Fodderax"
+  description="0.8–5 t/h alfalfa, hay & straw pellet lines built with FX-PV vertical ring-die pellet mills, drying & cooling. Boiler-free options & factory quotes."
+  canonicalPath="/solutions/alfalfa-grass-pellet-line/"
+  ogImage="/images/og/sol-alfalfa-grass-pellet-line.jpg"
+  heroBgImage="/images/solutions/sol03-commercial-hero.webp"
+  crumbLabel="Alfalfa & Grass Pellet Line"
+  badges={[
+    { label: 'FX-PV Vertical Ring-Die', isGreen: true },
+    { label: '60–100% Pure Forage Fiber' },
+    { label: 'Boiler-Free Pelleting' },
+  ]}
+  h1="0.8–5 t/h Alfalfa, Hay & Straw Pellet Production Line"
+  audience="Alfalfa Pellet Processors · Sheep & Camel Feed Producers · Roughage Hubs · Biomass & Sawdust Plants"
+  lead="Light, bulky grass meal bridges and slips in ordinary horizontal concentrate mills. Built around our FX-PV vertical gravity-drop ring-die pellet mill, this line compresses 60–100% pure alfalfa, Rhodes grass and crop straw into dense Ø 6–12 mm pellets without a steam boiler."
+  bullets={[
+    'Vertical top-in gravity feeding stops fluffy alfalfa, hay powder and straw fiber from bridging inside the chute',
+    'Dual-layer reversible alloy ring dies let you flip the die over after layer wear, cutting replacement cost per ton',
+    'Automatic timed grease lubrication & external gear-oil cooling support steady continuous full-load shifts',
+    'Welcome both standalone FX-PV pellet mills and complete crushing, drying (FX-DRR), cooling and bagging lines',
+  ]}
+  kpis={[
+    { strong: '0.8–5.0 t/h', span: 'Grass Pellet Output' },
+    { strong: '12%–18%', span: 'Target Inlet Moisture' },
+    { strong: 'No Boiler', span: 'Friction Thermal Bind' },
+  ]}
+  waContext="an FX-PV alfalfa, grass or straw pellet production line"
+  compareAnchorLabel="Compare Alfalfa Line Tiers"
+  form={{
+    source: 'sol-alfalfa-pellet-line',
+    defaultProduct: 'Alfalfa & Grass Pellet Production Line',
+    headTitle: 'Get Your Alfalfa Pellet Line Quote',
+    headSub:
+      'Need a single FX-PV pelletizer or a complete wet-grass drying + crushing + pelleting plant? Share your raw forage and moisture for a tailored proposal.',
+    capacityPlaceholder: 'Select Capacity or Standalone Machine (Optional)',
+    capacityOptions: [
+      'Single FX-PV Vertical Ring-Die Pellet Mill Only',
+      '0.8–1.4 t/h Starter Alfalfa & Straw Pellet Line',
+      '1.5–2.2 t/h Commercial Forage Pellet Line',
+      '2.5–5.0 t/h Industrial Grass & Biomass Plant',
+      'Small Starter (<0.8 t/h) — Flat-Die or Lab Trial',
+    ],
+    powerOptions: [
+      '380V / 50Hz (Asia, Central Asia, Africa, Europe)',
+      '380V / 60Hz (Saudi Arabia, Middle East, Philippines)',
+      '400–415V / 50Hz 3-Phase',
+      'Not sure yet — ask Fodderax engineer',
+    ],
+    messagePlaceholder:
+      'Optional: raw material (alfalfa, corn stalk, rice straw, wood sawdust), moisture %, baled or loose intake...',
+  }}
+  tiersSection={{
+    kicker: 'High-Fiber Pellet Sizing',
+    heading: '0.8–5 t/h Alfalfa & High-Fiber Grass Line Tiers',
+    sub: 'Configurations matched for sun-dried baled hay or fresh-harvested moist grass requiring rotary drum drying before pelleting.',
+    machinesColLabel: 'Matched FX Equipment Set',
+    tiers: [
+      {
+        tier: '0.8–1.4 t/h Starter Alfalfa Line',
+        target: 'Regional forage co-ops & ranch pellet hubs',
+        machines: 'FX-SR40 Straw Shredder · FX-HM50/WD5640 Fine Grinder · FX-PV450 (55 kW) Vertical Mill · FX-CL15 Cooler · FX-BG50 Bagger',
+        power: '75–95 kW (50/60 Hz)',
+        height: '≥ 5.5 m shed',
+        container: '1× 40HQ',
+        selectVal: '0.8–1.4 t/h Starter Alfalfa & Straw Pellet Line',
+      },
+      {
+        tier: '1.5–2.2 t/h Commercial Grass Line',
+        target: 'Commercial alfalfa & ruminant roughage brands',
+        machines: 'FX-SR60 or FX-TC200 Bale Cutter · FX-WD5640 Mill · FX-DRR12 Rotary Dryer (opt.) · FX-PV560 (90–132 kW) · FX-CL15/30 · FX-BG50',
+        power: '160–210 kW (50/60 Hz)',
+        height: '≥ 6.0 m shed',
+        container: '2× 40HQ',
+        selectVal: '1.5–2.2 t/h Commercial Forage Pellet Line',
+      },
+      {
+        tier: '2.5–5.0 t/h Industrial Grass & Biomass Plant',
+        target: 'Export alfalfa stations & dual wood/forage plants',
+        machines: 'FX-TC250 Tub Cutter · FX-WD6660/6680 · FX-DRR18 Rotary Dryer (opt.) · FX-PV680 or FX-PV850 (132–250 kW) · FX-CL30/60 · FX-DF · FX-BG50D',
+        power: '240–360 kW',
+        height: '≥ 7.5–9.0 m shed',
+        container: '2–3× 40HQ',
+        selectVal: '2.5–5.0 t/h Industrial Grass & Biomass Plant',
+      },
+    ],
+    refNote:
+      'Throughput (0.8–5.0 t/h grass meal vs. 0.6–4.0 t/h hardwood sawdust), motor ratings and shipping figures are industry reference values; wet grass >20% moisture requires an FX-DRR rotary drum dryer.',
+    calloutTitle: 'Making Mixed Grain Concentrate + Only 20–40% Grass Meal, or Testing <500 kg/h?',
+    calloutPrefix: 'For poultry & cattle grain-rich compound pellets, see our',
+    calloutLinks: [
+      { href: '/solutions/1-5-tph-feed-pellet-production-line/', label: '1–5 t/h FX-PM Compound Feed Line' },
+      { href: '/products/flat-die-pellet-mill/', label: 'FX-PF Compact Flat-Die Mill' },
+    ],
+    calloutSuffix: '.',
+    calloutBtnLabel: 'Ask About Starter Units →',
+    calloutPickVal: 'Single FX-PV Vertical Ring-Die Pellet Mill Only',
+  }}
+  workflowSection={{
+    kicker: 'Forage-to-Pellet Sequence',
+    heading: '6 Stages From Whole Hay Bales to Cooled Alfalfa Pellets',
+    sub: 'Notice how pre-shredding, ≤5–6 mm fine grinding, 12–18% moisture control and vertical compression work together.',
+    browseHref: '/products/vertical-ring-die-pellet-mill/',
+    browseLabel: 'Inspect Full FX-PV Specs →',
+    cards: [
+      {
+        step: 'Step 01',
+        stage: 'Straw & Bale Shredding (FX-SR / TC)',
+        slug: 'straw-rubbing-shredder',
+        extraSlug: 'disc-chaff-cutter',
+        extraCode: 'FX-TC',
+        note: 'Splits tough stalks with FX-SR or shreds whole round/square hay bales directly via loader on FX-TC rotary tub grinders.',
+      },
+      {
+        step: 'Step 02',
+        stage: 'Fine Fiber Grinding ≤5–6 mm (FX-WD)',
+        slug: 'water-drop-hammer-mill',
+        note: 'High-throughput teardrop hammer mill brings roughage particle length down cleanly to ≤5–6 mm for smooth die flow.',
+      },
+      {
+        step: 'Step 03',
+        stage: 'Rotary Moisture Control (FX-DRR)',
+        slug: 'feed-belt-rotary-dryer',
+        note: 'Optional rotary drum dryer lowers fresh wet grass from 40–60% moisture down to the strict 12–18% pelleting window.',
+      },
+      {
+        step: 'Step 04',
+        stage: 'Vertical Ring-Die Extrusion (FX-PV)',
+        slug: 'vertical-ring-die-pellet-mill',
+        note: 'Horizontal stationary ring die with revolving rollers compresses bulky alfalfa meal into Ø 6–12 mm dense pellets.',
+      },
+      {
+        step: 'Step 05',
+        stage: 'Counterflow Cooling & Dust (FX-CL)',
+        slug: 'counterflow-pellet-cooler',
+        extraSlug: 'pulse-jet-dust-collector',
+        extraCode: 'FX-DF',
+        note: 'Ambient counterflow air cools hot friction-formed grass pellets to prevent mold cracking before bagging.',
+      },
+      {
+        step: 'Step 06',
+        stage: 'Automated Sack Bagging (FX-BG)',
+        slug: 'automatic-bagging-scale',
+        note: 'Weighs 25–50 kg retail alfalfa pellet sacks at ±0.2% accuracy with belt conveyor and automatic stitcher.',
+      },
+    ],
+  }}
+  engineeringSection={{
+    kicker: 'Vertical Engineering Logic',
+    heading: 'Why High-Fiber Alfalfa Needs Vertical Ring-Die Compression',
+    sub: 'Three structural advantages that keep pure grass lines running steadily without choking.',
+    cards: [
+      {
+        tag: 'No-Bridging Gravity Intake',
+        title: 'Why Horizontal Mixers & Augers Stall on Pure Grass',
+        paragraphs: [
+          'Dry alfalfa and wheat straw powder has very low bulk density. In horizontal screw feeders, fluffy fiber compacts backward and forms air arches that starve the compression zone.',
+          'FX-PV lays the dual-layer ring die flat and feeds crushed grass straight downward by gravity while centrifugal impeller paddles spread fiber evenly around the rollers.',
+        ],
+        linkHref: '/products/vertical-ring-die-pellet-mill/',
+        linkLabel: 'Compare FX-PV450 to PV850 Models →',
+      },
+      {
+        tag: 'Moisture & Compression Window',
+        title: 'Strict 12%–18% Moisture & Boiler-Free Friction Heat',
+        paragraphs: [
+          'Unlike steam-conditioned poultry grain formulas, pure roughage pellets form cleanly without a boiler using natural die-hole compression heat — provided feedstock stays inside 12%–18% moisture and ≤5–6 mm cut size.',
+          'Overly wet grass causes cracked mushy pellets; overly dry desert alfalfa benefits from minimal water or molasses misting in a ribbon mixer beforehand.',
+        ],
+        linkHref: '/products/horizontal-ribbon-mixer/',
+        linkLabel: 'See FX-MR Molasses Mixing Option →',
+      },
+      {
+        tag: 'Dual-Use Forage & Biomass',
+        title: 'Reversible Two-Layer Dies + Timed Auto Lubrication',
+        paragraphs: [
+          'High-pressure fiber pelleting heats main shaft and roller bearings quickly. Our FX-PV gearboxes pair external oil-cooling circulation with scheduled auto grease injection.',
+          'By swapping the reversible ring-die compression ratio, the exact same vertical platform also processes sawdust or palm-shell biomass fuel pellets.',
+        ],
+        linkHref: '/products/wood-sawdust-crusher/',
+        linkLabel: 'See FX-WC Upstream Wood Grinder →',
+      },
+    ],
+  }}
+  exportSection={{
+    kicker: 'Built For Forage Exporters',
+    heading: 'Complete Grass Lines Shipped From Zhengzhou',
+    sub: 'Matched pre-grinding, drying, vertical pelleting, cooling and 50/60 Hz motor cabinets in one shipment.',
+    items: [
+      {
+        num: '01',
+        title: 'Custom Ring-Die Compression Ratio',
+        desc: 'We select die aperture (Ø 6–12 mm) and compression ratio specifically for soft alfalfa leaves, fibrous Rhodes grass, corn straw or dense wood.',
+      },
+      {
+        num: '02',
+        title: '50 Hz / 60 Hz Heavy Motor Starts',
+        desc: '55–250 kW vertical motors come equipped with matching star-delta or soft-starter cabinets wired for your local voltage.',
+      },
+      {
+        num: '03',
+        title: 'Complete Line Layout & Cyclone Capture',
+        desc: 'Integrated hood suction removes steam vapor and fine grass powder from the FX-PV pellet chamber cleanly.',
+      },
+      {
+        num: '04',
+        title: 'Test Runs & Spare Reversible Dies',
+        desc: 'Inspect loaded factory trial footage before crating and pack extra reversible ring dies and roller shells inside the 40HQ.',
+        linkHref: '/service/',
+        linkLabel: 'Read Export & Spare Support →',
+      },
+    ],
+    caseLinks: [
+      { href: '/solutions/cattle-tmr-feed-plant-saudi-arabia/', label: 'Saudi Arabia 60 Hz Ranch & Mill Guide →' },
+      { href: '/cases/vietnam-commercial-pellet-line/', label: 'Commercial Pellet Line Export Case →' },
+    ],
+    widePhoto: {
+      src: '/images/cases/case-07-gansu-mezzanine.webp',
+      alt: 'Dual grinding and mezzanine vertical pellet processing station',
+      caption: 'Heavy-duty crushing and mezzanine transfer tower for continuous forage lines',
+    },
+    rowPhotos: [
+      {
+        src: '/images/cases/case-06-sichuan-cooler.webp',
+        alt: 'Counterflow pellet cooler and vibrating grader screen station',
+        caption: 'Counterflow cooling & vibrating fines recovery for dense pellets',
+      },
+      {
+        src: '/images/delivery/del-v2-02-container-crate.webp',
+        alt: 'Export machinery plywood crates inside 40HQ container',
+        caption: 'Fodderax-marked fumigated export crates braced for sea/rail transit',
+      },
+    ],
+  }}
+  faqSection={{
+    kicker: 'Alfalfa Pelleting Q&A',
+    heading: 'Frequently Asked Questions — Alfalfa & Grass Pellet Lines',
+    faqs: [
+      {
+        q: 'Why choose FX-PV vertical ring-die instead of FX-PM horizontal ring-die for pure alfalfa?',
+        a: 'FX-PM horizontal ring-die mills excel on dense grain-based poultry/cattle feeds with 20–40% grass meal. When processing 60–100% pure fluffy alfalfa, straw or sawdust, vertical gravity drop on FX-PV eliminates side-auger bridging and stalling.',
+      },
+      {
+        q: 'Do alfalfa grass pellets need a steam boiler?',
+        a: 'Usually no. Within 12%–18% raw material moisture, high compression friction inside FX-PV binds natural plant lignin and fiber without needing external steam. Very dry hay may use simple cold water or 2–3% molasses misting.',
+      },
+      {
+        q: 'How fine must grass and straw be crushed before entering FX-PV?',
+        a: 'Fibers should be shredded and ground down to ≤5–6 mm using an FX-SR shredder or FX-TC tub cutter followed by an FX-WD hammer mill so particles compress uniformly without plugging die holes.',
+      },
+      {
+        q: 'When is an FX-DRR rotary drum dryer necessary?',
+        a: 'If your sun-cured baled alfalfa already tests at 12%–16% moisture, you can crush and pelletize directly without a dryer. Only green freshly harvested grass or wet forage (25–60% moisture) needs a rotary dryer first.',
+      },
+      {
+        q: 'Can one FX-PV line also make biomass wood pellets?',
+        a: 'Yes. Changing to a higher-compression biomass die enables the same vertical machine (paired with FX-WC wood sawdust crushing) to press clean sawdust pellets.',
+      },
+      {
+        q: 'Can I buy a standalone FX-PV450 vertical pellet mill first?',
+        a: 'Yes. MOQ is 1 machine — you can import just the vertical pellet mill if you already operate a local hay shredder, hammer mill or cooling belt.',
+      },
+    ],
+  }}
+  ctaBand={{
+    kicker: 'Forage & Alfalfa Pellet Quotes',
+    heading: 'Turning Loose Alfalfa, Hay or Straw Into Dense Pellets?',
+    subheading:
+      'Tell us your grass species, incoming moisture and target kg/h — our engineers will match crushing, optional drying, FX-PV sizing and cooling within 12 hours.',
+    defaultProduct: 'Alfalfa & Grass Pellet Production Line',
+  }}
+/>

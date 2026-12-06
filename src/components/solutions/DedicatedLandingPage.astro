@@ -1,0 +1,1125 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaBand from '../CtaBand.astro';
+import { SITE, whatsappUrl } from '../../data/site';
+import { getProductBySlug } from '../../data/products';
+import { imgSize } from '../../utils/img';
+
+export interface BadgeItem {
+  label: string;
+  isGreen?: boolean;
+}
+
+export interface KpiItem {
+  strong: string;
+  span: string;
+}
+
+export interface TierRow {
+  tier: string;
+  target: string;
+  machines: string;
+  power: string;
+  height: string;
+  container: string;
+  selectVal: string;
+}
+
+export interface WorkflowCardConfig {
+  step: string;
+  stage: string;
+  slug: string;
+  note: string;
+  extraSlug?: string;
+  extraCode?: string;
+}
+
+export interface EngineeringCard {
+  tag: string;
+  title: string;
+  paragraphs: string[];
+  linkHref: string;
+  linkLabel: string;
+}
+
+export interface ExportFeature {
+  num: string;
+  title: string;
+  desc: string;
+  linkHref?: string;
+  linkLabel?: string;
+}
+
+export interface GalleryPhoto {
+  src: string;
+  alt: string;
+  caption: string;
+}
+
+export interface FaqItem {
+  q: string;
+  a: string;
+}
+
+export interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  ogImage: string;
+  heroBgImage: string;
+  crumbLabel: string;
+  badges: BadgeItem[];
+  h1: string;
+  audience: string;
+  lead: string;
+  bullets: string[];
+  kpis: KpiItem[];
+  waContext: string;
+  compareAnchorLabel: string;
+  form: {
+    source: string;
+    defaultProduct: string;
+    headTitle: string;
+    headSub: string;
+    capacityPlaceholder: string;
+    capacityOptions: string[];
+    powerOptions: string[];
+    messagePlaceholder: string;
+  };
+  tiersSection: {
+    kicker: string;
+    heading: string;
+    sub: string;
+    machinesColLabel: string;
+    tiers: TierRow[];
+    refNote: string;
+    calloutTitle: string;
+    calloutPrefix: string;
+    calloutLinks: { href: string; label: string }[];
+    calloutSuffix: string;
+    calloutBtnLabel: string;
+    calloutPickVal: string;
+  };
+  workflowSection: {
+    kicker: string;
+    heading: string;
+    sub: string;
+    browseHref: string;
+    browseLabel: string;
+    cards: WorkflowCardConfig[];
+  };
+  engineeringSection: {
+    kicker: string;
+    heading: string;
+    sub: string;
+    cards: EngineeringCard[];
+  };
+  exportSection: {
+    kicker: string;
+    heading: string;
+    sub: string;
+    items: ExportFeature[];
+    caseLinks: { href: string; label: string }[];
+    widePhoto: GalleryPhoto;
+    rowPhotos: [GalleryPhoto, GalleryPhoto];
+  };
+  faqSection: {
+    kicker: string;
+    heading: string;
+    faqs: FaqItem[];
+  };
+  ctaBand: {
+    kicker: string;
+    heading: string;
+    subheading: string;
+    defaultProduct: string;
+  };
+}
+
+const p = Astro.props;
+const pageUrl = `${SITE.url}${p.canonicalPath}`;
+const waHref = whatsappUrl(p.waContext);
+
+const workflowCards = p.workflowSection.cards.map((item) => ({
+  ...item,
+  product: getProductBySlug(item.slug),
+}));
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Solutions & Cases', item: `${SITE.url}/solutions/` },
+    { '@type': 'ListItem', position: 3, name: p.crumbLabel, item: pageUrl },
+  ],
+};
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: p.faqSection.faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<BaseLayout
+  title={p.title}
+  description={p.description}
+  activeNav="solutions"
+  quoteContext={p.form.defaultProduct}
+  ogImage={p.ogImage}
+  preloadImage={p.heroBgImage}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+
+  <!-- 1. Hero + Above-the-Fold Inquiry Form -->
+  <section class="dl-hero" id="quote-top" style={`--dl-hero-bg: url('${p.heroBgImage}')`}>
+    <div class="container dl-hero-grid">
+      <div class="dl-hero-left">
+        <nav class="crumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span>/</span>
+          <a href="/solutions/">Solutions &amp; Cases</a>
+          <span>/</span>
+          <span aria-current="page">{p.crumbLabel}</span>
+        </nav>
+
+        <div class="dl-badges">
+          {p.badges.map((b) => (
+            <span class:list={['dl-badge', b.isGreen && 'grn']}>{b.label}</span>
+          ))}
+        </div>
+
+        <h1>{p.h1}</h1>
+        <p class="dl-aud">{p.audience}</p>
+        <p class="dl-lead">{p.lead}</p>
+
+        <ul class="dl-bullets">
+          {p.bullets.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+
+        <div class="dl-kpis">
+          {p.kpis.map((k) => (
+            <div>
+              <strong>{k.strong}</strong>
+              <span>{k.span}</span>
+            </div>
+          ))}
+        </div>
+
+        <div class="dl-hero-acts">
+          <a href={waHref} target="_blank" rel="noopener" class="btn btn-grn">
+            WhatsApp an Engineer
+          </a>
+          <a href="#tiers" class="btn btn-ghost">{p.compareAnchorLabel} ↓</a>
+        </div>
+      </div>
+
+      <div class="dl-form-card">
+        <div class="dl-form-head">
+          <h2>{p.form.headTitle}</h2>
+          <p>{p.form.headSub}</p>
+        </div>
+        <form action={SITE.inquiryAction} method="POST" data-dl-form class="dl-form">
+          <input type="hidden" name="source" value={p.form.source} />
+          <input type="hidden" name="product" value={p.form.defaultProduct} />
+          <input type="hidden" data-dl-default-prod value={p.form.defaultProduct} />
+          <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
+
+          <div class="dl-fields">
+            <input type="text" name="name" class="field" placeholder="Your Name *" aria-label="Your name" required />
+            <input type="text" name="contact" class="field" placeholder="WhatsApp Number or Email *" aria-label="WhatsApp number or email" required />
+            <input type="text" name="country" class="field" placeholder="Country &amp; Nearest Port *" aria-label="Country and nearest port" required />
+            <select name="capacity" id="dlTierSelect" class="field" aria-label="Target equipment or capacity">
+              <option value={p.form.defaultProduct}>{p.form.capacityPlaceholder}</option>
+              {p.form.capacityOptions.map((opt) => (
+                <option value={opt}>{opt}</option>
+              ))}
+            </select>
+            <select name="power" class="field" aria-label="Local power voltage and frequency">
+              {p.form.powerOptions.map((opt, idx) => (
+                <option value={opt} selected={idx === 0}>{opt}</option>
+              ))}
+            </select>
+            <textarea
+              name="message"
+              class="field"
+              placeholder={p.form.messagePlaceholder}
+              aria-label="Optional herd scale, raw materials or workshop requirements"
+            ></textarea>
+            <button type="submit" class="btn btn-grn btn-block dl-submit">Send Free Quote Request →</button>
+            <div class="form-msg" data-form-msg aria-live="polite"></div>
+            <div class="dl-or">
+              Prefer direct chat? <a href={waHref} target="_blank" rel="noopener">WhatsApp {SITE.whatsappDisplay}</a>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Capacity Tiers Comparison Table -->
+  <section class="sec" id="tiers">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="kick">{p.tiersSection.kicker}</div>
+          <h2>{p.tiersSection.heading}</h2>
+          <p class="sec-sub">{p.tiersSection.sub}</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="tier-table">
+          <thead>
+            <tr>
+              <th>Scale / Line Tier</th>
+              <th>Typical Operation</th>
+              <th>{p.tiersSection.machinesColLabel}</th>
+              <th>Est. Power</th>
+              <th>Min. Clearance / Footprint</th>
+              <th>Est. Shipping</th>
+              <th>Quote</th>
+            </tr>
+          </thead>
+          <tbody>
+            {p.tiersSection.tiers.map((t) => (
+              <tr>
+                <td><strong>{t.tier}</strong></td>
+                <td>{t.target}</td>
+                <td class="eq-col">{t.machines}</td>
+                <td><span class="badge-val">{t.power}</span></td>
+                <td>{t.height}</td>
+                <td>{t.container}</td>
+                <td>
+                  <button type="button" class="btn btn-pri btn-sm" data-pick-tier={t.selectVal}>
+                    Select Tier
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <p class="ref-note">
+        <strong>Industry reference values:</strong> {p.tiersSection.refNote}
+      </p>
+
+      <div class="starter-callout">
+        <div>
+          <strong>{p.tiersSection.calloutTitle}</strong>
+          <p>
+            {p.tiersSection.calloutPrefix}{' '}
+            {p.tiersSection.calloutLinks.map((lnk, i) => (
+              <>
+                {i > 0 && ' · '}
+                <a href={lnk.href}>{lnk.label}</a>
+              </>
+            ))}
+            {p.tiersSection.calloutSuffix}
+          </p>
+        </div>
+        <button type="button" class="btn btn-grn btn-sm" data-pick-tier={p.tiersSection.calloutPickVal}>
+          {p.tiersSection.calloutBtnLabel}
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Core Machinery Lineup -->
+  <section class="sec gray" id="machines">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="kick">{p.workflowSection.kicker}</div>
+          <h2>{p.workflowSection.heading}</h2>
+          <p class="sec-sub">{p.workflowSection.sub}</p>
+        </div>
+        <a href={p.workflowSection.browseHref} class="btn btn-sm">{p.workflowSection.browseLabel}</a>
+      </div>
+
+      <div class="wf-grid">
+        {workflowCards.map((card) => card.product && (
+          <article class="wf-card">
+            <a href={`/products/${card.product.slug}/`} class:list={['wf-photo', card.product.heroIsPhoto && 'is-photo']}>
+              <img src={card.product.hero} alt={card.product.title} {...imgSize(card.product.hero)} loading="lazy" decoding="async" />
+              <span class="wf-step">{card.step}</span>
+            </a>
+            <div class="wf-body">
+              <div class="wf-code">{card.product.fxCode} Series · {card.product.summarySpec}</div>
+              <h3><a href={`/products/${card.product.slug}/`}>{card.stage}</a></h3>
+              <p>{card.note}</p>
+              <div class="wf-links">
+                <a href={`/products/${card.product.slug}/`} class="more-link">
+                  View {card.product.fxCode} →
+                </a>
+                {card.extraSlug && (
+                  <a href={`/products/${card.extraSlug}/`} class="extra-link">
+                    + {card.extraCode}
+                  </a>
+                )}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Technical & Local Market Fit Cards -->
+  <section class="sec" id="engineering">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="kick">{p.engineeringSection.kicker}</div>
+          <h2>{p.engineeringSection.heading}</h2>
+          <p class="sec-sub">{p.engineeringSection.sub}</p>
+        </div>
+      </div>
+
+      <div class="sp-grid">
+        {p.engineeringSection.cards.map((c) => (
+          <article class="sp-card">
+            <div class="sp-tag">{c.tag}</div>
+            <h3>{c.title}</h3>
+            {c.paragraphs.map((para) => (
+              <p>{para}</p>
+            ))}
+            <a href={c.linkHref} class="more-link">{c.linkLabel}</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Export Readiness & Real Commissioned Photos -->
+  <section class="sec cream" id="export">
+    <div class="container export-grid">
+      <div>
+        <div class="kick">{p.exportSection.kicker}</div>
+        <h2>{p.exportSection.heading}</h2>
+        <p class="sec-sub">{p.exportSection.sub}</p>
+
+        <div class="exp-list">
+          {p.exportSection.items.map((item) => (
+            <div class="exp-item">
+              <span>{item.num}</span>
+              <div>
+                <strong>{item.title}</strong>
+                <p>
+                  {item.desc}
+                  {item.linkHref && item.linkLabel && (
+                    <>
+                      {' '}
+                      <a href={item.linkHref} class="inline-link">{item.linkLabel}</a>
+                    </>
+                  )}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div class="exp-cases">
+          <span>Related Pages:</span>
+          {p.exportSection.caseLinks.map((lnk) => (
+            <a href={lnk.href}>{lnk.label}</a>
+          ))}
+        </div>
+      </div>
+
+      <div class="exp-gallery">
+        <figure class="exp-fig-wide">
+          <img
+            src={p.exportSection.widePhoto.src}
+            alt={p.exportSection.widePhoto.alt}
+            {...imgSize(p.exportSection.widePhoto.src)}
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>{p.exportSection.widePhoto.caption}</figcaption>
+        </figure>
+        <div class="exp-fig-row">
+          {p.exportSection.rowPhotos.map((ph) => (
+            <figure>
+              <img src={ph.src} alt={ph.alt} {...imgSize(ph.src)} loading="lazy" decoding="async" />
+              <figcaption>{ph.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FAQ Accordion -->
+  <section class="sec" id="faq">
+    <div class="container faq-wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kick">{p.faqSection.kicker}</div>
+          <h2>{p.faqSection.heading}</h2>
+        </div>
+        <button type="button" class="btn btn-grn btn-sm" data-open-quote data-product={p.form.defaultProduct}>
+          Ask Our Engineer
+        </button>
+      </div>
+
+      <div class="faq-list">
+        {p.faqSection.faqs.map((f, idx) => (
+          <details class="faq-item" open={idx === 0}>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    kicker={p.ctaBand.kicker}
+    heading={p.ctaBand.heading}
+    subheading={p.ctaBand.subheading}
+    defaultProduct={p.ctaBand.defaultProduct}
+  />
+</BaseLayout>
+
+<script>
+  (() => {
+    const tierSel = document.getElementById('dlTierSelect');
+    document.querySelectorAll('[data-pick-tier]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = btn.getAttribute('data-pick-tier') || '';
+        if (tierSel instanceof HTMLSelectElement && val) {
+          tierSel.value = val;
+        }
+        document.getElementById('quote-top')?.scrollIntoView({ behavior: 'smooth' });
+        const nameInput = document.querySelector('[data-dl-form] input[name="name"]');
+        if (nameInput instanceof HTMLInputElement) {
+          setTimeout(() => nameInput.focus(), 350);
+        }
+      });
+    });
+
+    const form = document.querySelector('[data-dl-form]');
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!(form instanceof HTMLFormElement)) return;
+      const msgEl = form.querySelector('[data-form-msg]');
+      const data = new FormData(form);
+      const name = String(data.get('name') || '').trim();
+      const contact = String(data.get('contact') || '').trim();
+      if (!name || !contact) {
+        if (msgEl) {
+          msgEl.textContent = 'Please enter your name and WhatsApp or Email.';
+          msgEl.className = 'form-msg err';
+        }
+        return;
+      }
+
+      const cap = String(data.get('capacity') || '').trim();
+      const fallbackProd =
+        (form.querySelector('[data-dl-default-prod]') as HTMLInputElement | null)?.value || 'Feed & Forage Machinery';
+      const prodVal = cap || fallbackProd;
+      data.set('product', prodVal);
+
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: data });
+        if (res.ok) {
+          const goThankYou = () => {
+            window.location.href = '/thank-you/';
+          };
+          const fxTrack = (
+            window as unknown as {
+              fxTrack?: (name: string, params?: Record<string, unknown>, cb?: () => void) => void;
+            }
+          ).fxTrack;
+          if (typeof fxTrack === 'function') {
+            fxTrack(
+              'form_submit',
+              {
+                form_source: String(data.get('source') || 'solutions-landing-page'),
+                product: prodVal,
+                tracked_by: 'fodderax',
+              },
+              goThankYou
+            );
+          } else {
+            goThankYou();
+          }
+          return;
+        }
+      } catch {}
+
+      if (msgEl) {
+        msgEl.textContent = `Request prepared (${name} · ${contact}). Please email sales@fodderax.com or WhatsApp +86 175 0399 6333 directly if offline.`;
+        msgEl.className = 'form-msg ok';
+      }
+    });
+  })();
+</script>
+
+<style>
+  .dl-hero {
+    background-color: var(--ink);
+    background-image:
+      linear-gradient(108deg, rgba(16, 36, 58, 0.95) 0%, rgba(24, 46, 72, 0.89) 56%, rgba(24, 46, 72, 0.74) 100%),
+      var(--dl-hero-bg);
+    background-size: cover;
+    background-position: center;
+    color: var(--white);
+    padding: 40px 0 54px;
+  }
+  .dl-hero-grid {
+    display: grid;
+    grid-template-columns: 1.18fr 0.86fr;
+    gap: 36px;
+    align-items: start;
+  }
+  .crumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12.5px;
+    color: #C7D6E6;
+    margin-bottom: 14px;
+  }
+  .crumb a:hover {
+    color: var(--white);
+    text-decoration: underline;
+  }
+  .dl-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .dl-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: var(--radius);
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: var(--white);
+  }
+  .dl-badge.grn {
+    background: rgba(55, 174, 79, 0.24);
+    border-color: rgba(143, 212, 157, 0.55);
+    color: #A7E7B4;
+  }
+  .dl-hero h1 {
+    margin: 0 0 8px;
+    font-size: 38px;
+    line-height: 1.13;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .dl-aud {
+    margin: 0 0 12px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #9EE0AB;
+  }
+  .dl-lead {
+    margin: 0 0 16px;
+    font-size: 15.5px;
+    line-height: 1.58;
+    color: #E2ECF6;
+    max-width: 650px;
+  }
+  .dl-bullets {
+    margin: 0 0 20px;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 14px;
+    color: #ECF3FA;
+  }
+  .dl-kpis {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+    max-width: 560px;
+  }
+  .dl-kpis > div {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 6px;
+    padding: 10px 12px;
+  }
+  .dl-kpis strong {
+    display: block;
+    font-size: 17px;
+    font-weight: 800;
+    color: #FFFFFF;
+  }
+  .dl-kpis span {
+    font-size: 11.5px;
+    color: #D0DFEE;
+  }
+  .dl-hero-acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .dl-form-card {
+    background: var(--white);
+    color: var(--ink);
+    border-radius: 6px;
+    border-top: 4px solid var(--green);
+    padding: 24px;
+    box-shadow: var(--shadow-lg);
+  }
+  .dl-form-head h2 {
+    margin: 0 0 6px;
+    font-size: 22px;
+    font-weight: 800;
+  }
+  .dl-form-head p {
+    margin: 0 0 16px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--g6);
+  }
+  .dl-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .dl-fields textarea.field {
+    height: 76px;
+  }
+  .dl-submit {
+    height: 44px;
+    font-size: 14.5px;
+  }
+  .dl-or {
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--g6);
+  }
+  .dl-or a {
+    color: var(--green-ink);
+    font-weight: 700;
+    text-decoration: underline;
+  }
+
+  .sec {
+    padding: 58px 0;
+  }
+  .sec.gray {
+    background: var(--g0);
+    border-top: 1px solid var(--g2);
+    border-bottom: 1px solid var(--g2);
+  }
+  .sec.cream {
+    background: var(--cream);
+    border-top: 1px solid #EAE0C8;
+    border-bottom: 1px solid #EAE0C8;
+  }
+  .sec-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .sec-head h2 {
+    margin: 0 0 6px;
+    font-size: 28px;
+    line-height: 1.18;
+    font-weight: 800;
+  }
+  .sec-sub {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.58;
+    color: var(--g6);
+    max-width: 720px;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--g2);
+    border-radius: 6px;
+    background: var(--white);
+  }
+  .tier-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    min-width: 820px;
+  }
+  .tier-table th {
+    background: var(--ink);
+    color: var(--white);
+    text-align: left;
+    padding: 12px 14px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .tier-table td {
+    padding: 14px;
+    border-bottom: 1px solid var(--g2);
+    color: var(--g6);
+    vertical-align: top;
+  }
+  .tier-table tr:last-child td {
+    border-bottom: 0;
+  }
+  .tier-table td strong {
+    color: var(--ink);
+  }
+  .eq-col {
+    max-width: 360px;
+    line-height: 1.5;
+  }
+  .badge-val {
+    display: inline-block;
+    background: var(--green-soft);
+    color: var(--green-ink);
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: var(--radius);
+    white-space: nowrap;
+  }
+  .ref-note {
+    margin: 12px 0 0;
+    font-size: 12.5px;
+    color: var(--g6);
+    line-height: 1.55;
+  }
+  .starter-callout {
+    margin-top: 20px;
+    padding: 16px 20px;
+    background: var(--cream);
+    border: 1px solid #DFD4BA;
+    border-left: 4px solid var(--green);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .starter-callout strong {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 4px;
+    color: var(--ink);
+  }
+  .starter-callout p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--g6);
+    max-width: 780px;
+    line-height: 1.5;
+  }
+  .starter-callout p a {
+    color: var(--navy);
+    font-weight: 700;
+    text-decoration: underline;
+  }
+
+  .wf-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .wf-card {
+    background: var(--white);
+    border: 1px solid var(--g2);
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .wf-photo {
+    position: relative;
+    height: 185px;
+    background: radial-gradient(circle at 50% 60%, #FFFFFF 0%, #EDF2F7 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-bottom: 1px solid var(--g2);
+  }
+  .wf-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 12px;
+  }
+  .wf-photo.is-photo img {
+    object-fit: cover;
+    padding: 0;
+  }
+  .wf-step {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: var(--ink);
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: var(--radius);
+  }
+  .wf-body {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .wf-code {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--green-ink);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+  }
+  .wf-body h3 {
+    margin: 0 0 6px;
+    font-size: 16.5px;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+  .wf-body h3 a:hover {
+    color: var(--navy);
+  }
+  .wf-body p {
+    margin: 0 0 12px;
+    font-size: 13.5px;
+    color: var(--g6);
+    line-height: 1.52;
+    flex: 1;
+  }
+  .wf-links {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .wf-links .more-link {
+    color: var(--navy);
+  }
+  .extra-link {
+    color: var(--green-ink);
+    background: var(--green-soft);
+    padding: 2px 8px;
+    border-radius: var(--radius);
+    font-size: 12px;
+  }
+
+  .sp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .sp-card {
+    background: var(--g0);
+    border: 1px solid var(--g2);
+    border-top: 3px solid var(--navy);
+    border-radius: 6px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+  }
+  .sp-tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--green-ink);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+  }
+  .sp-card h3 {
+    margin: 0 0 8px;
+    font-size: 17.5px;
+    font-weight: 800;
+    line-height: 1.28;
+  }
+  .sp-card p {
+    margin: 0 0 12px;
+    font-size: 13.5px;
+    color: var(--g6);
+    line-height: 1.56;
+  }
+  .sp-card p:last-of-type {
+    flex: 1;
+    margin-bottom: 14px;
+  }
+  .sp-card .more-link {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .export-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 32px;
+    align-items: start;
+  }
+  .exp-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 18px 0 16px;
+  }
+  .exp-item {
+    display: flex;
+    gap: 12px;
+    padding: 13px 15px;
+    background: var(--white);
+    border: 1px solid #E5DAC0;
+    border-radius: 6px;
+  }
+  .exp-item span {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+  }
+  .exp-item strong {
+    display: block;
+    font-size: 14.5px;
+    margin-bottom: 3px;
+  }
+  .exp-item p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--g6);
+    line-height: 1.5;
+  }
+  .inline-link {
+    color: var(--navy);
+    font-weight: 700;
+    text-decoration: underline;
+  }
+  .exp-cases {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .exp-cases a {
+    color: var(--navy);
+    text-decoration: underline;
+  }
+
+  .exp-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .exp-gallery figure {
+    margin: 0;
+    background: var(--white);
+    border: 1px solid #E5DAC0;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .exp-fig-wide img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  .exp-fig-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .exp-fig-row img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  .exp-gallery figcaption {
+    padding: 9px 12px;
+    font-size: 12px;
+    color: var(--g6);
+  }
+
+  .faq-wrap {
+    max-width: 880px;
+  }
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .faq-item {
+    background: var(--g0);
+    border: 1px solid var(--g2);
+    border-radius: 6px;
+    padding: 15px 18px;
+  }
+  .faq-item summary {
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--ink);
+  }
+  .faq-item p {
+    margin: 10px 0 0;
+    font-size: 14px;
+    color: var(--g6);
+    line-height: 1.58;
+  }
+
+  @media (max-width: 1020px) {
+    .dl-hero-grid,
+    .export-grid {
+      grid-template-columns: 1fr;
+    }
+    .wf-grid,
+    .sp-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 640px) {
+    .dl-hero {
+      padding: 30px 0 42px;
+    }
+    .dl-hero h1 {
+      font-size: 28px;
+    }
+    .dl-kpis,
+    .wf-grid,
+    .sp-grid,
+    .exp-fig-row {
+      grid-template-columns: 1fr;
+    }
+    .sec {
+      padding: 44px 0;
+    }
+    .sec-head h2 {
+      font-size: 24px;
+    }
+  }
+</style>
