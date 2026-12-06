@@ -13,6 +13,7 @@ export interface NewsArticle {
   category: NewsCategoryKey;
   categoryLabel: string;
   title: string;
+  seoTitle?: string;
   excerpt: string;
   date: string;
   readTime: string;
@@ -21,6 +22,13 @@ export interface NewsArticle {
   tags: string[];
   recommendedProductSlug: string;
   relatedProductSlugs: string[];
+  relatedSolution?: {
+    href: string;
+    kicker?: string;
+    title: string;
+    desc: string;
+    ctaLabel?: string;
+  };
   sections: NewsSection[];
 }
 
@@ -31,6 +39,139 @@ export const NEWS_CATEGORIES: { key: NewsCategoryKey; label: string; desc: strin
 ];
 
 export const NEWS_ARTICLES: NewsArticle[] = [
+  {
+    slug: '1-5-tph-feed-pellet-line-equipment-power-shed-height',
+    category: 'guides',
+    categoryLabel: 'Buying Guides',
+    title: '1–5 t/h Animal Feed Pellet Production Line: Equipment List, Power & Shed Height Guide',
+    seoTitle: '1–5 t/h Animal Feed Pellet Line Sizing Guide | Fodderax',
+    excerpt: 'Complete 1–5 t/h animal feed pellet line sizing: FX-WD, FX-MP & FX-PM equipment list, 55–185 kW power, shed height and 40HQ shipping reference values.',
+    date: '2026-12-06',
+    readTime: '7 min read',
+    author: 'Fodderax Engineering Team',
+    cover: '/images/solutions/aux-line-panorama-v2.webp',
+    tags: [
+      'animal feed pellet production line',
+      '1-5 tph feed mill',
+      'FX-PM ring die',
+      'feed plant layout',
+      'buying guide',
+    ],
+    recommendedProductSlug: 'ring-die-pellet-mill',
+    relatedProductSlugs: [
+      'ring-die-pellet-mill',
+      'water-drop-hammer-mill',
+      'twin-shaft-paddle-mixer',
+      'counterflow-pellet-cooler',
+      'automatic-bagging-scale',
+    ],
+    relatedSolution: {
+      href: '/solutions/1-5-tph-feed-pellet-production-line/',
+      kicker: 'Turnkey Solution Page',
+      title: '1–5 t/h Complete Animal Feed Pellet Production Line',
+      desc: 'Compare 1–2 t/h, 2–3 t/h and 3–5 t/h commercial line tiers, 50/60 Hz motor options and request a free 2D shed layout & CIF quote.',
+      ctaLabel: 'View 1–5 t/h Line Specs →',
+    },
+    sections: [
+      {
+        id: 'tier-equipment-matrix',
+        heading: '1. Complete Equipment List, Power & Shed Height by Capacity Tier',
+        paragraphs: [
+          'Whether you are launching a regional commercial feed plant or scaling up farm-gate pellet sales for broilers, layers, beef cattle or sheep, sizing a 1–5 t/h animal feed pellet production line comes down to matching throughput across every link—not just oversizing the pelletizer alone.',
+          'The table below summarizes three standard Fodderax commercial tiers from 1 to 5 t/h. All throughput, total installed power, ceiling clearance and container figures are Industry Reference Values subject to final confirmation against your raw formula bulk density, target die diameter (Ø 2.0–8.0 mm) and building geometry.',
+        ],
+        table: {
+          headers: [
+            'Line Tier (Industry Reference Value)',
+            'Matched Fodderax Equipment List',
+            'Installed Power (Ref.)',
+            'Shed Clear Height (Ref.)',
+            'Shipping Volume (Ref.)',
+          ],
+          rows: [
+            [
+              '1–2 t/h Entry Commercial Line',
+              'FX-HM50 or FX-WD5640 Grinder · FX-MP500 or FX-MR1000 Mixer · FX-PM250 Pellet Mill (22 kW) · FX-CL15 Cooler · FX-CR80S Grading Sieve · FX-BG50 Bagger',
+              '~55–75 kW',
+              '≥ 5.0–6.0 m',
+              '1× 40HQ',
+            ],
+            [
+              '2–3 t/h Regional Feed Line',
+              'FX-WD5640 / FX-WD6660 Grinder · FX-MP1000 Paddle Mixer · FX-PM320 Pellet Mill (37 kW) · FX-CL30 Cooler · FX-CR50/80S · FX-DF24/36 · FX-BG50 Bagger',
+              '~95–135 kW',
+              '≥ 6.5–7.5 m',
+              '1–2× 40HQ',
+            ],
+            [
+              '3–5 t/h Commercial Feed Plant',
+              'FX-WD6660 Grinder (55 kW) · FX-MP1000 Mixer (15 kW) · FX-PM320/350 Pellet Mill (37–55 kW) · FX-CL30 Cooler · FX-CR50 Crumbler · FX-CR80S · FX-DF36 · FX-BG50 + 0.5 t/h Boiler',
+              '~140–185 kW',
+              '≥ 7.5–9.0 m',
+              '2× 40HQ',
+            ],
+          ],
+        },
+        bullets: [
+          'Starting smaller than 1 t/h or testing one machine first? Smaller poultry and livestock farms can begin with a 0.3–1.0 t/h boiler-free workshop built around FX-HM grinding, FX-MR mixing and an FX-PF Flat-Die Feed Pellet Mill (90–1,100 kg/h, Industry Reference Value) and scale up later.',
+        ],
+      },
+      {
+        id: 'six-core-stages',
+        heading: '2. Inside the Six Process Stages of a Commercial Pellet Mill Line',
+        paragraphs: [
+          'Every reliable 1–5 t/h plant follows six connected stages so grain particle size, moisture, conditioning temperature and post-pellet hardness stay stable across continuous multi-hour shifts.',
+        ],
+        bullets: [
+          '1. Pre-Cleaning & Iron Removal (FX-SL63): rotary drum sifting and permanent magnets remove stones, cobs, bag strings and ≥98% tramp iron before high-speed grinding.',
+          '2. Teardrop Fine Grinding (FX-WD5640 / FX-WD6660): water-drop hammer chamber eliminates material circulation for 2.5–10.0 t/h throughput (Industry Reference Value), matching fine screen apertures for poultry mash or coarser grind for ruminant feed.',
+          '3. Rapid High-Uniformity Mixing (FX-MP500 / FX-MP1000): counter-rotating twin-shaft paddles blend 250–600 kg batches (Industry Reference Value) to CV ≤ 5% homogeneity in 45–90 seconds, discharging via full-length bomb-bay doors to cut cross-formula residue.',
+          '4. Steam Conditioning & Pelletizing (FX-PM250 / FX-PM320 / FX-PM350): 304 stainless steel conditioner cooks mash at 75–85 °C to gelatinize starch before hardened ring dies extrude Ø 2.0–10.0 mm pellets (Industry Reference Value). For formulas containing 60–100% pure alfalfa or grass meal, route conditioning into an FX-PV Vertical Ring-Die Pellet Mill to prevent feed-chute bridging; for floating tilapia or catfish feed, pair grinding and mixing with an FX-EX extruder.',
+          '5. Counterflow Cooling & Crumbling/Grading (FX-CL15 / FX-CL30 + FX-CR50 / FX-CR80S): drops freshly pressed ~85 °C pellets down to ambient +3–5 °C and ≤12.5% safe storage moisture (Industry Reference Value) without thermal cracking, optionally crumbling 3–4 mm broiler feed into 1–2 mm starter chick feed and recycling fines.',
+          '6. Dust Control & Quantitative Bagging (FX-DF24/36 + FX-BG50): negative-pressure pulse-jet filtration keeps grinding and tipping pits clean while recovering valuable feed fines, and FX-BG50 weighs/stitches 10–50 kg woven sacks at ±0.2% accuracy (240–360 bags/h, Industry Reference Value).',
+        ],
+      },
+      {
+        id: 'shed-height-layout',
+        heading: '3. Workshop Area & Ceiling Height Planning (5.0 m vs. 9.0 m Sheds)',
+        paragraphs: [
+          'Feed mill layout flexibility determines whether you can use an existing warehouse or must erect a higher steel structure. Taller sheds support gravity-fed tower arrangements with shorter horizontal conveyors; lower sheds trade slightly more floor area for inclined screw or belt transfers.',
+          'As Industry Reference Values, a compact ground-level 1–2 t/h line typically fits cleanly inside an 80–150 m² bay with ≥5.0–6.0 m eaves height. Moving to a multi-shift 3–5 t/h commercial steel-platform plant generally calls for ≥7.5–9.0 m clear eaves height to accommodate surge bins above the pellet mill, counterflow cooler height (~3.3 m on FX-CL30, Industry Reference Value) and grading screen below.',
+        ],
+        bullets: [
+          'Tip for rented sheds under 6 m: ask our engineering team for a split-level horizontal layout separating the FX-WD grinding pit from the pelletizing-cooling tower so elevator discharge heights stay under your roof trusses.',
+          'Always reserve 2.5–3.0 m forklift turning clearance around the raw-grain intake pit and the FX-BG50 finished-bagging pallet zone.',
+        ],
+      },
+      {
+        id: 'power-steam-grid',
+        heading: '4. Matching Local Voltage (50 Hz vs. 60 Hz) & Steam Boiler Sizing',
+        paragraphs: [
+          'Two site utilities cause the majority of avoidable delays during feed mill commissioning: motor frequency mismatches and undersized steam conditioning supply.',
+        ],
+        bullets: [
+          'Grid Frequency (50 Hz vs. 60 Hz): Regions such as Indonesia, Vietnam and Central Asia run on 380–415 V / 50 Hz three-phase power, whereas Saudi Arabia, Gulf states and parts of the Philippines run on 380 V / 60 Hz. Running a standard 50 Hz motor on a 60 Hz grid increases RPM by ~20%, risking gearbox overload and thermal trip. Fodderax specifies factory-matched 50 Hz or 60 Hz motors and FX-PL electrical cabinets for your exact site grid.',
+          'Steam Boiler Reference Requirement: Commercial FX-PM ring-die pellet lines require dry saturated steam for starch gelatinization and die lubrication. As Industry Reference Values, budget ~80–120 kg/h steam capacity for FX-PM250 (1–2 t/h) and ~150–350 kg/h (typically a 0.3–0.5 t/h steam boiler to retain pressure headroom) for FX-PM320/350 (2.5–5 t/h lines).',
+          'Want to avoid boiler installation completely? For farms operating below 1.0 t/h on simple maize-soy poultry formulas, choose a boiler-free FX-PF Flat-Die Pelletizer workshop instead of forcing a steam ring-die line.',
+        ],
+      },
+      {
+        id: 'shipping-checklist',
+        heading: '5. Container Loading, Wear Parts & Pre-Quote Checklist',
+        paragraphs: [
+          'A complete 1–2 t/h feed pellet line normally loads into 1× 40HQ container, while 3–5 t/h steel-platform plants require 2× 40HQ containers (Industry Reference Values). Every machine completes no-load and loaded test runs at our factory test base prior to crating, with numbered wiring harnesses and bolted flanges designed for straightforward field assembly.',
+          'Before requesting a formal factory layout and port CIF quotation, prepare these five site details so our engineers can size your exact motor list, container plan and spare-part kit within 12 hours:',
+        ],
+        bullets: [
+          'Target hourly output (0.5–1 t/h starter, 1–2 t/h, 2–3 t/h or 3–5 t/h) and daily operating hours.',
+          'Primary animal species and pellet sizes (poultry starter crumbles, Ø 2–4 mm layer/broiler pellets, Ø 4–8 mm cattle/sheep pellets or sinking/floating aquafeed).',
+          'Available building length, width and clear ceiling/eaves height.',
+          'Local site voltage & frequency (e.g., 380V/50Hz or 380V/60Hz) plus boiler fuel availability (diesel, gas, wood/biomass or electric).',
+          'Destination seaport (e.g., Tanjung Priok, Surabaya, Jeddah, Dammam, Hai Phong) or inland border point for container freight estimation.',
+        ],
+      },
+    ],
+  },
   {
     slug: 'how-to-choose-chaff-cutter-vs-straw-shredder',
     category: 'guides',

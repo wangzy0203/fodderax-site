@@ -54,7 +54,7 @@ const ARTICLE_TITLES: Record<string, string> = {
   'factory-test-base-iso-quality-control': 'Inside Fodderax Factory Test Base & QA | Fodderax',
   'wrapped-round-bale-silage-best-practices': 'Wrapped Round Bale Silage Moisture Guide | Fodderax',
 };
-const seoTitle = ARTICLE_TITLES[article.slug] || `${article.title} | Fodderax`;
+const seoTitle = article.seoTitle || ARTICLE_TITLES[article.slug] || `${article.title} | Fodderax`;
 const seoDesc = clampDesc(article.excerpt, 154);
 ---
 
@@ -140,6 +140,19 @@ const seoDesc = clampDesc(article.excerpt, 154);
             </section>
           ))}
         </div>
+
+        {article.relatedSolution && (
+          <div class="sol-callout">
+            <div>
+              <div class="kick">{article.relatedSolution.kicker || 'Turnkey Solution Page'}</div>
+              <h3>{article.relatedSolution.title}</h3>
+              <p>{article.relatedSolution.desc}</p>
+            </div>
+            <a href={article.relatedSolution.href} class="btn btn-pri btn-sm">
+              {article.relatedSolution.ctaLabel || 'Explore Solution →'}
+            </a>
+          </div>
+        )}
 
         <!-- Recommended Machine Card -->
         {recProd && (
@@ -334,6 +347,21 @@ const seoDesc = clampDesc(article.excerpt, 154);
   .prose tr:last-child td { border-bottom: 0; }
   .prose td strong { color: var(--ink); }
 
+  .sol-callout {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 18px;
+    align-items: center;
+    padding: 18px 20px;
+    background: var(--green-soft);
+    border: 1px solid #C6E3CC;
+    border-left: 4px solid var(--green-ink);
+    border-radius: 6px;
+    margin: 26px 0 6px;
+  }
+  .sol-callout h3 { margin: 0 0 4px; font-size: 18px; font-weight: 800; color: var(--ink); }
+  .sol-callout p { margin: 0; font-size: 13.5px; color: var(--g6); line-height: 1.5; }
+
   .rec-card {
     display: grid;
     grid-template-columns: 200px 1fr;
@@ -458,6 +486,10 @@ const seoDesc = clampDesc(article.excerpt, 154);
     .art-layout { grid-template-columns: 1fr; }
     .art-side { position: static; }
     .rel-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .sol-callout { grid-template-columns: 1fr; }
+    .sol-callout .btn { justify-self: start; }
   }
   @media (max-width: 640px) {
     .art-head h1 { font-size: 26px; }
