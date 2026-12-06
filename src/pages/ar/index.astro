@@ -1,0 +1,871 @@
+---
+import ArLayout from '../../layouts/ArLayout.astro';
+import { SITE } from '../../data/site';
+import { whatsappUrlAr } from '../../data/i18n';
+import { imgSize } from '../../utils/img';
+
+const TITLE = 'مصنع خطوط الأعلاف وخلاطات TMR ومكابس السيلاج | Fodderax';
+const DESCRIPTION =
+  'مصنع Fodderax منذ 1973: خطوط إنتاج أعلاف 1–5 طن/ساعة، خلاطات TMR 3–20 م³، مكابس السيلاج والبرسيم. كهرباء 380V/60Hz للسعودية ودعم مستندات سابر.';
+const waHref = whatsappUrlAr('خطوط إنتاج الأعلاف أو خلاطات TMR أو مكابس السيلاج (380V/60Hz)');
+
+const CORE_LINES = [
+  {
+    num: '01',
+    tag: 'مصانع الأعلاف · 1–5 طن/ساعة',
+    title: 'خطوط إنتاج أعلاف الحيوانات والدواجن والبرسيم',
+    href: '/ar/feed-pellet-production-line/',
+    img: '/images/solutions/sol03-commercial-hero.webp',
+    alt: 'خط إنتاج أعلاف الحيوانات والدواجن بقدرة 1–5 طن/ساعة من Fodderax',
+    models: 'FX-WD · FX-MP · FX-PM · FX-PV · FX-CL · FX-BG',
+    desc: 'خطوط متكاملة لأعلاف الأبقار والأغنام والإبل والدواجن والأسماك: جرش، خلط مزدوج المحور، كبس مكعبات (حلقي أفقي FX-PM أو رأسي FX-PV للبرسيم والرودس)، تبريد وتعبئة 10–50 كجم.',
+    specs: ['الطاقة الإنتاجية: 0.5–5 طن/ساعة (الحد الأدنى وحدة واحدة)', 'كهرباء 380V/60Hz للسعودية أو 50Hz للخليج ومصر · 1–2× 40HQ'],
+    btn: 'استعرض خطوط 1–5 طن/ساعة ←',
+  },
+  {
+    num: '02',
+    tag: 'مزارع الألبان والتسمين والأغنام والإبل',
+    title: 'خلاطات أعلاف TMR للمواشي (3–20 م³)',
+    href: '/ar/tmr-feed-mixer/',
+    img: '/images/cases/case-08-im-dual-tmr.webp',
+    alt: 'خلاط أعلاف TMR رأسي لمزارع الأبقار والأغنام من Fodderax',
+    models: 'FX-TV · FX-TT · FX-TH · FX-TC · FX-SU · FX-FD',
+    desc: 'خلاطات ثابتة 380V/60Hz، خلاطات مجرورة بعمود الجرار PTO (45–180 حصان)، وخلاطات أفقية منخفضة الارتفاع لمزارع الأغنام والحظائر المظللة — مزودة بميزان إلكتروني دقيق.',
+    specs: ['سعة الخزان: 3–20 م³ · لقطعان من 50 إلى 1,300 رأس', 'تفكيك ذكي يناسب حاويات 40HQ إلى جدة والدمام'],
+    btn: 'استعرض خلاطات TMR ←',
+  },
+  {
+    num: '03',
+    tag: 'تخزين السيلاج والبرسيم تحت الشمس',
+    title: 'ماكينات كبس وتغليف السيلاج ومكابس البرسيم',
+    href: '/ar/silage-baler-wrapper/',
+    img: '/images/products/p15-roundbaler-hero.webp',
+    alt: 'ماكينة كبس وتغليف السيلاج بالبلاستيك FX-RB من Fodderax',
+    models: 'FX-RB55/60/70 · FX-SB40/60/80 · FX-SR · FX-SC',
+    desc: 'ماكينات كبس وتغليف سيلاج الذرة في 2–6 طبقات بلاستيك مقاوم للأشعة فوق البنفسجية (تخزين خارجي 12–24 شهراً بدون حفر)، ومكابس هيدروليكية 40–80 طن مزودة بمبرد زيت لبالات البرسيم.',
+    specs: ['بالات دائرية 45–260 كجم أو مربعة 25–120 كجم · كهرباء / ديزل', 'إمكانية شحن رولات البلاستيك UV والشبك في نفس الحاوية'],
+    btn: 'استعرض مكابس السيلاج ←',
+  },
+] as const;
+
+const EXTRA_MACHINES = [
+  { code: 'FX-TC', name: 'فرامة بالات البرسيم والرودس الكاملة', spec: '3–16 طن/ساعة · تحميل بالشيول', slug: 'disc-chaff-cutter' },
+  { code: 'FX-SR', name: 'فرامة وتنعيم التبن وسيقان الذرة الجافة', spec: '0.8–12 طن/ساعة · رطب وجاف', slug: 'straw-rubbing-shredder' },
+  { code: 'FX-SU', name: 'قاطعة ومحملة السيلاج ذاتية الحركة', spec: 'ارتفاع 3.5–6.0 م · كهرباء/ديزل', slug: 'silage-pit-unloader' },
+  { code: 'FX-FD', name: 'عربة توزيع العلف داخل الحظائر', spec: '1.5–5.0 م³ · كهرباء أو ديزل', slug: 'feed-delivery-dispenser' },
+  { code: 'FX-PF', name: 'ماكينة أعلاف مصغرة بدون غلاية بخار', spec: '100–1,000 كجم/ساعة · للمزارع', slug: 'flat-die-pellet-mill' },
+  { code: 'FX-CC', name: 'قطاعة أعلاف خضراء وبرسيم (جملة)', spec: '0.4–6.0 طن/ساعة · حاويات 40HQ', slug: 'chaff-cutter' },
+] as const;
+
+const FAQS = [
+  {
+    q: 'هل تقومون بتصنيع الماكينات بمحركات أصلية 380V / 60Hz مخصصة للسعودية؟',
+    a: 'نعم. جميع المحركات ولوحات التحكم الكهربائية يتم تجهيزها بتردد 60Hz أصلي (380V ثلاثي الطور أو 220V للمعدات الصغيرة) مع اختبار التشغيل تحت الحمل قبل الشحن، لمنع زيادة السرعة أو احتراق المحركات كما يحدث عند تشغيل محركات 50Hz على شبكة السعودية.',
+  },
+  {
+    q: 'هل توفرون المستندات اللازمة لمساعدة المخلص الجمركي في شهادة سابر (SABER)؟',
+    a: 'نعم. نوفر الفاتورة التجارية، قائمة التعبئة التفصيلية، رموز النظام المنسق HS، أوراق المواصفات الإنجليزية، والأرقام التسلسلية مع فيديو اختبار التشغيل؛ مما يسهل على المخلص الجمركي أو وكيلك في السعودية إصدار شهادتي PCoC و SCoC عبر منصة سابر.',
+  },
+  {
+    q: 'هل يمكن طلب ماكينة واحدة فقط للتجربة أم يشترط شراء خط إنتاج كامل؟',
+    a: 'الحد الأدنى للطلب هو وحدة واحدة فقط لأي موديل من سلسلة FX. يمكن شحن ماكينة واحدة بصندوق خشبي مبخر عبر الشحن الجزئي (LCL) أو تجميع عدة ماكينات وقطع غيار داخل حاوية 20GP أو 40HQ مباشرة إلى ميناء جدة الإسلامي أو ميناء الملك عبدالعزيز بالدمام.',
+  },
+  {
+    q: 'هل تتحمل المكابس الهيدروليكية وخلاطات TMR حرارة الصيف في السعودية والخليج؟',
+    a: 'نعم. يتم تزويد المكابس الهيدروليكية الثقيلة (FX-SB) ووحدات الهيدروليك بمبردات هوائية لزيت الهيدروليك (Oil Air-Cooler) وألواح فولاذية سميكة مقاومة للتآكل للعمل المستمر في درجات حرارة الصيف المرتفعة.',
+  },
+  {
+    q: 'ما هي خيارات الشحن والموانئ التي تتعاملون معها في الشرق الأوسط وشمال أفريقيا؟',
+    a: 'نشحن بانتظام إلى جدة والدمام (السعودية)، جبل علي (الإمارات)، صحار وصلالة (عمان)، الدوحة، الكويت، العقبة (الأردن)، والإسكندرية والسخنة (مصر) بشروط FOB أو CIF حسب رغبتك.',
+  },
+  {
+    q: 'كيف يتم التأكد من جودة الماكينات قبل الشحن وتوفير قطع الغيار؟',
+    a: 'تمر كل ماكينة باختبار تشغيل كامل في مصنعنا بمدينة تشنغتشو مع إرسال فيديو واضح بالرقم التسلسلي قبل التعبئة. كما ننصح دائماً بإضافة طقم قطع غيار استهلاكية (قوالب دائرية، سكاكين TMR، مطارق، ورولات بلاستيك سيلاج UV) داخل نفس الحاوية لتقليل تكلفة الشحن.',
+  },
+];
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQS.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<ArLayout
+  title={TITLE}
+  description={DESCRIPTION}
+  activeNav="hub"
+  quoteContext="خطوط إنتاج الأعلاف أو خلاطات TMR أو مكابس السيلاج (السعودية والخليج)"
+  ogImage="/images/og/sol-cattle-tmr-feed-plant-saudi-arabia.jpg"
+  preloadImage="/images/products/p11-tmr-hero.webp"
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+
+  <!-- 1. Hero + Direct Arabic Quote Form (RTL) -->
+  <section class="ar-hero" id="quote-top">
+    <div class="container ar-hero-grid">
+      <div class="ar-hero-left">
+        <div class="ar-badges">
+          <span class="ar-badge grn">مصنع مباشر في الصين منذ 1973</span>
+          <span class="ar-badge">محركات أصلية <span class="ltr-inline">380V / 60Hz</span> و <span class="ltr-inline">50Hz</span></span>
+          <span class="ar-badge">دعم مستندات سابر SABER</span>
+        </div>
+
+        <h1>مصنع خطوط إنتاج الأعلاف، خلاطات TMR ومكابس السيلاج مباشرة من الصين</h1>
+        <p class="ar-aud">
+          السعودية والخليج والشرق الأوسط · مزارع الأبقار والألبان · الأغنام والماعز · الإبل · الدواجن ومصانع الأعلاف
+        </p>
+
+        <div class="dl-offer">
+          <span class="dl-offer-dot" aria-hidden="true"></span>
+          <span>تصنيع مباشر بتردد <span class="ltr-inline">380V / 60Hz</span> للسعودية · من وحدة واحدة لمصنع كامل · مخطط 2D وسعر CIF خلال 12 ساعة</span>
+        </div>
+
+        <ul class="dl-chips">
+          <li>محركات 60Hz أصلية وتبريد زيت</li>
+          <li>ملف تصدير ومستندات سابر</li>
+          <li>فيديو اختبار المصنع قبل الشحن</li>
+        </ul>
+
+        <div class="dl-visual-card">
+          <div class="dl-vis-machine">
+            <img
+              src="/images/products/p11-tmr-hero.webp"
+              alt="خلاط أعلاف TMR رأسي من تصنيع Fodderax بتجهيز 60Hz"
+              {...imgSize('/images/products/p11-tmr-hero.webp')}
+              fetchpriority="high"
+              decoding="async"
+            />
+            <span class="dl-vis-tag">FX-TV خلاط TMR 60Hz</span>
+          </div>
+          <div class="dl-vis-side">
+            <div class="dl-vis-scene">
+              <img
+                src="/images/cases/case-08-im-dual-tmr.webp"
+                alt="خلاطان رأسيان TMR في مركز تحضير الأعلاف لمزرعة أبقار تجارية"
+                {...imgSize('/images/cases/case-08-im-dual-tmr.webp')}
+                decoding="async"
+              />
+              <span class="dl-vis-stag">مزارع ومصانع السعودية والخليج</span>
+            </div>
+            <div class="dl-kpis dl-kpis-card">
+              <div>
+                <strong>منذ 1973</strong>
+                <span>3 مجمعات تصنيع</span>
+              </div>
+              <div>
+                <strong>35 موديل FX</strong>
+                <span>الحد الأدنى وحدة واحدة</span>
+              </div>
+              <div>
+                <strong>ISO 9001</strong>
+                <span>اختبار فيديو قبل الشحن</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ar-hero-acts">
+          <a href={waHref} target="_blank" rel="noopener" class="btn btn-grn">
+            تواصل واتساب <span class="ltr-inline">{SITE.whatsappDisplay}</span>
+          </a>
+          <a href="#core-lines" class="btn btn-ghost">تصفح الأقسام الرئيسية ↓</a>
+        </div>
+      </div>
+
+      <div class="ar-form-card">
+        <div class="dl-form-badge">مباشرة من المصنع · مخطط 2D وسعر جدة / الدمام</div>
+        <div class="ar-form-head">
+          <h2>اطلب عرض سعر ومواصفات المصنع</h2>
+          <p>اذكر المعدات أو الطاقة الإنتاجية المطلوبة — نرسل لك جدول موديلات FX وفيديو التشغيل وسعر FOB أو CIF جدة / الدمام خلال 12 ساعة.</p>
+        </div>
+        <form action={SITE.inquiryAction} method="POST" data-ar-inquiry-form class="ar-form">
+          <input type="hidden" name="lang" value="ar" />
+          <input type="hidden" name="source" value="ar-hub-hero" />
+          <input type="hidden" name="product" value="AR Hub — طلب عرض سعر (السعودية والخليج)" />
+          <input type="hidden" data-ar-default-prod value="AR Hub (السعودية والخليج)" />
+          <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
+
+          <div class="ar-fields">
+            <input type="text" name="name" class="field" placeholder="الاسم الكريم *" aria-label="الاسم" required />
+            <input type="text" name="contact" class="field" placeholder="رقم الواتساب أو البريد الإلكتروني *" aria-label="رقم الواتساب أو البريد الإلكتروني" required />
+            <input type="text" name="country" class="field" placeholder="الدولة والميناء (مثال: السعودية، جدة / الدمام) *" aria-label="الدولة والميناء" required />
+            <select name="capacity" class="field" aria-label="اختر نوع المعدات">
+              <option value="أحتاج مساعدة المهندس في الاختيار">اختر نوع الخط أو الماكينة المطلوبة</option>
+              <option value="خط إنتاج أعلاف الحيوانات والدواجن 1–5 طن/ساعة">خط إنتاج أعلاف 1–5 طن/ساعة (FX-PM / FX-PV)</option>
+              <option value="خلاط أعلاف TMR للمواشي 3–20 م³">خلاط أعلاف TMR بسعة 3–20 م³ (FX-TV / TT / TH)</option>
+              <option value="ماكينة كبس وتغليف السيلاج أو مكبس برسيم">ماكينة كبس وتغليف السيلاج / مكبس برسيم (FX-RB / SB)</option>
+              <option value="فرامة بالات برسيم / فرامة تبن / عربة توزيع علف">فرامة بالات برسيم / فرامة تبن / عربة توزيع علف</option>
+              <option value="استيراد تجاري / وكالة (حاوية 40HQ)">شراء جملة / وكيل محلي (حاوية 40HQ)</option>
+            </select>
+            <select name="power" class="field" aria-label="نظام الكهرباء">
+              <option value="380V / 60Hz (السعودية)">كهرباء: 380V / 60Hz (شبكة السعودية)</option>
+              <option value="380V–415V / 50Hz (الإمارات، عمان، مصر، الأردن)">كهرباء: 380–415V / 50Hz (الخليج ومصر والأردن)</option>
+              <option value="عمود الجرار PTO (540 / 1000)">عمود الجرار PTO (540 / 1000)</option>
+              <option value="محرك ديزل مستقل">محرك ديزل (للمزارع بدون كهرباء)</option>
+            </select>
+            <textarea
+              name="message"
+              class="field"
+              placeholder="عدد الرؤوس (أبقار، أغنام، إبل، دواجن)، المواد الخام (برسيم، رودس، ذرة، شعير)، والطاقة الإنتاجية المطلوبة..."
+              aria-label="تفاصيل المشروع"
+            ></textarea>
+            <button type="submit" class="btn btn-grn btn-block ar-submit">احصل على عرض سعر مجاني ←</button>
+            <div class="form-msg" data-form-msg aria-live="polite"></div>
+            <div class="ar-or">
+              للتواصل المباشر: <a href={waHref} target="_blank" rel="noopener">واتساب</a> · <a href={`mailto:${SITE.email}`} class="ltr-inline">{SITE.email}</a>
+            </div>
+            <p class="dl-form-trust">الحد الأدنى وحدة واحدة · سعر المصنع مباشرة · رد خلال 12 ساعة</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="dl-trust-bar" aria-label="ضمانات المصنع الرئيسية">
+    <div class="container dl-trust-grid">
+      <div class="dl-trust-item">
+        <strong>كهرباء 380V / 60Hz للسعودية</strong>
+        <span>أو 50Hz للخليج ومصر والأردن مع اختبار أمبير قبل التحميل</span>
+      </div>
+      <div class="dl-trust-item">
+        <strong>مبردات زيت لصيف الخليج</strong>
+        <span>تبريد هوائي لزيت الهيدروليك وألواح فولاذية سميكة ضد التآكل</span>
+      </div>
+      <div class="dl-trust-item">
+        <strong>تجهيز كامل لملف سابر SABER</strong>
+        <span>فاتورة تجارية، قائمة تعبئة، رموز HS وكتيبات تدعم PCoC/SCoC</span>
+      </div>
+      <div class="dl-trust-item">
+        <strong>حاويات 40HQ وقطع غيار معاً</strong>
+        <span>تفكيك خلاطات TMR وشحن قوالب 4Cr13 وبلاستيك UV بنفس الشحنة</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Three Core Arabic Product Lines -->
+  <section class="sec" id="core-lines">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="kick">ثلاثة خطوط رئيسية لمزارع ومصانع الشرق الأوسط</div>
+          <h2>اختر الحل المناسب لمزرعتك أو مصنع الأعلاف</h2>
+          <p class="sec-sub">
+            كل قسم مزود بجدول مقارنة للسعات والموديلات، المتطلبات الكهربائية (60Hz / 50Hz)، صور من مواقع التشغيل، ونموذج مباشر لطلب عرض السعر.
+          </p>
+        </div>
+      </div>
+
+      <div class="lines-grid">
+        {CORE_LINES.map((line) => (
+          <article class="line-card">
+            <a href={line.href} class="line-img">
+              <img src={line.img} alt={line.alt} {...imgSize(line.img)} loading="lazy" decoding="async" />
+              <span class="line-num">{line.num}</span>
+            </a>
+            <div class="line-body">
+              <div class="line-tag">{line.tag}</div>
+              <h3><a href={line.href}>{line.title}</a></h3>
+              <div class="line-models ltr-inline">{line.models}</div>
+              <p>{line.desc}</p>
+              <ul class="line-specs">
+                {line.specs.map((s) => (
+                  <li>{s}</li>
+                ))}
+              </ul>
+              <div class="line-acts">
+                <a href={line.href} class="btn btn-pri btn-sm">{line.btn}</a>
+                <button type="button" class="btn btn-sm" data-open-quote data-product={line.title}>
+                  طلب سعر
+                </button>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Supporting Standalone Machines (MOQ 1 Unit) -->
+  <section class="sec gray" id="aux-machines">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="kick">معدات مساندة من سلسلة FX · الحد الأدنى وحدة واحدة</div>
+          <h2>ماكينات مفردة لفرم البرسيم والرودس وتوزيع العلف</h2>
+          <p class="sec-sub">
+            يمكن شحنها بشكل فردي أو تجميعها داخل حاوية 40HQ واحدة مع خلاط TMR أو خط الأعلاف لتوفير تكلفة الشحن البحري.
+          </p>
+        </div>
+        <a href="/products/" hreflang="en" class="btn btn-sm">تصفح كل 35 موديل (EN) ←</a>
+      </div>
+
+      <div class="extra-grid">
+        {EXTRA_MACHINES.map((m) => (
+          <div class="extra-card">
+            <div class="extra-top">
+              <span class="fx-pill ltr-inline">{m.code}</span>
+              <span class="extra-spec">{m.spec}</span>
+            </div>
+            <h3>{m.name}</h3>
+            <div class="extra-links">
+              <button type="button" class="card-q-btn" data-open-quote data-product={`${m.code} — ${m.name}`}>
+                اطلب السعر ←
+              </button>
+              <a href={`/products/${m.slug}/`} hreflang="en">المواصفات (EN)</a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Factory Strength & Saudi/GCC Export Readiness -->
+  <section class="sec cream" id="logistics">
+    <div class="container log-grid">
+      <div>
+        <div class="kick">جاهزية التصدير للسعودية والخليج</div>
+        <h2>من اختبار التشغيل في المصنع حتى ميناء جدة والدمام</h2>
+        <p class="sec-sub">
+          ثلاثة مجمعات تصنيع في تشنغتشو بمساحة 100,000 م² وشهادات ISO 9001/14001/45001، مع خبرة عملية في تجهيز شحنات 60Hz وتفكيك الماكينات الكبيرة لتقليل تكلفة الحاويات.
+        </p>
+
+        <div class="log-steps">
+          <div class="log-step">
+            <span>01</span>
+            <div>
+              <strong>محركات أصلية 380V / 60Hz واختبار أمبير قبل الشحن</strong>
+              <p>تُصنّع المحركات ولوحات التحكم خصيصاً لشبكة السعودية 60Hz (أو 50Hz لبقية الدول العربية) وتُختبر فعلياً مع توثيق بالفيديو قبل التعبئة.</p>
+            </div>
+          </div>
+          <div class="log-step">
+            <span>02</span>
+            <div>
+              <strong>تفكيك هندسي لخلاطات TMR داخل حاوية 40HQ</strong>
+              <p>نفكك العجلات والحلقة العلوية على خلاطات 8–12 م³ لتدخل بسلاسة في حاوية 40HQ القياسية بدون رسوم شحن غير قياسي.</p>
+            </div>
+          </div>
+          <div class="log-step">
+            <span>03</span>
+            <div>
+              <strong>تجهيز كامل لملف التصدير ودعم سابر (SABER)</strong>
+              <p>فاتورة تجارية، قائمة تعبئة، رموز HS، كتيبات إنجليزية وأرقام تسلسلية لدعم المخلص الجمركي في إصدار PCoC و SCoC.</p>
+            </div>
+          </div>
+          <div class="log-step">
+            <span>04</span>
+            <div>
+              <strong>تأمين قطع الغيار الاستهلاكية في نفس الحاوية</strong>
+              <p>إضافة قوالب دائرية إضافية، سكاكين TMR، مطارق، ورولات بلاستيك سيلاج UV داخل نفس الشحنة لتشغيل متواصل دون توقف.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="log-links">
+          <a href="/solutions/cattle-tmr-feed-plant-saudi-arabia/" hreflang="en">دليل معدات السعودية 60Hz (EN) ←</a>
+          <a href="/about/" hreflang="en">جولة 360° داخل المصنع (EN) ←</a>
+          <a href="/service/" hreflang="en">شروط الضمان والخدمة (EN) ←</a>
+        </div>
+      </div>
+
+      <div class="log-gallery">
+        <figure class="lg-wide">
+          <img src="/images/company/aerial-campus-west.webp" alt="المجمع الصناعي لمصنع Fodderax في تشنغتشو" {...imgSize('/images/company/aerial-campus-west.webp')} loading="lazy" decoding="async" />
+          <figcaption>مجمع تصنيع معدات الأعلاف Fodderax بمساحة 100,000 م² في الصين</figcaption>
+        </figure>
+        <div class="lg-row">
+          <figure>
+            <img src="/images/cases/case-09-xinjiang-towed.webp" alt="خلاط TMR مجرور يعمل داخل مزرعة أبقار" {...imgSize('/images/cases/case-09-xinjiang-towed.webp')} loading="lazy" decoding="async" />
+            <figcaption>خلاط أعلاف TMR مجرور أثناء التوزيع المباشر على طاولة العلف</figcaption>
+          </figure>
+          <figure>
+            <img src="/images/delivery/del-v2-02-container-crate.webp" alt="تغليف وتجهيز شحنات معدات الأعلاف في حاويات 40HQ" {...imgSize('/images/delivery/del-v2-02-container-crate.webp')} loading="lazy" decoding="async" />
+            <figcaption>تعبئة وتحميل الشحنات التصديرية داخل حاويات 40HQ</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. FAQ -->
+  <section class="sec" id="faq">
+    <div class="container faq-wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kick">الأسئلة الشائعة للمشترين في السعودية والخليج</div>
+          <h2>الكهرباء 60Hz، التخليص الجمركي، والشحن</h2>
+        </div>
+        <button type="button" class="btn btn-grn btn-sm" data-open-quote data-product="استشارة مهندس (AR)">
+          اطرح سؤالك الآن
+        </button>
+      </div>
+
+      <div class="faq-list">
+        {FAQS.map((f, idx) => (
+          <details class="faq-item" open={idx === 0}>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Bottom CTA -->
+  <section class="ar-cta-band">
+    <div class="container ar-cta-inner">
+      <div>
+        <div class="ar-cta-kick">تواصل مباشر مع المصنع</div>
+        <h2>هل تخطط لتجهيز مزرعة أو مصنع أعلاف جديد؟</h2>
+        <p>أرسل لنا عدد المواشي أو الطاقة الإنتاجية المطلوبة (طن/ساعة) واسم الميناء — نجهز لك المواصفات وفيديو التشغيل وعرض السعر خلال 12 ساعة.</p>
+      </div>
+      <div class="ar-cta-acts">
+        <button type="button" class="btn btn-grn" data-open-quote data-product="طلب عرض سعر مخصص (AR)">
+          اطلب عرض سعر مجاني ←
+        </button>
+        <a href={waHref} target="_blank" rel="noopener" class="btn btn-ghost">
+          واتساب <span class="ltr-inline">{SITE.whatsappDisplay}</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</ArLayout>
+
+<style>
+  .ar-hero {
+    background-color: var(--ink);
+    background-image:
+      linear-gradient(252deg, rgba(15, 34, 56, 0.90) 0%, rgba(20, 42, 68, 0.82) 56%, rgba(24, 48, 76, 0.68) 100%),
+      url('/images/solutions/home-hero-ranch.webp');
+    background-size: cover;
+    background-position: center;
+    color: var(--white);
+    padding: 32px 0 42px;
+  }
+  .ar-hero-grid {
+    display: grid;
+    grid-template-columns: 1.18fr 0.86fr;
+    gap: 36px;
+    align-items: start;
+  }
+  .ar-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .ar-badge {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: var(--radius);
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: var(--white);
+  }
+  .ar-badge.grn {
+    background: rgba(55, 174, 79, 0.24);
+    border-color: rgba(143, 212, 157, 0.55);
+    color: #A7E7B4;
+  }
+  .ar-hero h1 { margin: 0 0 10px; font-size: 35px; line-height: 1.28; font-weight: 800; }
+  .ar-aud { margin: 0 0 12px; font-size: 14px; font-weight: 700; color: #9EE0AB; }
+  .dl-offer {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin: 0 0 12px;
+    padding: 9px 13px;
+    border-radius: 6px;
+    background: rgba(32, 122, 51, 0.28);
+    border: 1px solid rgba(158, 224, 171, 0.36);
+    border-right: 3px solid var(--green);
+    color: #E8FAEC;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .dl-offer-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--green);
+    margin-top: 7px;
+    flex-shrink: 0;
+  }
+  .dl-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 14px;
+  }
+  .dl-chips li {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #F0F6FC;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 4px;
+    padding: 4px 10px;
+    line-height: 1.4;
+  }
+  .dl-chips li::before {
+    content: '✓ ';
+    color: #8FD49D;
+    font-weight: 800;
+  }
+  .dl-visual-card {
+    background: var(--white);
+    color: var(--ink);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 16px;
+    display: grid;
+    grid-template-columns: 1.02fr 1.08fr;
+    gap: 12px;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+  }
+  .dl-vis-machine {
+    position: relative;
+    background: #F4F6F9;
+    border: 1px solid var(--g2);
+    border-radius: 6px;
+    padding: 10px;
+    min-height: 186px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .dl-vis-machine img {
+    width: 100%;
+    height: 176px;
+    object-fit: contain;
+    display: block;
+  }
+  .dl-vis-tag {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    left: auto;
+    background: var(--navy);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    line-height: 1.3;
+    max-width: calc(100% - 16px);
+  }
+  .dl-vis-side {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+  .dl-vis-scene {
+    position: relative;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--g2);
+    background: var(--g0);
+    height: 112px;
+  }
+  .dl-vis-scene img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .dl-vis-stag {
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    bottom: 6px;
+    background: rgba(15, 34, 56, 0.84);
+    color: #FFFFFF;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 4px;
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .dl-kpis.dl-kpis-card {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 0;
+    max-width: none;
+    flex: 1;
+  }
+  .dl-kpis.dl-kpis-card > div {
+    background: var(--g0);
+    border: 1px solid var(--g2);
+    border-radius: 6px;
+    padding: 7px 6px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+  }
+  .dl-kpis.dl-kpis-card strong {
+    display: block;
+    font-size: 12.5px;
+    line-height: 1.25;
+    font-weight: 800;
+    color: var(--navy);
+  }
+  .dl-kpis.dl-kpis-card span {
+    font-size: 11px;
+    line-height: 1.3;
+    color: var(--g6);
+    margin-top: 2px;
+  }
+  .ar-hero-acts { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  .ar-form-card {
+    background: var(--white);
+    color: var(--ink);
+    border-radius: 6px;
+    border-top: 4px solid var(--green);
+    padding: 24px;
+    box-shadow: var(--shadow-lg);
+  }
+  .dl-form-badge {
+    display: inline-block;
+    background: var(--green-btn);
+    color: #FFFFFF;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+  }
+  .ar-form-head h2 { margin: 0 0 6px; font-size: 21px; font-weight: 800; }
+  .ar-form-head p { margin: 0 0 16px; font-size: 13.5px; line-height: 1.6; color: var(--g6); }
+  .ar-fields { display: flex; flex-direction: column; gap: 10px; }
+  .ar-fields textarea.field { height: 78px; }
+  .ar-submit { height: 44px; font-size: 15px; }
+  .ar-or { text-align: center; font-size: 13px; color: var(--g6); }
+  .ar-or a { color: var(--green-ink); font-weight: 700; text-decoration: underline; }
+  .dl-form-trust {
+    text-align: center;
+    font-size: 12px;
+    color: var(--g6);
+    margin: 4px 0 0;
+    line-height: 1.45;
+  }
+
+  .dl-trust-bar {
+    background: var(--cream);
+    border-top: 1px solid #EAE0C8;
+    border-bottom: 1px solid #EAE0C8;
+    padding: 18px 0;
+  }
+  .dl-trust-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .dl-trust-item {
+    border-right: 3px solid var(--green);
+    padding-right: 12px;
+  }
+  .dl-trust-item strong {
+    display: block;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .dl-trust-item span {
+    display: block;
+    font-size: 12.5px;
+    color: var(--g6);
+    line-height: 1.45;
+    margin-top: 2px;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .sec { padding: 58px 0; }
+  .sec.gray { background: var(--g0); border-top: 1px solid var(--g2); border-bottom: 1px solid var(--g2); }
+  .sec.cream { background: var(--cream); border-top: 1px solid #EAE0C8; border-bottom: 1px solid #EAE0C8; }
+  .sec-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 26px;
+  }
+  .sec-head h2 { margin: 0 0 6px; font-size: 27px; line-height: 1.3; font-weight: 800; }
+  .sec-sub { margin: 0; font-size: 15px; line-height: 1.68; color: var(--g6); max-width: 740px; }
+
+  .lines-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .line-card {
+    background: var(--white);
+    border: 1px solid var(--g2);
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+  .line-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .line-img {
+    position: relative;
+    height: 210px;
+    background: radial-gradient(circle at 50% 55%, #FFFFFF 0%, #EEF3F8 100%);
+    overflow: hidden;
+    display: block;
+    border-bottom: 1px solid var(--g2);
+  }
+  .line-img img { width: 100%; height: 100%; object-fit: cover; }
+  .line-card:last-child .line-img img { object-fit: contain; padding: 14px; }
+  .line-num {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: var(--ink);
+    color: var(--white);
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: var(--radius);
+  }
+  .line-body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+  .line-tag { font-size: 12px; font-weight: 700; color: var(--green-ink); margin-bottom: 5px; }
+  .line-body h3 { margin: 0 0 8px; font-size: 19px; font-weight: 800; line-height: 1.35; }
+  .line-body h3 a:hover { color: var(--navy); }
+  .line-models {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--navy);
+    background: #EDF3FA;
+    padding: 4px 8px;
+    border-radius: 4px;
+    align-self: flex-start;
+    margin-bottom: 10px;
+  }
+  .line-body p { margin: 0 0 12px; font-size: 14px; color: var(--g6); line-height: 1.65; flex: 1; }
+  .line-specs {
+    margin: 0 0 16px;
+    padding-right: 16px;
+    padding-left: 0;
+    font-size: 13px;
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    line-height: 1.55;
+  }
+  .line-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .extra-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .extra-card {
+    background: var(--white);
+    border: 1px solid var(--g2);
+    border-radius: 6px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+  }
+  .extra-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .fx-pill {
+    background: var(--navy);
+    color: var(--white);
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+  .extra-spec { font-size: 12px; color: var(--g5); font-weight: 600; }
+  .extra-card h3 { margin: 0 0 12px; font-size: 16px; font-weight: 800; line-height: 1.4; flex: 1; }
+  .extra-links { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; font-weight: 700; }
+  .card-q-btn { border: 0; background: transparent; padding: 0; color: var(--navy); font-weight: 700; cursor: pointer; }
+  .card-q-btn:hover { text-decoration: underline; }
+  .extra-links a { color: var(--g5); }
+  .extra-links a:hover { color: var(--navy); text-decoration: underline; }
+
+  .log-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 32px; align-items: start; }
+  .log-steps { display: flex; flex-direction: column; gap: 12px; margin: 18px 0 16px; }
+  .log-step {
+    display: flex;
+    gap: 12px;
+    padding: 13px 15px;
+    background: var(--white);
+    border: 1px solid #E5DAC0;
+    border-radius: 6px;
+  }
+  .log-step span {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+  }
+  .log-step strong { display: block; font-size: 15px; margin-bottom: 3px; }
+  .log-step p { margin: 0; font-size: 14px; color: var(--g6); line-height: 1.6; }
+  .log-links { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 13.5px; font-weight: 700; }
+  .log-links a { color: var(--navy); text-decoration: underline; }
+
+  .log-gallery { display: flex; flex-direction: column; gap: 14px; }
+  .log-gallery figure { margin: 0; background: var(--white); border: 1px solid #E5DAC0; border-radius: 6px; overflow: hidden; }
+  .lg-wide img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .lg-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .lg-row img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .log-gallery figcaption { padding: 9px 12px; font-size: 12.5px; color: var(--g6); }
+
+  .faq-wrap { max-width: 880px; }
+  .faq-list { display: flex; flex-direction: column; gap: 10px; }
+  .faq-item { background: var(--g0); border: 1px solid var(--g2); border-radius: 6px; padding: 15px 18px; }
+  .faq-item summary { font-size: 15.5px; font-weight: 700; cursor: pointer; color: var(--ink); line-height: 1.45; }
+  .faq-item p { margin: 10px 0 0; font-size: 14.5px; color: var(--g6); line-height: 1.68; }
+
+  .ar-cta-band {
+    background: linear-gradient(250deg, var(--ink) 0%, var(--navy) 100%);
+    color: var(--white);
+    padding: 48px 0;
+  }
+  .ar-cta-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .ar-cta-kick { font-size: 12px; font-weight: 800; color: #9EE0AB; margin-bottom: 6px; }
+  .ar-cta-inner h2 { margin: 0 0 6px; font-size: 26px; font-weight: 800; line-height: 1.3; }
+  .ar-cta-inner p { margin: 0; font-size: 15px; color: #D8E4F0; max-width: 620px; line-height: 1.6; }
+  .ar-cta-acts { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  @media (max-width: 1020px) {
+    .ar-hero-grid, .log-grid { grid-template-columns: 1fr; }
+    .dl-trust-grid, .lines-grid, .extra-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .ar-hero { padding: 26px 0 36px; }
+    .ar-hero h1 { font-size: 26px; }
+    .dl-visual-card, .dl-trust-grid, .lines-grid, .extra-grid, .lg-row { grid-template-columns: 1fr; }
+    .dl-kpis.dl-kpis-card { grid-template-columns: repeat(3, 1fr); }
+    .dl-vis-machine { min-height: 164px; }
+    .dl-vis-machine img { height: 156px; }
+    .sec { padding: 44px 0; }
+    .sec-head h2 { font-size: 23px; }
+    .ar-cta-inner h2 { font-size: 22px; }
+  }
+</style>

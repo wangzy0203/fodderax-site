@@ -56,9 +56,8 @@ export const SITE = {
   ],
   languages: [
     { code: 'en', label: 'English', short: 'EN', href: '/', dir: 'ltr', active: true },
-    { code: 'es', label: 'Español (Planned)', short: 'ES', href: '/es/', dir: 'ltr', active: false },
-    { code: 'fr', label: 'Français (Planned)', short: 'FR', href: '/fr/', dir: 'ltr', active: false },
-    { code: 'ar', label: 'العربية (Planned)', short: 'AR', href: '/ar/', dir: 'rtl', active: false },
+    { code: 'ru', label: 'Русский', short: 'RU', href: '/ru/', dir: 'ltr', active: true },
+    { code: 'ar', label: 'العربية', short: 'AR', href: '/ar/', dir: 'rtl', active: true },
   ],
 } as const;
 

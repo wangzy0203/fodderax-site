@@ -1,0 +1,947 @@
+---
+import '../styles/global.css';
+import AnalyticsHead from '../components/AnalyticsHead.astro';
+import { SITE } from '../data/site';
+import { getHreflangAlternates, getOgLocaleAlternates, getSwitchHref, whatsappUrlAr } from '../data/i18n';
+
+export interface Props {
+  title: string;
+  description: string;
+  activeNav?: 'hub' | 'pellet' | 'tmr' | 'baler' | '';
+  quoteContext?: string;
+  ogImage?: string;
+  preloadImage?: string;
+  noindex?: boolean;
+  hideFloating?: boolean;
+}
+
+const {
+  title,
+  description,
+  activeNav = '',
+  quoteContext = 'خطوط إنتاج الأعلاف وخلاطات TMR ومكابس السيلاج',
+  ogImage = '/images/og/sol-cattle-tmr-feed-plant-saudi-arabia.jpg',
+  preloadImage = '',
+  noindex = false,
+  hideFloating = false,
+} = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site || SITE.url).toString();
+const ogImageUrl = new URL(ogImage, Astro.site || SITE.url).toString();
+const hreflangAlternates = !noindex
+  ? getHreflangAlternates(Astro.url.pathname, String(Astro.site || SITE.url))
+  : [];
+const ogLocaleAlternates = !noindex
+  ? getOgLocaleAlternates(Astro.url.pathname, 'ar')
+  : [];
+
+const enHref = getSwitchHref(Astro.url.pathname, 'en');
+const ruHref = getSwitchHref(Astro.url.pathname, 'ru');
+const arHref = getSwitchHref(Astro.url.pathname, 'ar');
+const waHref = whatsappUrlAr(quoteContext);
+
+const orgId = `${SITE.url}/#organization`;
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': orgId,
+  name: SITE.brand,
+  legalName: SITE.legalName,
+  url: SITE.url,
+  logo: `${SITE.url}/images/brand/logo-light.png`,
+  email: SITE.email,
+  telephone: SITE.phoneDisplay,
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: SITE.phoneDisplay,
+    email: SITE.email,
+    contactType: 'sales',
+    availableLanguage: ['en', 'ru', 'ar'],
+  },
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Zhengzhou',
+    addressRegion: 'Henan',
+    addressCountry: 'CN',
+  },
+  sameAs: SITE.socials.map((s) => s.href),
+};
+
+const webPageSchema = !noindex
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      url: canonicalUrl,
+      name: title,
+      description,
+      inLanguage: 'ar',
+      about: { '@id': orgId },
+      publisher: { '@id': orgId },
+    }
+  : null;
+
+const AR_NAV = [
+  { key: 'hub', label: 'الرئيسية', href: '/ar/' },
+  { key: 'pellet', label: 'خطوط الأعلاف 1–5 طن/ساعة', href: '/ar/feed-pellet-production-line/' },
+  { key: 'tmr', label: 'خلاطات TMR', href: '/ar/tmr-feed-mixer/' },
+  { key: 'baler', label: 'مكابس السيلاج', href: '/ar/silage-baler-wrapper/' },
+] as const;
+---
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
+    {hreflangAlternates.map((alt) => (
+      <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
+    ))}
+    <link rel="icon" type="image/png" href="/images/brand/favicon.png" />
+    {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:site_name" content={SITE.brand} />
+    <meta property="og:locale" content="ar_SA" />
+    {ogLocaleAlternates.map((loc) => (
+      <meta property="og:locale:alternate" content={loc} />
+    ))}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
+    {webPageSchema && <script type="application/ld+json" set:html={JSON.stringify(webPageSchema)} />}
+    <slot name="head" />
+    <AnalyticsHead />
+  </head>
+  <body>
+    <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
+
+    <!-- Topbar (RTL) -->
+    <div class="site-topbar">
+      <div class="container topbar-inner">
+        <div class="topbar-left">
+          <a href={`mailto:${SITE.email}`} class="topbar-link">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+            <span class="ltr-inline">{SITE.email}</span>
+          </a>
+          <span class="topbar-sep" aria-hidden="true">·</span>
+          <a href={waHref} target="_blank" rel="noopener" class="topbar-link">
+            <span class="topbar-dot" aria-hidden="true"></span>
+            <span>واتساب <strong class="ltr-inline">{SITE.whatsappDisplay}</strong></span>
+          </a>
+        </div>
+        <div class="topbar-right">
+          <span class="topbar-hours">كهرباء <span class="ltr-inline">380V / 60Hz</span> للسعودية · شحن إلى جدة والدمام</span>
+          <div class="lang-wrap">
+            <button type="button" class="lang-btn" aria-haspopup="true" aria-expanded="false" data-lang-toggle>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              <span>AR</span>
+              <span class="caret" aria-hidden="true">▾</span>
+            </button>
+            <div class="lang-menu" role="menu">
+              <a href={arHref} class="lang-opt on" role="menuitem" hreflang="ar">
+                <span>العربية</span>
+                <span class="lang-code">AR</span>
+              </a>
+              <a href={enHref} class="lang-opt" role="menuitem" hreflang="en">
+                <span>English</span>
+                <span class="lang-code">EN</span>
+              </a>
+              <a href={ruHref} class="lang-opt" role="menuitem" hreflang="ru">
+                <span>Русский</span>
+                <span class="lang-code">RU</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header (RTL) -->
+    <header class="site-header" id="siteHeader">
+      <div class="container header-inner">
+        <a href="/ar/" class="brand-logo" aria-label="Fodderax — النسخة العربية">
+          <img src="/images/brand/logo-light.png" alt="fodderax" width="142" height="40" />
+        </a>
+
+        <nav class="main-nav" aria-label="القائمة الرئيسية">
+          {AR_NAV.map((item) => (
+            <a href={item.href} class:list={['nav-link', activeNav === item.key && 'on']}>
+              {item.label}
+            </a>
+          ))}
+          <a href="/products/" class="nav-link nav-en-ref" hreflang="en">الكتالوج الكامل EN (35 موديل)</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="btn btn-pri header-quote" data-open-quote data-product={quoteContext}>
+            اطلب عرض سعر
+          </button>
+          <button type="button" class="icon-btn mobile-menu-btn" aria-label="فتح القائمة" aria-expanded="false" data-open-drawer>
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Drawer (RTL) -->
+    <div class="drawer-backdrop" id="arMobileDrawer" hidden>
+      <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="القائمة الجانبية">
+        <div class="drawer-head">
+          <a href="/ar/" class="brand-logo">
+            <img src="/images/brand/logo-light.png" alt="fodderax" width="116" height="33" />
+          </a>
+          <button type="button" class="icon-btn" aria-label="إغلاق القائمة" data-close-drawer>✕</button>
+        </div>
+        <div class="drawer-body">
+          {AR_NAV.map((item) => (
+            <a href={item.href} class:list={['drawer-link', activeNav === item.key && 'on']} data-close-drawer>
+              {item.label}
+            </a>
+          ))}
+          <a href="/products/" class="drawer-link" hreflang="en">جميع الماكينات (35 موديل FX · EN)</a>
+          <a href="/about/" class="drawer-link" hreflang="en">عن المصنع وجولة 360° (EN)</a>
+
+          <div class="drawer-langs" aria-label="تبديل اللغة">
+            <a href={arHref} class="dlang on" hreflang="ar">AR · العربية</a>
+            <a href={enHref} class="dlang" hreflang="en">EN</a>
+            <a href={ruHref} class="dlang" hreflang="ru">RU</a>
+          </div>
+
+          <div class="drawer-cta">
+            <button type="button" class="btn btn-pri btn-block" data-open-quote data-product={quoteContext} data-close-drawer>
+              اطلب عرض سعر مجاني
+            </button>
+            <a href={waHref} target="_blank" rel="noopener" class="btn btn-grn btn-block">
+              واتساب <span class="ltr-inline">{SITE.whatsappDisplay}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <slot />
+    </main>
+
+    <!-- Footer (RTL) -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="/ar/" class="footer-logo" aria-label="Fodderax — الرئيسية">
+              <img src="/images/brand/logo-dark.png" alt="fodderax" width="136" height="38" />
+            </a>
+            <p class="footer-desc">
+              مصنع متخصص في ماكينات وخطوط تصنيع الأعلاف ومعدات المزارع منذ عام 1973. تصدير مباشر من الصين إلى السعودية والخليج والشرق الأوسط.
+            </p>
+            <div class="footer-socials">
+              <a href={enHref} hreflang="en">English</a>
+              <span aria-hidden="true">·</span>
+              <a href={ruHref} hreflang="ru">Русский</a>
+              <span aria-hidden="true">·</span>
+              <a href={SITE.cataloguePdf} download>تحميل الكتالوج PDF (EN)</a>
+            </div>
+          </div>
+
+          <div>
+            <p class="footer-col-title">الأقسام الرئيسية</p>
+            <ul>
+              <li><a href="/ar/">نظرة عامة على المصنع والتصدير</a></li>
+              <li><a href="/ar/feed-pellet-production-line/">خطوط إنتاج أعلاف 1–5 طن/ساعة</a></li>
+              <li><a href="/ar/tmr-feed-mixer/">خلاطات أعلاف TMR للمواشي</a></li>
+              <li><a href="/ar/silage-baler-wrapper/">مكابس وتغليف السيلاج والبرسيم</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="footer-col-title">صفحات فنية إضافية (EN)</p>
+            <ul>
+              <li><a href="/products/" hreflang="en">كتالوج 35 موديل من سلسلة FX</a></li>
+              <li><a href="/solutions/cattle-tmr-feed-plant-saudi-arabia/" hreflang="en">دليل معدات السعودية 60Hz (EN)</a></li>
+              <li><a href="/solutions/alfalfa-grass-pellet-line/" hreflang="en">خط مكعبات البرسيم FX-PV (EN)</a></li>
+              <li><a href="/about/" hreflang="en">عن المصنع وجولة 360° داخل الورش</a></li>
+              <li><a href="/service/" hreflang="en">الشحن وقطع الغيار والدعم الفني</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="footer-col-title">التواصل والشحن المباشر</p>
+            <ul class="footer-contact">
+              <li><a href={waHref} target="_blank" rel="noopener">واتساب: <span class="ltr-inline">{SITE.whatsappDisplay}</span></a></li>
+              <li><a href={`mailto:${SITE.email}`}>البريد: <span class="ltr-inline">{SITE.email}</span></a></li>
+              <li>تشنغتشو، مقاطعة خنان، الصين</li>
+              <li>شحن مباشر: جدة / الدمام / جبل علي</li>
+            </ul>
+            <button type="button" class="btn btn-grn btn-sm footer-cta" data-open-quote data-product={quoteContext}>
+              اطلب عرض سعر
+            </button>
+          </div>
+        </div>
+
+        <div class="footer-bar">
+          <span>© 2026 {SITE.brand}. جميع الحقوق محفوظة.</span>
+          <div class="footer-legal">
+            <a href={enHref} hreflang="en">English</a>
+            <span aria-hidden="true">·</span>
+            <a href={ruHref} hreflang="ru">Русский</a>
+            <span aria-hidden="true">·</span>
+            <a href="/privacy/">Privacy</a>
+            <span aria-hidden="true">·</span>
+            <a href="/sitemap-index.xml">Sitemap</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating Actions (RTL: Left Side Rail) -->
+    {!hideFloating && (
+      <>
+        <aside class="float-rail" aria-label="أزرار التواصل السريع">
+          <a href={waHref} target="_blank" rel="noopener" class="float-btn wa" title={`WhatsApp ${SITE.whatsappDisplay}`}>
+            <span>واتساب</span>
+          </a>
+          <button type="button" class="float-btn quote" data-open-quote data-product={quoteContext} title="اطلب عرض سعر">
+            <span>سعر</span>
+          </button>
+          <button type="button" class="float-btn top" id="arBackToTopBtn" title="العودة للأعلى" aria-label="العودة للأعلى">
+            <span>↑</span>
+          </button>
+        </aside>
+
+        <nav class="mobile-bar" aria-label="شريط التواصل للجوال">
+          <a href={waHref} target="_blank" rel="noopener" class="mbar-btn wa">واتساب</a>
+          <a href={SITE.phoneHref} class="mbar-btn call">اتصال</a>
+          <button type="button" class="mbar-btn quote" data-open-quote data-product={quoteContext}>عرض سعر</button>
+        </nav>
+      </>
+    )}
+
+    <!-- Arabic Quote Modal (RTL) -->
+    <div class="quote-backdrop" id="arQuoteModal" hidden>
+      <div class="quote-dialog" role="dialog" aria-modal="true" aria-labelledby="arQuoteModalTitle">
+        <div class="quote-head">
+          <div>
+            <h2 id="arQuoteModalTitle">اطلب عرض سعر ومواصفات المصنع</h2>
+            <p>نرد خلال 12 ساعة بتحديد الموديل المناسب من سلسلة FX، فيديو التشغيل وعرض السعر FOB أو CIF جدة / الدمام.</p>
+          </div>
+          <button type="button" class="quote-close" aria-label="إغلاق النافذة" data-close-quote>✕</button>
+        </div>
+
+        <form class="quote-form" action={SITE.inquiryAction} method="POST" data-ar-inquiry-form>
+          <input type="hidden" name="lang" value="ar" />
+          <input type="hidden" name="source" value="ar-quote-modal" />
+          <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
+          <div class="form-grid">
+            <input type="text" name="name" class="field" placeholder="الاسم الكريم *" aria-label="الاسم" required />
+            <input type="text" name="contact" class="field" placeholder="رقم الواتساب أو البريد الإلكتروني *" aria-label="واتساب أو بريد إلكتروني" required />
+            <input type="text" name="country" class="field" placeholder="الدولة والميناء (مثال: السعودية، جدة)" aria-label="الدولة والميناء" />
+            <select name="power" class="field" aria-label="الجهد الكهربائي ونوع التشغيل">
+              <option value="380V / 60Hz (السعودية والخليج)">كهرباء: 380V / 60Hz (السعودية)</option>
+              <option value="380V–415V / 50Hz (الإمارات، عمان، مصر، الأردن)">كهرباء: 380–415V / 50Hz</option>
+              <option value="عمود إدارة الجرار PTO (540 / 1000)">عمود الجرار PTO (540 / 1000)</option>
+              <option value="محرك ديزل مستقل">محرك ديزل (للمزارع بدون كهرباء)</option>
+            </select>
+            <select name="product" id="arQuoteProductSelect" class="field full" aria-label="المعدات المطلوبة">
+              <option value="معدات أعلاف Fodderax (AR)">اختر الخط أو الموديل المطلوب (اختياري)</option>
+              <option value="خط إنتاج أعلاف الحيوانات والدواجن 1–5 طن/ساعة (FX-PM)">خط إنتاج أعلاف 1–5 طن/ساعة (FX-PM)</option>
+              <option value="خط إنتاج مكعبات البرسيم والأعلاف الخضراء (FX-PV)">خط مكعبات البرسيم والرودس (FX-PV)</option>
+              <option value="خلاط أعلاف TMR للمواشي 3–20 م³ (FX-TV / FX-TT / FX-TH)">خلاط أعلاف TMR 3–20 م³ (FX-TV / TT / TH)</option>
+              <option value="ماكينة كبس وتغليف السيلاج بالبلاستيك (FX-RB55 / 60 / 70)">ماكينة كبس وتغليف السيلاج (FX-RB)</option>
+              <option value="مكبس برسيم وتبن هيدروليكي مربعات 40–80 طن (FX-SB)">مكبس هيدروليكي للبرسيم والتبن (FX-SB)</option>
+              <option value="فرامة بالات البرسيم الكاملة / فرامة التبن (FX-TC / FX-SR)">فرامة بالات البرسيم / فرامة التبن (FX-TC / SR)</option>
+              <option value="عربة توزيع العلف / قاطعة السيلاج (FX-FD / FX-SU)">عربة توزيع العلف / قاطعة السيلاج (FX-FD / SU)</option>
+              <option value="طلب وكالة أو استيراد حاوية 40HQ">شراكة موزع / حاوية تجارية 40HQ</option>
+            </select>
+            <textarea
+              name="message"
+              class="field full"
+              placeholder="اذكر عدد الرؤوس (أبقار، أغنام، إبل، دواجن) أو المواد الخام المتوفرة (ذرة، شعير، برسيم، رودس، سيلاج) والطاقة الإنتاجية المطلوبة..."
+              aria-label="تفاصيل الطلب"
+            ></textarea>
+            <div class="full quote-foot">
+              <button type="submit" class="btn btn-grn">إرسال طلب السعر ←</button>
+              <span class="quote-hint">الحد الأدنى للطلب وحدة واحدة · دعم فني وتخليص SABER.</span>
+            </div>
+            <div class="full form-msg" data-form-msg aria-live="polite"></div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      (() => {
+        const header = document.getElementById('siteHeader');
+        const bar = document.getElementById('scrollProgressBar');
+        const topBtn = document.getElementById('arBackToTopBtn');
+        let ticking = false;
+        function syncScrollUI() {
+          ticking = false;
+          const y = window.scrollY || 0;
+          header?.classList.toggle('scrolled', y > 32);
+          topBtn?.classList.toggle('show', y > 360);
+          if (bar) {
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            if (max > 220) {
+              bar.style.transform = `scaleX(${Math.min(1, Math.max(0, y / max))})`;
+              bar.classList.toggle('active', y > 60);
+            } else {
+              bar.classList.remove('active');
+            }
+          }
+        }
+        window.addEventListener('scroll', () => {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(syncScrollUI);
+          }
+        }, { passive: true });
+        syncScrollUI();
+        topBtn?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        const langBtn = document.querySelector('[data-lang-toggle]');
+        const langWrap = langBtn?.closest('.lang-wrap');
+        langBtn?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const open = langWrap?.classList.toggle('open');
+          langBtn.setAttribute('aria-expanded', String(Boolean(open)));
+        });
+        document.addEventListener('click', () => {
+          langWrap?.classList.remove('open');
+          langBtn?.setAttribute('aria-expanded', 'false');
+        });
+
+        const drawer = document.getElementById('arMobileDrawer');
+        const openDrawerBtn = document.querySelector('[data-open-drawer]');
+        function setDrawer(open) {
+          if (!drawer) return;
+          drawer.hidden = !open;
+          openDrawerBtn?.setAttribute('aria-expanded', String(open));
+          document.body.style.overflow = open ? 'hidden' : '';
+        }
+        openDrawerBtn?.addEventListener('click', () => setDrawer(true));
+        drawer?.addEventListener('click', (e) => {
+          if (e.target === drawer) setDrawer(false);
+        });
+        document.querySelectorAll('[data-close-drawer]').forEach((el) => {
+          el.addEventListener('click', () => setDrawer(false));
+        });
+
+        const modal = document.getElementById('arQuoteModal');
+        const select = document.getElementById('arQuoteProductSelect');
+        function openQuote(productName) {
+          if (!modal) return;
+          if (select instanceof HTMLSelectElement && productName) {
+            const needle = productName.toLowerCase();
+            const match = Array.from(select.options).find(
+              (o) => o.value.toLowerCase() === needle || o.value.toLowerCase().includes(needle)
+            );
+            if (match) {
+              select.value = match.value;
+            } else {
+              let customOpt = select.querySelector('option[data-custom-quote]');
+              if (!customOpt) {
+                customOpt = document.createElement('option');
+                customOpt.setAttribute('data-custom-quote', '1');
+                select.insertBefore(customOpt, select.options[1] || null);
+              }
+              customOpt.value = productName;
+              customOpt.textContent = productName;
+              select.value = productName;
+            }
+          }
+          modal.hidden = false;
+          const first = modal.querySelector('input[name="name"]');
+          if (first instanceof HTMLInputElement) setTimeout(() => first.focus(), 30);
+        }
+        function closeQuote() {
+          if (modal) modal.hidden = true;
+        }
+        document.addEventListener('click', (e) => {
+          const target = e.target instanceof Element ? e.target.closest('[data-open-quote]') : null;
+          if (target) {
+            e.preventDefault();
+            openQuote(target.getAttribute('data-product') || '');
+          }
+          if (e.target instanceof Element && e.target.closest('[data-close-quote]')) {
+            closeQuote();
+          }
+        });
+        modal?.addEventListener('click', (e) => {
+          if (e.target === modal) closeQuote();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            closeQuote();
+            setDrawer(false);
+            langWrap?.classList.remove('open');
+            langBtn?.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        document.querySelectorAll('[data-ar-inquiry-form]').forEach((form) => {
+          form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!(form instanceof HTMLFormElement)) return;
+            const msgEl = form.querySelector('[data-form-msg]');
+            const data = new FormData(form);
+            const name = String(data.get('name') || '').trim();
+            const contact = String(data.get('contact') || data.get('email') || '').trim();
+            if (!name || !contact) {
+              if (msgEl) {
+                msgEl.textContent = 'يرجى إدخال الاسم ورقم الواتساب أو البريد الإلكتروني.';
+                msgEl.className = 'full form-msg err';
+              }
+              return;
+            }
+            const cap = String(data.get('capacity') || '').trim();
+            const defProdEl = form.querySelector('[data-ar-default-prod]');
+            const defProd = defProdEl instanceof HTMLInputElement ? defProdEl.value : '';
+            if (cap && defProd) {
+              data.set('product', `${defProd} — ${cap}`);
+            }
+            try {
+              const res = await fetch(form.action, { method: 'POST', body: data });
+              if (res.ok) {
+                const goThankYou = () => {
+                  window.location.href = '/ar/thank-you/';
+                };
+                const fxTrack = (
+                  window as unknown as {
+                    fxTrack?: (name: string, params?: Record<string, unknown>, cb?: () => void) => void;
+                  }
+                ).fxTrack;
+                if (typeof fxTrack === 'function') {
+                  fxTrack(
+                    'form_submit',
+                    {
+                      form_source: String(data.get('source') || 'ar-site'),
+                      product: String(data.get('product') || 'ar-general').trim() || 'ar-general',
+                      language: 'ar',
+                      tracked_by: 'fodderax',
+                    },
+                    goThankYou
+                  );
+                } else {
+                  goThankYou();
+                }
+                return;
+              }
+            } catch {
+              // Local static preview fallback without PHP backend
+            }
+            if (msgEl) {
+              msgEl.textContent = `تم التحقق من الطلب (${name} · ${contact}). وضع المعاينة المحلي لا يرسل بريد PHP — يرجى التواصل عبر واتساب +86 175 0399 6333 أو البريد sales@fodderax.com.`;
+              msgEl.className = 'full form-msg ok';
+            }
+          });
+        });
+      })();
+    </script>
+
+    <style>
+      .scroll-progress-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        z-index: 120;
+        background: linear-gradient(270deg, var(--navy) 0%, var(--green) 100%);
+        transform-origin: 100% 50%;
+        transform: scaleX(0);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+      }
+      .scroll-progress-bar.active { opacity: 1; }
+
+      /* Topbar */
+      .site-topbar {
+        background: var(--ink);
+        color: #D9E2EC;
+        font-size: 13px;
+      }
+      .topbar-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        min-height: 38px;
+        gap: 12px;
+      }
+      .topbar-left, .topbar-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .topbar-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: #E7EEF5;
+      }
+      .topbar-link:hover { color: #8FD49D; }
+      .topbar-sep { opacity: 0.4; }
+      .topbar-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--green);
+      }
+      .topbar-hours { color: #9FB2C7; font-size: 12px; }
+
+      /* Language dropdown (RTL: align left edge so menu opens inward) */
+      .lang-wrap { position: relative; }
+      .lang-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 4px;
+        color: var(--white);
+        padding: 3px 9px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .lang-btn:hover { background: rgba(255, 255, 255, 0.15); }
+      .lang-menu {
+        position: absolute;
+        left: 0;
+        right: auto;
+        top: calc(100% + 6px);
+        min-width: 170px;
+        background: var(--white);
+        color: var(--ink);
+        border: 1px solid var(--g2);
+        border-radius: 6px;
+        box-shadow: var(--shadow-md);
+        padding: 5px;
+        display: none;
+        z-index: 90;
+      }
+      .lang-wrap.open .lang-menu { display: block; }
+      .lang-opt {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 7px 10px;
+        border-radius: 4px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .lang-opt:hover { background: var(--g1); color: var(--navy); }
+      .lang-opt.on { background: var(--green-soft); color: var(--green-ink); }
+      .lang-code { font-size: 11px; font-weight: 800; opacity: 0.75; }
+
+      /* Main Header */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 70;
+        background: rgba(255, 255, 255, 0.97);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--g2);
+        transition: box-shadow 0.2s ease;
+      }
+      .site-header.scrolled { box-shadow: 0 6px 20px rgba(27, 47, 69, 0.08); }
+      .header-inner {
+        height: 70px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+      }
+      .brand-logo img { height: 32px; width: auto; }
+      .main-nav {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .nav-link {
+        padding: 8px 12px;
+        border-radius: 4px;
+        font-size: 14.5px;
+        font-weight: 700;
+        color: var(--ink);
+        white-space: nowrap;
+        transition: color 0.15s ease, background-color 0.15s ease;
+      }
+      .nav-link:hover { background: var(--g1); color: var(--navy); }
+      .nav-link.on { background: #EDF3FA; color: var(--navy); }
+      .nav-en-ref { color: var(--g5); font-size: 13px; font-weight: 600; }
+      .header-actions { display: flex; align-items: center; gap: 10px; }
+      .icon-btn {
+        width: 38px;
+        height: 38px;
+        border-radius: 4px;
+        border: 1px solid var(--g2);
+        background: var(--white);
+        color: var(--ink);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+      .mobile-menu-btn { display: none; }
+
+      /* Mobile Drawer */
+      .drawer-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(27, 47, 69, 0.55);
+        z-index: 110;
+        display: flex;
+        justify-content: flex-end;
+      }
+      .drawer-backdrop[hidden] { display: none; }
+      .drawer-panel {
+        width: min(340px, 88vw);
+        height: 100%;
+        background: var(--white);
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+      }
+      .drawer-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--g2);
+      }
+      .drawer-body { padding: 14px 20px 28px; display: flex; flex-direction: column; }
+      .drawer-link {
+        padding: 13px 0;
+        border-bottom: 1px solid var(--g1);
+        font-size: 15.5px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+      .drawer-link.on { color: var(--navy); }
+      .drawer-langs { display: flex; gap: 8px; margin-top: 16px; }
+      .dlang {
+        flex: 1;
+        text-align: center;
+        padding: 7px 10px;
+        border-radius: 4px;
+        border: 1px solid var(--g2);
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--g6);
+        background: var(--g0);
+      }
+      .dlang.on { border-color: var(--navy); background: var(--navy); color: var(--white); }
+      .drawer-cta { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+
+      /* Footer */
+      .site-footer {
+        background: var(--ink);
+        color: #C9D3DF;
+        padding: 46px 0 22px;
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1.45fr 1fr 1.1fr 1.25fr;
+        gap: 28px;
+      }
+      .footer-logo { display: inline-block; margin-bottom: 12px; }
+      .footer-logo img { height: 28px; width: auto; }
+      .footer-desc {
+        margin: 0 0 12px;
+        font-size: 13.5px;
+        line-height: 1.65;
+        color: #B4C3D4;
+        max-width: 290px;
+      }
+      .footer-socials {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 10px;
+        font-size: 13px;
+        color: #DCE5F0;
+      }
+      .footer-socials a:hover { color: #8FD49D; }
+      .site-footer .footer-col-title {
+        color: var(--white);
+        margin: 0 0 12px;
+        font-size: 14px;
+        font-weight: 700;
+      }
+      .site-footer ul { list-style: none; margin: 0; padding: 0; }
+      .site-footer li { margin: 7px 0; font-size: 13px; color: #B8C7D8; }
+      .site-footer li a:hover { color: var(--white); text-decoration: underline; }
+      .footer-cta { margin-top: 12px; }
+      .footer-bar {
+        border-top: 1px solid #324860;
+        margin-top: 32px;
+        padding-top: 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        font-size: 12.5px;
+        color: #A8B9CB;
+      }
+      .footer-legal { display: flex; align-items: center; gap: 8px; }
+      .footer-legal a:hover { color: var(--white); }
+
+      /* Floating Actions (RTL: anchored left) */
+      .float-rail {
+        position: fixed;
+        left: 18px;
+        right: auto;
+        bottom: 28px;
+        z-index: 55;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .float-btn {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        border: 0;
+        color: var(--white);
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 1.15;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        cursor: pointer;
+        box-shadow: 0 4px 14px rgba(27, 47, 69, 0.24);
+        transition: transform 0.16s ease, opacity 0.16s ease;
+      }
+      .float-btn:hover { transform: translateY(-2px); }
+      .float-btn.wa { background: var(--green-btn); }
+      .float-btn.quote { background: var(--navy); }
+      .float-btn.top { background: var(--ink); font-size: 16px; opacity: 0; pointer-events: none; }
+      .float-btn.top.show { opacity: 0.92; pointer-events: auto; }
+      .mobile-bar { display: none; }
+
+      /* Quote Modal */
+      .quote-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(27, 47, 69, 0.58);
+        z-index: 130;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      .quote-backdrop[hidden] { display: none; }
+      .quote-dialog {
+        width: 100%;
+        max-width: 560px;
+        background: var(--white);
+        border-radius: 6px;
+        border-top: 4px solid var(--navy);
+        box-shadow: var(--shadow-lg);
+        padding: 22px 24px 20px;
+        max-height: 92vh;
+        overflow-y: auto;
+      }
+      .quote-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 16px;
+        margin-bottom: 16px;
+      }
+      .quote-head h2 { margin: 0 0 4px; font-size: 20px; font-weight: 800; color: var(--ink); }
+      .quote-head p { margin: 0; font-size: 13.5px; color: var(--g5); line-height: 1.55; }
+      .quote-close {
+        border: 0;
+        background: var(--g1);
+        color: var(--ink);
+        width: 32px;
+        height: 32px;
+        border-radius: 4px;
+        cursor: pointer;
+        flex: none;
+      }
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .form-grid .full { grid-column: 1 / -1; }
+      .quote-form textarea.field { min-height: 82px; resize: vertical; }
+      .quote-foot { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+      .quote-hint { font-size: 12.5px; color: var(--g5); }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      @media (max-width: 1120px) {
+        .main-nav, .header-quote { display: none; }
+        .mobile-menu-btn { display: inline-flex; }
+        .topbar-hours { display: none; }
+      }
+      @media (max-width: 960px) {
+        .footer-grid { grid-template-columns: repeat(2, 1fr); }
+        .footer-brand { grid-column: 1 / -1; }
+      }
+      @media (max-width: 767px) {
+        .float-rail { display: none; }
+        .mobile-bar {
+          position: fixed;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          z-index: 55;
+          display: grid;
+          grid-template-columns: 1fr 1fr 1fr;
+          border-top: 1px solid var(--g2);
+          background: var(--white);
+          box-shadow: 0 -4px 14px rgba(27, 47, 69, 0.08);
+        }
+        .mbar-btn {
+          height: 50px;
+          border: 0;
+          font-size: 14px;
+          font-weight: 700;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+        }
+        .mbar-btn.wa { background: var(--green-btn); color: var(--white); }
+        .mbar-btn.call { background: var(--white); color: var(--ink); }
+        .mbar-btn.quote { background: var(--navy); color: var(--white); }
+        .site-footer { padding-bottom: 72px; }
+        .form-grid { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 640px) {
+        .topbar-left .topbar-sep,
+        .topbar-left a:first-child { display: none; }
+        .header-inner { height: 62px; }
+        .brand-logo img { height: 26px; }
+      }
+      @media (max-width: 560px) {
+        .footer-grid { grid-template-columns: 1fr; }
+      }
+    </style>
+  </body>
+</html>

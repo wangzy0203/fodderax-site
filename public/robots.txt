@@ -2,6 +2,8 @@ User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /thank-you/
+Disallow: /ru/thank-you/
+Disallow: /ar/thank-you/
 Disallow: /t00-global/
 Disallow: /lp/
 

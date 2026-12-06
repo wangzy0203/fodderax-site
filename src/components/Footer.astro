@@ -1,5 +1,6 @@
 ---
 import { SITE, PRODUCT_CATEGORIES, SOLUTIONS, DEDICATED_GUIDES, whatsappUrl } from '../data/site';
+import { getSwitchHref } from '../data/i18n';
 
 const waHref = whatsappUrl();
 ---
@@ -68,6 +69,10 @@ const waHref = whatsappUrl();
     <div class="footer-bar">
       <span>© 2026 {SITE.brand}. All rights reserved.</span>
       <div class="footer-legal">
+        <a href={getSwitchHref(Astro.url.pathname, 'ru')} hreflang="ru">Русский</a>
+        <span aria-hidden="true">·</span>
+        <a href={getSwitchHref(Astro.url.pathname, 'ar')} hreflang="ar">العربية</a>
+        <span aria-hidden="true">·</span>
         <a href="/privacy/">Privacy Policy</a>
         <span aria-hidden="true">·</span>
         <a href="/terms/">Terms</a>

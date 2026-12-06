@@ -17,9 +17,10 @@ $acceptHeader = $_SERVER['HTTP_ACCEPT'] ?? '';
 $secFetchMode = $_SERVER['HTTP_SEC_FETCH_MODE'] ?? '';
 $isBrowserNav = ($secFetchMode === 'navigate') || (stripos($acceptHeader, 'text/html') !== false && stripos($acceptHeader, 'application/json') === false && $secFetchMode !== 'cors');
 
-function respond(bool $ok, string $message, int $status = 200, bool $isBrowserNav = false): void {
+function respond(bool $ok, string $message, int $status = 200, bool $isBrowserNav = false, string $lang = 'en'): void {
     if ($ok && $isBrowserNav) {
-        header('Location: /thank-you/', true, 303);
+        $redir = ($lang === 'ru') ? '/ru/thank-you/' : (($lang === 'ar') ? '/ar/thank-you/' : '/thank-you/');
+        header("Location: {$redir}", true, 303);
         exit;
     }
     http_response_code($status);
@@ -55,6 +56,7 @@ $capacity    = clean_line((string)($_POST['capacity'] ?? ''), 160);
 $power       = clean_line((string)($_POST['power'] ?? ''), 120);
 $requestType = clean_line((string)($_POST['request_type'] ?? ''), 120);
 $source      = clean_line((string)($_POST['source'] ?? 'website'), 80);
+$lang        = strtolower(clean_line((string)($_POST['lang'] ?? 'en'), 12));
 $message     = clean_text((string)($_POST['message'] ?? ''), 3000);
 
 $primaryContact = $email !== '' ? $email : ($contact !== '' ? $contact : $whatsapp);
@@ -74,6 +76,7 @@ $lines = [
     'New Fodderax Website Inquiry',
     '============================',
     "Time:          {$utcTime}",
+    "Language:      " . ($lang !== '' ? strtoupper($lang) : 'EN'),
     "Source:        {$source}",
     "Name:          {$name}",
     "Email:         " . ($email !== '' ? $email : '-'),
@@ -117,4 +120,4 @@ if (!$sent) {
     respond(false, 'Mail service unavailable on server. Please contact sales@fodderax.com or WhatsApp +86 175 0399 6333 directly.', 500, false);
 }
 
-respond(true, 'Inquiry sent successfully.', 200, $isBrowserNav);
+respond(true, 'Inquiry sent successfully.', 200, $isBrowserNav, $lang);

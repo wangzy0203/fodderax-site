@@ -1,5 +1,6 @@
 ---
 import { SITE, PRODUCT_CATEGORIES, SOLUTIONS, DEDICATED_GUIDES, ALL_PRODUCTS, whatsappUrl } from '../data/site';
+import { getSwitchHref } from '../data/i18n';
 import { imgSize } from '../utils/img';
 
 export interface Props {
@@ -58,7 +59,12 @@ const auxCount = ALL_PRODUCTS.filter((p) => p.isAuxiliary).length;
         <div class="lang-menu" role="menu">
           {SITE.languages.map((lang) => (
             lang.active ? (
-              <a href={lang.href} class="lang-opt on" role="menuitem">
+              <a
+                href={getSwitchHref(Astro.url.pathname, lang.code)}
+                class:list={['lang-opt', lang.code === 'en' && 'on']}
+                role="menuitem"
+                hreflang={lang.code}
+              >
                 <span>{lang.label}</span>
                 <span class="lang-code">{lang.short}</span>
               </a>
@@ -253,6 +259,12 @@ const auxCount = ALL_PRODUCTS.filter((p) => p.isAuxiliary).length;
           <a href="/distributor/">Become a Distributor</a>
         </div>
       </details>
+
+      <div class="drawer-langs" aria-label="Language switcher">
+        <a href={getSwitchHref(Astro.url.pathname, 'en')} class="dlang on" hreflang="en">EN</a>
+        <a href={getSwitchHref(Astro.url.pathname, 'ru')} class="dlang" hreflang="ru">RU · Русский</a>
+        <a href={getSwitchHref(Astro.url.pathname, 'ar')} class="dlang" hreflang="ar">AR · العربية</a>
+      </div>
 
       <div class="drawer-cta">
         <button type="button" class="btn btn-pri btn-block" data-open-quote data-product={quoteContext} data-close-drawer>
@@ -935,6 +947,27 @@ const auxCount = ALL_PRODUCTS.filter((p) => p.isAuxiliary).length;
   .drawer-sub a.drawer-sub-all {
     color: var(--navy);
     font-weight: 700;
+  }
+  .drawer-langs {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .dlang {
+    flex: 1;
+    text-align: center;
+    padding: 7px 10px;
+    border-radius: 4px;
+    border: 1px solid var(--g2);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--g6);
+    background: var(--g0);
+  }
+  .dlang.on {
+    border-color: var(--navy);
+    background: var(--navy);
+    color: var(--white);
   }
   .drawer-cta {
     margin-top: 20px;

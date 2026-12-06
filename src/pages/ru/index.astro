@@ -1,0 +1,858 @@
+---
+import RuLayout from '../../layouts/RuLayout.astro';
+import { SITE } from '../../data/site';
+import { whatsappUrlRu } from '../../data/i18n';
+import { imgSize } from '../../utils/img';
+
+const TITLE = 'Оборудование для комбикорма и TMR из Китая | Fodderax';
+const DESCRIPTION =
+  'Завод Fodderax с 1973 года: линии гранулирования 1–5 т/ч, смесители TMR 3–20 м³, прессы силоса. 380В/50Гц, отгрузка через Хоргос в Казахстан и СНГ.';
+const waHref = whatsappUrlRu('оборудование для комбикормов, смесители TMR или прессы силоса');
+
+const CORE_LINES = [
+  {
+    num: '01',
+    tag: 'Комбикормовые заводы · 1–5 т/ч',
+    title: 'Линии гранулирования комбикорма и люцерны',
+    href: '/ru/linii-granulirovaniya-kombikorma/',
+    img: '/images/solutions/sol03-commercial-hero.webp',
+    alt: 'Линия гранулирования комбикорма 1–5 т/ч Fodderax',
+    models: 'FX-WD · FX-MP · FX-PM · FX-PV · FX-CL · FX-BG',
+    desc: 'Комплектные линии для КРС, МРС, птицы и рыбного корма: дробление, смешивание, гранулирование (кольцевая матрица или вертикальная для люцерны/сена), охлаждение и фасовка 25–50 кг.',
+    specs: ['Производительность: 0,5–5 т/ч (МОК от 1 станка)', 'Сеть: 380В / 50Гц · Отгрузка: 1–2× 40HQ'],
+    btn: 'Смотреть линии 1–5 т/ч →',
+  },
+  {
+    num: '02',
+    tag: 'Молочные и откормочные фермы КРС / МРС',
+    title: 'Смесители-кормораздатчики TMR (3–20 м³)',
+    href: '/ru/smesiteli-kormorazdatchiki-tmr/',
+    img: '/images/cases/case-09-xinjiang-towed.webp',
+    alt: 'Прицепной смеситель-кормораздатчик TMR Fodderax под ВОМ трактора',
+    models: 'FX-TT · FX-TV · FX-TH · FX-TC · FX-SU · FX-FD',
+    desc: 'Прицепные вертикальные миксеры под ВОМ трактора 540 об/мин (45–180 л.с.), стационарные электрические TMR и низкопрофильные горизонтальные смесители для овцеферм с электронными весами.',
+    specs: ['Объём бункера: 3–20 м³ · Поголовье: 80–1 300 голов', 'Разборная высота для 40HQ и автотралов через Хоргос'],
+    btn: 'Смотреть смесители TMR →',
+  },
+  {
+    num: '03',
+    tag: 'Зимний запас сенажа, силоса и сена',
+    title: 'Пресс-подборщики и обмотчики силоса',
+    href: '/ru/press-podborshchiki-silosa/',
+    img: '/images/products/p15-roundbaler-hero.webp',
+    alt: 'Пресс-подборщик и обмотчик силоса в стретч-плёнку FX-RB Fodderax',
+    models: 'FX-RB55/60/70 · FX-SB40/60/80 · FX-SR · FX-SC',
+    desc: 'Пресс-обмотчики кукурузного силоса и сенажа в 2–6 слоёв УФ-плёнки (хранение 12–24 мес. на улице без ям) и гидравлические прессы 40–80 т для плотных прямоугольных тюков на дальнюю перевозку.',
+    specs: ['Рулоны 45–260 кг или тюки 25–120 кг · 380В / дизель', 'В комплекте возможна поставка стретч-плёнки и сетки'],
+    btn: 'Смотреть прессы силоса →',
+  },
+] as const;
+
+const EXTRA_MACHINES = [
+  { code: 'FX-TC', name: 'Измельчитель целых рулонов сена', spec: '3–16 т/ч · Ø 2,0–3,0 м', slug: 'disc-chaff-cutter' },
+  { code: 'FX-SR', name: 'Соломорезка-расщепитель стеблей', spec: '0,8–12 т/ч · сухое/влажное', slug: 'straw-rubbing-shredder' },
+  { code: 'FX-SU', name: 'Самоходная фреза-погрузчик силоса', spec: 'Высота 3,5–6,0 м · 380В / дизель', slug: 'silage-pit-unloader' },
+  { code: 'FX-EX', name: 'Экструдер плавающего корма для рыб', spec: '120–1 000 кг/ч · сухой/влажный', slug: 'feed-aquafeed-extruder' },
+  { code: 'FX-PF', name: 'Плоскоматричный гранулятор (без котла)', spec: '100–1 000 кг/ч · для мини-цеха', slug: 'flat-die-pellet-mill' },
+  { code: 'FX-CC', name: 'Корморезка / траворезка для хозяйств', spec: '0,4–6,0 т/ч · 220В / 380В / дизель', slug: 'chaff-cutter' },
+] as const;
+
+const FAQS = [
+  {
+    q: 'Можно ли заказать один станок (например, 1 пресс силоса или 1 смеситель TMR), а не целую линию?',
+    a: 'Да. Минимальный заказ на любую машину серии FX — от 1 единицы. Небольшие станки отправляем сборным грузом в фанерных ящиках или попутной фурой через Хоргос, крупные TMR и линии — в контейнерах 20GP / 40HQ или автотралами.',
+  },
+  {
+    q: 'Как организована доставка в Казахстан, Узбекистан, Кыргызстан и другие страны СНГ?',
+    a: 'Завод расположен в г. Чжэнчжоу (крупный ж/д и автологистический узел Китая). Отгружаем автотранспортом и контейнерными поездами через переходы Хоргос и Алашанькоу до Алматы, Астаны, Шымкента, Ташкента, Бишкека, а также морем / мультимодально по запросу. Готовим инвойс, упаковочный лист, коды ТН ВЭД и схему погрузки.',
+  },
+  {
+    q: 'Подходит ли электрооборудование под сеть 380В / 50Гц и тракторы МТЗ?',
+    a: 'Да. Базовый стандарт завода — трёхфазная сеть 380В / 50Гц, что полностью совпадает со стандартом Казахстана, Узбекистана, Кыргызстана и России. Для прицепных TMR (FX-TT) и силосорезчиков (FX-SC) комплектуем карданный вал под ВОМ 540 или 1000 об/мин с предохранительным болтом.',
+  },
+  {
+    q: 'Предоставляете ли вы документы для оформления декларации соответствия ЕАС (ТР ТС)?',
+    a: 'Да. На каждую партию выдаём технический паспорт, подробные спецификации, электрические схемы, заводские серийные номера и фото/видео испытаний под нагрузкой — этот пакет позволяет вашему таможенному брокеру или органу сертификации оформить декларацию ЕАС (ТР ТС 010/2011) без задержек.',
+  },
+  {
+    q: 'Как проверяется качество перед отгрузкой и можно ли докупить запасные матрицы, ножи и плёнку?',
+    a: 'Перед упаковкой каждая машина проходит холостые и нагрузочные испытания на заводской площадке с видеоотчётом для заказчика. Вместе с оборудованием в тот же контейнер или фуру можно положить запасные кольцевые матрицы, ролики, ножи шнеков TMR, молотки и рулоны УФ-стретч-плёнки 250 мм × 1800 м.',
+  },
+  {
+    q: 'На каких условиях оплаты и в какие сроки выполняется производство?',
+    a: 'Стандартные условия для новых заказчиков — предоплата по контракту и остаток после заводской видеоприёмки перед отгрузкой (T/T в долларах США или юанях, детали согласуются под конкретную страну). Типовой срок изготовления одиночных машин — 10–20 дней, комплектных линий — 25–40 дней (справочные значения, уточняются в КП).',
+  },
+];
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQS.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<RuLayout
+  title={TITLE}
+  description={DESCRIPTION}
+  activeNav="hub"
+  quoteContext="оборудование для комбикорма, TMR или прессы силоса (СНГ)"
+  ogImage="/images/og/case-kazakhstan-dairy-tmr.jpg"
+  preloadImage="/images/products/fx-pm-hero.webp"
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+
+  <!-- 1. Hero + Direct CIS Quote Form -->
+  <section class="ru-hero" id="quote-top">
+    <div class="container ru-hero-grid">
+      <div class="ru-hero-left">
+        <div class="ru-badges">
+          <span class="ru-badge grn">Завод в Китае с 1973 года</span>
+          <span class="ru-badge">380В / 50Гц · ВОМ · Дизель</span>
+          <span class="ru-badge">Отгрузка через Хоргос / 40HQ</span>
+        </div>
+
+        <h1>Оборудование для комбикормов, смесители TMR и прессы силоса напрямую с завода</h1>
+        <p class="ru-aud">
+          Казахстан · Узбекистан · Кыргызстан · Средняя Азия и СНГ · КРС, МРС, птица и аквакультура
+        </p>
+
+        <div class="dl-offer">
+          <span class="dl-offer-dot" aria-hidden="true"></span>
+          <span>Заводской стандарт 380В/50Гц и ВОМ · От 1 станка до проекта под ключ · 2D-схема и КП через Хоргос за 12 ч</span>
+        </div>
+
+        <ul class="dl-chips">
+          <li>Хоргос / Алашанькоу / 40HQ</li>
+          <li>Паспорта и схемы для ЕАС</li>
+          <li>Видеопрогон до отгрузки</li>
+        </ul>
+
+        <div class="dl-visual-card">
+          <div class="dl-vis-machine">
+            <img
+              src="/images/products/fx-pm-hero.webp"
+              alt="Гранулятор комбикорма FX-PM Fodderax в фирменной заводской окраске"
+              {...imgSize('/images/products/fx-pm-hero.webp')}
+              fetchpriority="high"
+              decoding="async"
+            />
+            <span class="dl-vis-tag">FX-PM · Линии 1–5 т/ч</span>
+          </div>
+          <div class="dl-vis-side">
+            <div class="dl-vis-scene">
+              <img
+                src="/images/cases/case-09-xinjiang-towed.webp"
+                alt="Прицепной смеситель TMR в работе на ферме КРС"
+                {...imgSize('/images/cases/case-09-xinjiang-towed.webp')}
+                decoding="async"
+              />
+              <span class="dl-vis-stag">TMR · Прессы · Хоргос / 40HQ</span>
+            </div>
+            <div class="dl-kpis dl-kpis-card">
+              <div>
+                <strong>С 1973 г.</strong>
+                <span>3 производственные базы</span>
+              </div>
+              <div>
+                <strong>35 моделей FX</strong>
+                <span>МОК от 1 единицы</span>
+              </div>
+              <div>
+                <strong>ISO 9001</strong>
+                <span>Видеоиспытания до отгрузки</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ru-hero-acts">
+          <a href={waHref} target="_blank" rel="noopener" class="btn btn-grn">
+            Написать в WhatsApp {SITE.whatsappDisplay}
+          </a>
+          <a href="#core-lines" class="btn btn-ghost">Выбрать направление ↓</a>
+        </div>
+      </div>
+
+      <div class="ru-form-card">
+        <div class="dl-form-badge">Прямо с завода · КП и 2D-схема за 12 ч</div>
+        <div class="ru-form-head">
+          <h2>Запросить расчёт и КП</h2>
+          <p>Напишите, какое оборудование или сырьё вас интересует — направим спецификацию FX, фото/видео работы и расчёт FOB / Хоргос в течение 12 часов.</p>
+        </div>
+        <form action={SITE.inquiryAction} method="POST" data-ru-inquiry-form class="ru-form">
+          <input type="hidden" name="lang" value="ru" />
+          <input type="hidden" name="source" value="ru-hub-hero" />
+          <input type="hidden" name="product" value="RU Hub — Запрос КП (СНГ)" />
+          <input type="hidden" data-ru-default-prod value="RU Hub (СНГ)" />
+          <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
+
+          <div class="ru-fields">
+            <input type="text" name="name" class="field" placeholder="Ваше имя *" aria-label="Ваше имя" required />
+            <input type="text" name="contact" class="field" placeholder="WhatsApp или Email *" aria-label="WhatsApp или Email" required />
+            <input type="text" name="country" class="field" placeholder="Страна и город (напр. Казахстан, Алматы) *" aria-label="Страна и город" required />
+            <select name="capacity" class="field" aria-label="Выберите направление">
+              <option value="Нужен подбор оборудования">Выберите основное направление</option>
+              <option value="Линия гранулирования комбикорма 1–5 т/ч (FX-PM / FX-PV)">Линия гранулирования комбикорма 1–5 т/ч</option>
+              <option value="Смеситель-кормораздатчик TMR 3–20 м³ (FX-TT / TV / TH)">Смеситель-кормораздатчик TMR (3–20 м³)</option>
+              <option value="Пресс-подборщик и обмотчик силоса (FX-RB / FX-SB)">Пресс-подборщик / обмотчик силоса (FX-RB / SB)</option>
+              <option value="Измельчитель рулонов / соломорезка / погрузчик силоса">Измельчитель рулонов / соломорезка / фреза силоса</option>
+              <option value="Дилерская / контейнерная закупка 40HQ">Оптовая / дилерская поставка (40HQ)</option>
+            </select>
+            <select name="power" class="field" aria-label="Питание или привод">
+              <option value="380V / 50Hz (3 фазы)">Сеть: 380В / 50Гц (3 фазы)</option>
+              <option value="ВОМ трактора 540 / 1000 об/мин">Привод от ВОМ трактора (540 / 1000 об/мин)</option>
+              <option value="Дизельный двигатель">Дизельный двигатель</option>
+              <option value="Не определились — нужна рекомендация">Нужна рекомендация инженера</option>
+            </select>
+            <textarea
+              name="message"
+              class="field"
+              placeholder="Поголовье КРС/МРС/птицы, сырьё (зерно, люцерна, кукурузный силос), желаемая производительность..."
+              aria-label="Описание задачи"
+            ></textarea>
+            <button type="submit" class="btn btn-grn btn-block ru-submit">Получить бесплатное КП →</button>
+            <div class="form-msg" data-form-msg aria-live="polite"></div>
+            <div class="ru-or">
+              Прямая связь с менеджером: <a href={waHref} target="_blank" rel="noopener">WhatsApp</a> · <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+            </div>
+            <p class="dl-form-trust">МОК от 1 единицы · Прямая цена завода · Ответ за 12 ч</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="dl-trust-bar" aria-label="Ключевые гарантии завода">
+    <div class="container dl-trust-grid">
+      <div class="dl-trust-item">
+        <strong>Стандарт 380В / 50Гц и ВОМ</strong>
+        <span>Электрошкафы под СНГ и карданы под тракторы 45–180 л.с.</span>
+      </div>
+      <div class="dl-trust-item">
+        <strong>Хоргос / Алашанькоу / 40HQ</strong>
+        <span>Автотралы и контейнеры до Алматы, Астаны, Ташкента, Бишкека</span>
+      </div>
+      <div class="dl-trust-item">
+        <strong>Пакет под ЕАС (ТР ТС)</strong>
+        <span>Инвойс, ТН ВЭД, электросхемы, техпаспорт и серийный видеопрогон</span>
+      </div>
+      <div class="dl-trust-item">
+        <strong>Запчасти и плёнка в 1 груз</strong>
+        <span>Матрицы 4Cr13, ножи TMR и рулоны УФ-плёнки вместе со станком</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Three Core Russian Product Lines -->
+  <section class="sec" id="core-lines">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="kick">Три ключевые линейки для хозяйств и заводов</div>
+          <h2>Выберите профильное решение под вашу ферму или цех</h2>
+          <p class="sec-sub">
+            Каждое направление оформлено на отдельной странице с таблицей конфигураций, требованиями к сети и помещению, фото реальных объектов и формой расчёта.
+          </p>
+        </div>
+      </div>
+
+      <div class="lines-grid">
+        {CORE_LINES.map((line) => (
+          <article class="line-card">
+            <a href={line.href} class="line-img">
+              <img src={line.img} alt={line.alt} {...imgSize(line.img)} loading="lazy" decoding="async" />
+              <span class="line-num">{line.num}</span>
+            </a>
+            <div class="line-body">
+              <div class="line-tag">{line.tag}</div>
+              <h3><a href={line.href}>{line.title}</a></h3>
+              <div class="line-models">{line.models}</div>
+              <p>{line.desc}</p>
+              <ul class="line-specs">
+                {line.specs.map((s) => (
+                  <li>{s}</li>
+                ))}
+              </ul>
+              <div class="line-acts">
+                <a href={line.href} class="btn btn-pri btn-sm">{line.btn}</a>
+                <button type="button" class="btn btn-sm" data-open-quote data-product={line.title}>
+                  Запрос КП
+                </button>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Supporting Standalone Machines (MOQ 1 Unit) -->
+  <section class="sec gray" id="aux-machines">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="kick">Сопутствующая техника серии FX · МОК от 1 единицы</div>
+          <h2>Одиночные машины для заготовки грубых кормов и мини-цехов</h2>
+          <p class="sec-sub">
+            Можно заказать отдельно или догрузить в один контейнер 40HQ вместе со смесителем TMR или линией гранулирования.
+          </p>
+        </div>
+        <a href="/products/" hreflang="en" class="btn btn-sm">Весь каталог 35 моделей (EN) →</a>
+      </div>
+
+      <div class="extra-grid">
+        {EXTRA_MACHINES.map((m) => (
+          <div class="extra-card">
+            <div class="extra-top">
+              <span class="fx-pill">{m.code}</span>
+              <span class="extra-spec">{m.spec}</span>
+            </div>
+            <h3>{m.name}</h3>
+            <div class="extra-links">
+              <button type="button" class="card-q-btn" data-open-quote data-product={`${m.code} — ${m.name}`}>
+                Узнать цену →
+              </button>
+              <a href={`/products/${m.slug}/`} hreflang="en">Спецификация (EN)</a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Factory Strength & CIS Export Logistics -->
+  <section class="sec cream" id="logistics">
+    <div class="container log-grid">
+      <div>
+        <div class="kick">Производство и логистика в Среднюю Азию и СНГ</div>
+        <h2>От заводских испытаний до прохождения границы</h2>
+        <p class="sec-sub">
+          Три собственные производственные площадки в Чжэнчжоу (100 000 м², ISO 9001/14001/45001) и отработанные схемы разборной загрузки для экономии на фрахте.
+        </p>
+
+        <div class="log-steps">
+          <div class="log-step">
+            <span>01</span>
+            <div>
+              <strong>Наземная и ж/д доставка через Хоргос / Алашанькоу</strong>
+              <p>Контейнерные поезда и автотралы в Казахстан (Алматы, Астана, Шымкент, Костанай), Узбекистан (Ташкент, Самарканд) и Кыргызстан (Бишкек, Ош).</p>
+            </div>
+          </div>
+          <div class="log-step">
+            <span>02</span>
+            <div>
+              <strong>Разборная погрузка крупногабаритных TMR в 40HQ</strong>
+              <p>Снимаем верхние надставки и колёсные оси на смесителях 8–12 м³, чтобы техника входила в стандартный контейнер 40HQ (дверной проём 2,58 м) без переплаты за негабарит.</p>
+            </div>
+          </div>
+          <div class="log-step">
+            <span>03</span>
+            <div>
+              <strong>Пакет документов под таможню и ЕАС (ТР ТС)</strong>
+              <p>Коммерческий инвойс, упаковочный лист, коды ТН ВЭД, электросхемы, техпаспорта и заводские шильдики FX для оформления декларации ЕАС.</p>
+            </div>
+          </div>
+          <div class="log-step">
+            <span>04</span>
+            <div>
+              <strong>Заводской прогон и комплект расходников в один груз</strong>
+              <p>Видео проверки каждой единицы до упаковки; в тот же груз вкладываем запасные матрицы, ножи, молотки, ремни и стретч-плёнку.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="log-links">
+          <a href="/cases/kazakhstan-dairy-tmr/" hreflang="en">Кейс: МТФ 500 голов в Казахстане (EN) →</a>
+          <a href="/cases/uzbekistan-beef-forage/" hreflang="en">Кейс: Откормплощадка 800 голов в Узбекистане (EN) →</a>
+          <a href="/about/" hreflang="en">360° тур по цехам завода (EN) →</a>
+        </div>
+      </div>
+
+      <div class="log-gallery">
+        <figure class="lg-wide">
+          <img src="/images/company/aerial-campus-west.webp" alt="Производственная база Fodderax в г. Чжэнчжоу" {...imgSize('/images/company/aerial-campus-west.webp')} loading="lazy" decoding="async" />
+          <figcaption>Производственные корпуса завода Fodderax (Чжэнчжоу, 100 000 м²)</figcaption>
+        </figure>
+        <div class="lg-row">
+          <figure>
+            <img src="/images/cases/case-08-im-dual-tmr.webp" alt="Два стационарных смесителя TMR 16 м³ на молочной ферме" {...imgSize('/images/cases/case-08-im-dual-tmr.webp')} loading="lazy" decoding="async" />
+            <figcaption>Стационарные миксеры TMR в кормоцентре КРС</figcaption>
+          </figure>
+          <figure>
+            <img src="/images/delivery/del-v2-03-tmr-trailer.webp" alt="Отгрузка смесителей TMR на экспорт" {...imgSize('/images/delivery/del-v2-03-tmr-trailer.webp')} loading="lazy" decoding="async" />
+            <figcaption>Отгрузка техники TMR под автодоставку и контейнеры</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. FAQ -->
+  <section class="sec" id="faq">
+    <div class="container faq-wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kick">Частые вопросы покупателей из СНГ</div>
+          <h2>Условия заказа, доставка и техническая поддержка</h2>
+        </div>
+        <button type="button" class="btn btn-grn btn-sm" data-open-quote data-product="Консультация инженера (RU)">
+          Задать свой вопрос
+        </button>
+      </div>
+
+      <div class="faq-list">
+        {FAQS.map((f, idx) => (
+          <details class="faq-item" open={idx === 0}>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Bottom CTA -->
+  <section class="ru-cta-band">
+    <div class="container ru-cta-inner">
+      <div>
+        <div class="ru-cta-kick">Прямой запрос на завод</div>
+        <h2>Нужен подбор под ваше поголовье или комбикормовый цех?</h2>
+        <p>Пришлите состав сырья, желаемый объём (т/ч или м³) и город доставки — подготовим спецификацию FX, расчёт фрахта и видео работы за 12 часов.</p>
+      </div>
+      <div class="ru-cta-acts">
+        <button type="button" class="btn btn-grn" data-open-quote data-product="Индивидуальный подбор оборудования (RU)">
+          Запросить КП →
+        </button>
+        <a href={waHref} target="_blank" rel="noopener" class="btn btn-ghost">
+          WhatsApp {SITE.whatsappDisplay}
+        </a>
+      </div>
+    </div>
+  </section>
+</RuLayout>
+
+<style>
+  .ru-hero {
+    background-color: var(--ink);
+    background-image:
+      linear-gradient(108deg, rgba(15, 34, 56, 0.90) 0%, rgba(20, 42, 68, 0.82) 56%, rgba(24, 48, 76, 0.68) 100%),
+      url('/images/solutions/home-hero-ranch.webp');
+    background-size: cover;
+    background-position: center;
+    color: var(--white);
+    padding: 32px 0 42px;
+  }
+  .ru-hero-grid {
+    display: grid;
+    grid-template-columns: 1.18fr 0.86fr;
+    gap: 36px;
+    align-items: start;
+  }
+  .ru-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .ru-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: var(--radius);
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: var(--white);
+  }
+  .ru-badge.grn {
+    background: rgba(55, 174, 79, 0.24);
+    border-color: rgba(143, 212, 157, 0.55);
+    color: #A7E7B4;
+  }
+  .ru-hero h1 {
+    margin: 0 0 10px;
+    font-size: 36px;
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+  }
+  .ru-aud { margin: 0 0 12px; font-size: 13.5px; font-weight: 700; color: #9EE0AB; }
+  .dl-offer {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin: 0 0 12px;
+    padding: 9px 13px;
+    border-radius: 6px;
+    background: rgba(32, 122, 51, 0.28);
+    border: 1px solid rgba(158, 224, 171, 0.36);
+    border-left: 3px solid var(--green);
+    color: #E8FAEC;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  .dl-offer-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--green);
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+  .dl-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 14px;
+  }
+  .dl-chips li {
+    font-size: 12px;
+    font-weight: 600;
+    color: #F0F6FC;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 4px;
+    padding: 4px 10px;
+    line-height: 1.35;
+  }
+  .dl-chips li::before {
+    content: '✓ ';
+    color: #8FD49D;
+    font-weight: 800;
+  }
+  .dl-visual-card {
+    background: var(--white);
+    color: var(--ink);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 16px;
+    display: grid;
+    grid-template-columns: 1.02fr 1.08fr;
+    gap: 12px;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+  }
+  .dl-vis-machine {
+    position: relative;
+    background: #F4F6F9;
+    border: 1px solid var(--g2);
+    border-radius: 6px;
+    padding: 10px;
+    min-height: 186px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .dl-vis-machine img {
+    width: 100%;
+    height: 176px;
+    object-fit: contain;
+    display: block;
+  }
+  .dl-vis-tag {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: var(--navy);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    line-height: 1.3;
+    max-width: calc(100% - 16px);
+  }
+  .dl-vis-side {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+  .dl-vis-scene {
+    position: relative;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--g2);
+    background: var(--g0);
+    height: 112px;
+  }
+  .dl-vis-scene img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .dl-vis-stag {
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    bottom: 6px;
+    background: rgba(15, 34, 56, 0.84);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 4px;
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .dl-kpis.dl-kpis-card {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 0;
+    max-width: none;
+    flex: 1;
+  }
+  .dl-kpis.dl-kpis-card > div {
+    background: var(--g0);
+    border: 1px solid var(--g2);
+    border-radius: 6px;
+    padding: 7px 6px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+  }
+  .dl-kpis.dl-kpis-card strong {
+    display: block;
+    font-size: 12.5px;
+    line-height: 1.2;
+    font-weight: 800;
+    color: var(--navy);
+  }
+  .dl-kpis.dl-kpis-card span {
+    font-size: 10.5px;
+    line-height: 1.25;
+    color: var(--g6);
+    margin-top: 2px;
+  }
+  .ru-hero-acts { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  .ru-form-card {
+    background: var(--white);
+    color: var(--ink);
+    border-radius: 6px;
+    border-top: 4px solid var(--green);
+    padding: 24px;
+    box-shadow: var(--shadow-lg);
+  }
+  .dl-form-badge {
+    display: inline-block;
+    background: var(--green-btn);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+  }
+  .ru-form-head h2 { margin: 0 0 6px; font-size: 21px; font-weight: 800; }
+  .ru-form-head p { margin: 0 0 16px; font-size: 13px; line-height: 1.5; color: var(--g6); }
+  .ru-fields { display: flex; flex-direction: column; gap: 10px; }
+  .ru-fields textarea.field { height: 76px; }
+  .ru-submit { height: 44px; font-size: 14.5px; }
+  .ru-or { text-align: center; font-size: 12.5px; color: var(--g6); }
+  .ru-or a { color: var(--green-ink); font-weight: 700; text-decoration: underline; }
+  .dl-form-trust {
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--g6);
+    margin: 4px 0 0;
+    line-height: 1.4;
+  }
+
+  .dl-trust-bar {
+    background: var(--cream);
+    border-top: 1px solid #EAE0C8;
+    border-bottom: 1px solid #EAE0C8;
+    padding: 18px 0;
+  }
+  .dl-trust-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .dl-trust-item {
+    border-left: 3px solid var(--green);
+    padding-left: 12px;
+  }
+  .dl-trust-item strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.25;
+  }
+  .dl-trust-item span {
+    display: block;
+    font-size: 12px;
+    color: var(--g6);
+    line-height: 1.4;
+    margin-top: 2px;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .sec { padding: 58px 0; }
+  .sec.gray { background: var(--g0); border-top: 1px solid var(--g2); border-bottom: 1px solid var(--g2); }
+  .sec.cream { background: var(--cream); border-top: 1px solid #EAE0C8; border-bottom: 1px solid #EAE0C8; }
+  .sec-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 26px;
+  }
+  .sec-head h2 { margin: 0 0 6px; font-size: 27px; line-height: 1.2; font-weight: 800; }
+  .sec-sub { margin: 0; font-size: 14.5px; line-height: 1.58; color: var(--g6); max-width: 740px; }
+
+  .lines-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .line-card {
+    background: var(--white);
+    border: 1px solid var(--g2);
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+  .line-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .line-img {
+    position: relative;
+    height: 210px;
+    background: radial-gradient(circle at 50% 55%, #FFFFFF 0%, #EEF3F8 100%);
+    overflow: hidden;
+    display: block;
+    border-bottom: 1px solid var(--g2);
+  }
+  .line-img img { width: 100%; height: 100%; object-fit: cover; }
+  .line-card:last-child .line-img img { object-fit: contain; padding: 14px; }
+  .line-num {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--ink);
+    color: var(--white);
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: var(--radius);
+  }
+  .line-body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+  .line-tag { font-size: 11.5px; font-weight: 700; color: var(--green-ink); text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 4px; }
+  .line-body h3 { margin: 0 0 6px; font-size: 19px; font-weight: 800; line-height: 1.24; }
+  .line-body h3 a:hover { color: var(--navy); }
+  .line-models { font-size: 12px; font-weight: 700; color: var(--navy); background: #EDF3FA; padding: 4px 8px; border-radius: 4px; display: inline-block; align-self: flex-start; margin-bottom: 10px; }
+  .line-body p { margin: 0 0 12px; font-size: 13.5px; color: var(--g6); line-height: 1.55; flex: 1; }
+  .line-specs { margin: 0 0 16px; padding-left: 16px; font-size: 12.5px; color: var(--ink); display: flex; flex-direction: column; gap: 4px; }
+  .line-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .extra-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .extra-card {
+    background: var(--white);
+    border: 1px solid var(--g2);
+    border-radius: 6px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+  }
+  .extra-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .fx-pill {
+    background: var(--navy);
+    color: var(--white);
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+  .extra-spec { font-size: 12px; color: var(--g5); font-weight: 600; }
+  .extra-card h3 { margin: 0 0 12px; font-size: 15.5px; font-weight: 800; line-height: 1.3; flex: 1; }
+  .extra-links { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12.5px; font-weight: 700; }
+  .card-q-btn { border: 0; background: transparent; padding: 0; color: var(--navy); font-weight: 700; cursor: pointer; }
+  .card-q-btn:hover { text-decoration: underline; }
+  .extra-links a { color: var(--g5); }
+  .extra-links a:hover { color: var(--navy); text-decoration: underline; }
+
+  .log-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 32px; align-items: start; }
+  .log-steps { display: flex; flex-direction: column; gap: 12px; margin: 18px 0 16px; }
+  .log-step {
+    display: flex;
+    gap: 12px;
+    padding: 13px 15px;
+    background: var(--white);
+    border: 1px solid #E5DAC0;
+    border-radius: 6px;
+  }
+  .log-step span {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+  }
+  .log-step strong { display: block; font-size: 14.5px; margin-bottom: 3px; }
+  .log-step p { margin: 0; font-size: 13.5px; color: var(--g6); line-height: 1.5; }
+  .log-links { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 13px; font-weight: 700; }
+  .log-links a { color: var(--navy); text-decoration: underline; }
+
+  .log-gallery { display: flex; flex-direction: column; gap: 14px; }
+  .log-gallery figure { margin: 0; background: var(--white); border: 1px solid #E5DAC0; border-radius: 6px; overflow: hidden; }
+  .lg-wide img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .lg-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .lg-row img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .log-gallery figcaption { padding: 9px 12px; font-size: 12px; color: var(--g6); }
+
+  .faq-wrap { max-width: 880px; }
+  .faq-list { display: flex; flex-direction: column; gap: 10px; }
+  .faq-item { background: var(--g0); border: 1px solid var(--g2); border-radius: 6px; padding: 15px 18px; }
+  .faq-item summary { font-size: 15px; font-weight: 700; cursor: pointer; color: var(--ink); }
+  .faq-item p { margin: 10px 0 0; font-size: 14px; color: var(--g6); line-height: 1.58; }
+
+  .ru-cta-band {
+    background: linear-gradient(110deg, var(--ink) 0%, var(--navy) 100%);
+    color: var(--white);
+    padding: 48px 0;
+  }
+  .ru-cta-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .ru-cta-kick { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #9EE0AB; margin-bottom: 6px; }
+  .ru-cta-inner h2 { margin: 0 0 6px; font-size: 26px; font-weight: 800; line-height: 1.2; }
+  .ru-cta-inner p { margin: 0; font-size: 14.5px; color: #D8E4F0; max-width: 620px; }
+  .ru-cta-acts { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  @media (max-width: 1020px) {
+    .ru-hero-grid, .log-grid { grid-template-columns: 1fr; }
+    .dl-trust-grid, .lines-grid, .extra-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .ru-hero { padding: 26px 0 36px; }
+    .ru-hero h1 { font-size: 26px; }
+    .dl-visual-card, .dl-trust-grid, .lines-grid, .extra-grid, .lg-row { grid-template-columns: 1fr; }
+    .dl-kpis.dl-kpis-card { grid-template-columns: repeat(3, 1fr); }
+    .dl-vis-machine { min-height: 164px; }
+    .dl-vis-machine img { height: 156px; }
+    .sec { padding: 44px 0; }
+    .sec-head h2 { font-size: 23px; }
+    .ru-cta-inner h2 { font-size: 22px; }
+  }
+</style>

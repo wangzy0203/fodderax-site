@@ -1,0 +1,90 @@
+---
+import RuLayout from '../../layouts/RuLayout.astro';
+import { SITE } from '../../data/site';
+import { whatsappUrlRu } from '../../data/i18n';
+
+const waHref = whatsappUrlRu('уточнения моего запроса на сайте Fodderax');
+---
+
+<RuLayout
+  title="Запрос получен — Спасибо | Fodderax"
+  description="Ваш запрос на кормовое оборудование получен инженерной командой Fodderax."
+  noindex={true}
+  hideFloating={true}
+>
+  <section class="ty-sec">
+    <div class="container ty-box">
+      <div class="ty-check" aria-hidden="true">✓</div>
+      <div class="kick">Запрос принят</div>
+      <h1>Спасибо — инженеры Fodderax получили вашу заявку</h1>
+      <p class="ty-lead">
+        Мы изучим ваше сырьё, требуемую производительность и параметры электросети и направим спецификацию с расчётом <strong>FOB / Хоргос / CIF</strong> в течение <strong>12 часов</strong>.
+      </p>
+
+      <div class="ty-steps">
+        <div>
+          <span>01</span>
+          <strong>Проверка инженером</strong>
+          <p>В течение 2–12 часов в рабочее время (Пн–Сб, GMT+8)</p>
+        </div>
+        <div>
+          <span>02</span>
+          <strong>Подбор моделей и видео</strong>
+          <p>Таблица моделей серии FX, габариты и заводские видео испытаний</p>
+        </div>
+        <div>
+          <span>03</span>
+          <strong>Расчёт КП и отгрузки</strong>
+          <p>Спецификация, сроки производства и схема загрузки 40HQ / авто через Хоргос</p>
+        </div>
+      </div>
+
+      <div class="ty-acts">
+        <a href={waHref} target="_blank" rel="noopener" class="btn btn-grn">Нужен ответ быстрее? Написать в WhatsApp</a>
+        <a href={SITE.cataloguePdf} download class="btn btn-pri">Скачать каталог 2026 PDF (EN) ↓</a>
+        <a href="/ru/" class="btn">Вернуться на главную RU</a>
+      </div>
+    </div>
+  </section>
+</RuLayout>
+
+<style>
+  .ty-sec { padding: 66px 0 72px; text-align: center; }
+  .ty-box { max-width: 800px; }
+  .ty-check {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--green-btn);
+    color: var(--white);
+    font-size: 28px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+  .ty-box h1 { margin: 0 0 12px; font-size: 32px; font-weight: 800; line-height: 1.2; }
+  .ty-lead { margin: 0 auto 28px; font-size: 15.5px; color: var(--g6); max-width: 640px; line-height: 1.6; }
+  .ty-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    text-align: left;
+    margin-bottom: 28px;
+  }
+  .ty-steps > div {
+    border: 1px solid var(--g2);
+    border-radius: 6px;
+    background: var(--g0);
+    padding: 16px;
+  }
+  .ty-steps span { font-size: 11.5px; font-weight: 800; color: var(--green-ink); }
+  .ty-steps strong { display: block; font-size: 14.5px; margin: 4px 0; }
+  .ty-steps p { margin: 0; font-size: 12.5px; color: var(--g6); line-height: 1.5; }
+  .ty-acts { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+  @media (max-width: 767px) {
+    .ty-steps { grid-template-columns: 1fr; }
+    .ty-box h1 { font-size: 25px; }
+  }
+</style>

@@ -1,0 +1,90 @@
+---
+import ArLayout from '../../layouts/ArLayout.astro';
+import { SITE } from '../../data/site';
+import { whatsappUrlAr } from '../../data/i18n';
+
+const waHref = whatsappUrlAr('متابعة طلبي المرسل من موقع Fodderax');
+---
+
+<ArLayout
+  title="تم استلام طلبك بنجاح — شكراً لك | Fodderax"
+  description="تم استلام طلب عرض السعر لمعدات الأعلاف بنجاح من قبل فريق مهندسي التصدير في Fodderax."
+  noindex={true}
+  hideFloating={true}
+>
+  <section class="ty-sec">
+    <div class="container ty-box">
+      <div class="ty-check" aria-hidden="true">✓</div>
+      <div class="kick">تم استلام الطلب</div>
+      <h1>شكراً لك — استلم فريق المهندسين طلبك بنجاح</h1>
+      <p class="ty-lead">
+        سنراجع متطلباتك (المواد الخام، الطاقة الإنتاجية، ونظام الكهرباء 60Hz / 50Hz) ونرسل لك المواصفات وعرض السعر <strong>FOB / CIF جدة أو الدمام</strong> خلال <strong>12 ساعة</strong>.
+      </p>
+
+      <div class="ty-steps">
+        <div>
+          <span>01</span>
+          <strong>مراجعة هندسية</strong>
+          <p>خلال 2 إلى 12 ساعة ضمن أوقات العمل (الإثنين–السبت، GMT+8)</p>
+        </div>
+        <div>
+          <span>02</span>
+          <strong>المواصفات وفيديو التشغيل</strong>
+          <p>جدول موديلات سلسلة FX وصور وفيديو اختبار التشغيل في المصنع</p>
+        </div>
+        <div>
+          <span>03</span>
+          <strong>عرض السعر وخطة الحاوية</strong>
+          <p>تسعير مفصل ومدة التصنيع وخطة التحميل في حاوية 20GP أو 40HQ</p>
+        </div>
+      </div>
+
+      <div class="ty-acts">
+        <a href={waHref} target="_blank" rel="noopener" class="btn btn-grn">تحتاج رداً أسرع؟ تواصل عبر واتساب</a>
+        <a href={SITE.cataloguePdf} download class="btn btn-pri">تحميل كتالوج 2026 PDF (EN) ↓</a>
+        <a href="/ar/" class="btn">العودة للصفحة الرئيسية AR</a>
+      </div>
+    </div>
+  </section>
+</ArLayout>
+
+<style>
+  .ty-sec { padding: 66px 0 72px; text-align: center; }
+  .ty-box { max-width: 800px; }
+  .ty-check {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--green-btn);
+    color: var(--white);
+    font-size: 28px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+  .ty-box h1 { margin: 0 0 12px; font-size: 31px; font-weight: 800; line-height: 1.3; }
+  .ty-lead { margin: 0 auto 28px; font-size: 16px; color: var(--g6); max-width: 650px; line-height: 1.7; }
+  .ty-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    text-align: right;
+    margin-bottom: 28px;
+  }
+  .ty-steps > div {
+    border: 1px solid var(--g2);
+    border-radius: 6px;
+    background: var(--g0);
+    padding: 16px;
+  }
+  .ty-steps span { font-size: 12px; font-weight: 800; color: var(--green-ink); }
+  .ty-steps strong { display: block; font-size: 15px; margin: 4px 0; }
+  .ty-steps p { margin: 0; font-size: 13px; color: var(--g6); line-height: 1.6; }
+  .ty-acts { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+  @media (max-width: 767px) {
+    .ty-steps { grid-template-columns: 1fr; }
+    .ty-box h1 { font-size: 24px; }
+  }
+</style>

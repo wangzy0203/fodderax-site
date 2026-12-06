@@ -6,6 +6,7 @@ import FloatingActions from '../components/FloatingActions.astro';
 import QuoteModal from '../components/QuoteModal.astro';
 import AnalyticsHead from '../components/AnalyticsHead.astro';
 import { SITE } from '../data/site';
+import { getHreflangAlternates, getOgLocaleAlternates } from '../data/i18n';
 
 export interface Props {
   title: string;
@@ -35,15 +36,25 @@ const {
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site || SITE.url).toString();
 const ogImageUrl = new URL(ogImage, Astro.site || SITE.url).toString();
+const hreflangAlternates = !noindex ? getHreflangAlternates(Astro.url.pathname, String(Astro.site || SITE.url)) : [];
+const ogLocaleAlternates = !noindex ? getOgLocaleAlternates(Astro.url.pathname, 'en') : [];
 const orgSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
+  '@id': `${SITE.url}/#organization`,
   name: SITE.brand,
   legalName: SITE.legalName,
   url: SITE.url,
   logo: `${SITE.url}/images/brand/logo-light.png`,
   email: SITE.email,
   telephone: SITE.phoneDisplay,
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: SITE.phoneDisplay,
+    email: SITE.email,
+    contactType: 'sales',
+    availableLanguage: ['en', 'ru', 'ar'],
+  },
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Zhengzhou',
@@ -62,11 +73,18 @@ const orgSchema = {
     <title>{title}</title>
     <meta name="description" content={description} />
     {!noindex && <link rel="canonical" href={canonicalUrl} />}
+    {hreflangAlternates.map((alt) => (
+      <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
+    ))}
     <link rel="icon" type="image/png" href="/images/brand/favicon.png" />
     <link rel="preload" href="/fonts/Figtree-VF.ttf" as="font" type="font/ttf" crossorigin />
     {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta property="og:site_name" content={SITE.brand} />
+    <meta property="og:locale" content="en_US" />
+    {ogLocaleAlternates.map((loc) => (
+      <meta property="og:locale:alternate" content={loc} />
+    ))}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
