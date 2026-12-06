@@ -1,42 +1,34 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import CtaBand from '../../components/CtaBand.astro';
-import { SITE, whatsappUrl } from '../../data/site';
-import { getProductBySlug } from '../../data/products';
-import { imgSize } from '../../utils/img';
+import DedicatedLandingPage from '../../components/solutions/DedicatedLandingPage.astro';
+import type { TierRow, WorkflowCardConfig, FaqItem } from '../../components/solutions/DedicatedLandingPage.astro';
 
-const PAGE_URL = `${SITE.url}/solutions/1-5-tph-feed-pellet-production-line/`;
-const TITLE = '1–5 t/h Animal Feed Pellet Production Line | Fodderax';
-const DESCRIPTION =
-  'Turnkey 1–5 t/h poultry, cattle & sheep feed pellet production lines: FX-WD grinding, FX-MP mixing, FX-PM pelleting & bagging. Custom 50/60 Hz quotes.';
-
-const WORKFLOW_SLUGS = [
+const WORKFLOW_CARDS: WorkflowCardConfig[] = [
   {
-    step: '01',
+    step: 'Step 01',
     stage: 'Pre-Cleaning & Iron Removal',
     slug: 'drum-pre-cleaner-magnetic-separator',
     note: 'Removes stones, stalks, bag strings and ≥98% tramp iron before high-speed grinding.',
   },
   {
-    step: '02',
+    step: 'Step 02',
     stage: 'Teardrop Fine Grinding',
     slug: 'water-drop-hammer-mill',
     note: '25–40% higher fine-grinding throughput per kW with uniform grain and meal particle sizing.',
   },
   {
-    step: '03',
+    step: 'Step 03',
     stage: 'Rapid Batch Mixing (45–90 s)',
     slug: 'twin-shaft-paddle-mixer',
     note: 'Reaches CV ≤ 5% homogeneity with full-length bomb-bay doors to cut formula carryover.',
   },
   {
-    step: '04',
+    step: 'Step 04',
     stage: 'Steam Conditioning & Pelleting',
     slug: 'ring-die-pellet-mill',
     note: '304 stainless conditioner gelatinizes starch before hardened ring dies extrude Ø 2–10 mm pellets.',
   },
   {
-    step: '05',
+    step: 'Step 05',
     stage: 'Counterflow Cooling & Grading',
     slug: 'counterflow-pellet-cooler',
     extraSlug: 'pellet-crumbler-grading-sieve',
@@ -44,21 +36,16 @@ const WORKFLOW_SLUGS = [
     note: 'Cools 85 °C pellets to ambient +3–5 °C and ≤12.5% moisture; FX-CR crumbles starter feed & screens fines.',
   },
   {
-    step: '06',
+    step: 'Step 06',
     stage: 'Dust Control & Bagging (10–50 kg)',
     slug: 'automatic-bagging-scale',
     extraSlug: 'pulse-jet-dust-collector',
     extraCode: 'FX-DF',
     note: 'Automated ±0.2% sack weighing and stitching paired with FX-DF pulse-jet meal dust recovery.',
   },
-] as const;
+];
 
-const workflowCards = WORKFLOW_SLUGS.map((item) => ({
-  ...item,
-  product: getProductBySlug(item.slug),
-}));
-
-const TIERS = [
+const TIERS: TierRow[] = [
   {
     tier: '1–2 t/h Entry Commercial Line',
     target: 'Regional startup mills & 30k–60k poultry bases',
@@ -91,7 +78,7 @@ const TIERS = [
   },
 ];
 
-const FAQS = [
+const FAQS: FaqItem[] = [
   {
     q: 'Can I start with 0.5–1 t/h or individual machines instead of a complete 1–5 t/h plant?',
     a: 'Yes. Many farms start with a compact 0.3–1 t/h boiler-free flat-die workshop (FX-HM + FX-MR + FX-PF) or a standalone grinder, mixer and pelletizer, then add coolers, bucket elevators and bagging scales later. Share your current herd size or budget and we will recommend a practical starting setup.',
@@ -117,1063 +104,199 @@ const FAQS = [
     a: 'Every machine completes no-load and loaded testing at our Zhengzhou plant with inspection videos sent before dispatch. Complete 1–5 t/h lines ship in 1–2× 40HQ containers with numbered wiring/flanges, stocked wear dies/hammers, live video commissioning and optional engineer dispatch.',
   },
 ];
-
-const breadcrumbLd = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
-    { '@type': 'ListItem', position: 2, name: 'Solutions & Cases', item: `${SITE.url}/solutions/` },
-    { '@type': 'ListItem', position: 3, name: '1–5 t/h Feed Pellet Production Line', item: PAGE_URL },
-  ],
-};
-
-const faqLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: FAQS.map((f) => ({
-    '@type': 'Question',
-    name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.a },
-  })),
-};
-
-const waHref = whatsappUrl('a 1–5 t/h animal feed pellet production line');
 ---
 
-<BaseLayout
-  title={TITLE}
-  description={DESCRIPTION}
-  activeNav="solutions"
-  quoteContext="1–5 t/h Animal Feed Pellet Production Line"
+<DedicatedLandingPage
+  title="1–5 t/h Animal Feed Pellet Production Line | Fodderax"
+  description="Turnkey 1–5 t/h poultry, cattle & sheep feed pellet production lines: FX-WD grinding, FX-MP mixing, FX-PM pelleting & bagging. Custom 50/60 Hz quotes."
+  canonicalPath="/solutions/1-5-tph-feed-pellet-production-line/"
   ogImage="/images/og/sol-1-5-tph-feed-pellet-production-line.jpg"
-  preloadImage="/images/cases/case-01-henan-plant.webp"
->
-  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
-  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
-
-  <!-- 1. Hero + Above-the-Fold Inquiry Form -->
-  <section class="p1-hero" id="quote-top">
-    <div class="container p1-hero-grid">
-      <div class="p1-hero-left">
-        <nav class="crumb" aria-label="Breadcrumb">
-          <a href="/">Home</a>
-          <span>/</span>
-          <a href="/solutions/">Solutions &amp; Cases</a>
-          <span>/</span>
-          <span aria-current="page">1–5 t/h Pellet Line</span>
-        </nav>
-
-        <div class="p1-badges">
-          <span class="p1-badge grn">Turnkey 1–5 t/h</span>
-          <span class="p1-badge">Starter &amp; Commercial Scales</span>
-          <span class="p1-badge">50 Hz / 60 Hz Ready</span>
-        </div>
-
-        <h1>1–5 t/h Complete Animal Feed Pellet Production Line</h1>
-        <p class="p1-aud">
-          Broiler &amp; Layer Poultry · Dairy &amp; Beef Cattle · Sheep &amp; Goats · Sinking Aquafeed
-        </p>
-        <p class="p1-lead">
-          Configure an integrated grinding, twin-shaft mixing, ring-die pelleting, counterflow cooling and automatic bagging plant — or start small with a modular starter workshop and expand step by step.
-        </p>
-
-        <ul class="p1-bullets">
-          <li>Custom <strong>380–415 V / 50 Hz</strong> (Indonesia, SE Asia, Central Asia) &amp; <strong>380 V / 60 Hz</strong> (Saudi Arabia, Middle East, Philippines)</li>
-          <li>Welcome any inquiry size — from <strong>0.5–1 t/h starter units</strong> up to <strong>3–5 t/h turnkey plants</strong></li>
-          <li>Complimentary 2D workshop equipment layout matched to your shed dimensions &amp; raw formula</li>
-          <li>Loaded factory test video &amp; 20GP / 40HQ container loading plan before dispatch</li>
-        </ul>
-
-        <div class="p1-kpis">
-          <div>
-            <strong>1–5 t/h</strong>
-            <span>Target Pellet Output</span>
-          </div>
-          <div>
-            <strong>50 / 60 Hz</strong>
-            <span>Custom Grid Voltage</span>
-          </div>
-          <div>
-            <strong>1–2× 40HQ</strong>
-            <span>Typical Container Load</span>
-          </div>
-        </div>
-
-        <div class="p1-hero-acts">
-          <a href={waHref} target="_blank" rel="noopener" class="btn btn-grn">
-            WhatsApp an Engineer
-          </a>
-          <a href="#tiers" class="btn btn-ghost">Compare 1–5 t/h Setups ↓</a>
-        </div>
-      </div>
-
-      <div class="p1-form-card">
-        <div class="p1-form-head">
-          <h2>Get Your Custom Line Quote</h2>
-          <p>Receive a matched equipment list, shed layout sketch &amp; FOB / CIF quotation within 12 hours — whether starting small or planning a full commercial mill.</p>
-        </div>
-        <form action={SITE.inquiryAction} method="POST" data-p1-form class="p1-form">
-          <input type="hidden" name="source" value="sol-1-5-tph-pellet-line" />
-          <input type="hidden" name="product" value="1–5 t/h Animal Feed Pellet Production Line" />
-          <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
-
-          <div class="p1-fields">
-            <input type="text" name="name" class="field" placeholder="Your Name *" aria-label="Your name" required />
-            <input type="text" name="contact" class="field" placeholder="WhatsApp Number or Email *" aria-label="WhatsApp number or email" required />
-            <input type="text" name="country" class="field" placeholder="Country &amp; Nearest Port *" aria-label="Country and nearest port" required />
-            <select name="capacity" id="p1TierSelect" class="field" aria-label="Target hourly capacity">
-              <option value="1–5 t/h Feed Pellet Line (Need Sizing Help)">Select Target Capacity (or Ask Engineer)</option>
-              <option value="0.5–1 t/h Starter / Single Machine">0.5–1 t/h Starter / Single Machine</option>
-              <option value="1–2 t/h Entry Commercial Line">1–2 t/h Entry Commercial Line</option>
-              <option value="2–3 t/h Regional Feed Line">2–3 t/h Regional Feed Line</option>
-              <option value="3–5 t/h Commercial Feed Plant">3–5 t/h Commercial Feed Plant</option>
-              <option value="Not sure yet — recommend for my farm">Not sure yet — recommend for my farm</option>
-            </select>
-            <select name="power" class="field" aria-label="Local power voltage and frequency">
-              <option value="380V / 50Hz (Indonesia, SE Asia, Central Asia)">Power: 380V / 50Hz (Indonesia, SE Asia, Central Asia)</option>
-              <option value="380V / 60Hz (Saudi Arabia, Middle East, Philippines)">Power: 380V / 60Hz (Saudi Arabia, Middle East, Philippines)</option>
-              <option value="400–415V / 50Hz (Malaysia, Africa, Europe)">Power: 400–415V / 50Hz (Malaysia, Africa, Europe)</option>
-              <option value="220V Single-Phase / Diesel / Not sure yet">Power: 220V Single-Phase / Diesel / Not sure yet</option>
-            </select>
-            <textarea
-              name="message"
-              class="field"
-              placeholder="Optional: raw ingredients (maize, soybean meal, grass/alfalfa), target animal &amp; workshop height..."
-              aria-label="Optional raw materials, target animal or workshop dimensions"
-            ></textarea>
-            <button type="submit" class="btn btn-grn btn-block p1-submit">Send Free Quote Request →</button>
-            <div class="form-msg" data-form-msg aria-live="polite"></div>
-            <div class="p1-or">
-              Prefer direct chat? <a href={waHref} target="_blank" rel="noopener">WhatsApp {SITE.whatsappDisplay}</a>
-            </div>
-          </div>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. Capacity Tiers Comparison Table -->
-  <section class="sec" id="tiers">
-    <div class="container">
-      <div class="sec-head">
-        <div>
-          <div class="kick">Equipment Sizing</div>
-          <h2>1–5 t/h Complete Feed Pellet Line Configurations</h2>
-          <p class="sec-sub">
-            Compare typical equipment packages across 1–2 t/h, 2–3 t/h and 3–5 t/h output tiers. Every component can be customized to your workshop footprint, raw formula and budget.
-          </p>
-        </div>
-      </div>
-
-      <div class="table-wrap">
-        <table class="tier-table">
-          <thead>
-            <tr>
-              <th>Capacity Tier</th>
-              <th>Typical Operation</th>
-              <th>Matched Fodderax Equipment List</th>
-              <th>Est. Power</th>
-              <th>Min. Clear Height</th>
-              <th>Est. Shipping</th>
-              <th>Quote</th>
-            </tr>
-          </thead>
-          <tbody>
-            {TIERS.map((t) => (
-              <tr>
-                <td><strong>{t.tier}</strong></td>
-                <td>{t.target}</td>
-                <td class="eq-col">{t.machines}</td>
-                <td><span class="badge-val">{t.power}</span></td>
-                <td>{t.height}</td>
-                <td>{t.container}</td>
-                <td>
-                  <button type="button" class="btn btn-pri btn-sm" data-pick-tier={t.selectVal}>
-                    Select Tier
-                  </button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
-      <p class="ref-note">
-        <strong>Industry reference values:</strong> Installed power, ceiling clearance and 40HQ container counts above are standard engineering reference figures. Final sizing depends on raw ingredient bulk density, moisture, die hole diameter (Ø 2–8 mm) and optional steel platform or bulk silos.
-      </p>
-
-      <div class="starter-callout">
-        <div>
-          <strong>Starting Smaller Than 1 t/h or Testing With One Machine First?</strong>
-          <p>
-            You do not need a multi-story factory to start making your own feed. Smaller poultry and livestock farms can begin with a compact{' '}
-            <a href="/solutions/on-farm-poultry-feed/">0.3–3 t/h On-Farm Self-Mix Workshop</a> or a boiler-free{' '}
-            <a href="/products/flat-die-pellet-mill/">FX-PF Flat-Die Feed Pellet Mill (90–1,100 kg/h)</a> and scale up later.
-          </p>
-        </div>
-        <button type="button" class="btn btn-grn btn-sm" data-pick-tier="0.5–1 t/h Starter / Single Machine">
-          Ask About Starter Setups →
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. 6-Stage Process Flow & Equipment Links -->
-  <section class="sec gray" id="workflow">
-    <div class="container">
-      <div class="sec-head">
-        <div>
-          <div class="kick">6-Stage Process Flow</div>
-          <h2>From Raw Grain Cleaning to Cool, Bagged Feed Pellets</h2>
-          <p class="sec-sub">Click any core machine below to view model tables, power options and wear-part details.</p>
-        </div>
-        <a href="/products/commercial-feed-mills/" class="btn btn-sm">Browse All 15 Commercial Machines →</a>
-      </div>
-
-      <figure class="panorama-card">
-        <img
-          src="/images/solutions/aux-line-panorama-v2.webp"
-          alt="Fodderax 1 to 5 t/h animal feed pellet production line equipment panorama"
-          {...imgSize('/images/solutions/aux-line-panorama-v2.webp')}
-          loading="lazy"
-          decoding="async"
-        />
-        <figcaption>
-          Integrated cleaning, grinding, batching, pelleting, cooling, screening and bagging stages pre-matched for steady continuous runs
-        </figcaption>
-      </figure>
-
-      <div class="wf-grid">
-        {workflowCards.map((card) => card.product && (
-          <article class="wf-card">
-            <a href={`/products/${card.product.slug}/`} class:list={['wf-photo', card.product.heroIsPhoto && 'is-photo']}>
-              <img src={card.product.hero} alt={card.product.title} {...imgSize(card.product.hero)} loading="lazy" decoding="async" />
-              <span class="wf-step">Step {card.step}</span>
-            </a>
-            <div class="wf-body">
-              <div class="wf-code">{card.product.fxCode} Series</div>
-              <h3><a href={`/products/${card.product.slug}/`}>{card.stage}</a></h3>
-              <p>{card.note}</p>
-              <div class="wf-links">
-                <a href={`/products/${card.product.slug}/`} class="more-link">
-                  View {card.product.fxCode} →
-                </a>
-                {'extraSlug' in card && card.extraSlug && (
-                  <a href={`/products/${card.extraSlug}/`} class="extra-link">
-                    + {card.extraCode}
-                  </a>
-                )}
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. Species & Feed Type Matching -->
-  <section class="sec" id="species">
-    <div class="container">
-      <div class="sec-head">
-        <div>
-          <div class="kick">Formula &amp; Pellet Specs</div>
-          <h2>Tailored Die Compression &amp; Processing by Animal Species</h2>
-          <p class="sec-sub">Tell us what livestock or fish you feed — we match screen aperture, conditioning length and ring-die compression ratio accordingly.</p>
-        </div>
-      </div>
-
-      <div class="sp-grid">
-        <article class="sp-card">
-          <div class="sp-tag">Poultry · Broiler, Layer &amp; Duck</div>
-          <h3>Ø 2.0–4.0 mm Pellets &amp; 1–2 mm Chick Crumbles</h3>
-          <p>
-            Maize, soybean meal, wheat bran and mineral premix pass through fine grinding (<strong>FX-WD</strong>) and 75–85 °C steam conditioning inside the 304 stainless conditioner (<strong>FX-PM</strong>) to gelatinize starch and cut pathogen load. Add <strong>FX-CR</strong> twin-roll crumblers to crack cooled 3–4 mm pellets into uniform starter chick feed.
-          </p>
-          <a href="/solutions/on-farm-poultry-feed/" class="more-link">Compare On-Farm Poultry Workshop →</a>
-        </article>
-
-        <article class="sp-card">
-          <div class="sp-tag">Ruminant · Cattle, Dairy &amp; Sheep</div>
-          <h3>Ø 4.0–8.0 mm Compound &amp; Roughage Pellets</h3>
-          <p>
-            Standard <strong>FX-PM</strong> ring-die lines cleanly pelletize ruminant concentrate formulas containing 20–40% ground grass or straw meal. If your formula runs <strong>60–100% pure alfalfa, Napier grass or straw</strong>, we route that section through our gravity-fed vertical ring-die pellet mill to prevent bridging.
-          </p>
-          <a href="/products/vertical-ring-die-pellet-mill/" class="more-link">Explore FX-PV Vertical Ring-Die Mill →</a>
-        </article>
-
-        <article class="sp-card">
-          <div class="sp-tag">Aquaculture · Sinking vs. Floating Feed</div>
-          <h3>Dense Sinking Pellets or Extruded Floating Feed</h3>
-          <p>
-            Use <strong>FX-PM</strong> equipped with an extended double- or triple-layer 304 stainless steam conditioner and Ø 1.5–3.0 mm micro-dies for durable sinking shrimp and fish pellets. Need <strong>12–24 h floating</strong> tilapia or catfish feed? Pair your upstream grinding and mixing directly with an extruder and mesh-belt dryer.
-          </p>
-          <a href="/products/feed-aquafeed-extruder/" class="more-link">Explore FX-EX Floating Extruder →</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. Export Delivery, 50/60 Hz Customization & Real Plants -->
-  <section class="sec cream" id="export">
-    <div class="container export-grid">
-      <div>
-        <div class="kick">Export &amp; Engineering Support</div>
-        <h2>Built for Overseas Grids, Ports &amp; First-Time Plant Buyers</h2>
-        <p class="sec-sub">
-          From single-phase starter tests to full 40HQ commercial feed lines heading to Indonesia, Saudi Arabia, Vietnam and Central Asia.
-        </p>
-
-        <div class="exp-list">
-          <div class="exp-item">
-            <span>01</span>
-            <div>
-              <strong>50 Hz &amp; 60 Hz Motor / Cabinet Customization</strong>
-              <p>Matched 380–415 V / 50 Hz (Indonesia, SE Asia, Central Asia) or dedicated 380 V / 60 Hz motors (Saudi Arabia, Middle East, Philippines) with labeled English PLC or push-button cabinets.</p>
-            </div>
-          </div>
-          <div class="exp-item">
-            <span>02</span>
-            <div>
-              <strong>Free Workshop Layout &amp; Civil Guidance</strong>
-              <p>Send your shed length, width and clear height; our team maps machine footprint, bucket elevator lifts, dust ducting and auger angles before fabrication begins.</p>
-            </div>
-          </div>
-          <div class="exp-item">
-            <span>03</span>
-            <div>
-              <strong>Loaded Factory Trial &amp; Braced 40HQ Shipping</strong>
-              <p>Receive unit serial test sheets and loaded test-run videos prior to balance payment, followed by anti-rust wrapping, fumigated export crates and container stuffing diagrams.</p>
-            </div>
-          </div>
-          <div class="exp-item">
-            <span>04</span>
-            <div>
-              <strong>Commissioning, Spare Parts &amp; Customs Docs</strong>
-              <p>Full English manuals, live video startup guidance, stocked alloy ring dies, roller shells and hammers, plus Invoice, Packing List, B/L, CO and inspection document cooperation (SNI / LS / SABER). <a href="/service/" class="inline-link">Read Service Details →</a></p>
-            </div>
-          </div>
-        </div>
-
-        <div class="exp-cases">
-          <span>Reference Cases:</span>
-          <a href="/cases/vietnam-commercial-pellet-line/">5 t/h Commercial Pellet Line, Vietnam →</a>
-          <a href="/cases/indonesia-poultry-feed-mill/">3 t/h On-Farm Poultry Line, Indonesia →</a>
-        </div>
-      </div>
-
-      <div class="exp-gallery">
-        <figure class="exp-fig-wide">
-          <img
-            src="/images/cases/case-01-henan-plant.webp"
-            alt="Commissioned 3 to 5 t/h commercial poultry and ruminant pellet production line"
-            {...imgSize('/images/cases/case-01-henan-plant.webp')}
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption>Commissioned 3–5 t/h crushing, twin-shaft mixing, pelleting &amp; counterflow cooling floor</figcaption>
-        </figure>
-        <div class="exp-fig-row">
-          <figure>
-            <img
-              src="/images/cases/case-02-shandong-elevators.webp"
-              alt="Compact steel-platform feed mill with vertical bucket elevators"
-              {...imgSize('/images/cases/case-02-shandong-elevators.webp')}
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption>Steel-mezzanine tower fitting inside a 6.5 m shed</figcaption>
-          </figure>
-          <figure>
-            <img
-              src="/images/delivery/del-v2-02-container-crate.webp"
-              alt="Fodderax export plywood crates braced inside 40HQ shipping container"
-              {...imgSize('/images/delivery/del-v2-02-container-crate.webp')}
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption>Braced 40HQ export crating with spare dies &amp; hammers</figcaption>
-          </figure>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. FAQ Accordion -->
-  <section class="sec" id="faq">
-    <div class="container faq-wrap">
-      <div class="sec-head">
-        <div>
-          <div class="kick">Buyer Q&amp;A</div>
-          <h2>Frequently Asked Questions About 1–5 t/h Pellet Lines</h2>
-        </div>
-        <button type="button" class="btn btn-grn btn-sm" data-open-quote data-product="1–5 t/h Animal Feed Pellet Production Line">
-          Ask Our Engineer
-        </button>
-      </div>
-
-      <div class="faq-list">
-        {FAQS.map((f, idx) => (
-          <details class="faq-item" open={idx === 0}>
-            <summary>{f.q}</summary>
-            <p>{f.a}</p>
-          </details>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <CtaBand
-    kicker="Free Plant Sizing & Proposal"
-    heading="Ready to Configure Your Feed Pellet Line?"
-    subheading="Whether you need a single starter pelletizer or a complete 1–5 t/h turnkey plant, share your raw materials and nearest port for a factory quote within 12 hours."
-    defaultProduct="1–5 t/h Animal Feed Pellet Production Line"
-  />
-</BaseLayout>
-
-<script>
-  (() => {
-    const tierSel = document.getElementById('p1TierSelect');
-    document.querySelectorAll('[data-pick-tier]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const val = btn.getAttribute('data-pick-tier') || '';
-        if (tierSel instanceof HTMLSelectElement && val) {
-          tierSel.value = val;
-        }
-        document.getElementById('quote-top')?.scrollIntoView({ behavior: 'smooth' });
-        const nameInput = document.querySelector('[data-p1-form] input[name="name"]');
-        if (nameInput instanceof HTMLInputElement) {
-          setTimeout(() => nameInput.focus(), 350);
-        }
-      });
-    });
-
-    const form = document.querySelector('[data-p1-form]');
-    form?.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!(form instanceof HTMLFormElement)) return;
-      const msgEl = form.querySelector('[data-form-msg]');
-      const data = new FormData(form);
-      const name = String(data.get('name') || '').trim();
-      const contact = String(data.get('contact') || '').trim();
-      if (!name || !contact) {
-        if (msgEl) {
-          msgEl.textContent = 'Please enter your name and WhatsApp or Email.';
-          msgEl.className = 'form-msg err';
-        }
-        return;
-      }
-
-      const cap = String(data.get('capacity') || '').trim();
-      const prodVal = cap || '1–5 t/h Animal Feed Pellet Production Line';
-      data.set('product', prodVal);
-
-      try {
-        const res = await fetch(form.action, { method: 'POST', body: data });
-        if (res.ok) {
-          const goThankYou = () => {
-            window.location.href = '/thank-you/';
-          };
-          const fxTrack = (
-            window as unknown as {
-              fxTrack?: (name: string, params?: Record<string, unknown>, cb?: () => void) => void;
-            }
-          ).fxTrack;
-          if (typeof fxTrack === 'function') {
-            fxTrack(
-              'form_submit',
-              {
-                form_source: String(data.get('source') || 'sol-1-5-tph-pellet-line'),
-                product: prodVal,
-                tracked_by: 'fodderax',
-              },
-              goThankYou
-            );
-          } else {
-            goThankYou();
-          }
-          return;
-        }
-      } catch {}
-
-      if (msgEl) {
-        msgEl.textContent = `Request prepared (${name} · ${contact}). Please email sales@fodderax.com or WhatsApp +86 175 0399 6333 directly if offline.`;
-        msgEl.className = 'form-msg ok';
-      }
-    });
-  })();
-</script>
-
-<style>
-  .p1-hero {
-    background-color: var(--ink);
-    background-image:
-      linear-gradient(108deg, rgba(16, 36, 58, 0.95) 0%, rgba(24, 46, 72, 0.89) 56%, rgba(24, 46, 72, 0.74) 100%),
-      url('/images/cases/case-01-henan-plant.webp');
-    background-size: cover;
-    background-position: center;
-    color: var(--white);
-    padding: 40px 0 54px;
-  }
-  .p1-hero-grid {
-    display: grid;
-    grid-template-columns: 1.18fr 0.86fr;
-    gap: 36px;
-    align-items: start;
-  }
-  .crumb {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    font-size: 12.5px;
-    color: #C7D6E6;
-    margin-bottom: 14px;
-  }
-  .crumb a:hover {
-    color: var(--white);
-    text-decoration: underline;
-  }
-  .p1-badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 12px;
-  }
-  .p1-badge {
-    font-size: 11.5px;
-    font-weight: 700;
-    padding: 4px 10px;
-    border-radius: var(--radius);
-    background: rgba(255, 255, 255, 0.14);
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    color: var(--white);
-  }
-  .p1-badge.grn {
-    background: rgba(55, 174, 79, 0.24);
-    border-color: rgba(143, 212, 157, 0.55);
-    color: #A7E7B4;
-  }
-  .p1-hero h1 {
-    margin: 0 0 8px;
-    font-size: 38px;
-    line-height: 1.13;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-  }
-  .p1-aud {
-    margin: 0 0 12px;
-    font-size: 13.5px;
-    font-weight: 700;
-    color: #9EE0AB;
-  }
-  .p1-lead {
-    margin: 0 0 16px;
-    font-size: 15.5px;
-    line-height: 1.58;
-    color: #E2ECF6;
-    max-width: 650px;
-  }
-  .p1-bullets {
-    margin: 0 0 20px;
-    padding-left: 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    font-size: 14px;
-    color: #ECF3FA;
-  }
-  .p1-kpis {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin-bottom: 20px;
-    max-width: 560px;
-  }
-  .p1-kpis > div {
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    border-radius: 6px;
-    padding: 10px 12px;
-  }
-  .p1-kpis strong {
-    display: block;
-    font-size: 17px;
-    font-weight: 800;
-    color: #FFFFFF;
-  }
-  .p1-kpis span {
-    font-size: 11.5px;
-    color: #D0DFEE;
-  }
-  .p1-hero-acts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-
-  .p1-form-card {
-    background: var(--white);
-    color: var(--ink);
-    border-radius: 6px;
-    border-top: 4px solid var(--green);
-    padding: 24px;
-    box-shadow: var(--shadow-lg);
-  }
-  .p1-form-head h2 {
-    margin: 0 0 6px;
-    font-size: 22px;
-    font-weight: 800;
-  }
-  .p1-form-head p {
-    margin: 0 0 16px;
-    font-size: 13px;
-    line-height: 1.5;
-    color: var(--g6);
-  }
-  .p1-fields {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .p1-fields textarea.field {
-    height: 76px;
-  }
-  .p1-submit {
-    height: 44px;
-    font-size: 14.5px;
-  }
-  .p1-or {
-    text-align: center;
-    font-size: 12.5px;
-    color: var(--g6);
-  }
-  .p1-or a {
-    color: var(--green-ink);
-    font-weight: 700;
-    text-decoration: underline;
-  }
-
-  .sec {
-    padding: 58px 0;
-  }
-  .sec.gray {
-    background: var(--g0);
-    border-top: 1px solid var(--g2);
-    border-bottom: 1px solid var(--g2);
-  }
-  .sec.cream {
-    background: var(--cream);
-    border-top: 1px solid #EAE0C8;
-    border-bottom: 1px solid #EAE0C8;
-  }
-  .sec-head {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 18px;
-    flex-wrap: wrap;
-    margin-bottom: 24px;
-  }
-  .sec-head h2 {
-    margin: 0 0 6px;
-    font-size: 28px;
-    line-height: 1.18;
-    font-weight: 800;
-  }
-  .sec-sub {
-    margin: 0;
-    font-size: 14.5px;
-    line-height: 1.58;
-    color: var(--g6);
-    max-width: 720px;
-  }
-
-  .table-wrap {
-    overflow-x: auto;
-    border: 1px solid var(--g2);
-    border-radius: 6px;
-    background: var(--white);
-  }
-  .tier-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13.5px;
-    min-width: 820px;
-  }
-  .tier-table th {
-    background: var(--ink);
-    color: var(--white);
-    text-align: left;
-    padding: 12px 14px;
-    font-weight: 700;
-    white-space: nowrap;
-  }
-  .tier-table td {
-    padding: 14px;
-    border-bottom: 1px solid var(--g2);
-    color: var(--g6);
-    vertical-align: top;
-  }
-  .tier-table tr:last-child td {
-    border-bottom: 0;
-  }
-  .tier-table td strong {
-    color: var(--ink);
-  }
-  .eq-col {
-    max-width: 360px;
-    line-height: 1.5;
-  }
-  .badge-val {
-    display: inline-block;
-    background: var(--green-soft);
-    color: var(--green-ink);
-    font-weight: 700;
-    padding: 3px 8px;
-    border-radius: var(--radius);
-    white-space: nowrap;
-  }
-  .ref-note {
-    margin: 12px 0 0;
-    font-size: 12.5px;
-    color: var(--g6);
-    line-height: 1.55;
-  }
-  .starter-callout {
-    margin-top: 20px;
-    padding: 16px 20px;
-    background: var(--cream);
-    border: 1px solid #DFD4BA;
-    border-left: 4px solid var(--green);
-    border-radius: 6px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 18px;
-    flex-wrap: wrap;
-  }
-  .starter-callout strong {
-    display: block;
-    font-size: 15px;
-    margin-bottom: 4px;
-    color: var(--ink);
-  }
-  .starter-callout p {
-    margin: 0;
-    font-size: 13.5px;
-    color: var(--g6);
-    max-width: 780px;
-    line-height: 1.5;
-  }
-  .starter-callout p a {
-    color: var(--navy);
-    font-weight: 700;
-    text-decoration: underline;
-  }
-
-  .panorama-card {
-    margin: 0 0 22px;
-    border: 1px solid var(--g2);
-    border-radius: 6px;
-    overflow: hidden;
-    background: var(--white);
-  }
-  .panorama-card img {
-    width: 100%;
-    max-height: 360px;
-    object-fit: cover;
-  }
-  .panorama-card figcaption {
-    padding: 10px 14px;
-    font-size: 12.5px;
-    color: var(--g6);
-    border-top: 1px solid var(--g2);
-  }
-
-  .wf-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-  }
-  .wf-card {
-    background: var(--white);
-    border: 1px solid var(--g2);
-    border-radius: 6px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-  }
-  .wf-photo {
-    position: relative;
-    height: 185px;
-    background: radial-gradient(circle at 50% 60%, #FFFFFF 0%, #EDF2F7 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    border-bottom: 1px solid var(--g2);
-  }
-  .wf-photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    padding: 12px;
-  }
-  .wf-photo.is-photo img {
-    object-fit: cover;
-    padding: 0;
-  }
-  .wf-step {
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    background: var(--ink);
-    color: var(--white);
-    font-size: 11px;
-    font-weight: 700;
-    padding: 3px 8px;
-    border-radius: var(--radius);
-  }
-  .wf-body {
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-  }
-  .wf-code {
-    font-size: 11.5px;
-    font-weight: 700;
-    color: var(--green-ink);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    margin-bottom: 4px;
-  }
-  .wf-body h3 {
-    margin: 0 0 6px;
-    font-size: 16.5px;
-    font-weight: 800;
-    line-height: 1.25;
-  }
-  .wf-body h3 a:hover {
-    color: var(--navy);
-  }
-  .wf-body p {
-    margin: 0 0 12px;
-    font-size: 13.5px;
-    color: var(--g6);
-    line-height: 1.52;
-    flex: 1;
-  }
-  .wf-links {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    font-size: 13px;
-    font-weight: 700;
-  }
-  .wf-links .more-link {
-    color: var(--navy);
-  }
-  .extra-link {
-    color: var(--green-ink);
-    background: var(--green-soft);
-    padding: 2px 8px;
-    border-radius: var(--radius);
-    font-size: 12px;
-  }
-
-  .sp-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-  }
-  .sp-card {
-    background: var(--g0);
-    border: 1px solid var(--g2);
-    border-top: 3px solid var(--navy);
-    border-radius: 6px;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-  }
-  .sp-tag {
-    font-size: 11.5px;
-    font-weight: 700;
-    color: var(--green-ink);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-bottom: 6px;
-  }
-  .sp-card h3 {
-    margin: 0 0 8px;
-    font-size: 17.5px;
-    font-weight: 800;
-    line-height: 1.28;
-  }
-  .sp-card p {
-    margin: 0 0 14px;
-    font-size: 13.5px;
-    color: var(--g6);
-    line-height: 1.56;
-    flex: 1;
-  }
-  .sp-card .more-link {
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--navy);
-  }
-
-  .export-grid {
-    display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
-    gap: 32px;
-    align-items: start;
-  }
-  .exp-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin: 18px 0 16px;
-  }
-  .exp-item {
-    display: flex;
-    gap: 12px;
-    padding: 13px 15px;
-    background: var(--white);
-    border: 1px solid #E5DAC0;
-    border-radius: 6px;
-  }
-  .exp-item span {
-    width: 28px;
-    height: 28px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    background: var(--navy);
-    color: var(--white);
-    font-size: 12px;
-    font-weight: 800;
-    display: grid;
-    place-items: center;
-  }
-  .exp-item strong {
-    display: block;
-    font-size: 14.5px;
-    margin-bottom: 3px;
-  }
-  .exp-item p {
-    margin: 0;
-    font-size: 13.5px;
-    color: var(--g6);
-    line-height: 1.5;
-  }
-  .inline-link {
-    color: var(--navy);
-    font-weight: 700;
-    text-decoration: underline;
-  }
-  .exp-cases {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 14px;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--ink);
-  }
-  .exp-cases a {
-    color: var(--navy);
-    text-decoration: underline;
-  }
-
-  .exp-gallery {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-  .exp-gallery figure {
-    margin: 0;
-    background: var(--white);
-    border: 1px solid #E5DAC0;
-    border-radius: 6px;
-    overflow: hidden;
-  }
-  .exp-fig-wide img {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-  }
-  .exp-fig-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-  }
-  .exp-fig-row img {
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-  }
-  .exp-gallery figcaption {
-    padding: 9px 12px;
-    font-size: 12px;
-    color: var(--g6);
-  }
-
-  .faq-wrap {
-    max-width: 880px;
-  }
-  .faq-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .faq-item {
-    background: var(--g0);
-    border: 1px solid var(--g2);
-    border-radius: 6px;
-    padding: 15px 18px;
-  }
-  .faq-item summary {
-    font-size: 15px;
-    font-weight: 700;
-    cursor: pointer;
-    color: var(--ink);
-  }
-  .faq-item p {
-    margin: 10px 0 0;
-    font-size: 14px;
-    color: var(--g6);
-    line-height: 1.58;
-  }
-
-  @media (max-width: 1020px) {
-    .p1-hero-grid,
-    .export-grid {
-      grid-template-columns: 1fr;
-    }
-    .wf-grid,
-    .sp-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-  @media (max-width: 640px) {
-    .p1-hero {
-      padding: 30px 0 42px;
-    }
-    .p1-hero h1 {
-      font-size: 28px;
-    }
-    .p1-kpis,
-    .wf-grid,
-    .sp-grid,
-    .exp-fig-row {
-      grid-template-columns: 1fr;
-    }
-    .sec {
-      padding: 44px 0;
-    }
-    .sec-head h2 {
-      font-size: 24px;
-    }
-  }
-</style>
+  heroBgImage="/images/cases/case-01-henan-plant.webp"
+  crumbLabel="1–5 t/h Pellet Line"
+  badges={[
+    { label: 'Turnkey 1–5 t/h', isGreen: true },
+    { label: 'Starter & Commercial Scales' },
+    { label: '50 Hz / 60 Hz Ready' },
+  ]}
+  h1="1–5 t/h Complete Animal Feed Pellet Production Line"
+  audience="Broiler & Layer Poultry · Dairy & Beef Cattle · Sheep & Goats · Sinking Aquafeed"
+  offerHook="Direct Factory 50/60 Hz Line · 0.5–5 t/h Custom Sizing · Free 2D Shed Layout & Port CIF in 12h"
+  scanChips={[
+    'Poultry, Cattle & Sheep Dies',
+    'Starter Unit to 40HQ Plant',
+    'Factory Load-Test Video',
+  ]}
+  heroVisual={{
+    machineImg: '/images/products/fx-pm-hero.webp',
+    machineAlt: 'Fodderax FX-PM ring-die animal feed pellet mill with 304 stainless conditioner',
+    machineTag: 'FX-PM Ring-Die Core',
+    sceneImg: '/images/materials/mat2-04-pellets.webp',
+    sceneAlt: 'Finished Ø 2 to 8 mm poultry, cattle and sheep compound feed pellets',
+    sceneTag: 'Ø 2–8 mm Poultry & Livestock Pellets',
+  }}
+  kpis={[
+    { strong: '1–5 t/h', span: 'Target Pellet Output' },
+    { strong: '50 / 60 Hz', span: 'Custom Grid Voltage' },
+    { strong: '1–2× 40HQ', span: 'Typical Container Load' },
+  ]}
+  formBadge="Factory Direct · Free 2D Layout & Port CIF"
+  trustBar={[
+    { strong: '50 Hz & 60 Hz Ready', span: '380–440 V 3-phase or starter 220 V motors tested pre-ship' },
+    { strong: 'Free Shed CAD Plan', span: 'Matched to your building length, width and eaves height' },
+    { strong: 'Video Trial Included', span: 'Loaded test video & serialized check sheet before dispatch' },
+    { strong: 'Spare Parts In Stock', span: 'Alloy ring dies, roller shells, hammers & screens packed' },
+  ]}
+  waContext="a 1–5 t/h animal feed pellet production line"
+  compareAnchorLabel="Compare 1–5 t/h Setups"
+  form={{
+    source: 'sol-1-5-tph-pellet-line',
+    defaultProduct: '1–5 t/h Feed Pellet Line (Need Sizing Help)',
+    headTitle: 'Get Your Custom Line Quote',
+    headSub:
+      'Receive a matched equipment list, shed layout sketch & FOB / CIF quotation within 12 hours — whether starting small or planning a full commercial mill.',
+    capacityPlaceholder: 'Select Target Capacity (or Ask Engineer)',
+    capacityOptions: [
+      '0.5–1 t/h Starter / Single Machine',
+      '1–2 t/h Entry Commercial Line',
+      '2–3 t/h Regional Feed Line',
+      '3–5 t/h Commercial Feed Plant',
+      'Not sure yet — recommend for my farm',
+    ],
+    powerOptions: [
+      '380V / 50Hz (Indonesia, SE Asia, Central Asia)',
+      '380V / 60Hz (Saudi Arabia, Middle East, Philippines)',
+      '400–415V / 50Hz (Malaysia, Africa, Europe)',
+      '220V Single-Phase / Diesel / Not sure yet',
+    ],
+    messagePlaceholder:
+      'Optional: raw ingredients (maize, soybean meal, grass/alfalfa), target animal & workshop height...',
+  }}
+  tiersSection={{
+    kicker: 'Equipment Sizing',
+    heading: '1–5 t/h Complete Feed Pellet Line Configurations',
+    sub: 'Compare typical equipment packages across 1–2 t/h, 2–3 t/h and 3–5 t/h output tiers. Every component can be customized to your workshop footprint, raw formula and budget.',
+    machinesColLabel: 'Matched Fodderax Equipment List',
+    tiers: TIERS,
+    refNote:
+      'Installed power, ceiling clearance and 40HQ container counts above are standard engineering reference figures. Final sizing depends on raw ingredient bulk density, moisture, die hole diameter (Ø 2–8 mm) and optional steel platform or bulk silos.',
+    calloutTitle: 'Starting Smaller Than 1 t/h or Testing With One Machine First?',
+    calloutPrefix: 'Smaller poultry and livestock farms can begin with a compact',
+    calloutLinks: [
+      { href: '/solutions/on-farm-poultry-feed/', label: '0.3–3 t/h On-Farm Self-Mix Workshop' },
+      { href: '/products/flat-die-pellet-mill/', label: 'FX-PF Flat-Die Feed Pellet Mill (90–1,100 kg/h)' },
+    ],
+    calloutSuffix: ' — start small and scale up later.',
+    calloutBtnLabel: 'Ask About Starter Setups →',
+    calloutPickVal: '0.5–1 t/h Starter / Single Machine',
+  }}
+  workflowSection={{
+    kicker: '6-Stage Process Flow',
+    heading: 'From Raw Grain Cleaning to Cool, Bagged Feed Pellets',
+    sub: 'Click any core machine below to view model tables, power options and wear-part details.',
+    browseHref: '/products/commercial-feed-mills/',
+    browseLabel: 'Browse All 15 Commercial Machines →',
+    panorama: {
+      src: '/images/solutions/aux-line-panorama-v2.webp',
+      alt: 'Fodderax 1 to 5 t/h animal feed pellet production line equipment panorama',
+      caption:
+        'Integrated cleaning, grinding, batching, pelleting, cooling, screening and bagging stages pre-matched for steady continuous runs',
+    },
+    cards: WORKFLOW_CARDS,
+  }}
+  engineeringSection={{
+    kicker: 'Formula & Pellet Specs',
+    heading: 'Tailored Die Compression & Processing by Animal Species',
+    sub: 'Tell us what livestock or fish you feed — we match screen aperture, conditioning length and ring-die compression ratio accordingly.',
+    cards: [
+      {
+        tag: 'Poultry · Broiler, Layer & Duck',
+        title: 'Ø 2.0–4.0 mm Pellets & 1–2 mm Chick Crumbles',
+        paragraphs: [
+          'Maize, soybean meal, wheat bran and mineral premix pass through fine grinding (FX-WD) and 75–85 °C steam conditioning inside the 304 stainless conditioner (FX-PM) to gelatinize starch and cut pathogen load. Add FX-CR twin-roll crumblers to crack cooled 3–4 mm pellets into uniform starter chick feed.',
+        ],
+        linkHref: '/solutions/on-farm-poultry-feed/',
+        linkLabel: 'Compare On-Farm Poultry Workshop →',
+      },
+      {
+        tag: 'Ruminant · Cattle, Dairy & Sheep',
+        title: 'Ø 4.0–8.0 mm Compound & Roughage Pellets',
+        paragraphs: [
+          'Standard FX-PM ring-die lines cleanly pelletize ruminant concentrate formulas containing 20–40% ground grass or straw meal. If your formula runs 60–100% pure alfalfa, Napier grass or straw, we route that section through our gravity-fed vertical ring-die pellet mill to prevent bridging.',
+        ],
+        linkHref: '/products/vertical-ring-die-pellet-mill/',
+        linkLabel: 'Explore FX-PV Vertical Ring-Die Mill →',
+      },
+      {
+        tag: 'Aquaculture · Sinking vs. Floating Feed',
+        title: 'Dense Sinking Pellets or Extruded Floating Feed',
+        paragraphs: [
+          'Use FX-PM equipped with an extended double- or triple-layer 304 stainless steam conditioner and Ø 1.5–3.0 mm micro-dies for durable sinking shrimp and fish pellets. Need 12–24 h floating tilapia or catfish feed? Pair your upstream grinding and mixing directly with an extruder and mesh-belt dryer.',
+        ],
+        linkHref: '/products/feed-aquafeed-extruder/',
+        linkLabel: 'Explore FX-EX Floating Extruder →',
+      },
+    ],
+  }}
+  exportSection={{
+    kicker: 'Export & Engineering Support',
+    heading: 'Built for Overseas Grids, Ports & First-Time Plant Buyers',
+    sub: 'From single-phase starter tests to full 40HQ commercial feed lines heading to Indonesia, Saudi Arabia, Vietnam and Central Asia.',
+    items: [
+      {
+        num: '01',
+        title: '50 Hz & 60 Hz Motor / Cabinet Customization',
+        desc: 'Matched 380–415 V / 50 Hz (Indonesia, SE Asia, Central Asia) or dedicated 380 V / 60 Hz motors (Saudi Arabia, Middle East, Philippines) with labeled English PLC or push-button cabinets.',
+      },
+      {
+        num: '02',
+        title: 'Free Workshop Layout & Civil Guidance',
+        desc: 'Send your shed length, width and clear height; our team maps machine footprint, bucket elevator lifts, dust ducting and auger angles before fabrication begins.',
+      },
+      {
+        num: '03',
+        title: 'Loaded Factory Trial & Braced 40HQ Shipping',
+        desc: 'Receive unit serial test sheets and loaded test-run videos prior to balance payment, followed by anti-rust wrapping, fumigated export crates and container stuffing diagrams.',
+      },
+      {
+        num: '04',
+        title: 'Commissioning, Spare Parts & Customs Docs',
+        desc: 'Full English manuals, live video startup guidance, stocked alloy ring dies, roller shells and hammers, plus Invoice, Packing List, B/L, CO and inspection document cooperation (SNI / LS / SABER).',
+        linkHref: '/service/',
+        linkLabel: 'Read Service Details →',
+      },
+    ],
+    caseLinks: [
+      { href: '/cases/vietnam-commercial-pellet-line/', label: '5 t/h Commercial Pellet Line, Vietnam →' },
+      { href: '/cases/indonesia-poultry-feed-mill/', label: '3 t/h On-Farm Poultry Line, Indonesia →' },
+    ],
+    widePhoto: {
+      src: '/images/cases/case-01-henan-plant.webp',
+      alt: 'Commissioned 3 to 5 t/h commercial poultry and ruminant pellet production line',
+      caption: 'Commissioned 3–5 t/h crushing, twin-shaft mixing, pelleting & counterflow cooling floor',
+    },
+    rowPhotos: [
+      {
+        src: '/images/cases/case-02-shandong-elevators.webp',
+        alt: 'Compact steel-platform feed mill with vertical bucket elevators',
+        caption: 'Steel-mezzanine tower fitting inside a 6.5 m shed',
+      },
+      {
+        src: '/images/delivery/del-v2-02-container-crate.webp',
+        alt: 'Fodderax export plywood crates braced inside 40HQ shipping container',
+        caption: 'Braced 40HQ export crating with spare dies & hammers',
+      },
+    ],
+  }}
+  faqSection={{
+    kicker: 'Buyer Q&A',
+    heading: 'Frequently Asked Questions About 1–5 t/h Pellet Lines',
+    faqs: FAQS,
+  }}
+  ctaBand={{
+    kicker: 'Free Plant Sizing & Proposal',
+    heading: 'Ready to Configure Your Feed Pellet Line?',
+    subheading:
+      'Whether you need a single starter pelletizer or a complete 1–5 t/h turnkey plant, share your raw materials and nearest port for a factory quote within 12 hours.',
+    defaultProduct: '1–5 t/h Animal Feed Pellet Production Line',
+  }}
+/>

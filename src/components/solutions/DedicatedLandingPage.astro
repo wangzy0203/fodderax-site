@@ -56,6 +56,20 @@ export interface GalleryPhoto {
   caption: string;
 }
 
+export interface HeroVisualConfig {
+  machineImg: string;
+  machineAlt: string;
+  machineTag: string;
+  sceneImg: string;
+  sceneAlt: string;
+  sceneTag: string;
+}
+
+export interface TrustBarItem {
+  strong: string;
+  span: string;
+}
+
 export interface FaqItem {
   q: string;
   a: string;
@@ -71,11 +85,14 @@ export interface Props {
   badges: BadgeItem[];
   h1: string;
   audience: string;
-  lead: string;
-  bullets: string[];
+  offerHook?: string;
+  scanChips?: string[];
+  heroVisual?: HeroVisualConfig;
   kpis: KpiItem[];
   waContext: string;
   compareAnchorLabel: string;
+  formBadge?: string;
+  trustBar?: TrustBarItem[];
   form: {
     source: string;
     defaultProduct: string;
@@ -106,6 +123,11 @@ export interface Props {
     sub: string;
     browseHref: string;
     browseLabel: string;
+    panorama?: {
+      src: string;
+      alt: string;
+      caption?: string;
+    };
     cards: WorkflowCardConfig[];
   };
   engineeringSection: {
@@ -172,7 +194,7 @@ const faqLd = {
   activeNav="solutions"
   quoteContext={p.form.defaultProduct}
   ogImage={p.ogImage}
-  preloadImage={p.heroBgImage}
+  preloadImage={p.heroVisual ? p.heroVisual.machineImg : p.heroBgImage}
 >
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
   <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
@@ -197,22 +219,64 @@ const faqLd = {
 
         <h1>{p.h1}</h1>
         <p class="dl-aud">{p.audience}</p>
-        <p class="dl-lead">{p.lead}</p>
 
-        <ul class="dl-bullets">
-          {p.bullets.map((item) => (
-            <li>{item}</li>
-          ))}
-        </ul>
+        {p.offerHook && (
+          <div class="dl-offer">
+            <span class="dl-offer-dot" aria-hidden="true"></span>
+            <span>{p.offerHook}</span>
+          </div>
+        )}
 
-        <div class="dl-kpis">
-          {p.kpis.map((k) => (
-            <div>
-              <strong>{k.strong}</strong>
-              <span>{k.span}</span>
+        {p.scanChips && p.scanChips.length > 0 && (
+          <ul class="dl-chips">
+            {p.scanChips.map((chip) => (
+              <li>{chip}</li>
+            ))}
+          </ul>
+        )}
+
+        {p.heroVisual ? (
+          <div class="dl-visual-card">
+            <div class="dl-vis-machine">
+              <img
+                src={p.heroVisual.machineImg}
+                alt={p.heroVisual.machineAlt}
+                {...imgSize(p.heroVisual.machineImg)}
+                fetchpriority="high"
+                decoding="async"
+              />
+              <span class="dl-vis-tag">{p.heroVisual.machineTag}</span>
             </div>
-          ))}
-        </div>
+            <div class="dl-vis-side">
+              <div class="dl-vis-scene">
+                <img
+                  src={p.heroVisual.sceneImg}
+                  alt={p.heroVisual.sceneAlt}
+                  {...imgSize(p.heroVisual.sceneImg)}
+                  decoding="async"
+                />
+                <span class="dl-vis-stag">{p.heroVisual.sceneTag}</span>
+              </div>
+              <div class="dl-kpis dl-kpis-card">
+                {p.kpis.map((k) => (
+                  <div>
+                    <strong>{k.strong}</strong>
+                    <span>{k.span}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        ) : (
+          <div class="dl-kpis">
+            {p.kpis.map((k) => (
+              <div>
+                <strong>{k.strong}</strong>
+                <span>{k.span}</span>
+              </div>
+            ))}
+          </div>
+        )}
 
         <div class="dl-hero-acts">
           <a href={waHref} target="_blank" rel="noopener" class="btn btn-grn">
@@ -223,6 +287,7 @@ const faqLd = {
       </div>
 
       <div class="dl-form-card">
+        {p.formBadge && <div class="dl-form-badge">{p.formBadge}</div>}
         <div class="dl-form-head">
           <h2>{p.form.headTitle}</h2>
           <p>{p.form.headSub}</p>
@@ -259,11 +324,25 @@ const faqLd = {
             <div class="dl-or">
               Prefer direct chat? <a href={waHref} target="_blank" rel="noopener">WhatsApp {SITE.whatsappDisplay}</a>
             </div>
+            <p class="dl-form-trust">No minimum order · Direct factory quote · 12h reply</p>
           </div>
         </form>
       </div>
     </div>
   </section>
+
+  {p.trustBar && p.trustBar.length > 0 && (
+    <section class="dl-trust-bar" aria-label="Key factory assurances">
+      <div class="container dl-trust-grid">
+        {p.trustBar.map((item) => (
+          <div class="dl-trust-item">
+            <strong>{item.strong}</strong>
+            <span>{item.span}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
 
   <!-- 2. Capacity Tiers Comparison Table -->
   <section class="sec" id="tiers">
@@ -345,6 +424,21 @@ const faqLd = {
         </div>
         <a href={p.workflowSection.browseHref} class="btn btn-sm">{p.workflowSection.browseLabel}</a>
       </div>
+
+      {p.workflowSection.panorama && (
+        <figure class="panorama-card">
+          <img
+            src={p.workflowSection.panorama.src}
+            alt={p.workflowSection.panorama.alt}
+            {...imgSize(p.workflowSection.panorama.src)}
+            loading="lazy"
+            decoding="async"
+          />
+          {p.workflowSection.panorama.caption && (
+            <figcaption>{p.workflowSection.panorama.caption}</figcaption>
+          )}
+        </figure>
+      )}
 
       <div class="wf-grid">
         {workflowCards.map((card) => card.product && (
@@ -570,12 +664,12 @@ const faqLd = {
   .dl-hero {
     background-color: var(--ink);
     background-image:
-      linear-gradient(108deg, rgba(16, 36, 58, 0.95) 0%, rgba(24, 46, 72, 0.89) 56%, rgba(24, 46, 72, 0.74) 100%),
+      linear-gradient(108deg, rgba(15, 34, 56, 0.90) 0%, rgba(20, 42, 68, 0.82) 56%, rgba(24, 48, 76, 0.68) 100%),
       var(--dl-hero-bg);
     background-size: cover;
     background-position: center;
     color: var(--white);
-    padding: 40px 0 54px;
+    padding: 32px 0 42px;
   }
   .dl-hero-grid {
     display: grid;
@@ -628,21 +722,130 @@ const faqLd = {
     font-weight: 700;
     color: #9EE0AB;
   }
-  .dl-lead {
-    margin: 0 0 16px;
-    font-size: 15.5px;
-    line-height: 1.58;
-    color: #E2ECF6;
-    max-width: 650px;
+  .dl-offer {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin: 0 0 12px;
+    padding: 9px 13px;
+    border-radius: 6px;
+    background: rgba(32, 122, 51, 0.28);
+    border: 1px solid rgba(158, 224, 171, 0.36);
+    border-left: 3px solid var(--green);
+    color: #E8FAEC;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.45;
   }
-  .dl-bullets {
-    margin: 0 0 20px;
-    padding-left: 18px;
+  .dl-offer-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--green);
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+  .dl-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 14px;
+  }
+  .dl-chips li {
+    font-size: 12px;
+    font-weight: 600;
+    color: #F0F6FC;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 4px;
+    padding: 4px 10px;
+    line-height: 1.35;
+  }
+  .dl-chips li::before {
+    content: '✓ ';
+    color: #8FD49D;
+    font-weight: 800;
+  }
+  .dl-visual-card {
+    background: var(--white);
+    color: var(--ink);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 16px;
+    display: grid;
+    grid-template-columns: 1.02fr 1.08fr;
+    gap: 12px;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+  }
+  .dl-vis-machine {
+    position: relative;
+    background: #F4F6F9;
+    border: 1px solid var(--g2);
+    border-radius: 6px;
+    padding: 10px;
+    min-height: 186px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .dl-vis-machine img {
+    width: 100%;
+    height: 176px;
+    object-fit: contain;
+    display: block;
+  }
+  .dl-vis-tag {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: var(--navy);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    line-height: 1.3;
+    max-width: calc(100% - 16px);
+  }
+  .dl-vis-side {
     display: flex;
     flex-direction: column;
-    gap: 7px;
-    font-size: 14px;
-    color: #ECF3FA;
+    gap: 8px;
+    min-width: 0;
+  }
+  .dl-vis-scene {
+    position: relative;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--g2);
+    background: var(--g0);
+    height: 112px;
+  }
+  .dl-vis-scene img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .dl-vis-stag {
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    bottom: 6px;
+    background: rgba(15, 34, 56, 0.84);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 4px;
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .dl-kpis {
     display: grid;
@@ -667,6 +870,33 @@ const faqLd = {
     font-size: 11.5px;
     color: #D0DFEE;
   }
+  .dl-kpis.dl-kpis-card {
+    gap: 6px;
+    margin-bottom: 0;
+    max-width: none;
+    flex: 1;
+  }
+  .dl-kpis.dl-kpis-card > div {
+    background: var(--g0);
+    border: 1px solid var(--g2);
+    padding: 7px 6px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+  }
+  .dl-kpis.dl-kpis-card strong {
+    font-size: 12.5px;
+    line-height: 1.2;
+    color: var(--navy);
+  }
+  .dl-kpis.dl-kpis-card span {
+    font-size: 10.5px;
+    line-height: 1.25;
+    color: var(--g6);
+    margin-top: 2px;
+  }
   .dl-hero-acts {
     display: flex;
     flex-wrap: wrap;
@@ -680,6 +910,17 @@ const faqLd = {
     border-top: 4px solid var(--green);
     padding: 24px;
     box-shadow: var(--shadow-lg);
+  }
+  .dl-form-badge {
+    display: inline-block;
+    background: var(--green-btn);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 10px;
   }
   .dl-form-head h2 {
     margin: 0 0 6px;
@@ -713,6 +954,63 @@ const faqLd = {
     color: var(--green-ink);
     font-weight: 700;
     text-decoration: underline;
+  }
+  .dl-form-trust {
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--g6);
+    margin: 4px 0 0;
+    line-height: 1.4;
+  }
+
+  .dl-trust-bar {
+    background: var(--cream);
+    border-top: 1px solid #EAE0C8;
+    border-bottom: 1px solid #EAE0C8;
+    padding: 18px 0;
+  }
+  .dl-trust-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .dl-trust-item {
+    border-left: 3px solid var(--green);
+    padding-left: 12px;
+  }
+  .dl-trust-item strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.25;
+  }
+  .dl-trust-item span {
+    display: block;
+    font-size: 12px;
+    color: var(--g6);
+    line-height: 1.4;
+    margin-top: 2px;
+  }
+
+  .panorama-card {
+    background: var(--white);
+    border: 1px solid var(--g2);
+    border-radius: 6px;
+    overflow: hidden;
+    margin: 0 0 22px;
+  }
+  .panorama-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .panorama-card figcaption {
+    padding: 9px 14px;
+    font-size: 12.5px;
+    color: var(--g6);
+    border-top: 1px solid var(--g2);
+    background: var(--g0);
   }
 
   .sec {
@@ -1097,6 +1395,7 @@ const faqLd = {
     .export-grid {
       grid-template-columns: 1fr;
     }
+    .dl-trust-grid,
     .wf-grid,
     .sp-grid {
       grid-template-columns: repeat(2, 1fr);
@@ -1104,16 +1403,27 @@ const faqLd = {
   }
   @media (max-width: 640px) {
     .dl-hero {
-      padding: 30px 0 42px;
+      padding: 26px 0 36px;
     }
     .dl-hero h1 {
-      font-size: 28px;
+      font-size: 27px;
     }
+    .dl-visual-card,
+    .dl-trust-grid,
     .dl-kpis,
     .wf-grid,
     .sp-grid,
     .exp-fig-row {
       grid-template-columns: 1fr;
+    }
+    .dl-kpis.dl-kpis-card {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .dl-vis-machine {
+      min-height: 164px;
+    }
+    .dl-vis-machine img {
+      height: 156px;
     }
     .sec {
       padding: 44px 0;
