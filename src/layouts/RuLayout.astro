@@ -49,6 +49,7 @@ const orgSchema = {
   legalName: SITE.legalName,
   url: SITE.url,
   logo: `${SITE.url}/images/brand/logo-light.png`,
+  foundingDate: '1973',
   email: SITE.email,
   telephone: SITE.phoneDisplay,
   contactPoint: {
@@ -64,6 +65,16 @@ const orgSchema = {
     addressRegion: 'Henan',
     addressCountry: 'CN',
   },
+  knowsAbout: [
+    'Animal Feed Machinery',
+    'TMR Feed Mixers',
+    'Ring-Die Feed Pellet Mills',
+    'Flat-Die Feed Pellet Machines',
+    'Silage Round Balers and Wrappers',
+    'Forage Processing Equipment',
+    'Turnkey Commercial Feed Mills',
+    'Floating Aquafeed Extruders',
+  ],
   sameAs: SITE.socials.map((s) => s.href),
 };
 

@@ -1,0 +1,800 @@
+# Fodderax — Full Technical & Product Reference
+
+- Brand: Fodderax (Fodderax Agricultural & Livestock Machinery)
+- Founded: 1973 | Headquarters: Zhengzhou, Henan, China
+- Canonical Site: https://www.fodderax.com/
+- Contact Email: sales@fodderax.com | Phone / WhatsApp: +86 175 0399 6333
+- Export Scope: 50+ countries | MOQ: 1 unit | All capacities welcome (farm scale to commercial plants)
+- Livestock Scope: 100% halal-universal product line for dairy cattle, beef cattle, sheep, goats, camels, layers, broilers, ducks, rabbits and fish/shrimp aquafeed.
+- Technical Reference Disclaimer: All capacity, power (kW / HP), dimension (mm), weight (kg) and 20GP/40HQ container counts below are Industry Reference Values confirmed against local raw ingredients, moisture content and voltage/frequency on final order.
+- Container Loading Standards (Industry Reference Value): 20GP (~28 m³, door height 2,280 mm, internal 5,898×2,352×2,393 mm), 40HQ (~68 m³, door height 2,585 mm, internal 12,032×2,352×2,698 mm), 40OT/40FR for oversized 16–20 m³ TMR tubs.
+- Power Customization Standards: 220V 50/60Hz 1-phase (small flat-die/chaff units), 380–415V 50Hz 3-phase (Indonesia, Vietnam, Africa, Central Asia, Europe), native 380–440V 60Hz 3-phase (Saudi Arabia, Philippines, Americas), off-grid diesel engines and 540/1000 rpm tractor PTO.
+
+## Turnkey Solutions & Dedicated Export Landing Pages
+
+### Solution 01: Cattle & Sheep Forage, TMR & Bedding
+- URL: https://www.fodderax.com/solutions/ruminant-forage-tmr/
+- Audience: Dairy Cattle · Beef Feedlots · Sheep & Goat Ranches
+- Summary: Closed-loop forage cutting, straw rubbing, anaerobic silage baling, pit unloading, weighed TMR mixing, bunk dispensing and sawdust bedding.
+- Process Steps: 01 Cut & Rub (FX-SR Straw Shredder) -> 02 Bale & Unload (FX-RB Baler / FX-SU Unloader) -> 03 Weighed TMR (FX-TV / FX-TT TMR Mixer) -> 04 Dispense Ration (FX-FD Feed Dispenser)
+
+### Solution 02: Commercial Feed Mill & Pellet Lines
+- URL: https://www.fodderax.com/solutions/commercial-feed-aqua/
+- Audience: Commercial Feed Mills · Floating Aquafeed Plants · Forage Pellet Hubs (1–10 t/h)
+- Summary: Industrial 1–10 t/h turnkey lines combining FX-WD teardrop grinding, FX-MP twin-shaft mixing, FX-PM/PV pelleting or FX-EX extrusion, cooling and automated bagging.
+- Process Steps: 01 Fine Grind (FX-WD Water-Drop Mill) -> 02 Fast Batch Mix (FX-MP Paddle Mixer) -> 03 Pellet / Extrude (FX-PM Mill / FX-EX Extruder) -> 04 Cool & Bag (FX-CL Cooler & FX-BG Bagger)
+
+### Solution 03: Poultry & Self-Mix Feed Workshops
+- URL: https://www.fodderax.com/solutions/on-farm-poultry-feed/
+- Audience: Layer Farms · Broiler Houses · On-Farm Concentrate Workshops (0.3–3 t/h)
+- Summary: Turn local maize, soybean meal and premix into fresh uniform mash or boiler-free pellets right inside a compact farm shed.
+- Process Steps: 01 Shell Maize (FX-MS Husker & Sheller) -> 02 Cyclone Grind (FX-HM Hammer Mill) -> 03 304 SS Mix (FX-MR Ribbon Mixer) -> 04 Boiler-Free Pellet (FX-PF Flat-Die Mill)
+
+### Solution 04: Ranch & Mill Retrofit & Smart Upgrade
+- URL: https://www.fodderax.com/solutions/retrofit-smart-upgrade/
+- Audience: Existing Farms & Feed Workshops Expanding Efficiency Step by Step
+- Summary: Upgrade working equipment in 3 budget-friendly phases: L1 enclosed conveying & dust capture, L2 FX-PL PLC weighing & batch logs, L3 smart ranch & silo monitoring.
+- Process Steps: L1 Convey & Dedust (FX-SLC Augers & FX-DF Filters) -> L2 PLC Batching (FX-PL Weighing & Control) -> L3 Smart Monitor (Silo & Barn Mobile App) -> 04 Zero-Downtime (Pre-Wired Weekend Cutover)
+
+### Dedicated Guide P1: 1–5 t/h Feed Pellet Production Line
+- URL: https://www.fodderax.com/solutions/1-5-tph-feed-pellet-production-line/
+- Summary: Starter & commercial poultry, cattle, sheep pellet lines (50/60 Hz, 1–2× 40HQ)
+
+### Dedicated Guide P2: Saudi Arabia Cattle TMR & Feed Plants
+- URL: https://www.fodderax.com/solutions/cattle-tmr-feed-plant-saudi-arabia/
+- Summary: 380V/60Hz cattle & sheep TMR mixers, silage balers & SABER support (Jeddah / Dammam)
+
+### Dedicated Guide P3: Indonesia Poultry & Aquafeed Plants
+- URL: https://www.fodderax.com/solutions/poultry-aquafeed-mill-indonesia/
+- Summary: Halal poultry pellet lines & floating fish feed extruders (380V/50Hz, Jakarta / Surabaya)
+
+### Dedicated Guide P4: Alfalfa & High-Fiber Grass Pellet Line
+- URL: https://www.fodderax.com/solutions/alfalfa-grass-pellet-line/
+- Summary: 0.8–5 t/h FX-PV vertical ring-die hay, alfalfa & straw pelletizing without steam boilers
+
+### Dedicated Guide P5: TMR Feed Mixer Manufacturer (3–20 m³)
+- URL: https://www.fodderax.com/solutions/tmr-feed-mixer-manufacturer/
+- Summary: Stationary vertical (FX-TV), trailed PTO (FX-TT) & low-barn horizontal (FX-TH) cattle & sheep TMR lines
+
+## Multilingual Landing Pages
+### Russian (RU)
+- Fodderax Россия и СНГ — Главная: https://www.fodderax.com/ru/
+- Линии гранулирования комбикорма 1–5 т/ч: https://www.fodderax.com/ru/linii-granulirovaniya-kombikorma/
+- Смесители-кормораздатчики TMR 3–20 м³: https://www.fodderax.com/ru/smesiteli-kormorazdatchiki-tmr/
+- Пресс-подборщики и обмотчики силоса: https://www.fodderax.com/ru/press-podborshchiki-silosa/
+### Arabic (AR)
+- Fodderax العربية — الصفحة الرئيسية: https://www.fodderax.com/ar/
+- خطوط إنتاج أعلاف الدواجن والماشية 1–5 طن/ساعة: https://www.fodderax.com/ar/feed-pellet-production-line/
+- خلاطات أعلاف TMR للأبقار والأغنام 3–20 م³: https://www.fodderax.com/ar/tmr-feed-mixer/
+- مكابس وتغليف السيلاج والبرسيم: https://www.fodderax.com/ar/silage-baler-wrapper/
+
+## Complete FX-Series Equipment Specifications (35 Models · Industry Reference Values)
+
+### Pillar 01: Cattle & Sheep Forage, TMR & Bedding (https://www.fodderax.com/products/cattle-sheep-forage-tmr/)
+
+#### FX-TV — Vertical TMR Mixer
+- Product URL: https://www.fodderax.com/products/vertical-tmr-mixer/
+- Series: FX-TV SERIES
+- Summary Spec (Industry Reference Value): 5–20 m³ · 80–1,200 cattle · 15–55 kW
+- Overview: Stationary heavy-duty vertical conical mixer with hardened auger knives and load-cell weighing for consistent Total Mixed Rations on cattle and sheep ranches.
+- Materials: Corn silage, chopped grass, alfalfa hay bales, dry straw, ground maize, concentrates & minerals.
+- Target Applications: Dairy Farms, Beef Feedlots, Scale Sheep Ranches
+- Key Highlights (Industry Reference Value): FX Models: FX-TV05–TV16 (4 stationary vertical sizes) | Volume: 5–20 m³ (Single or twin auger) | Herd Scale: 80–1,200 cattle (500–1,500+ sheep) | Power: 15–55 kW (380–415V 3-phase · 50/60Hz)
+- Reference Model Variants (Industry Reference Value):
+  | Model | Chamber Volume | Herd Scale (2×/day) | Main Power |
+  | --- | --- | --- | --- |
+  | FX-TV05 | 5 m³ · Single Auger | 80–150 cattle / 500–800 sheep | 15–18.5 kW |
+  | FX-TV08 | 8 m³ · Single Auger | 150–300 cattle / 1,000–1,500 sheep | 22–30 kW |
+  | FX-TV12 | 12 m³ · Single / Twin | 300–500 cattle | 30–37 kW |
+  | FX-TV16 | 16–20 m³ · Twin Auger | 500–1,200 cattle | 45–55 kW |
+- Engineering Features: Hardened serrated auger: Cuts and folds long hay and silage smoothly from bottom to top without balling.; Electronic weighing console: Clear digital batch scale and centralized push-button control desk.; Hydraulic discharge door: Side unloading chute or optional conveyor fills feed carts cleanly.; Thick wear-plate tub: Reinforced steel walls and ladder platform built for daily year-round duty.
+
+#### FX-TT — Trailed TMR Mixer Wagon
+- Product URL: https://www.fodderax.com/products/trailed-tmr-mixer-wagon/
+- Series: FX-TT SERIES
+- Summary Spec (Industry Reference Value): 5–20 m³ · 45–180 HP PTO · Hydraulic Belt
+- Overview: Tractor PTO-driven vertical TMR feed mixer wagon that cuts, blends, hauls and side-discharges weighed dairy and beef rations in one pass.
+- Materials: Corn silage, whole hay bales, alfalfa, straw, grain meal, mineral premix & liquid molasses.
+- Target Applications: Dairy Farms, Beef Feedlots, Tractor PTO
+- Key Highlights (Industry Reference Value): FX Models: FX-TT05–TT16 (4 trailed PTO wagons) | Volume: 5–20 m³ (Single or twin auger) | Drive: 45–180 HP PTO (540 / 1000 rpm shear-pin) | Discharge: Side Belt (Hydraulic left / right / dual)
+- Reference Model Variants (Industry Reference Value):
+  | Model | Chamber Volume | Herd Scale | Tractor PTO |
+  | --- | --- | --- | --- |
+  | FX-TT05 | 5 m³ · Single Auger | 80–150 cattle | 45–60 HP |
+  | FX-TT08 | 8 m³ · Single Auger | 150–350 cattle | 65–85 HP |
+  | FX-TT12 | 12 m³ · Single / Twin | 350–600 cattle | 90–115 HP |
+  | FX-TT16 | 16–20 m³ · Twin Auger | 600–1,300 cattle | 120–180 HP |
+- Engineering Features: 540 / 1000 rpm PTO drive: Shear-pin driveline pairs cleanly with 45–180 HP tractors across off-grid pastures.; Hydraulic side conveyor: Left, right or cross-conveyor discharge delivers uniform ribbons along concrete bunks.; Heavy tandem running gear: Reinforced chassis, agricultural tires and service ladder built for daily yard hauls.; Self-contained hydraulics: Optional onboard hydraulic pack operates doors and belts independent of tractor outlets.
+
+#### FX-TH — Horizontal TMR Mixer
+- Product URL: https://www.fodderax.com/products/horizontal-tmr-mixer/
+- Series: FX-TH SERIES
+- Summary Spec (Industry Reference Value): 3–16 m³ · Low-Height Barn Fit · 11–55 kW
+- Overview: Stationary horizontal steel mixing hopper with hydraulic side discharge and electronic weighing for fast, uniform cattle and sheep Total Mixed Rations.
+- Materials: Chopped corn silage, alfalfa hay, rubbed straw, ground maize, concentrates & mineral premixes.
+- Target Applications: Dairy Farms, Beef Feedlots, Sheep & Goat Ranches
+- Key Highlights (Industry Reference Value): FX Models: FX-TH03–TH12 (4 horizontal barn sizes) | Volume: 3–16 m³ (Twin or triple auger) | Herd Scale: 40–800 cattle (300–2,000 sheep) | Power: 11–55 kW (Electric / 50–75 HP option)
+- Reference Model Variants (Industry Reference Value):
+  | Model | Chamber Volume | Herd Scale (Cattle / Sheep) | Main Power |
+  | --- | --- | --- | --- |
+  | FX-TH03 | 3 m³ · Twin/Triple Auger | 40–80 cattle / 300–500 sheep | 11–15 kW |
+  | FX-TH05 | 5 m³ · Triple Auger | 80–150 cattle / 500–1,000 sheep | 18.5 kW / 50 HP |
+  | FX-TH08 | 8 m³ · Triple Auger | 150–300 cattle / 1,000–2,000 sheep | 30 kW / 75 HP |
+  | FX-TH12 | 12–16 m³ · Triple Auger | 300–800 cattle | 37–55 kW |
+- Engineering Features: Hydraulic discharge door: Side unloading chute opens smoothly via hydraulic ram to fill feed carts.; Digital load-cell display: Top-mounted electronic scale tracks exact kg of each ration ingredient.; Heavy gearbox drive: Direct industrial electric drive cuts fuel cost and noise in daily feed sheds.; Reinforced welded hopper: Thick wear-resistant steel walls and four bolted anchor legs built for daily shifts.
+
+#### FX-SC — Trailed Silage Chopper
+- Product URL: https://www.fodderax.com/products/trailed-silage-chopper/
+- Series: FX-SC SERIES
+- Summary Spec (Industry Reference Value): 5.0–18.0 t/h · 10–50 mm · Elec / PTO
+- Overview: Heavy wheeled high-throw silage chopper built for large-volume field or yard chopping of whole corn stalks directly into trailers and silage pits.
+- Materials: Whole green corn stalks with ears, sorghum stalks, Napier grass, sugar cane tops & dry straw.
+- Target Applications: Scale Dairy Farms, Beef Feedlots, Silage Harvest Teams
+- Key Highlights (Industry Reference Value): FX Models: FX-SC65–SC150 (3 high-capacity models) | Fresh Output: 5.0–18.0 t/h (High-throw 3.2–4.0 m chute) | Cut Length: 10–50 mm (Multi-gear feed rollers) | Drive: 7.5–30 kW / PTO (25–90 HP tractor option)
+- Reference Model Variants (Industry Reference Value):
+  | Model | Cut Length / Throw | Fresh Silage Output | Motor / Tractor PTO |
+  | --- | --- | --- | --- |
+  | FX-SC65 | 10–40 mm · ≥ 3.2 m throw | 5.0–7.0 t/h | 7.5–11 kW / 25–35 HP |
+  | FX-SC100 | 10–40 mm · ≥ 3.6 m throw | 8.0–12.0 t/h | 15–18.5 kW / 40–60 HP |
+  | FX-SC150 | 10–50 mm · ≥ 4.0 m throw | 12.0–18.0 t/h | 22–30 kW / 65–90 HP |
+- Engineering Features: Tall sweeping throw chute: High-velocity impeller clears wet heavy corn stalks cleanly without plugging.; Wide slatted intake trough: Handles thick bundles of tall stalks smoothly during peak harvest windows.; Shielded belt & gear drive: Enclosed side belt guard and heavy flywheel stabilize cutting torque.; Towable 4-wheel chassis: Steel wheels and front tow bar relocate rapidly across farm sites.
+
+#### FX-TC — Rotary Tub Hay Cutter
+- Product URL: https://www.fodderax.com/products/disc-chaff-cutter/
+- Series: FX-TC SERIES
+- Summary Spec (Industry Reference Value): 3.0–16.0 t/h · Whole Round/Square Bales
+- Overview: High-capacity rotary tub hay grinder and bale cutter engineered to shred whole dry hay bales, loose straw and stalks rapidly via loader or manual top-drop feeding.
+- Materials: Whole round & square hay bales, alfalfa bales, dry corn stalks, wheat straw & pasture hay.
+- Target Applications: Large Dairy Ranches, Beef Feedlots, Commercial Forage Stations
+- Key Highlights (Industry Reference Value): FX Models: FX-TC200–TC300 (3 rotary tub diameters) | Tub Diameter: Ø 2.0–3.0 m (Whole square & round bales) | Dry Output: 3.0–16.0 t/h (Pre-TMR commercial scale) | Power: 30–132 kW (Electric or 160 HP diesel)
+- Reference Model Variants (Industry Reference Value):
+  | Model | Rotary Tub Dia. | Dry Bale Output | Main Power |
+  | --- | --- | --- | --- |
+  | FX-TC200 | Ø 2,000 mm · Small/Square Bales | 3.0–6.0 t/h | 30–37 kW (+3.7 kW) |
+  | FX-TC250 | Ø 2,500 mm · Large Round Bales | 5.0–10.0 t/h | 55–75 kW (+5.2 kW) |
+  | FX-TC300 | Ø 3,000 mm · Heavy Multi-Bale | 10.0–16.0 t/h | 90–132 kW / 160 HP |
+- Engineering Features: Large rotating hopper tub: Independent geared tub rotation feeds bales evenly onto the cutting disc.; Bottom discharge conveyor: Integrated belt/chute transfers shredded forage directly to loaders or mixers.; Dual industrial motors: Separate tub and main rotor drives protect against overload on dense bales.; Heavy structural frame: Reinforced square-tube chassis built for loader-fed ranch yards.
+
+#### FX-SR — Straw Rubbing Shredder
+- Product URL: https://www.fodderax.com/products/straw-rubbing-shredder/
+- Series: FX-SR SERIES
+- Summary Spec (Industry Reference Value): 0.8–12.0 t/h · Soft Split Fiber · Elec / Diesel
+- Overview: Cuts and rubs coarse corn stalks, rice straw and dry hay along the fiber into soft, silky filaments that cattle and sheep eat completely.
+- Materials: Dry & wet corn stalks, wheat straw, rice straw, peanut vines, bean stalks & pasture hay.
+- Target Applications: Beef & Dairy Cattle, Sheep & Goats, Silage Baling Hubs
+- Key Highlights (Industry Reference Value): FX Models: FX-SR15–SR100 (Compact to 3-stage heavy) | Dry / Wet Output: 0.8–12.0 t/h (Multi-tier ranch throughput) | Output Form: Soft Filaments (Crushes hard stalk nodes) | Drive: 3–22 kW / Diesel (10–30 HP · 220–415V)
+- Reference Model Variants (Industry Reference Value):
+  | Model | Configuration | Output (Dry / Wet) | Motor / Diesel |
+  | --- | --- | --- | --- |
+  | FX-SR15 | Compact / High-Throw | 0.8–1.2 / 1.5–2.5 t/h | 3–4.5 kW / 10 HP |
+  | FX-SR40 | Mid Chain-Bed Shredder | 1.8–2.5 / 3.5–4.5 t/h | 7.5 kW / 18 HP |
+  | FX-SR60 | Heavy 3-Stage All-in-One | 2.5–3.5 / 5.0–7.0 t/h | 11–15 kW (+2.2 kW) |
+  | FX-SR100 | Ranch Heavy 3-Stage | 4.5–6.0 / 8.0–12.0 t/h | 22 kW (+3.0 kW) |
+- Engineering Features: Cut-and-rub dual action: Blades slice length first, then hammer-teeth rub stems into soft strips.; Anti-wrap intake rollers: Heavy spring-loaded rollers feed tangled stalks smoothly under load.; High-throw or horizontal exit: Available in belt-discharge or tall chute models for trailer loading.; Thickened wear liners: Hardened internal rubbing plates extend service life on abrasive dry straw.
+
+#### FX-CC — Chaff Cutter
+- Product URL: https://www.fodderax.com/products/chaff-cutter/
+- Series: FX-CC SERIES
+- Summary Spec (Industry Reference Value): 0.4–6.0 t/h · 10–50 mm · Elec / Diesel
+- Overview: Clean, uniform cutting of fresh green grass, whole corn stalks and dry straw for daily livestock feeding and seasonal silage storage.
+- Materials: Corn stalks, Napier / king grass, green pasture, dry rice & wheat straw, alfalfa hay.
+- Target Applications: Dairy & Beef Cattle, Sheep & Goats, Horses & Deer
+- Key Highlights (Industry Reference Value): FX Models: FX-CC04–CC45 (4 farm-proven capacities) | Fresh Output: 0.4–6.0 t/h (Auto chain-feed on CC25/45) | Cut Length: 10–50 mm (4-blade heat-treated alloy) | Drive: 2.2–7.5 kW (220–415V or 6.5–15 HP diesel)
+- Reference Model Variants (Industry Reference Value):
+  | Model | Cut Length / Blades | Fresh Forage Output | Motor / Engine |
+  | --- | --- | --- | --- |
+  | FX-CC04 | 10–30 mm · 4 Blades | 0.4–0.8 t/h | 2.2–3 kW / 6.5 HP |
+  | FX-CC12 | 10–35 mm · 4 Blades | 1.2–1.8 t/h | 3–4 kW / 8 HP |
+  | FX-CC25 | 10–45 mm · Chain Feed | 2.5–3.5 t/h | 4–5.5 kW / 12 HP |
+  | FX-CC45 | 10–50 mm · Auto Feed | 4.5–6.0 t/h | 7.5 kW / 15 HP |
+- Engineering Features: Multi-gear length tuning: Switch swiftly between fine sheep cuts and longer cattle fiber.; Wet & dry versatility: High-throw impeller discharges wet stalks and dry hay without clogging.; Safe automatic intake: Ribbed chain conveyor pulls bundles steadily while keeping hands clear.; Serviceable wear parts: Heavy welded deck with blades and belts stocked regionally.
+
+#### FX-CD — Drum Chaff Cutter
+- Product URL: https://www.fodderax.com/products/drum-chaff-cutter/
+- Series: FX-CD SERIES
+- Summary Spec (Industry Reference Value): 0.8–4.8 t/h · Enclosed Drum · Low Splash
+- Overview: Enclosed belt-fed drum cutter built for clean, low-splash slicing of green pasture, Napier grass and tender stalks on daily-cut farms.
+- Materials: Fresh Napier grass, elephant grass, green corn stalks, alfalfa, ryegrass & dry hay.
+- Target Applications: Dairy Cattle, Sheep & Goats, Small–Mid Farms
+- Key Highlights (Industry Reference Value): FX Models: FX-CD15–CD45 (3 enclosed drum widths) | Fresh Output: 0.8–4.8 t/h (Clean juice-retaining cut) | Drum Width: 400–800 mm (10–45 mm cut range) | Drive: 3–11 kW (380–415V or 8–18 HP diesel)
+- Reference Model Variants (Industry Reference Value):
+  | Model | Drum Width / Cut | Fresh Forage Output | Motor / Diesel |
+  | --- | --- | --- | --- |
+  | FX-CD15 | 400 mm · 10–35 mm | 0.8–1.5 t/h | 3–4 kW / 8 HP |
+  | FX-CD30 | 600 mm · 10–40 mm | 2.0–3.2 t/h | 5.5–7.5 kW / 12 HP |
+  | FX-CD45 | 800 mm · 10–45 mm | 3.5–4.8 t/h | 7.5–11 kW / 18 HP |
+- Engineering Features: Belt-conveyor safe feed: Wide anti-slip conveyor belt draws grass bundles evenly into the rollers.; Quick-open top hood: Hinged upper cover opens in seconds for blade sharpening and cleaning.; Compact enclosed drive: Side belt guard shields pulleys and gears during daily farm handling.; Low-vibration stance: Balanced drum rotor runs smoothly on concrete or packed yard floors.
+
+#### FX-CG — Chaff & Grain Combo
+- Product URL: https://www.fodderax.com/products/chaff-grain-combo/
+- Series: FX-CG SERIES
+- Summary Spec (Industry Reference Value): 0.5–3.2 t/h · Dual Hopper · 2–10 mm
+- Overview: Dual-hopper multi-purpose machine that chops fresh or dry roughage through one intake and grinds corn, grains or dry stalks through the other.
+- Materials: Green grass, dry corn stalks, maize kernels, wheat, soybean cake, dried roots & husks.
+- Target Applications: Small Cattle & Sheep, Mixed Family Farms, Poultry Flocks
+- Key Highlights (Industry Reference Value): FX Models: FX-CG08–CG30 (3 dual-purpose combos) | Chaff / Grain: 0.5–3.2 / 0.25–1.5 t/h (Dual independent intakes) | Screen Range: 2–10 mm (Quick-swap perforated mesh) | Drive: 2.2–11 kW (220–415V or 7–18 HP diesel)
+- Reference Model Variants (Industry Reference Value):
+  | Model | Screen Range | Chaff / Grain Output | Motor / Diesel |
+  | --- | --- | --- | --- |
+  | FX-CG08 | 2 / 4 / 6 mm Screens | 0.5–0.8 / 0.25–0.4 t/h | 2.2–3 kW / 7 HP |
+  | FX-CG15 | 2 / 4 / 6 / 8 mm Screens | 1.2–1.8 / 0.5–0.8 t/h | 4–5.5 kW / 12 HP |
+  | FX-CG30 | 2–10 mm Screens | 2.5–3.2 / 1.0–1.5 t/h | 7.5–11 kW / 18 HP |
+- Engineering Features: Dual feed hoppers: Top funnel grinds dry grains while side chute cuts grass and stalks.; Interchangeable screens: Swap screen mesh quickly to shift from coarse grits to fine feed meal.; High-speed blade-hammer core: Combines cutting knives with serrated hammers on one balanced shaft.; Easy farm mobility: Heavy caster wheels roll easily between grain store and forage yard.
+
+#### FX-RB — Silage Round Baler & Wrapper
+- Product URL: https://www.fodderax.com/products/silage-round-baler-wrapper/
+- Series: FX-RB SERIES
+- Summary Spec (Industry Reference Value): 35–65 bales/h · 2–6 Film Layers · 45–260 kg
+- Overview: Integrated round-chamber baler and automatic stretch-film wrapper that seals chopped corn silage and pasture grass into airtight fermented round bales.
+- Materials: Chopped fresh corn stalks, Napier grass, alfalfa, sorghum silage, peanut vines & wet pasture.
+- Target Applications: Dairy & Beef Ranches, Sheep & Goat Farms, Silage Contractors
+- Key Highlights (Industry Reference Value): FX Models: FX-RB55–RB70 (3 bale diameter tiers) | Output: 35–65 bales/h (3–11 t/h anaerobic silage) | Bale Weight: 45–260 kg (Ø 550–700 mm tight cores) | Power: 7.2–18 kW (PLC auto net/film wrap)
+- Reference Model Variants (Industry Reference Value):
+  | Model | Bale Size (Ø×L) | Output (Bales/h) | Total Power |
+  | --- | --- | --- | --- |
+  | FX-RB55 | Ø550 × 520 mm (45–85 kg) | 50–65 bales/h (3–5 t/h) | 7.2 kW / 18 HP |
+  | FX-RB60 | Ø600 × 520 mm (60–100 kg) | 45–60 bales/h (4–6 t/h) | 9.4 kW / 20 HP |
+  | FX-RB70 | Ø700 × 700 mm (180–260 kg) | 35–50 bales/h (7–11 t/h) | 14–18 kW |
+- Engineering Features: Steel roller round chamber: Ribbed rollers pack chopped forage into uniform, tight-core round bales.; Auto net/twine & film wrap: Wraps 2–6 layers of stretch film with automatic cut-off and alert beacon.; Central PLC control box: Clear push-button cabinet automates chamber opening, tying and wrapping.; Mobile yard chassis: Heavy tubular frame with rubber tires moves cleanly beside shredders.
+
+#### FX-SB — Automatic Square Baler
+- Product URL: https://www.fodderax.com/products/automatic-square-baler/
+- Series: FX-SB SERIES
+- Summary Spec (Industry Reference Value): 40–85 bales/h · 40–80 t Hydraulic · Stackable
+- Overview: Hydraulic horizontal baler that compresses loose chopped corn silage, straw and hay into dense, stackable square bales for long-term storage.
+- Materials: Chopped corn silage, rubbed wheat & rice straw, alfalfa chaff, peanut vines & pasture hay.
+- Target Applications: Dairy & Beef Ranches, Sheep Feedlots, Commercial Forage Hubs
+- Key Highlights (Industry Reference Value): FX Models: FX-SB40–SB80 (3 hydraulic thrust tiers) | Output: 40–85 bales/h (25–120 kg rectangular bales) | Thrust: 40–80 t (PLC automatic cycle) | Power: 7.5–22 kW (380–415V 3-phase)
+- Reference Model Variants (Industry Reference Value):
+  | Model | Hydraulic Thrust | Output (Bales/h) | Main Power |
+  | --- | --- | --- | --- |
+  | FX-SB40 | 40 t · 700×450×350 mm | 40–55 bales/h (25–65 kg) | 7.5–11 kW |
+  | FX-SB60 | 60 t · 800×500×400 mm | 50–70 bales/h (35–95 kg) | 15–18.5 kW |
+  | FX-SB80 | 80 t · 850×550×450 mm | 65–85 bales/h (50–120 kg) | 22 kW (Air-cooled) |
+- Engineering Features: Automatic hydraulic cycle: PLC-controlled pressing, chamber ejection and return speed up hourly output.; High-density compression: Heavy twin hydraulic rams pack loose forage into firm, tight-cornered bales.; Direct shredder coupling: Feed hopper pairs directly beneath an FX-SR shredder for non-stop baling.; Towable wheel chassis: Pneumatic tires and drawbar relocate easily between harvest fields and yards.
+
+#### FX-FD — Feed Delivery Dispenser
+- Product URL: https://www.fodderax.com/products/feed-delivery-dispenser/
+- Series: FX-FD SERIES
+- Summary Spec (Industry Reference Value): 1.5–5.0 m³ · Electric / Diesel · Side Belt
+- Overview: Dedicated barn-aisle TMR feed delivery wagon and dispenser that receives blended rations from stationary mixers and lays even feed ribbons along cattle and sheep bunks.
+- Materials: Blended TMR rations, corn silage, chopped green forage & rubbed straw mixes.
+- Target Applications: Dairy & Beef Barns, Sheep Sheds, TMR Companion
+- Key Highlights (Industry Reference Value): FX Models: FX-FD15E–FD50D (Electric & diesel models) | Hopper Volume: 1.5–5.0 m³ (0.7–3.5 t ration payload) | Min. Aisle: ≥ 1.6–2.4 m (Fits narrow sheep & cow alleys) | Drive: 60/72V Elec · 24–65 HP (Left, right or dual side belt)
+- Reference Model Variants (Industry Reference Value):
+  | Model | Hopper Vol. & Load | Min. Aisle Width | Drive Power |
+  | --- | --- | --- | --- |
+  | FX-FD15E | 1.5 m³ · 0.7–1.0 t | ≥ 1.6 m (Narrow Sheep Shed) | 60/72V Electric |
+  | FX-FD30E | 3.0 m³ · 1.5–2.0 t | ≥ 2.0 m (Standard Barn) | 72V Electric |
+  | FX-FD30D | 3.0 m³ · 1.5–2.2 t | ≥ 2.1 m (Outdoor / Ramps) | 24–28 HP Diesel |
+  | FX-FD50D | 5.0 m³ · 2.5–3.5 t | ≥ 2.4 m (Large Feedlot) | 45–65 HP Diesel |
+- Engineering Features: Chain-bed + fluffing roller: Floor scraper chains feed packed TMR into a front roller for clump-free throw.; Hydraulic side conveyor: Left, right or dual-side belt tunes ration flow cleanly down feeding alleys.; Lower fuel & upkeep: Pairing electric FX-TV mixers with FX-FD cuts diesel spend by 40%+ daily.; Tailored bunk height: Chute clearance (400–750 mm) matches local concrete troughs or floor curbs.
+
+#### FX-SU — Silage Pit Unloader
+- Product URL: https://www.fodderax.com/products/silage-pit-unloader/
+- Series: FX-SU SERIES
+- Summary Spec (Industry Reference Value): 3–12 t/h · 3.5–6.0 m Reach · Flat Pit Face
+- Overview: Self-propelled bunker-silo milling unloader and silage defacer that shaves compacted pit walls flat and loads fresh feed straight into TMR mixers.
+- Materials: Compacted bunker corn silage, whole-crop wheat/oat silage & compacted alfalfa pits.
+- Target Applications: Silage Bunker Pits, 200+ Cattle Farms, Anti-Spoilage
+- Key Highlights (Industry Reference Value): FX Models: FX-SU35E–SU60D (Electric & 4-wheel diesel) | Unloading Rate: 3–12 t/h (Direct inclined TMR loading) | Max Reach: 3.5–6.0 m (1,600–2,200 mm milling drum) | Drive: 11–18.5 kW · 45–90 HP (Hydraulic lift & belt)
+- Reference Model Variants (Industry Reference Value):
+  | Model | Max Reach & Drum | Unloading Output | Drive Power |
+  | --- | --- | --- | --- |
+  | FX-SU35E | 3.5 m · 1,600 mm drum | 3–5 t/h | 11–15 kW Electric |
+  | FX-SU45E | 4.5 m · 1,800 mm drum | 5–8 t/h | 15–18.5 kW Electric |
+  | FX-SU50D | 5.0 m · 2,000 mm drum | 6–10 t/h | 45–65 HP Diesel |
+  | FX-SU60D | 6.0 m · 2,200 mm drum | 8–12 t/h | 75–90 HP Diesel |
+- Engineering Features: Bolt-on alloy milling drum: Replaceable manganese teeth mill smoothly across 3.5–6.0 m bunker walls.; Hydraulic boom lift: Dual lift cylinders track pit wall height precisely from the operator station.; Cleated rubber conveyor: Chevron belt carries acidic wet silage steadily without rust or chain jam.; Electric or diesel drive: 3-phase electric for fixed pits; 4-wheel hydraulic diesel for multi-pit sites.
+
+#### FX-WC — Wood Sawdust Crusher
+- Product URL: https://www.fodderax.com/products/wood-sawdust-crusher/
+- Series: FX-WC MEDIUM SERIES
+- Summary Spec (Industry Reference Value): 0.4–3.5 t/h · ≤ 240 mm Logs · 2–15 mm
+- Overview: Compact dual-intake blade-and-hammer crusher turning branches, timber offcuts and scrap pallets into clean sawdust for dairy cow bedding and biomass pellets.
+- Materials: Tree branches, sawmill slabs, waste pallets, bamboo, corn cobs & woody crop stalks.
+- Target Applications: Livestock Bedding, Biomass Pellets, Mushroom & Compost
+- Key Highlights (Industry Reference Value): FX Models: FX-WC42–WC80 (3 medium farm/shop sizes) | Sawdust Output: 0.4–3.5 t/h (2–15 mm screen range) | Max Log Dia.: ≤ 120–240 mm (Branches, slabs & pallets) | Drive: 7.5–37 kW (Electric or 15–75 HP diesel)
+- Reference Model Variants (Industry Reference Value):
+  | Model | Max Log Dia. / Screen | Sawdust Output | Motor / Diesel |
+  | --- | --- | --- | --- |
+  | FX-WC42 | ≤ 120 mm · 2–10 mm | 0.4–0.8 t/h | 7.5–11 kW / 15 HP |
+  | FX-WC60 | ≤ 180 mm · 2–12 mm | 1.0–2.0 t/h | 15–22 kW / 40 HP |
+  | FX-WC80 | ≤ 240 mm · 3–15 mm | 2.0–3.5 t/h | 30–37 kW / 75 HP |
+- Engineering Features: Blade-and-hammer core: Slicing knives chip timber first, then hammers refine clean sawdust.; Swap-out mesh screens: Change 2–12 mm screens quickly for coarse bedding or pellet meal.; Dual feed intakes: Slanted log throat and wide side chute take branches and flat slabs.; Compact steel skid base: Heavy welded chassis mounts electric or diesel drive with low noise.
+
+#### FX-WC — Heavy-Duty Timber Crusher
+- Product URL: https://www.fodderax.com/products/heavy-duty-timber-crusher/
+- Series: FX-WC HEAVY SERIES
+- Summary Spec (Industry Reference Value): 5.0–10.0+ t/h · ≤ 320 mm Timber · 75–132 kW
+- Overview: Industrial-scale disc-and-hammer timber crusher built to reduce thick logs, orchard trunks and bulky wood waste into continuous commercial sawdust.
+- Materials: Hardwood & softwood logs, orchard trunks, waste pallets, plywood offcuts & biomass.
+- Target Applications: Scale Bedding, Biomass Pellets, Organic Compost
+- Key Highlights (Industry Reference Value): FX Models: FX-WC130-75–132 (3 heavy industrial builds) | Output: 5.0–10.0+ t/h (Continuous biomass/bedding) | Max Log Dia.: ≤ 280–320 mm (3–20 mm screen aperture) | Power: 75–132 kW (Soft-start 380–415V 3-phase)
+- Reference Model Variants (Industry Reference Value):
+  | Model | Max Log Dia. / Screen | Sawdust / Chip Capacity | Main Power |
+  | --- | --- | --- | --- |
+  | FX-WC130-75 | ≤ 280 mm · 3–20 mm | 5.0–6.5 t/h | 75 kW (Soft-Start) |
+  | FX-WC130-90 | ≤ 300 mm · 3–20 mm | 6.5–8.5 t/h | 90 kW (Soft-Start) |
+  | FX-WC130-132 | ≤ 320 mm · 3–20 mm | 8.5–10.0+ t/h | 110–132 kW |
+- Engineering Features: Heavy alloy chipping disc: Recessed knives slice dense hardwood logs before hammer refining.; Wide flared top hopper: Reinforced intake mouth accepts bulky timber and scrap pallets safely.; Thick-plate chamber: Oversized bearings and wear liners built for continuous multi-hour shifts.; Line-ready integration: Pairs cleanly with belt conveyors, cyclones and dust collectors.
+
+#### FX-BC — Mobile Branch Shredder
+- Product URL: https://www.fodderax.com/products/mobile-branch-shredder/
+- Series: FX-BC SERIES
+- Summary Spec (Industry Reference Value): 0.8–6.0 t/h · ≤ 260 mm Branches · Diesel / Elec
+- Overview: Towable self-feeding mobile branch chipper built to shred freshly pruned orchard limbs and farm brushwood directly on site into clean mulch or bedding.
+- Materials: Orchard trimmings, fresh green branches with leaves, brushwood, palm fronds & dry limbs.
+- Target Applications: Orchards & Estates, Farm Bedding, Parks & Forestry
+- Key Highlights (Industry Reference Value): FX Models: FX-BC100–BC250 (3 towable field sizes) | Chip Output: 0.8–6.0 t/h (Tall sweeping blower chute) | Max Branch: ≤ 120–260 mm (Hydraulic auto feed rollers) | Drive: 18–100 HP Diesel (15–75 kW electric option)
+- Reference Model Variants (Industry Reference Value):
+  | Model | Max Branch Dia. / Feed | Chipping Output | Diesel / Electric |
+  | --- | --- | --- | --- |
+  | FX-BC100 | ≤ 120 mm · Single Roller | 0.8–1.5 t/h | 18–25 HP / 15 kW |
+  | FX-BC150 | ≤ 200 mm · Hydraulic Feed | 1.5–3.5 t/h | 32–50 HP / 30 kW |
+  | FX-BC250 | ≤ 260 mm · Dual Hydraulic | 3.5–6.0 t/h | 65–100 HP Diesel |
+- Engineering Features: Hydraulic toothed roller: Draws leafy branches steadily into blades while keeping hands clear.; Tall sweeping chute: High-throw spout loads trailers cleanly without wet-leaf clogging.; Off-grid diesel or electric: Self-contained diesel engine or 3-phase electric motor drive.; Road-ready trailer frame: Pneumatic tires, tow bar and crank jack relocate quickly on site.
+
+### Pillar 02: Commercial Feed Mill & Pellet Lines (1–10 t/h) (https://www.fodderax.com/products/commercial-feed-mills/)
+
+#### FX-PM — Ring-Die Pellet Mill
+- Product URL: https://www.fodderax.com/products/ring-die-pellet-mill/
+- Series: FX-PM SERIES
+- Summary Spec (Industry Reference Value): 1.0–12.0 t/h · Ø 2–12 mm · 304 SS Conditioner
+- Overview: Industrial ring-die pelletizer with stainless variable-speed feeder and steam conditioner for durable poultry, cattle, sheep and commercial compound pellets.
+- Materials: Poultry broiler/layer mash, cattle & sheep concentrate-forage blends, rabbit & sinking fish feed.
+- Target Applications: Broiler & Duck Farms, Sheep & Cattle, Commercial Feed Mills
+- Key Highlights (Industry Reference Value): FX Models: FX-PM250–PM420 (4 commercial ring-die sizes) | Pellet Output: 1.0–12.0 t/h (Poultry, cattle, sheep & fish) | Ring Die: Ø 250–420 mm (Quick-swap Ø 2–12 mm holes) | Power: 22–110 kW (304 SS conditioner + feeder)
+- Reference Model Variants (Industry Reference Value):
+  | Model | Ring Die Dia. | Pellet Output | Main Power |
+  | --- | --- | --- | --- |
+  | FX-PM250 | Ø 250 mm · Ø2–8 mm | 1.0–2.0 t/h | 22 kW (+2.6 kW) |
+  | FX-PM320 | Ø 320 mm · Ø2–10 mm | 2.5–4.0 t/h | 37 kW (+3.7 kW) |
+  | FX-PM350 | Ø 350 mm · Ø2–10 mm | 4.0–6.0 t/h | 55 kW (+5.5 kW) |
+  | FX-PM420 | Ø 420 mm · Ø2.5–12 mm | 8.0–12.0 t/h | 90–110 kW (+9.7 kW) |
+- Engineering Features: Stainless feeder & conditioner: VFD feeding prevents overload and improves steam ripening.; Precision alloy ring die: Vacuum-hardened stainless dies deliver smooth pellet surfaces and long ton-life.; Overload safety pin & magnet: Protects rollers and main gearbox against tramp metal or sudden choke.; Line-ready modular frame: Pairs directly with counterflow coolers, crumblers and baggers.
+
+#### FX-PV — Vertical Ring-Die Pellet Mill
+- Product URL: https://www.fodderax.com/products/vertical-ring-die-pellet-mill/
+- Series: FX-PV SERIES
+- Summary Spec (Industry Reference Value): 0.8–5.0 t/h · Vertical Gravity Drop · 55–250 kW
+- Overview: Vertical gravity-fed ring-die pelletizer engineered for coarse high-fiber grass, alfalfa, straw and compound livestock feed without bridging.
+- Materials: Ground alfalfa hay, corn straw powder, grass meal, sheep/cattle concentrate & biomass roughage.
+- Target Applications: Sheep & Goat Farms, Cattle Feedlots, Forage Pellet Mills
+- Key Highlights (Industry Reference Value): FX Models: FX-PV450–PV850 (4 double-layer ring dies) | Forage / Wood: 0.8–5.0 t/h (Dual-layer reversible die) | Ring Die: Ø 450–850 mm (2–4 heavy press rollers) | Power: 55–250 kW (Heavy vertical gear drive)
+- Reference Model Variants (Industry Reference Value):
+  | Model | Ring Die Dia. | Forage / Wood Output | Main Power |
+  | --- | --- | --- | --- |
+  | FX-PV450 | Ø 450 mm · Dual-Layer | 0.8–1.4 / 0.6–1.0 t/h | 55 kW |
+  | FX-PV560 | Ø 560 mm · Dual-Layer | 1.5–2.2 / 1.0–1.8 t/h | 90–132 kW |
+  | FX-PV680 | Ø 680 mm · 3 Rollers | 2.2–3.2 / 1.8–2.5 t/h | 132–160 kW |
+  | FX-PV850 | Ø 850 mm · 3–4 Rollers | 3.5–5.0 / 2.5–4.0 t/h | 220–250 kW |
+- Engineering Features: Direct vertical gravity feed: Eliminates bridging on light-density alfalfa and dry straw formulas.; Double-layer reversible die: Flip the vertical ring die for extended ton-life and dual pellet sizes.; Perforated cooling housing: Ventilated lower skirt sheds heat and simplifies inspection of drive seals.; Heavy steel skid frame: Rigid welded base minimizes vibration during continuous multi-hour shifts.
+
+#### FX-EX — Feed & Aquafeed Extruder
+- Product URL: https://www.fodderax.com/products/feed-aquafeed-extruder/
+- Series: FX-EX SERIES
+- Summary Spec (Industry Reference Value): 120–1,000 kg/h · Floating Ø 0.8–15 mm · Single/Twin
+- Overview: Single-screw dry and twin-screw wet extrusion systems producing floating fish feed, slow-sinking shrimp pellets and cooked full-fat soybean meal.
+- Materials: Fine-milled maize, soybean meal, fishmeal, wheat flour, starch binders & vitamin premixes.
+- Target Applications: Tilapia & Catfish, Shrimp & Bass, Pet & Aqua
+- Key Highlights (Industry Reference Value): FX Models: FX-EX60–EX85T (Dry single & wet twin screw) | Aqua Output: 120–1,000 kg/h (12–24 h floating stability) | Pellet Size: Ø 0.8–15 mm (Inverter rotary cutter) | Power: 15–90 kW (PID multi-zone temp cabinet)
+- Reference Model Variants (Industry Reference Value):
+  | Model | Screw & Pellet Size | Floating Feed Output | Main Power |
+  | --- | --- | --- | --- |
+  | FX-EX60 | Single Dry · Ø1.5–10 mm | 120–150 kg/h | 15 kW |
+  | FX-EX80 | Single Dry · Ø1.5–12 mm | 300–350 kg/h | 22 kW |
+  | FX-EX70T | Twin Screw · Ø0.8–12 mm | 200–350 kg/h | 37–45 kW |
+  | FX-EX85T | Twin Wet · Ø0.8–15 mm | 500–1,000 kg/h | 75–90 kW |
+- Engineering Features: 38CrMoAl alloy screws: Nitrided segmented barrels resist high-pressure wear across abrasive fishmeal recipes.; Inverter rotary cutter: Stepless blade speed dials exact pellet length while interchangeable dies tune Ø0.8–15 mm.; Independent temp cabinet: Multi-zone digital PID heating and motor amp gauges simplify operator recipe control.; Dryer-line ready: Pairs cleanly with Fodderax multi-layer mesh-belt dryers and oil coaters (see P28).
+
+#### FX-MP — Twin-Shaft Paddle Mixer
+- Product URL: https://www.fodderax.com/products/twin-shaft-paddle-mixer/
+- Series: FX-MP SERIES
+- Summary Spec (Industry Reference Value): 250–2,000 kg/batch · 45–90 s · CV ≤ 5%
+- Overview: Counter-rotating twin-shaft stainless paddle mixer engineered for rapid 60–90 second cycles and commercial-grade uniformity across high-volume lines.
+- Materials: Compound poultry mash, aquafeed premixes, mineral concentrates, liquid oil & molasses sprays.
+- Target Applications: Commercial Feed Mills, Aquafeed Plants, Large Poultry Farms
+- Key Highlights (Industry Reference Value): FX Models: FX-MP500–MP4000 (4 commercial batch sizes) | Batch Capacity: 250–2,000 kg (0.5–4.0 m³ effective volume) | Cycle & CV: 45–90 s · CV ≤ 5% (Pneumatic bomb-bay doors) | Power: 5.5–37 kW (304 SS + liquid spray option)
+- Reference Model Variants (Industry Reference Value):
+  | Model | Effective Vol. / Cycle | Batch Capacity | Main Power |
+  | --- | --- | --- | --- |
+  | FX-MP500 | 0.5 m³ · 45–90 s (CV≤5%) | 250–300 kg/batch | 5.5–7.5 kW |
+  | FX-MP1000 | 1.0 m³ · 45–90 s (CV≤5%) | 500–600 kg/batch | 11–15 kW |
+  | FX-MP2000 | 2.0 m³ · 60–90 s (CV≤5%) | 1,000–1,200 kg/batch | 18.5–22 kW |
+  | FX-MP4000 | 4.0 m³ · 60–90 s (CV≤5%) | 2,000 kg/batch | 30–37 kW |
+- Engineering Features: Weightless mixing zone: Dual counter-rotating paddles interleave particles across densities.; Bomb-bay bottom doors: Pneumatic twin doors dump full batches cleanly in under 15 s.; Stainless wetted parts: Resists corrosive fishmeal, salt and mineral premix formulas.; PLC batching ready: Mounts directly on load cells under multi-silo weighing hoppers.
+
+#### FX-WD — Water-Drop Hammer Mill
+- Product URL: https://www.fodderax.com/products/water-drop-hammer-mill/
+- Series: FX-WD SERIES
+- Summary Spec (Industry Reference Value): 2.5–20.0 t/h · Teardrop Chamber · 30–132 kW
+- Overview: Industrial teardrop-chamber hammer mill engineered for 1–15 t/h commercial feed lines, delivering 25–40% higher throughput per kilowatt than round grinders.
+- Materials: Dry maize, wheat, barley, sorghum, soybean meal, rapeseed cake & dried alfalfa meal.
+- Target Applications: 1–15 t/h Mills, Poultry & Aqua, Continuous Duty
+- Key Highlights (Industry Reference Value): FX Models: FX-WD5640–66100 (4 commercial teardrop mills) | Maize Output: 2.5–20.0 t/h (At Ø 3 mm commercial screen) | Rotor: Ø 560–660 mm (Reversible 4-corner hammers) | Power: 30–132 kW (Full-width quick screen doors)
+- Reference Model Variants (Industry Reference Value):
+  | Model | Rotor Dia. × Width | Maize Output (Ø3 mm) | Main Power |
+  | --- | --- | --- | --- |
+  | FX-WD5640 | Ø560 × 400 mm · 40–48 H | 2.5–5.0 t/h | 30–37 kW |
+  | FX-WD6660 | Ø660 × 600 mm · 60–72 H | 6.0–10.0 t/h | 55–75 kW |
+  | FX-WD6680 | Ø660 × 800 mm · 80–96 H | 9.0–14.0 t/h | 75–110 kW |
+  | FX-WD66100 | Ø660 × 1000 mm · 100–120 H | 13.0–20.0 t/h | 110–132 kW |
+- Engineering Features: Reversible balanced rotor: Bidirectional rotation utilizes all four tungsten-carbide hammer corners to double wear life.; Quick-slide inspection doors: Full-width safety-interlocked doors allow fast screen swaps without unbolting the housing.; Heavy base & bearings: Precision dynamic balancing and oversized pillow-block bearings cut vibration on steel frames.; Flexible fineness control: Adjustable hammer-to-screen clearance handles coarse layer mash or fine aquafeed meal.
+
+#### FX-SL63 — Drum Pre-Cleaner & Magnetic Separator
+- Product URL: https://www.fodderax.com/products/drum-pre-cleaner-magnetic-separator/
+- Series: FX-SL CLEAN SERIES (Feed-Line Auxiliary)
+- Summary Spec (Industry Reference Value): 10–70 t/h · Debris & ≥ 98% Iron Removal · 0.55–0.75 kW
+- Overview: Upstream raw-grain rotary drum pre-cleaner and permanent magnetic iron separator removing twine, stalks, stones and tramp metal before grinding and pelleting.
+- Materials: Raw maize, wheat, soybean meal, sorghum, rice bran and incoming bulk feed ingredients.
+- Target Applications: 1–10 t/h Feed Mills, Hammer Mill Protection, Zero-Power Magnet
+- Key Highlights (Industry Reference Value): FX Models: FX-SL63 / SL80 / SLM (Pre-cleaner & magnet suite) | Throughput: 10–70 t/h (Matches 1–15 t/h mill intake) | Iron Removal: ≥ 98% (≥ 3,000 GS) (Zero-power stainless magnet) | Drive Power: 0.55–0.75 kW / 0 kW (380–415V 3-phase · 50/60Hz)
+- Reference Model Variants (Industry Reference Value):
+  | Model | Equipment Type | Intake Capacity | Power / Spec |
+  | --- | --- | --- | --- |
+  | FX-SL63 | Ø630 mm Drum Pre-Cleaner | 10–20 t/h | 0.55 kW · Dust-tight housing |
+  | FX-SL80 | Ø800 mm Drum Pre-Cleaner | 20–35 t/h | 0.75 kW · Quick-swap drum |
+  | FX-SLM25 | Ø250 mm Permanent Magnet | 30–45 t/h | 0 kW · ≥ 3,000 GS · 304 SS |
+  | FX-SLM30 | Ø300 mm Permanent Magnet | 45–70 t/h | 0 kW · ≥ 3,200 GS · 304 SS |
+- Engineering Features: Cantilever rotary screen drum: High open-area perforated cylinder separates large stalks, cobs and twine cleanly without choking.; Quick-open inspection doors: Side access panels allow rapid screen brushing and drum replacement during shift changes.; High-gauss permanent magnet: 304 stainless magnetic cylinder captures ≥98% of iron fragments with pull-out cleaning handle.; Enclosed dust-tight flanges: Bolted top and bottom intake flanges connect cleanly to FX-SLE elevators and FX-DF dust ducts.
+
+#### FX-FE — Impeller & Screw Uniform Feeder
+- Product URL: https://www.fodderax.com/products/uniform-impeller-screw-feeder/
+- Series: FX-FE SERIES (Feed-Line Auxiliary)
+- Summary Spec (Industry Reference Value): 1.5–20 t/h · VFD Anti-Overload Control · 0.75–2.2 kW
+- Overview: Variable-frequency impeller and screw metering feeder mounted above hammer mills and pellet mills to regulate steady material load and prevent motor current spikes.
+- Materials: Shelled maize, wheat, soybean meal, blended feed mash and pre-crushed dry forage.
+- Target Applications: VFD Speed Control, Anti-Overload, Built-in Magnet Plate
+- Key Highlights (Industry Reference Value): FX Models: FX-FE20–FE50S (Impeller & screw feed tiers) | Metering Range: 1.5–20.0 t/h (Matches 1–15 t/h commercial lines) | Control Mode: VFD Inverter (Auto-links to main mill amps) | Drive Power: 0.75–2.2 kW (380–415V 3-phase · 50/60Hz)
+- Reference Model Variants (Industry Reference Value):
+  | Model | Rotor / Screw Type | Feeding Capacity | Drive Power |
+  | --- | --- | --- | --- |
+  | FX-FE20 | Impeller · 400 mm Width | 1.5–4.0 t/h | 0.75 kW VFD Gearmotor |
+  | FX-FE30 | Impeller · 600 mm Width | 4.0–10.0 t/h | 1.1 kW VFD Gearmotor |
+  | FX-FE40 | Impeller · 800 mm Width | 10.0–20.0 t/h | 1.5 kW VFD Gearmotor |
+  | FX-FE50S | Variable-Pitch Screw Feeder | 1.0–12.0 t/h (Mash) | 1.5–2.2 kW VFD (304 SS) |
+- Engineering Features: 304 stainless star impeller: Precision multi-vane rotor meters free-flowing grain uniformly without bridging or surging.; VFD geared motor drive: Stepless speed regulation links directly to the FX-PL main motor ammeter for automatic load control.; Pull-out magnet & flow gate: Front stainless magnetic inspection door and manual slide-gate handwheel simplify daily checks.; Direct flange mounting: Pre-drilled top and bottom transition flanges bolt cleanly between surge bins and grinders.
+
+#### FX-SLC — Screw & Drag Feed Conveyor
+- Product URL: https://www.fodderax.com/products/screw-drag-feed-conveyor/
+- Series: FX-SLC SERIES (Feed-Line Auxiliary)
+- Summary Spec (Industry Reference Value): 5–30 t/h · Ø200–320 mm Screw / Drag · 1.5–5.5 kW
+- Overview: Enclosed U-trough screw augers for powder/mash transfer and gentle chain-flight drag conveyors for finished pellets — built for dust-free horizontal and inclined line linking.
+- Materials: Ground grain meal, compound mash, mineral premixes, finished feed pellets and biomass meal.
+- Target Applications: 5–30 t/h Transfer, 304 SS Auger Option, Dust-Tight Trough
+- Key Highlights (Industry Reference Value): FX Models: FX-SLC200–320 / TG (Screw auger & drag chain) | Conveying Rate: 5–30 t/h (Horizontal or 0–45° incline) | Trough Size: Ø 200–320 mm (Carbon steel or 304 stainless) | Drive Power: 1.5–5.5 kW (380–415V 3-phase · 50/60Hz)
+- Reference Model Variants (Industry Reference Value):
+  | Model | Conveyor Type & Size | Conveying Capacity | Typical Power |
+  | --- | --- | --- | --- |
+  | FX-SLC200 | Ø200 mm Enclosed Screw Auger | 5–10 t/h | 1.5–3.0 kW |
+  | FX-SLC250 | Ø250 mm Enclosed Screw Auger | 10–18 t/h | 3.0–4.0 kW |
+  | FX-SLC320 | Ø320 mm Heavy Screw Auger | 18–30 t/h | 4.0–5.5 kW |
+  | FX-SLC-TG25 | 250 mm Anti-Break Drag Conveyor | 15–30 t/h (Pellets) | 2.2–5.5 kW |
+- Engineering Features: Thickened helical flighting: Precision cold-rolled carbon or 304 stainless screw blades minimize residue and resist abrasive grain wear.; Quick-clamp inspection lids: Hinged top covers open fast for wash-down between different feed recipes or medicated batches.; Heavy helical gearmotor drive: Compact sealed drive with guarded belt/chain transmission and outboard pillow-block bearings.; Custom length & incline: Fabricated from 2 m to 18 m lengths with adjustable A-frame supports or suspended ceiling hangers.
+
+#### FX-SLE — Commercial Feed Bucket Elevator
+- Product URL: https://www.fodderax.com/products/feed-bucket-elevator/
+- Series: FX-SLE SERIES (Feed-Line Auxiliary)
+- Summary Spec (Industry Reference Value): 10–40 t/h · 6–20 m Lift Height · 2.2–7.5 kW
+- Overview: Enclosed vertical belt-and-bucket elevator lifting raw grain, ground mash and finished pellets cleanly from 6 m to 20 m across multi-floor commercial feed towers.
+- Materials: Whole maize, wheat, soybean meal, fine feed mash, cooled pellets and extruded aquafeed.
+- Target Applications: 10–40 t/h Vertical Lift, 6–20 m Custom Height, Backstop Safety Drive
+- Key Highlights (Industry Reference Value): FX Models: FX-SLE18–SLE32 (3 vertical capacity tiers) | Lifting Capacity: 10–40 t/h (Grain, mash & finished pellets) | Lift Height: 6–20 m Custom (Sized to workshop roof height) | Drive Power: 2.2–7.5 kW (380–415V with backstop)
+- Reference Model Variants (Industry Reference Value):
+  | Model | Bucket Spec | Lifting Capacity | Motor Power (6–20 m) |
+  | --- | --- | --- | --- |
+  | FX-SLE18 | 180 mm Deep Bucket | 10–18 t/h | 2.2–4.0 kW |
+  | FX-SLE23 | 230 mm Deep Bucket | 18–28 t/h | 4.0–5.5 kW |
+  | FX-SLE32 | 320 mm Heavy Bucket | 28–40 t/h | 5.5–7.5 kW |
+- Engineering Features: Anti-backstop head drive: Shaft-mounted gearmotor with mechanical backstop prevents reverse belt drop during sudden power outages.; Bolt-flanged rigid leg trunking: Precision folded steel casing with sealed joints resists torsion up to 20 m discharge height.; Speed & misalignment protection: Optional off-track sensors, zero-speed switch and roof explosion-relief panel protect mill safety.; Bottom clean-out boot: Screw tensioners and dual hinged clean-out doors simplify seasonal inspection and recipe cleanout.
+
+#### FX-SLB — Galvanized Feed Storage & Batching Silo
+- Product URL: https://www.fodderax.com/products/galvanized-feed-silo/
+- Series: FX-SLB SERIES (Feed-Line Auxiliary)
+- Summary Spec (Industry Reference Value): 5–50 t / Silo · 275 g/m² Galvanized · 60° Anti-Bridge Cone
+- Overview: Hot-dip galvanized corrugated steel hopper-bottom silos (5–50 t) for weatherproof bulk raw grain storage, macro-batching and finished feed surge buffering.
+- Materials: Whole corn, wheat, soybean meal, finished poultry/ruminant pellets and batching ingredients.
+- Target Applications: 5–50 t / Silo, 275 g/m² Galvanized, 60° Anti-Bridge Cone
+- Key Highlights (Industry Reference Value): FX Models: FX-SLB05–SLB50 (5 to 50 ton capacities) | Storage Volume: 5–50 t / Silo (Single or multi-bin cluster) | Zinc Coating: 275 g/m² Hot-Dip (Weatherproof corrugated wall) | Hopper Cone: 45° / 60° Cone (Slide gate + auger boot)
+- Reference Model Variants (Industry Reference Value):
+  | Model | Capacity (Maize / Pellets) | Silo Diameter | Cone Angle & Unload |
+  | --- | --- | --- | --- |
+  | FX-SLB05 | 5–8 t (9–13 m³) | Ø 2.2 m | 60° Cone · Slide gate / Auger |
+  | FX-SLB15 | 12–18 t (20–28 m³) | Ø 2.75 m | 60° Cone · Slide gate / Auger |
+  | FX-SLB30 | 25–35 t (42–55 m³) | Ø 3.66 m | 45°/60° · FX-SLC Screw Out |
+  | FX-SLB50 | 45–55 t (72–85 m³) | Ø 4.58 m | 45°/60° · FX-SLC Screw Out |
+- Engineering Features: 275 g/m² hot-dip galvanized wall: Heavy zinc-coated corrugated sheets resist coastal humidity, sun and outdoor weather for 15+ years.; Steep 60° smooth hopper cone: Baked deep-blue structural cone prevents bridging so mash and pellets flow smoothly into augers.; Complete safety & level kit: Caged access ladder, roof guardrails, inspection manhole hatch and optional high/low level switches.; Container-friendly knock-down kit: Bolted curved sheets and leg frames pack flat inside 20GP/40HQ containers for low ocean freight.
+
+#### FX-DF — Pulse-Jet & Cyclone Dust Collector
+- Product URL: https://www.fodderax.com/products/pulse-jet-dust-collector/
+- Series: FX-DF SERIES (Feed-Line Auxiliary)
+- Summary Spec (Industry Reference Value): 2,500–12,000 m³/h · 24–52 Pulse Bags · 3–15 kW
+- Overview: Negative-pressure pulse-jet baghouse and high-efficiency cyclone dust collection system protecting feed mill air quality, cutting dust explosion risk and recovering fine meal.
+- Materials: Airborne maize dust, soybean meal fines, wheat bran dust, pelleting fines and biomass dust.
+- Target Applications: 2,500–12,000 m³/h, Auto Pulse Cleaning, Explosion Safety
+- Key Highlights (Industry Reference Value): FX Models: FX-DF24–DF52 (24 to 52 pulse filter bags) | Airflow Capacity: 2,500–12,000 m³/h (Matches 1–10 t/h feed lines) | Filter Area: 14–42 m² (Anti-static pulse-jet bags) | Fan Power: 3.0–15.0 kW (380–415V + 0.5 MPa pulse air)
+- Reference Model Variants (Industry Reference Value):
+  | Model | Filter Bags / Area | Airflow Volume | Exhaust Fan Power |
+  | --- | --- | --- | --- |
+  | FX-DF24 | 24 Bags · 14–18 m² | 2,500–4,500 m³/h | 3.0–5.5 kW (1–3 t/h line) |
+  | FX-DF36 | 36 Bags · 22–28 m² | 4,500–7,500 m³/h | 5.5–7.5 kW (3–6 t/h line) |
+  | FX-DF52 | 52 Bags · 32–42 m² | 7,500–12,000 m³/h | 11–15 kW (6–10 t/h plant) |
+- Engineering Features: High-pressure pulse-jet cleaning: Programmable solenoid valves blast compressed air into filter bags automatically with zero manual shaking.; Anti-static polyester filter bags: High-permeability bags trap fine flour down to micron scale while lowering static dust explosion hazards.; Rotary airlock discharge: Continuous sealed airlock returns collected valuable feed fines straight back into the production stream.; Quick-access bag replacement: Side or top service hatches allow filter bags and cages to be inspected and replaced cleanly.
+
+#### FX-DR — Multi-Layer Belt & Rotary Feed Dryer
+- Product URL: https://www.fodderax.com/products/feed-belt-rotary-dryer/
+- Series: FX-DR SERIES (Feed-Line Auxiliary)
+- Summary Spec (Industry Reference Value): Belt (150–1,000 kg/h Aqua) & Rotary (1.5–6 t/h Forage)
+- Overview: Multi-layer 304 stainless mesh-belt dryers for gentle floating aquafeed dehydration (to ≤10% moisture) and rotary drum dryers for high-moisture forage, grass and biomass.
+- Materials: Floating & sinking extruded fish feed, pet kibble, wet alfalfa, chopped grass, distiller's grains and wood sawdust.
+- Target Applications: Floating Aquafeed, Wet Forage / Biomass, Electric / Gas / Steam
+- Key Highlights (Industry Reference Value): FX Models: FX-DRB35–58 / DRR12–18 (Belt (aqua) & rotary (forage)) | Aqua / Forage Rate: 0.15–1.0 / 1.5–6.0 t/h (Matched to FX-EX or FX-PV) | Target Moisture: ≤ 10% / ≤ 15% (Prevents storage mold) | Heat Source: Elec / Gas / Steam / Bio (Matched to local energy cost)
+- Reference Model Variants (Industry Reference Value):
+  | Model | Dryer Type | Matched Capacity | Heat Source / Blower Power |
+  | --- | --- | --- | --- |
+  | FX-DRB35 | 5-Layer 5 m SS Mesh Belt | 150–350 kg/h Aquafeed | Elec / Gas / Steam · 6–10 kW drive |
+  | FX-DRB58 | 5-Layer 8 m SS Mesh Belt | 500–1,000 kg/h Aquafeed | Gas / Diesel / Steam · 12–18 kW drive |
+  | FX-DRR12 | Ø1.2×12 m Rotary Drum | 1.5–3.0 t/h Dry Forage/Wood | Biomass / Gas Furnace · 15–22 kW |
+  | FX-DRR18 | Ø1.8×15 m Rotary Drum | 3.5–6.0 t/h Dry Forage/Wood | Biomass / Gas Furnace · 30–45 kW |
+- Engineering Features: Multi-zone thermal efficiency: Insulated double-wall oven chambers and circulating hot-air blowers cut energy spend per ton dried.; 304 stainless woven mesh belts: Corrosion-resistant belts with stepless VFD retention-time adjustment adapt cleanly to Ø 1–12 mm pellets.; Flexible heat source options: Available with electric heating banks, natural gas/LPG burners, diesel burners, steam coils or biomass furnaces.; Automated PID temperature cabinet: Zone-by-zone temperature readouts and moisture exhaust dampers maintain uniform final dryness.
+
+#### FX-CL — Counterflow Pellet Cooler
+- Product URL: https://www.fodderax.com/products/counterflow-pellet-cooler/
+- Series: FX-CL SERIES (Feed-Line Auxiliary)
+- Summary Spec (Industry Reference Value): 1.5–12 t/h · Room +3–5 °C · ≤ 12.5% Final Moisture
+- Overview: Industrial counterflow ambient-air cooler reducing hot 80–90 °C pellets smoothly down to room temperature +3–5 °C and ≤12.5% moisture to prevent bag condensation and mold.
+- Materials: Hot poultry, cattle, sheep, rabbit, sinking fish and biomass pellets straight from ring-die mills.
+- Target Applications: 1.5–12 t/h Cooling, Zero Thermal Shock, Auto Level Control
+- Key Highlights (Industry Reference Value): FX Models: FX-CL15 / CL30 / CL60 (1.5, 3.0 & 6.0 m³ bins) | Cooling Capacity: 1.5–12.0 t/h (Matches 1–12 t/h pellet mills) | Final Temp / Moist: Room +3–5 °C · ≤12.5% (8–12 min cooling cycle) | Total Power: 5.5–14.0 kW (Airlock + discharge + fan)
+- Reference Model Variants (Industry Reference Value):
+  | Model | Cooling Bin Volume | Pellet Capacity | Airlock + Discharge + Fan |
+  | --- | --- | --- | --- |
+  | FX-CL15 | 1.5 m³ Octagonal Bin | 1.5–3.0 t/h | 0.75 + 0.75 + 4.0 kW Fan |
+  | FX-CL30 | 3.0 m³ Octagonal Bin | 3.0–6.0 t/h | 1.1 + 1.1 + 7.5 kW Fan |
+  | FX-CL60 | 6.0 m³ Octagonal Bin | 6.0–12.0 t/h | 1.5 + 1.5 + 11.0 kW Fan |
+- Engineering Features: True counterflow heat exchange: Coldest air meets coolest pellets at the bottom while warmed air meets hot top pellets — zero thermal cracking.; Octagonal dead-corner-free bin: Evenly spreads incoming pellets via rotary distributor cone for uniform 8–12 min residence time.; Smooth reciprocating grid discharger: Electric or hydraulic slat mechanism empties cooled pellets gently with low fines generation.; Automated level-sensor discharge: Upper/lower level switches automatically regulate discharge speed to match real pellet mill output.
+
+#### FX-CR — Pellet Crumbler & Rotary Grading Sieve
+- Product URL: https://www.fodderax.com/products/pellet-crumbler-grading-sieve/
+- Series: FX-CR SERIES (Feed-Line Auxiliary)
+- Summary Spec (Industry Reference Value): 2–16 t/h · 1–2.5 mm Crumbles & 3-Grade Screening
+- Overview: Post-cooling twin-roll pellet crumbler (producing 1–2 mm starter chick crumbles) and multi-deck rotary/vibrating grading sieve removing fines and oversize before bagging.
+- Materials: Cooled broiler/layer pellets, chick starter crumbles, rabbit, cattle, sheep and aqua pellets.
+- Target Applications: Chick Starter Crumbles, Dust-Free Grading, Fines Return Loop
+- Key Highlights (Industry Reference Value): FX Models: FX-CR50/100 · CR80S/110S (Crumblers & grading sieves) | Throughput: 2.0–16.0 t/h (Matches 1–12 t/h feed lines) | Crumble Size: 1.0–2.5 mm Adjustable (Plus instant whole-pellet bypass) | Drive Power: 1.5–11.0 kW (1.5–3 kW sieve · 4–11 kW crumbler)
+- Reference Model Variants (Industry Reference Value):
+  | Model | Machine Function | Capacity Range | Main Motor Power |
+  | --- | --- | --- | --- |
+  | FX-CR50 | Twin-Roll Pellet Crumbler | 2.0–4.0 t/h | 4.0–5.5 kW |
+  | FX-CR100 | Heavy Twin-Roll Crumbler | 5.0–10.0 t/h | 7.5–11.0 kW |
+  | FX-CR80S | 2-Deck Rotary Grading Sieve | 3.0–8.0 t/h | 1.5–2.2 kW |
+  | FX-CR110S | Large Rotary Grading Sieve | 8.0–16.0 t/h | 2.2–3.0 kW |
+- Engineering Features: Hardened grooved twin rolls: Differential-speed alloy rollers with precision gap handwheels crumble pellets evenly with minimal powder.; Instant bypass flap gate: Switch smoothly between crumbled starter feed and whole grower/finisher pellets in seconds.; Smooth rotary / vibrating screen: Balanced counterweights and quick-release 304 stainless screens separate 3 grades quietly without blinding.; Direct under-cooler footprint: Mounts cleanly directly beneath FX-CL counterflow coolers to save vertical tower height.
+
+#### FX-BG — Automatic Quantitative Bagging Scale
+- Product URL: https://www.fodderax.com/products/automatic-bagging-scale/
+- Series: FX-BG SERIES (Feed-Line Auxiliary)
+- Summary Spec (Industry Reference Value): 10–50 kg · ±0.2% · 240–650 Bags/h · 304 SS Hopper
+- Overview: High-accuracy automatic animal feed bagging and packing machine with pneumatic bag clamping, belt conveyor and sack stitcher for 10–50 kg bags.
+- Materials: Poultry/livestock pellets, compound mash feed, floating fish feed, mineral premixes and grain.
+- Target Applications: 10–50 kg / Bag, ±0.2% Accuracy, 240–650 Bags/h
+- Key Highlights (Industry Reference Value): FX Models: FX-BG50 / FX-BG50D (Single & high-speed twin hopper) | Bagging Speed: 240–650 bags/h (10–50 kg woven PP / paper bags) | Weigh Accuracy: ±0.2% FS (Coarse + fine dual-stage fill) | Power & Air: 1.5–3.0 kW + 0.5 MPa (Includes conveyor & stitcher)
+- Reference Model Variants (Industry Reference Value):
+  | Model | Hopper Configuration | Bag Range & Accuracy | Packing Speed / Power |
+  | --- | --- | --- | --- |
+  | FX-BG50 | Single Weigh Hopper (304 SS) | 10–50 kg · ±0.2% | 240–360 bags/h · 1.5–2.2 kW |
+  | FX-BG50D | Twin High-Speed Hoppers (304 SS) | 10–50 kg · ±0.2% | 450–650 bags/h · 2.5–3.0 kW |
+- Engineering Features: 304 stainless weighing hopper: Corrosion-resistant contact hopper and high-sensitivity load cells ensure repeatable accuracy across humid shifts.; Dual-speed pneumatic feed gate: Fast bulk fill followed by fine dribble fill balances high bagging speed with ±0.2% weight precision.; Integrated belt & sewing column: Height-adjustable industrial sack stitcher and 3 m flat conveyor handle woven PP and kraft paper bags.; Digital controller & shift tally: Clear LED weight readout stores preset bag weights, automatic tare and cumulative shift bag counts.
+
+### Pillar 03: Poultry & On-Farm Self-Mix Workshops (0.3–3 t/h) (https://www.fodderax.com/products/poultry-self-mix-workshops/)
+
+#### FX-MR — Horizontal Ribbon Mixer
+- Product URL: https://www.fodderax.com/products/horizontal-ribbon-mixer/
+- Series: FX-MR SERIES
+- Summary Spec (Industry Reference Value): 250–2,000 kg/batch · 304 SS Drum · 3–8 min
+- Overview: 304 stainless-steel double-helix ribbon mixer that blends ground grains, soybean meal and trace premixes into uniform mash with minimal residue.
+- Materials: Ground maize, soybean meal, bran, vitamin-mineral premixes, oil additives & concentrate powder.
+- Target Applications: Layer & Broiler Farms, Beef & Dairy Concentrate, Small Feed Mills
+- Key Highlights (Industry Reference Value): FX Models: FX-MR250–MR2000 (4 on-farm stainless sizes) | Batch Capacity: 250–2,000 kg (0.5–4.0 m³ 304 SS drum) | Mix Cycle: 3–8 min/batch (Zero dead-corner dual ribbon) | Power: 4.0–22 kW (Helical gearmotor drive)
+- Reference Model Variants (Industry Reference Value):
+  | Model | Volume / Cycle | Batch Capacity | Main Power |
+  | --- | --- | --- | --- |
+  | FX-MR250 | 0.5 m³ · 3–5 min | 250–300 kg/batch | 4.0–5.5 kW |
+  | FX-MR500 | 1.0 m³ · 3–5 min | 500–600 kg/batch | 7.5 kW |
+  | FX-MR1000 | 2.0 m³ · 4–6 min | 1,000 kg/batch | 11–15 kW |
+  | FX-MR2000 | 4.0 m³ · 5–8 min | 2,000 kg/batch | 18.5–22 kW |
+- Engineering Features: Double-helix ribbon auger: Moves material axially in both directions for rapid batch homogeneity.; 304 stainless steel drum: Smooth polished interior cleans quickly between different flock recipes.; Full-seal bottom discharge: Manual or pneumatic flap gate empties cleanly with near-zero carryover.; Heavy helical gearmotor: High-torque reducer starts smoothly even under full dense grain loads.
+
+#### FX-HM — Cyclone Hammer Mill Grinder
+- Product URL: https://www.fodderax.com/products/hammer-mill-grinder/
+- Series: FX-HM SERIES
+- Summary Spec (Industry Reference Value): 0.4–3.5 t/h · Integrated Cyclone · 1.5–8 mm
+- Overview: High-speed grain and dry-forage hammer mill with cyclone dust collection for uniform poultry mash, cattle meal and pellet-mill pre-grinding.
+- Materials: Shelled maize, wheat, barley, sorghum, soybean meal, dry cassava chips & dried alfalfa.
+- Target Applications: Layers & Broilers, Cattle & Sheep, Feed & Pellet Mills
+- Key Highlights (Industry Reference Value): FX Models: FX-HM36–HM60 (4 cyclone farm grinders) | Maize Output: 0.4–3.5 t/h (At Ø 3–4 mm poultry mesh) | Screens: 1.5–8.0 mm (Hinged fast screen swap) | Drive: 4–22 kW / Diesel (10–32 HP · 220–415V)
+- Reference Model Variants (Industry Reference Value):
+  | Model | Rotor Dia. / Hammers | Maize Output (Ø3–4 mm) | Motor / Diesel |
+  | --- | --- | --- | --- |
+  | FX-HM36 | Ø 360 mm · 16 Hammers | 0.4–0.7 t/h | 4–5.5 kW / 10 HP |
+  | FX-HM40 | Ø 400 mm · 20–24 Hammers | 0.8–1.3 t/h | 7.5–11 kW / 15 HP |
+  | FX-HM50 | Ø 500 mm · 24–28 Hammers | 1.5–2.2 t/h | 11–15 kW / 24 HP |
+  | FX-HM60 | Ø 600 mm · 32–36 Hammers | 2.5–3.5 t/h | 18.5–22 kW / 32 HP |
+- Engineering Features: Hardened reversible hammers: Four-corner heat-treated blades flip for extended wear life before replacement.; Fast screen changeover: Hinged front door lets operators swap 1.5–8 mm screens in minutes.; Integrated cyclone dust unit: Captures fine grain dust to protect operator air and cut material loss.; Direct mixer connection: Outlets pair smoothly with screw augers or vertical mixer intakes.
+
+#### FX-PF — Flat-Die Feed Pellet Mill
+- Product URL: https://www.fodderax.com/products/flat-die-pellet-mill/
+- Series: FX-PF SERIES
+- Summary Spec (Industry Reference Value): 90–1,100 kg/h · No Boiler Needed · Ø 2.5–10 mm
+- Overview: Boiler-free compact pellet mill designed for poultry farms, sheep barns and small feed workshops to turn farm-blended mash into dense pellets on site.
+- Materials: Maize meal, soybean meal, wheat bran, premix, dried grass powder & rabbit or sheep feed mixes.
+- Target Applications: Broilers & Ducks, Sheep & Rabbits, No Steam Boiler
+- Key Highlights (Industry Reference Value): FX Models: FX-PF150–PF300 (4 boiler-free farm sizes) | Pellet Output: 90–1,100 kg/h (Natural 65–75 °C friction cook) | Flat Die: Ø 150–300 mm (Reversible Ø 2.5–10 mm alloy) | Drive: 4–30 kW / Diesel (8–36 HP · 220/380V or PTO)
+- Reference Model Variants (Industry Reference Value):
+  | Model | Flat Die Dia. / Pellets | Feed Pellet Output | Motor / Diesel |
+  | --- | --- | --- | --- |
+  | FX-PF150 | Ø 150 mm · Ø2.5–6 mm | 90–150 kg/h | 4–4.5 kW / 8 HP |
+  | FX-PF200 | Ø 200 mm · Ø2.5–8 mm | 200–300 kg/h | 7.5 kW / 15 HP |
+  | FX-PF260 | Ø 260 mm · Ø3.0–8 mm | 400–550 kg/h | 15 kW / 28 HP |
+  | FX-PF300 | Ø 300 mm · Ø3.0–10 mm | 600–1,100 kg/h (to PF400) | 22–30 kW / 36 HP |
+- Engineering Features: Reversible alloy flat die: Double-sided heat-treated steel die flips when worn to halve consumable cost per ton.; Automotive-grade bevel box: Heavy cast-iron oil-bath gearbox delivers steady high torque under continuous farm loads.; Stainless feed & chute: 304 stainless top funnel and discharge chute prevent corrosion from mineral premixes.; Electric, diesel or PTO: Available in 220/380V electric, off-grid diesel engine or tractor PTO configurations.
+
+#### FX-MS — Maize Husker & Sheller
+- Product URL: https://www.fodderax.com/products/maize-husker-sheller/
+- Series: FX-MS SERIES
+- Summary Spec (Industry Reference Value): 1.0–6.0 t/h · ≥ 98% Clean Kernel · Elec / Diesel
+- Overview: Peels dry husks and shells intact yellow maize kernels cleanly at high throughput, preparing dust-free grain for farm grinding and feed mills.
+- Materials: Sun-dried maize cobs with husk, husked corn ears, sorghum heads & feed-grade cob lots.
+- Target Applications: Poultry Feed Mills, Cattle & Sheep Farms, Grain Cooperatives
+- Key Highlights (Industry Reference Value): FX Models: FX-MS15–MS50 (Single, dual-side & auto-feed) | Dry Maize: 1.0–6.0 t/h (≥ 98% clean low-breakage) | Function: Husk + Shell (Built-in chaff winnowing) | Drive: 2.2–7.5 kW (5–15 HP diesel option)
+- Reference Model Variants (Industry Reference Value):
+  | Model | Function / Purity | Dry Maize Output | Motor / Diesel |
+  | --- | --- | --- | --- |
+  | FX-MS15 | Shelling + Blower (≥98%) | 1.0–1.5 t/h | 2.2 kW / 5 HP |
+  | FX-MS30C | Dual Husk & Shell (≥98%) | 1.5–2.5 t/h | 3–4 kW / 8 HP |
+  | FX-MS50 | Auto-Feed High Output (≥99%) | 4.0–6.0 t/h | 5.5–7.5 kW / 15 HP |
+- Engineering Features: Husk-and-shell combination: Available as single sheller, husker, or side-by-side dual-use machine.; Built-in winnowing screen: Separates dust, silk and light chaff cleanly from finished corn kernels.; Gentle high-rate drum: Precision-spaced pegs maximize shelling rate while keeping cobs whole.; All-steel compact frame: Wide flared hopper and smooth belt drive built for seasonal peak loads.
+
+## Export Project Case Studies
+
+### 500-Head Dairy Farm TMR & Winter Silage Line, Kazakhstan
+- URL: https://www.fodderax.com/cases/kazakhstan-dairy-tmr/
+- Country & Region: Kazakhstan (Central Asia & Russia) | Customer: 500-Head Dairy Ranch
+- Capacity & Power: 15–18 t/day TMR + 55 bales/h silage | 380 V / 50 Hz 3-Phase
+- Summary: Complete winter silage reserve and daily weighed FX-TV stationary vertical TMR feeding center engineered for sub-zero forage seasons.
+- Challenge: With long winter months and tough dry corn stalks, the ranch experienced high stem waste and inconsistent daily milk yields when mixing rations manually.
+- Engineering Solution: Fodderax supplied a matched Pillar 01 setup: an FX-SR60 Straw Rubbing Shredder for soft fiber, an FX-RB55 Silage Round Baler & Wrapper for sealed winter reserves, and two FX-TV12 Vertical TMR Mixers with load-cell scales.
+- Supplied Equipment: FX-SR Straw Rubbing Shredder (1 set), FX-RB Silage Round Baler & Wrapper (1 set), FX-TV Vertical TMR Mixer (2 sets)
+- Results: 95%+ — Roughage utilization (minimal stem waste); 2 hrs — Daily ration prep for 500 head; 12+ mo — Wrapped winter silage shelf life
+
+### 3 t/h On-Farm Poultry Feed Workshop, Indonesia
+- URL: https://www.fodderax.com/cases/indonesia-poultry-feed-mill/
+- Country & Region: Indonesia (Southeast Asia) | Customer: 45,000-Bird Layer & Broiler Farm
+- Capacity & Power: 2.5–3.0 t/h mash & Ø 3.5 mm pellets | 380 V / 50 Hz 3-Phase
+- Summary: Compact on-farm maize grinding, 304 stainless batch mixing and ring-die pelleting workshop installed inside an existing 70 m² barn.
+- Challenge: Commercial bagged poultry feed prices eroded farm margins, and humid storage caused bagged feed clumping during the rainy season.
+- Engineering Solution: Engineered a compact U-shaped layout combining an FX-HM60 Cyclone Hammer Mill Grinder, an FX-MR1000 304 stainless Horizontal Ribbon Mixer and an FX-PM250 Ring-Die Pellet Mill.
+- Supplied Equipment: FX-HM Cyclone Hammer Mill (1 set), FX-MR Horizontal Ribbon Mixer (1 set), FX-PM Ring-Die Pellet Mill (1 set)
+- Results: 3 t/h — Fresh daily on-farm feed output; CV ≤ 5% — Uniform vitamin & premix blend; 70 m² — Compact existing barn footprint
+
+### 40HQ Container Batch Order — FX-CC Chaff Cutters, India
+- URL: https://www.fodderax.com/cases/india-chaff-dealer-batch/
+- Country & Region: India (South Asia) | Customer: Regional Agricultural Machinery Importer
+- Capacity & Power: Mixed 0.8–4.5 t/h dairy farm models | 220 V Single-Phase & 415 V 3-Phase / 50 Hz
+- Summary: Repeat 40HQ wholesale container order of FX-CC chaff cutters, FX-CD drum cutters and spare alloy blade kits for regional dairy dealers.
+- Challenge: The importer needed reliable factory lead times, consistent Fodderax deep-blue baked finish across capacities, and stocked wear blades for local after-sales.
+- Engineering Solution: Packed an optimized 40HQ container mixing FX-CC25, FX-CC45 and FX-CD30 Drum Chaff Cutters with knocked-down chutes for higher container density plus matched spare blade & belt kits.
+- Supplied Equipment: FX-CC Chaff Cutter (Batch order), FX-CD Drum Chaff Cutter (Batch order), FX-CG Chaff & Grain Combo (Sample units)
+- Results: 40HQ — Space-optimized container loading; 100% — Units load-tested with serial reports; Repeat — Ongoing regional dealer replenishment
+
+### Diesel-Driven Silage Shredding & Baling Hub, South Africa
+- URL: https://www.fodderax.com/cases/south-africa-silage-baling/
+- Country & Region: South Africa (Africa & Middle East) | Customer: Commercial Forage & Silage Contractor
+- Capacity & Power: 4–6 t/h shredding + 55 bales/h | Diesel Engine & 380 V Dual Setup
+- Summary: High-density commercial baled silage production turning seasonal maize residue into transportable cattle feed bales.
+- Challenge: Power grid outages disrupted seasonal harvesting windows, and loose chopped forage spoiled quickly when sold to neighboring farms.
+- Engineering Solution: Supplied a heavy-duty FX-SR60 Straw Rubbing Shredder with diesel power option paired with an FX-SB60 Automatic Square Baler and FX-RB55 Silage Round Baler & Wrapper.
+- Supplied Equipment: FX-SR Straw Rubbing Shredder (1 set), FX-SB Automatic Square Baler (1 set), FX-RB Silage Round Baler & Wrapper (1 set)
+- Results: Off-grid — Uninterrupted operation during outages; 55/h — High-density wrapped silage bales; FOB/CIF — Direct Durban sea-freight delivery
+
+### 800-Head Beef Feedlot Bale Cutting & Trailed TMR Setup, Uzbekistan
+- URL: https://www.fodderax.com/cases/uzbekistan-beef-forage/
+- Country & Region: Uzbekistan (Central Asia & Russia) | Customer: Beef Fattening Feedlot (800 Head)
+- Capacity & Power: 8–10 t/h bale cutting + 12 m³ PTO TMR | 380 V / 50 Hz + Tractor PTO
+- Summary: Whole-bale FX-TC rotary tub cutting and weighed FX-TT12 trailed PTO TMR feeding engineered for rapid beef fattening cycles.
+- Challenge: Breaking apart large dry hay bales manually took four workers half a shift and created heavy dust across the open feed yard.
+- Engineering Solution: Deployed a high-throughput FX-TC250 Rotary Tub Hay Cutter for whole bales paired with a tractor-towed FX-TT12 Trailed TMR Mixer Wagon with digital load-cell scale.
+- Supplied Equipment: FX-TC Rotary Tub Hay Cutter (1 set), FX-TT Trailed TMR Mixer Wagon (1 set), FX-HM Cyclone Hammer Mill (1 set)
+- Results: Whole bale — Direct bale feeding without manual untying; 12 m³ — Consistent weighed finishing rations; 48 h — Direct remote technical support
+
+### 5 t/h Commercial Ring-Die Pelleting & Bagging Line, Vietnam
+- URL: https://www.fodderax.com/cases/vietnam-commercial-pellet-line/
+- Country & Region: Vietnam (Southeast Asia) | Customer: Commercial Feed & Aquafeed Processor
+- Capacity & Power: 4–5 t/h livestock & aqua pellets | 380 V / 50 Hz 3-Phase
+- Summary: Complete elevated steel-platform batching, FX-WD grinding, FX-MP twin-shaft mixing, FX-PM350 ring-die pelleting, cooling and 25 kg bagging line.
+- Challenge: Needed to upgrade from manual batching to a commercial 5 t/h continuous line capable of running both poultry and sinking aqua pellets.
+- Engineering Solution: Delivered an integrated multi-stage line with FX-SL silos & elevators, FX-WD6660 Water-Drop Hammer Mill, FX-MP1000 Twin-Shaft Paddle Mixer, FX-PM350 Ring-Die Pellet Mill, FX-CL Cooler and FX-BG bagging station.
+- Supplied Equipment: FX-WD Water-Drop Hammer Mill (1 set), FX-MP Twin-Shaft Paddle Mixer (1 set), FX-PM Ring-Die Pellet Mill (1 set)
+- Results: 5 t/h — Continuous multi-shift pellet output; 60–90 s — Twin-shaft mixing cycle time; 2–10 mm — Multi-species quick-swap ring dies
+
+## Published Engineering Guides & Articles
+
+### How to Size a Cattle & Sheep TMR Feed Mixer (3–20 m³) by Herd Count and Alley Width
+- URL: https://www.fodderax.com/news/cattle-sheep-tmr-feed-mixer-sizing-guide/
+- Date: 2026-12-07 | Category: Buying Guides | Read Time: 7 min read
+- Summary: Calculate the right 3–20 m³ vertical, trailed PTO or horizontal TMR feed mixer by cow/sheep count, barn alley width, kW/HP power, and 40HQ shipping.
+- Linked Turnkey Solution: https://www.fodderax.com/solutions/tmr-feed-mixer-manufacturer/
+- Section 1. Core TMR Sizing Math: Fill Factor, Bulk Density & Herd Count — Buying a Total Mixed Ration (TMR) mixer purely by brochure cubic volume often leads to overflow during hay folding or slow two-hour feeding shifts. Engineers size chamber volume from three practical inputs: as-fed daily ration weight per head, feeding cycles per day, and usable fill percentage.
+- Section 2. 3–20 m³ Fodderax TMR Lineup: Capacity, Power, Size & Shipping Specs — The table below summarizes all 15 Fodderax TMR configurations across stationary vertical (FX-TV), tractor-trailed PTO vertical (FX-TT) and low-clearance horizontal (FX-TH) series. All herd ranges (counted at two feedings per day), motor kW, PTO horsepower, overall dimensions, weights and container estimates are Industry Reference Values.
+- Section 3. Barn Alley Width, Door Height & Stationary vs. Trailed Economics — Two barns with identical cattle counts often need completely different TMR layouts once aisle widths, eaves clearance and existing tractors are measured on site.
+- Section 4. Upstream Prep, 50/60 Hz Grid Specs & 40HQ Container Knockdown — High-performing TMR centers avoid bottlenecks both ahead of the mixer and at the destination port.
+- Section 5. Six Inputs to Confirm Before Ordering Your TMR Mixer — Before locking tub size, drive configuration and container loading space with Fodderax engineers, confirm these six ranch parameters:
+
+### Ring-Die vs. Flat-Die Feed Pellet Mill: Which Machine Fits Your Capacity and Budget?
+- URL: https://www.fodderax.com/news/ring-die-vs-flat-die-feed-pellet-mill/
+- Date: 2026-12-07 | Category: Buying Guides | Read Time: 7 min read
+- Summary: Compare FX-PF boiler-free flat-die (90–1,100 kg/h) vs. FX-PM steam ring-die (1.0–18.0 t/h) feed pellet mills: power, die wear, and upgrade thresholds.
+- Linked Turnkey Solution: https://www.fodderax.com/solutions/on-farm-poultry-feed/
+- Section 1. Ring-Die (FX-PM) vs. Flat-Die (FX-PF): Engineering & Cost Comparison — Choosing between a ring-die vs. flat-die pellet mill is the most common crossroad for poultry farms, cattle and sheep ranches, and emerging regional feed suppliers across Indonesia, Southeast Asia, and Africa. While both machines extrude ground mash into uniform cylindrical pellets, they differ sharply in conditioning heat, hourly output ceiling, wear-part longevity, and supporting utilities.
+- Section 2. Model-by-Model Capacity, Motor Power & Shipping Reference Specs — Matching hourly output to daily feed demand prevents underpowered bottlenecks and unnecessary standby kW load. The specifications below cover all standard Fodderax flat-die and ring-die models. All capacity, motor power, dimension, weight, steam, and container figures are Industry Reference Values subject to final formula density and target die hole size.
+- Section 3. Steam Conditioning vs. Boiler-Free Operation: Moisture & Die Life — Pellet hardness, starch digestibility, and storage shelf life depend heavily on how heat and moisture are introduced prior to extrusion. Understanding these mechanics prevents clogged dies on day one and bagged feed spoilage in humid climates.
+- Section 4. When to Start With Flat-Die vs. When to Upgrade to Ring-Die — Overbuying a steam ring-die plant for a small flock ties up capital and leaves boiler capacity idle, while pushing a flat-die machine past 1 t/h for commercial distribution accelerates roller wear and lowers pellet durability.
+- Section 5. Five Details to Confirm Before Requesting a Factory Quote — Before comparing poultry feed pellet machine options or locking container space, share these five operating parameters with Fodderax engineers so we can match exact die compression ratios, motor windings, and spare-part kits:
+
+### 1–5 t/h Animal Feed Pellet Production Line: Equipment List, Power & Shed Height Guide
+- URL: https://www.fodderax.com/news/1-5-tph-feed-pellet-line-equipment-power-shed-height/
+- Date: 2026-12-06 | Category: Buying Guides | Read Time: 7 min read
+- Summary: Complete 1–5 t/h animal feed pellet line sizing: FX-WD, FX-MP & FX-PM equipment list, 55–185 kW power, shed height and 40HQ shipping reference values.
+- Linked Turnkey Solution: https://www.fodderax.com/solutions/1-5-tph-feed-pellet-production-line/
+- Section 1. Complete Equipment List, Power & Shed Height by Capacity Tier — Whether you are launching a regional commercial feed plant or scaling up farm-gate pellet sales for broilers, layers, beef cattle or sheep, sizing a 1–5 t/h animal feed pellet production line comes down to matching throughput across every link—not just oversizing the pelletizer alone.
+- Section 2. Inside the Six Process Stages of a Commercial Pellet Mill Line — Every reliable 1–5 t/h plant follows six connected stages so grain particle size, moisture, conditioning temperature and post-pellet hardness stay stable across continuous multi-hour shifts.
+- Section 3. Workshop Area & Ceiling Height Planning (5.0 m vs. 9.0 m Sheds) — Feed mill layout flexibility determines whether you can use an existing warehouse or must erect a higher steel structure. Taller sheds support gravity-fed tower arrangements with shorter horizontal conveyors; lower sheds trade slightly more floor area for inclined screw or belt transfers.
+- Section 4. Matching Local Voltage (50 Hz vs. 60 Hz) & Steam Boiler Sizing — Two site utilities cause the majority of avoidable delays during feed mill commissioning: motor frequency mismatches and undersized steam conditioning supply.
+- Section 5. Container Loading, Wear Parts & Pre-Quote Checklist — A complete 1–2 t/h feed pellet line normally loads into 1× 40HQ container, while 3–5 t/h steel-platform plants require 2× 40HQ containers (Industry Reference Values). Every machine completes no-load and loaded test runs at our factory test base prior to crating, with numbered wiring harnesses and bolted flanges designed for straightforward field assembly.
+
+### Chaff Cutter (FX-CC) vs. Straw Rubbing Shredder (FX-SR): How to Choose
+- URL: https://www.fodderax.com/news/how-to-choose-chaff-cutter-vs-straw-shredder/
+- Date: 2026-11-20 | Category: Buying Guides | Read Time: 6 min read
+- Summary: Matching wet green pasture vs. hard dry corn stalks, cut length by animal species, and electric, diesel or tractor PTO power before requesting a factory quote.
+- Section 1. Start With Your Feedstock: Fresh Green Grass or Hard Dry Stalks? — The single biggest mistake farms make when ordering forage machinery is buying a plain knife-only chaff cutter for hard, dry corn stalks — or buying a fine pulverizer for juicy green Napier grass.
+- Section 2. Match Hourly Capacity to Your Herd Size — Size your machine so daily forage preparation finishes in 1–2 hours rather than running a tiny machine all day. Overworking an undersized cutter increases blade wear and labor time.
+- Section 3. Electric Motor, Diesel Engine or Tractor PTO? — Always verify your site power before confirming an order. Machines below 1.5 t/h can run on 220 V single-phase power; 2–18 t/h machines perform far more reliably on 380–415 V three-phase power (50 Hz or 60 Hz).
+- Section 4. Check Spare Blade Availability Before Buying — Blades, belts and intake chains are normal wear parts on every forage machine. Always order one spare set of alloy blades inside the initial crate so seasonal harvesting never stops waiting for courier parts.
+
+### Two 40HQ Containers of FX-SR & FX-TV TMR Machines Dispatched to Central Asia
+- URL: https://www.fodderax.com/news/two-40hq-containers-shipped-central-asia/
+- Date: 2026-11-16 | Category: Company News | Read Time: 3 min read
+- Summary: Factory load-test sign-off, anti-rust wrapping, Fodderax branded plywood export cases and matched wear-blade kits loaded for winter silage season.
+- Section 1. Equipment Scope for Winter Silage & TMR Feeding — Fodderax completed final load testing and container dispatch for two 40HQ containers bound for scale dairy and beef ranches in Central Asia. The shipment combines FX-SR Straw Rubbing Shredders, FX-RB Silage Round Baler-Wrappers and FX-TV Stationary Vertical TMR Mixers wired for 380 V / 50 Hz three-phase substations.
+- Section 2. Per-Unit Running Test & Export Crating — Every machine completed no-load and loaded verification at our test base, with inspection videos and serial-numbered test sheets shared with the buyer prior to crating.
+
+### Payback Math: Building a 0.5–3 t/h On-Farm Poultry Self-Mix Workshop
+- URL: https://www.fodderax.com/news/on-farm-poultry-feed-workshop-economics/
+- Date: 2026-11-08 | Category: Industry News | Read Time: 5 min read
+- Summary: Comparing bagged commercial feed costs against a compact FX-HM grinding, FX-MR 304 stainless mixing and FX-PF boiler-free or FX-PM ring-die pelleting workshop.
+- Section 1. Why Feed Cost Drives Poultry Farm Margins — Across Southeast Asia, South Asia and Africa, commercial feed accounts for roughly two-thirds of live broiler and egg production cost. When farms source local maize and soybean meal directly and process fresh mash or pellets on site, they retain distributor margin and avoid stale stored bags.
+- Section 2. Typical Equipment Configuration by Flock Size — A self-mixing workshop does not need a multi-story factory. Most 10,000–60,000 bird operations run cleanly inside a single-level 50–80 m² shed.
+- Section 3. Protecting Flock Uniformity With 304 Stainless Mixing — Mineral premixes and amino acids represent a small percentage by weight but drive egg-shell strength and growth rate. Using a dedicated FX-MR 304 Stainless Ribbon Mixer or FX-MP Twin-Shaft Paddle Mixer ensures consistent nutrition in every feeder tray.
+
+### Stationary Vertical (FX-TV), Trailed (FX-TT) vs. Horizontal TMR (FX-TH): Which Fits Your Barn?
+- URL: https://www.fodderax.com/news/vertical-vs-horizontal-tmr-mixer-guide/
+- Date: 2026-10-28 | Category: Buying Guides | Read Time: 5 min read
+- Summary: Compare fiber preservation, bale handling, tractor PTO mobility, barn ceiling height and bunk dispensing across all three Fodderax TMR architectures.
+- Linked Turnkey Solution: https://www.fodderax.com/solutions/tmr-feed-mixer-manufacturer/
+- Section 1. Stationary Vertical (FX-TV) & Trailed PTO Vertical (FX-TT) — Vertical conical TMR mixers use heavy serrated vertical augers with minimal pinch points, allowing them to cut whole hay bales and fibrous silage gently while preserving 2–5 cm effective fiber length.
+- Section 2. When a Horizontal TMR Mixer (FX-TH) Makes More Sense — FX-TH Horizontal TMR mixers (3–16 m³) sit lower to the ground for standard-height barns and sheep sheds, producing a finer, uniform blend ideal for sheep, goats and pre-chopped cattle rations.
+
+### Inside Our Factory Test Base: Why Every FX Machine Ships With a Unit Report
+- URL: https://www.fodderax.com/news/factory-test-base-iso-quality-control/
+- Date: 2026-10-15 | Category: Company News | Read Time: 4 min read
+- Summary: How no-load trials, rotor balance checks and serial component records prevent day-one breakdowns on overseas farms.
+- Section 1. Why Remote Farms Cannot Afford Untested Machinery — When a machine travels thousands of kilometers by sea to a ranch in East Africa, Indonesia or Central Asia, a loose bearing housing or unbalanced rotor delays an entire harvest window.
+- Section 2. What Our Pre-Dispatch Checklist Records — Each machine ships with its own archived inspection sheet and test-run video.
+
+### Anaerobic Round Bale Silage: Moisture, Density & Film Layer Guidelines
+- URL: https://www.fodderax.com/news/wrapped-round-bale-silage-best-practices/
+- Date: 2026-10-04 | Category: Industry News | Read Time: 4 min read
+- Summary: Key fermentation parameters that keep FX-RB wrapped corn and pasture silage fresh for 12–24 months without concrete silage pits.
+- Section 1. Hit the 60–68% Moisture Window — Good lactic fermentation requires rapid oxygen removal and sufficient soluble sugars. Forage above 75% moisture produces effluent loss and poor fermentation; forage below 50% traps oxygen pockets that cause mold.
+- Section 2. Choosing 2, 4 or 6 Stretch-Film Layers — Our FX-RB Silage Round Baler & Wrapper adjusts automatically between 2 and 6 layers of UV-stabilized stretch film depending on planned storage duration and handling distance.

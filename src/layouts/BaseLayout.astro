@@ -46,6 +46,7 @@ const orgSchema = {
   legalName: SITE.legalName,
   url: SITE.url,
   logo: `${SITE.url}/images/brand/logo-light.png`,
+  foundingDate: '1973',
   email: SITE.email,
   telephone: SITE.phoneDisplay,
   contactPoint: {
@@ -61,6 +62,16 @@ const orgSchema = {
     addressRegion: 'Henan',
     addressCountry: 'CN',
   },
+  knowsAbout: [
+    'Animal Feed Machinery',
+    'TMR Feed Mixers',
+    'Ring-Die Feed Pellet Mills',
+    'Flat-Die Feed Pellet Machines',
+    'Silage Round Balers and Wrappers',
+    'Forage Processing Equipment',
+    'Turnkey Commercial Feed Mills',
+    'Floating Aquafeed Extruders',
+  ],
   sameAs: SITE.socials.map((s) => s.href),
 };
 ---
@@ -77,6 +88,7 @@ const orgSchema = {
       <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
     ))}
     <link rel="icon" type="image/png" href="/images/brand/favicon.png" />
+    <link rel="alternate" type="text/plain" title="Fodderax LLMs.txt" href="/llms.txt" />
     <link rel="preload" href="/fonts/Figtree-VF.ttf" as="font" type="font/ttf" crossorigin />
     {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
     {noindex && <meta name="robots" content="noindex, nofollow" />}

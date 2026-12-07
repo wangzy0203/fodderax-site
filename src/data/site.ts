@@ -253,6 +253,14 @@ export const DEDICATED_GUIDES = [
     summary: '0.8–5 t/h FX-PV vertical ring-die hay, alfalfa & straw pelletizing without steam boilers',
     pillars: ['ruminant-forage-tmr', 'commercial-feed-aqua'],
   },
+  {
+    code: 'P5',
+    name: 'TMR Feed Mixer Manufacturer (3–20 m³)',
+    shortName: 'TMR Mixers (3–20 m³)',
+    slug: 'tmr-feed-mixer-manufacturer',
+    summary: 'Stationary vertical (FX-TV), trailed PTO (FX-TT) & low-barn horizontal (FX-TH) cattle & sheep TMR lines',
+    pillars: ['ruminant-forage-tmr'],
+  },
 ] as const;
 
 export const ALL_PRODUCTS = PRODUCT_CATEGORIES.flatMap((c) =>
