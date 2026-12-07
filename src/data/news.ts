@@ -40,6 +40,191 @@ export const NEWS_CATEGORIES: { key: NewsCategoryKey; label: string; desc: strin
 
 export const NEWS_ARTICLES: NewsArticle[] = [
   {
+    slug: 'silage-round-baler-wrapper-vs-hydraulic-square-baler',
+    category: 'guides',
+    categoryLabel: 'Buying Guides',
+    title: 'Silage Round Baler-Wrapper (FX-RB) vs. Hydraulic Square Baler (FX-SB): Storage & Transport Math',
+    seoTitle: 'Silage Baler & Wrapper vs. Square Baler Guide | Fodderax',
+    excerpt: 'Compare FX-RB silage round baler-wrappers (45–260 kg) vs. FX-SB hydraulic square balers (40–80 t): film sealing, 40HQ bale loads & storage math.',
+    date: '2026-12-07',
+    readTime: '7 min read',
+    author: 'Fodderax Engineering Team',
+    cover: '/images/company/showroom-arch-v2.webp',
+    tags: [
+      'silage baler and wrapper vs square baler',
+      'hydraulic square hay baler',
+      '40hq container bale load',
+      'FX-RB round baler',
+      'FX-SB square baler',
+    ],
+    recommendedProductSlug: 'silage-round-baler-wrapper',
+    relatedProductSlugs: [
+      'silage-round-baler-wrapper',
+      'automatic-square-baler',
+      'straw-rubbing-shredder',
+      'trailed-silage-chopper',
+      'silage-pit-unloader',
+    ],
+    relatedSolution: {
+      href: '/solutions/ruminant-forage-tmr/',
+      kicker: 'Forage & Silage Solutions',
+      title: 'Cattle & Sheep Forage, TMR & Bedding Turnkey Solutions',
+      desc: 'Pair FX-SR straw rubbing shredders with FX-RB round baler-wrappers or FX-SB hydraulic square balers for 50/60 Hz electric or off-grid diesel hubs.',
+      ctaLabel: 'Explore Forage & Baling Lineup →',
+    },
+    sections: [
+      {
+        id: 'round-vs-square-engineering',
+        heading: '1. FX-RB Round Baler-Wrapper vs. FX-SB Hydraulic Square Baler: Core Differences',
+        paragraphs: [
+          'Commercial forage stations and scale cattle or sheep ranches across Saudi Arabia, Kazakhstan, and South Africa face the same decision before harvest season: invest in an integrated round silage baler and wrapper, or buy a horizontal hydraulic square baler. Both compress chopped forage into dense handling units, yet they solve very different storage and freight economics.',
+          'An FX-RB Silage Round Baler & Wrapper packs 55%–68% moisture chopped corn stalks, alfalfa or pasture grass inside a ribbed steel roller chamber, ties with twine or forage net, and wraps 2–6 layers of UV stretch film in one sequence for pit-free outdoor anaerobic fermentation lasting 12–24 months (up to 2–3 years under sound film sealing, Industry Reference Value). An FX-SB Automatic Hydraulic Square Baler uses 40–80 tons of horizontal cylinder thrust to press dry hay, rubbed straw or bagged corn silage to 260–400 kg/m³ compaction density (Industry Reference Value) into flat-sided rectangular bales built for tight warehouse stacking and commercial truck or container shipping.',
+        ],
+        table: {
+          headers: [
+            'Comparison Criterion',
+            'FX-RB Round Baler & Wrapper (Industry Ref.)',
+            'FX-SB Hydraulic Square Baler (Industry Ref.)',
+          ],
+          rows: [
+            [
+              'Compression Mechanics',
+              'Ribbed steel roller chamber + twin-belt rotary wrapper',
+              'Horizontal twin/triple hydraulic cylinder chamber (40–80 t thrust)',
+            ],
+            [
+              'Hourly Output Rate',
+              '35–65 bales/h (3–11 t/h across FX-RB55–RB70)',
+              '40–85 bales/h (25–120 kg/bale across FX-SB40–SB80)',
+            ],
+            [
+              'Best-Fit Feedstock',
+              'High-moisture 55%–68% chopped corn silage, Napier grass & fresh alfalfa',
+              'Dry alfalfa hay, rubbed corn/wheat straw & bagged wet silage for resale',
+            ],
+            [
+              'Sealing & Tying Method',
+              'Auto twine or net bind + 2–6 layers of 250 mm × 1800 m UV stretch film',
+              'Pre-mounted plastic silage bags or automatic twine/wire rectangular strapping',
+            ],
+            [
+              'Storage & Freight Edge',
+              'Zero concrete bunker needed; individual outdoor airtight fermentation',
+              'Minimal gap stacking on flatbeds, barns & 40HQ containers for commercial resale',
+            ],
+            [
+              'Power & Grid Options',
+              '7.2–18 kW (50/60 Hz) or 15–20 HP diesel (FX-RB55/60)',
+              '7.5–22 kW 380–415V 3-phase (50/60 Hz); FX-SB80 adds air-cooled oil radiator',
+            ],
+          ],
+        },
+      },
+      {
+        id: 'model-matrix-specs',
+        heading: '2. Full FX-RB & FX-SB Model Matrix: Output, Power & Machine Shipping',
+        paragraphs: [
+          'Sizing your baler depends on hourly shredder feeding rate, desired single-bale handling weight (manual carry vs. loader forks), and destination sea-freight container volume. All bale weights, outputs, kW/HP power ratings, dimensions, and machine container loads below are Industry Reference Values subject to final crop moisture and factory confirmation.',
+        ],
+        table: {
+          headers: [
+            'Model (Industry Ref.)',
+            'Bale Size & Single-Bale Weight',
+            'Hourly Output (Ref.)',
+            'Power / Hydraulic Drive (Ref.)',
+            'Machine Size, Weight & Container (Ref.)',
+          ],
+          rows: [
+            [
+              'FX-RB55 (Round)',
+              'Ø 550 × 520 mm · 45–85 kg',
+              '50–65 bales/h (3–5 t/h)',
+              '5.5+1.1+0.55 kW (~7.2 kW) or 15–18 HP diesel',
+              '3600×1450×1580 mm · 680–850 kg · 20GP: 3 / 40HQ: 7–8',
+            ],
+            [
+              'FX-RB60 (Round)',
+              'Ø 600 × 520 mm · 60–100 kg',
+              '45–60 bales/h (4–6 t/h)',
+              '7.5+1.1+0.75 kW (~9.4 kW) or 20 HP diesel',
+              '3800×1550×1650 mm · 850–1,050 kg · 20GP: 2–3 / 40HQ: 6',
+            ],
+            [
+              'FX-RB70 (Round)',
+              'Ø 700 × 700 mm · 180–260 kg',
+              '35–50 bales/h (7–11 t/h)',
+              '11–15 kW + 3 kW aux. (~14–18 kW total)',
+              '4500×1900×2000 mm · 1,350–1,800 kg · 20GP: 1–2 / 40HQ: 3–4',
+            ],
+            [
+              'FX-SB40 (40 t Square)',
+              '700×450×350 mm · Hay 25–35 / Silage 50–65 kg',
+              '40–55 bales/h',
+              '7.5–11 kW 3-phase (50/60 Hz)',
+              '3200×1250×1500 mm · 1,100–1,400 kg · 20GP: 3 / 40HQ: 7',
+            ],
+            [
+              'FX-SB60 (60 t Square)',
+              '800×500×400 mm · Hay 35–50 / Silage 70–95 kg',
+              '50–70 bales/h',
+              '15–18.5 kW PLC hydraulic (50/60 Hz)',
+              '3800×1450×1650 mm · 1,800–2,300 kg · 20GP: 2 / 40HQ: 4–5',
+            ],
+            [
+              'FX-SB80 (80 t Square)',
+              '850×550×450 mm · Hay 50–70 / Silage 90–120 kg',
+              '65–85 bales/h',
+              '22 kW + air-cooled hydraulic oil radiator',
+              '4300×1650×1800 mm · 2,600–3,200 kg · 20GP: 1 / 40HQ: 3',
+            ],
+          ],
+        },
+      },
+      {
+        id: 'storage-and-40hq-bale-math',
+        heading: '3. Storage Footprint & 40HQ Container Bale-Load Math',
+        paragraphs: [
+          'Understanding commercial silage bale shipping and yard stacking math starts with container geometry. Standard 40HQ high-cube containers measure 12,032 × 2,352 × 2,698 mm internally with a 2,585 mm door opening (~68 m³ volume) and a typical ≤ 26 ton safe payload ceiling, while 20GP boxes hold 5,898 × 2,352 × 2,393 mm (~28 m³, ≤ 21–24 tons, Industry Reference Values).',
+          'Because a circular cross-section fills only π/4 (78.5%) of its enclosing square footprint, stacked round bales inherently leave roughly 21.5% interstitial air gap before pallet spacing — whereas flat-faced FX-SB square bales stack tight to walls and decks. How that translates into actual truck or 40HQ container loads depends sharply on whether you ship dry hay or wet silage:',
+        ],
+        bullets: [
+          'Commercial dry hay & straw haulage (FX-SB advantage): On lightweight dry alfalfa hay or rubbed straw, truckers cube out before weighing out. Using theoretical geometric packing inside 40HQ dimensions (2,585 mm door height, before ~5%–15% pallet/dunnage allowance), FX-SB40 bales (0.110 m³, 25–35 kg dry) stack up to ~595 bales (~65.6 m³, ~14.9–20.8 t), FX-SB60 bales (0.160 m³, 35–50 kg dry) pack up to ~360 bales (~57.6 m³, ~12.6–18.0 t), and FX-SB80 bales (0.210 m³, 50–70 kg dry) reach ~280 bales (~58.9 m³, ~14.0–19.6 t, Industry Reference Values).',
+          'High-moisture wet silage freight (weight-limited): At 55%–68% moisture, both round and square bales hit the ~26 t 40HQ payload cap before filling all 68 m³. For example, 75–85 kg FX-RB55 round bales reach 26 tons at ~305–345 bales (versus ~336 upright grid slots), while heavy 90–120 kg wet FX-SB80 silage blocks cap around ~216–288 bales under 26 tons (Industry Reference Values).',
+          'Outdoor pitless preservation safety (FX-RB advantage): When storing wet silage outdoors on a dairy or beef ranch rather than trucking daily, FX-RB wins on spoilage protection. Each 250 mm × 1800 m UV stretch-film roll wraps roughly 50–65 FX-RB55 bales (Industry Reference Value): use 2–3 film layers for 2–4 months feeding, 4 layers for 6–12 months ranch storage, or 6 layers for 12–24+ months harsh sun/multi-handling — avoiding corner-tear risks common when forklift-stacking bagged square silage.',
+          'Handling weight by farm labor vs. machinery: FX-RB55 (45–85 kg) and FX-SB40 (25–65 kg) allow two-person manual roll/carry on small farms, whereas FX-RB70 (180–260 kg) and FX-SB80 (50–120 kg) require tractor bale spears or pallet forks.',
+        ],
+      },
+      {
+        id: 'upstream-shredding-power-cooling',
+        heading: '4. Upstream Straw Rubbing, 50/60 Hz Power & Desert Hydraulic Cooling',
+        paragraphs: [
+          'Baler throughput and film integrity depend heavily on upstream forage preparation and matching motor/cooling specs to local ranch conditions.',
+        ],
+        bullets: [
+          'Always rub or chop stalks to 1–3 cm first (FX-SR / FX-SC): Feeding unshredded stiff maize stalks creates air pockets inside bales and pierces stretch film or silage bags from within. Pairing an FX-SR Straw Rubbing Shredder (FX-SR40 at 3.5–4.5 t/h wet / 1.8–2.5 t/h dry, FX-SR60 at 5.0–7.0 t/h wet, or FX-SR100 at 8.0–12.0 t/h wet, Industry Reference Value) splits hard nodes into soft filaments that pack denser; FX-SB hoppers can mount directly under an FX-SR discharge chute for continuous one-pass baling. Large harvest crews cutting green whole maize use an FX-SC Trailed Silage Chopper (5.0–18.0 t/h).',
+          'Chamber rollers, pneumatic vs. electric actuation & net/twine flexibility (FX-RB): Confirm reinforced anti-rust steel baling rollers with external bearing housings rather than thin aluminum rollers so acidic silage effluent does not corrode bearings. Verify whether the baling chamber opens electrically or pneumatically (and whether an air compressor is included), and confirm dual twine/forage-net compatibility plus one-touch 2/4/6 layer PLC control.',
+          '50 Hz vs. 60 Hz motors & off-grid diesel (Saudi vs. South Africa / Kazakhstan): South Africa and Kazakhstan use 380–415V/50Hz power (or off-grid 15–20 HP diesel builds on FX-RB55/60 equipped with auxiliary alternator/generator power for wrapper motors). Saudi Arabia runs 380V/60Hz: never run 50Hz motors on 60Hz grids (20% overspeed overheats windings); specify factory 60Hz motors (+5–10 days fabrication, Industry Reference Value).',
+          'Air-cooled hydraulic oil radiators for hot climates (FX-SB): Continuous 60–80 ton ram cycling in 40–45 °C Saudi or African summers overheats uncooled oil tanks quickly. FX-SB80 includes an air-cooled hydraulic oil radiator as standard, and Fodderax recommends adding oil cooling on FX-SB40/60 units destined for hot regions.',
+        ],
+      },
+      {
+        id: 'pre-quote-checklist',
+        heading: '5. Six Inputs to Confirm Before Requesting a Factory Baler Quote',
+        paragraphs: [
+          'Share these six operating details with Fodderax engineers so we can match exact machine throughput, upstream shredder coupling, voltage, and spare-consumable packing inside your container:',
+        ],
+        bullets: [
+          'Primary crop and moisture range (55%–68% wet corn/Napier silage for anaerobic fermentation vs. dry alfalfa hay or wheat/rice straw).',
+          'Operating model (on-farm outdoor ranch storage vs. commercial bagged forage resale hauled by truck or 40HQ container).',
+          'Target hourly tonnage (3–11 t/h on FX-RB55/60/70 vs. 40–85 bales/h on FX-SB40/60/80) and existing loader or manual handling capacity.',
+          'Upstream preparation status (whether you already run a chopper/shredder or need a matched FX-SR40/60/100 or FX-SC chopper coupled to the hopper).',
+          'Site power and ambient climate (380–415V/50Hz, 380V/60Hz for Saudi Arabia, or off-grid diesel, plus summer temperatures for hydraulic oil cooling).',
+          'Destination port (such as Jeddah, Dammam, Durban or Almaty via Khorgos) and opening consumable order (250 mm × 1800 m UV stretch-film rolls, forage net/twine, hydraulic seals and alloy shredder blades).',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'cattle-sheep-tmr-feed-mixer-sizing-guide',
     category: 'guides',
     categoryLabel: 'Buying Guides',

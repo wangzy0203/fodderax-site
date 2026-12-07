@@ -85,7 +85,8 @@ Category overview: https://www.fodderax.com/products/poultry-self-mix-workshops/
 ### Pillar 04: Ranch & Feed Mill Retrofit & Smart Upgrade
 - [L1–L3 Retrofit & FX-PL PLC Upgrade](https://www.fodderax.com/products/retrofit-smart-upgrade/): Phased mechanical linking, dust capture, PLC weighing and smart silo/barn sensors
 
-## Engineering Buying Guides & Articles (9 Published)
+## Engineering Buying Guides & Articles (10 Published)
+- [Silage Round Baler-Wrapper (FX-RB) vs. Hydraulic Square Baler (FX-SB): Storage & Transport Math](https://www.fodderax.com/news/silage-round-baler-wrapper-vs-hydraulic-square-baler/): (2026-12-07 · Buying Guides) Compare FX-RB silage round baler-wrappers (45–260 kg) vs. FX-SB hydraulic square balers (40–80 t): film sealing, 40HQ bale loads & storage math.
 - [How to Size a Cattle & Sheep TMR Feed Mixer (3–20 m³) by Herd Count and Alley Width](https://www.fodderax.com/news/cattle-sheep-tmr-feed-mixer-sizing-guide/): (2026-12-07 · Buying Guides) Calculate the right 3–20 m³ vertical, trailed PTO or horizontal TMR feed mixer by cow/sheep count, barn alley width, kW/HP power, and 40HQ shipping.
 - [Ring-Die vs. Flat-Die Feed Pellet Mill: Which Machine Fits Your Capacity and Budget?](https://www.fodderax.com/news/ring-die-vs-flat-die-feed-pellet-mill/): (2026-12-07 · Buying Guides) Compare FX-PF boiler-free flat-die (90–1,100 kg/h) vs. FX-PM steam ring-die (1.0–18.0 t/h) feed pellet mills: power, die wear, and upgrade thresholds.
 - [1–5 t/h Animal Feed Pellet Production Line: Equipment List, Power & Shed Height Guide](https://www.fodderax.com/news/1-5-tph-feed-pellet-line-equipment-power-shed-height/): (2026-12-06 · Buying Guides) Complete 1–5 t/h animal feed pellet line sizing: FX-WD, FX-MP & FX-PM equipment list, 55–185 kW power, shed height and 40HQ shipping reference values.
