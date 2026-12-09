@@ -40,6 +40,177 @@ export const NEWS_CATEGORIES: { key: NewsCategoryKey; label: string; desc: strin
 
 export const NEWS_ARTICLES: NewsArticle[] = [
   {
+    slug: 'specifying-380v-60hz-feed-tmr-machinery-saudi-arabia',
+    category: 'guides',
+    categoryLabel: 'Buying Guides',
+    title: 'Specifying 380V / 60Hz Feed & TMR Machinery for Saudi Arabia (SABER, Motors & Heat Control)',
+    seoTitle: '380V/60Hz Feed & TMR Machinery: Saudi Arabia | Fodderax',
+    excerpt: 'Saudi 380V/60Hz feed & TMR buyer guide: native 60Hz motors, 45°C hydraulic oil cooling, FX-PM/FX-SB/FX-TV specs, 40HQ knockdown & SABER clearance.',
+    date: '2026-12-09',
+    readTime: '7 min read',
+    author: 'Fodderax Engineering Team',
+    cover: '/images/delivery/del-v2-03-tmr-trailer.webp',
+    tags: [
+      'feed machinery 380v 60hz saudi arabia',
+      'cattle feed plant saudi arabia',
+      '50hz vs 60hz motor pellet mill',
+      'saber compliance agricultural machinery',
+      'desert hydraulic oil cooling tmr',
+    ],
+    recommendedProductSlug: 'vertical-tmr-mixer',
+    relatedProductSlugs: [
+      'vertical-tmr-mixer',
+      'trailed-tmr-mixer-wagon',
+      'automatic-square-baler',
+      'ring-die-pellet-mill',
+      'vertical-ring-die-pellet-mill',
+    ],
+    relatedSolution: {
+      href: '/solutions/cattle-tmr-feed-plant-saudi-arabia/',
+      kicker: 'Saudi 60 Hz Solution',
+      title: 'Cattle TMR, Silage Baling & Feed Plants Built for Saudi Arabia (380V/60Hz)',
+      desc: 'Compare native 380V/60Hz FX-TV/TT/TH TMR mixers, FX-RB/SB balers and 1–5 t/h pellet lines with Jeddah/Dammam shipping & SABER document support.',
+      ctaLabel: 'Explore Saudi 60 Hz Setup →',
+    },
+    sections: [
+      {
+        id: '50hz-vs-60hz-motors',
+        heading: '1. 50 Hz vs. 60 Hz Industrial Power: Preventing Day-One Motor & Gearbox Failures',
+        paragraphs: [
+          'Dairy ranches, sheep and goat feedlots, camel ration centers, and commercial feed plants across Saudi Arabia operate on 60 Hz industrial power (220 V / 380 V / 440 V / 480 V, 60 Hz), whereas standard domestic machinery in China is built for 380 V / 50 Hz three-phase or 220 V / 50 Hz single-phase grids (units at 4 kW and above generally require three-phase power, Industry Reference Value).',
+          'Connecting a standard 50 Hz induction motor to a Saudi 60 Hz substation raises synchronous shaft speed by roughly 20%. On high-torque equipment such as FX-PM ring-die pellet mills, FX-TV/TH TMR mixers, or FX-SB hydraulic balers, that 20% overspeed spikes amperage, accelerates gearbox oil heating, and risks rapid winding burnout. Always specify factory-wound 60 Hz motors (typically adding 5–10 days to fabrication, Industry Reference Value) paired with matching 60 Hz contactors and thermal relays.',
+        ],
+        bullets: [
+          'High-kW motor starters: Motors at 37 kW and above (such as FX-PM320/350/420/508 pellet mills, FX-PV450–850 alfalfa pellet mills, and FX-TV16/20 TMR mixers) should ship with star-delta or soft-starter control cabinets wired for 380 V / 60 Hz.',
+          'Remote off-grid ranch drives: Where grid power is unavailable, specify diesel engines or tractor PTO (540 rpm or 1000 rpm, 6-spline or 8-spline). While 1 kW equals ~1.36 HP mathematically, actual diesel sizing uses motor kW × 1.5–1.8 for torque headroom—for example, pairing an 11 kW electric rating with an 18–22 HP diesel engine (Industry Reference Value).',
+          'Pre-dispatch 60 Hz testing: Confirm that motor amperage, phase sequence, and load-cell indicators (110/220 V or 12 V battery/tractor power on FX-TT trailed wagons) are bench-verified and recorded on video before crating.',
+        ],
+      },
+      {
+        id: 'saudi-60hz-equipment-matrix',
+        heading: '2. Saudi 60 Hz Equipment Matrix: TMR Mixers, Balers & Feed Pellet Mills',
+        paragraphs: [
+          'Whether starting with a single forage baler or commissioning a 3–5 t/h commercial compound feed plant (MOQ is 1 unit across all Fodderax models), every machine must match Saudi voltage, ambient heat, and container geometry. All capacities, motor ratings, dimensions, weights, and container counts below are Industry Reference Values subject to final crop density and factory confirmation.',
+        ],
+        table: {
+          headers: [
+            'Model Series (Industry Ref.)',
+            'Capacity / Herd Scale (Ref.)',
+            '60 Hz Motor / Drive Spec (Ref.)',
+            'Dimensions L×W×H & Weight (Ref.)',
+            '20GP / 40HQ Container Load (Ref.)',
+          ],
+          rows: [
+            [
+              'FX-TV08 (Vertical TMR)',
+              '8 m³ · 150–300 cattle or 1,000–1,500 sheep (2×/day)',
+              '22–30 kW + 2.2 kW hyd. (380V/60Hz)',
+              '4500×2100×2400 mm · 2,800–3,300 kg',
+              '40HQ: 2 units (top ring removed)',
+            ],
+            [
+              'FX-TV12 (Vertical TMR)',
+              '12 m³ · 300–500 cattle (2×/day)',
+              '30–37 kW + 2.2 kW hyd. (380V/60Hz)',
+              '5500×2300×2600 mm · 4,200–4,800 kg',
+              '40HQ: 1–2 units (knockdown legs/chute)',
+            ],
+            [
+              'FX-TT12 (Trailed PTO TMR)',
+              '12 m³ · 350–600 cattle',
+              '90–115 HP Tractor PTO (540 rpm)',
+              '6000×2350×2700 mm · 4,800–5,600 kg',
+              '40HQ: 1 unit (wheels/ring removed)',
+            ],
+            [
+              'FX-TH05 (Horiz. TMR)',
+              '5 m³ · 80–150 cattle or 500–1,000 sheep',
+              '18.5 kW (60Hz) or 50 HP PTO',
+              '4000×2000×2100 mm · 2,200–2,800 kg',
+              '20GP: 1 / 40HQ: 2–3 units',
+            ],
+            [
+              'FX-RB55 / RB60 (Round Baler)',
+              '3–6 t/h (45–65 bales/h · 45–100 kg)',
+              '~7.2–9.4 kW (60Hz) or 15–20 HP diesel',
+              '3600–3800×1450–1550×1580–1650 mm · 680–1,050 kg',
+              '20GP: 2–3 / 40HQ: 6–8 units',
+            ],
+            [
+              'FX-SB60 (60 t Square Baler)',
+              '50–70 bales/h (35–50 kg hay / 70–95 kg silage)',
+              '15–18.5 kW PLC hyd. (380V/60Hz)',
+              '3800×1450×1650 mm · 1,800–2,300 kg',
+              '20GP: 2 / 40HQ: 4–5 units',
+            ],
+            [
+              'FX-SB80 (80 t Square Baler)',
+              '65–85 bales/h (50–70 kg hay / 90–120 kg silage)',
+              '22 kW + std. air-cooled oil radiator (60Hz)',
+              '4300×1650×1800 mm · 2,600–3,200 kg',
+              '20GP: 1 / 40HQ: 3 units',
+            ],
+            [
+              'FX-PM250 / PM320 (Pellet Mill)',
+              '1.0–4.0 t/h livestock pellets (Ø 2.0–10.0 mm)',
+              '22–37 kW + 2.6–3.7 kW aux. (60Hz) + steam',
+              '1850–2150×850–950×1650–1850 mm · 1,000–2,100 kg',
+              '20GP: 4–6 / 40HQ: 10–14 units',
+            ],
+            [
+              'FX-PV560 (Alfalfa Pellet Mill)',
+              '1.5–2.2 t/h pure grass/alfalfa (12%–18% moist.)',
+              '90 / 110 / 132 kW (380V/60Hz) + lube cooling',
+              '2600×1300×2300 mm · 5,500–6,500 kg',
+              '20GP: 2 / 40HQ: 4 units',
+            ],
+          ],
+        },
+      },
+      {
+        id: 'desert-heat-and-wear-control',
+        heading: '3. Desert Heat Control (40–45 °C+): Hydraulic Oil Cooling & Heavy Wear Specs',
+        paragraphs: [
+          'Ambient temperatures in Riyadh, Al-Kharj, Qassim, and Dammam routinely exceed 40–45 °C during summer feeding and hay baling shifts. Equipment engineered only for temperate climates often suffers hydraulic thermal tripping, bearing seizure, and rapid UV degradation.',
+        ],
+        bullets: [
+          'Air-cooled hydraulic oil radiators on balers (FX-SB): Compressing dry alfalfa hay or rubbed straw at 40–80 tons of hydraulic thrust to 260–400 kg/m³ density (Industry Reference Value) generates continuous pump heat. FX-SB80 (80 t, 22 kW) ships with an air-cooled hydraulic oil radiator as standard; for Saudi ranches ordering FX-SB40 or FX-SB60, Fodderax strongly recommends adding the air-cooled radiator option to prevent afternoon shutdowns.',
+          'Vertical alfalfa pellet gearbox cooling (FX-PV): Pressing 60%–100% pure dry alfalfa or Rhodes grass requires a vertical FX-PV ring-die mill (FX-PV450 to FX-PV850, 0.8–5.0 t/h, Industry Reference Value) to avoid horizontal hopper bridging. Because vertical mills run at high friction heat without steam, confirm automatic timed grease lubrication plus an external gearbox oil air/water cooling circulation pump.',
+          'Horizontal ring-die cooling & boiler sizing (FX-PM): Commercial FX-PM lines pair 304 stainless steam conditioning (75–85 °C, 0.2–0.4 MPa saturated steam at ~80–350 kg/h across FX-PM250–350, Industry Reference Value) with vacuum-hardened 4Cr13 stainless ring dies (~800–1,500 t service life) and an optional external gearbox oil-cooling pump. Follow immediately with an FX-CL counterflow cooler so pellets drop to ambient +3–5 °C and ≤12.5% moisture.',
+          'Thickened TMR steel & UV silage film (FX-TV/TT/TH & FX-RB): Specify 14–20 mm floor plates, 8–10 mm tub walls, and 12–16 mm manganese steel auger blades (Industry Reference Value), plus 304 stainless tub liners on FX-TH mixers handling acidic silage. For outdoor round silage bales, wrap 4–6 layers of 250 mm × 1800 m UV-stabilized stretch film (~50–65 FX-RB55 bales per roll, Industry Reference Value) to resist intense desert sunlight.',
+        ],
+      },
+      {
+        id: 'saber-and-40hq-shipping',
+        heading: '4. SABER Clearance Paperwork & 40HQ Container Loading for Jeddah / Dammam',
+        paragraphs: [
+          'Beyond machine hardware, smooth Saudi customs clearance and ocean container sizing determine how quickly equipment reaches your farm.',
+          'For Saudi SABER compliance, Fodderax works directly with your appointed importer or customs broker by supplying standardized commercial invoices, itemized packing lists, Harmonized System (HS) product descriptions, rated 380 V / 60 Hz machine nameplates, English engineering datasheets, and serial-numbered running test reports so your local entity can complete Product Certificate of Conformity (PCoC) and Shipment Certificate of Conformity (SCoC) filings cleanly.',
+        ],
+        bullets: [
+          'Check 40HQ door height (2,585 mm) before shipping TMRs: Standard 40HQ containers measure 12,032 × 2,352 × 2,698 mm internally with a 2,585 mm door height (~68 m³, ≤ 26 t safe payload, while 20GP units hold 5,898 × 2,352 × 2,393 mm / 2,280 mm door / ≤ 21–24 t, Industry Reference Values). FX-TV08/12 and FX-TT08/12 wagons ship inside 40HQ containers once wheels, top spill rings, legs, and side conveyors are unbolted; larger 16–20 m³ twin-auger FX-TV16/20 or FX-TT16/20 units ship knocked down or via 40OT/40FR open-top/flat-rack containers.',
+          'Commercial feed plant container & shed sizing: As Industry Reference Values, a 1–2 t/h feed pellet line (~55–75 kW installed, ≥ 5.0–6.0 m shed height) loads into 1× 40HQ; a 3–5 t/h plant (~140–185 kW, ≥ 7.5–9.0 m shed height) loads into 2× 40HQ; and a 1–2 t/h alfalfa grass pellet line (FX-SR60 + FX-WD5640 + FX-DRR12 + FX-PV560, ~160–210 kW, ≥ 6.0 m shed height) takes 2× 40HQ.',
+          'Stock desert wear parts inside the opening container: Load 1–2 spare sets of serrated TMR auger knives, load-cell cables, FX-RB 250 mm UV stretch-film rolls, FX-PM 4Cr13 ring dies and roller shells, and FX-WD/HM tungsten-carbide hammers alongside the machines to avoid air-courier downtime.',
+        ],
+      },
+      {
+        id: 'saudi-pre-quote-checklist',
+        heading: '5. Six Engineering Inputs Before Requesting a Saudi 60 Hz Quote',
+        paragraphs: [
+          'Share these six site parameters with Fodderax engineers to receive a 60 Hz electrical spec sheet, container loading plan, and Jeddah or Dammam FOB/CIF quotation within 12 hours:',
+        ],
+        bullets: [
+          'Target operation (single forage/TMR machine, baling station, or 1–5 t/h commercial poultry/ruminant/alfalfa pellet plant — MOQ is 1 unit).',
+          'Livestock profile and scale (dairy cows, beef cattle, sheep, goats, or camels, or hourly pellet tonnage).',
+          'Local site electrical supply (380 V / 60 Hz 3-phase, 440 V / 60 Hz, 220 V / 60 Hz single-phase for small units, or tractor PTO / off-grid diesel).',
+          'Primary roughage or grain feedstock (dry alfalfa hay, Rhodes grass, wheat straw, wet corn silage, or maize-soybean concentrate).',
+          'Barn dimensions (feed-alley width and door clearance for FX-TV/TT/TH, or workshop length, width, and eaves height for pellet plants).',
+          'Destination Saudi port (Jeddah Islamic Port or King Abdulaziz Port Dammam) and preferred initial spare-part or UV stretch-film kit.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'silage-round-baler-wrapper-vs-hydraulic-square-baler',
     category: 'guides',
     categoryLabel: 'Buying Guides',

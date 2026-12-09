@@ -720,6 +720,17 @@
 
 ## Published Engineering Guides & Articles
 
+### Specifying 380V / 60Hz Feed & TMR Machinery for Saudi Arabia (SABER, Motors & Heat Control)
+- URL: https://www.fodderax.com/news/specifying-380v-60hz-feed-tmr-machinery-saudi-arabia/
+- Date: 2026-12-09 | Category: Buying Guides | Read Time: 7 min read
+- Summary: Saudi 380V/60Hz feed & TMR buyer guide: native 60Hz motors, 45°C hydraulic oil cooling, FX-PM/FX-SB/FX-TV specs, 40HQ knockdown & SABER clearance.
+- Linked Turnkey Solution: https://www.fodderax.com/solutions/cattle-tmr-feed-plant-saudi-arabia/
+- Section 1. 50 Hz vs. 60 Hz Industrial Power: Preventing Day-One Motor & Gearbox Failures — Dairy ranches, sheep and goat feedlots, camel ration centers, and commercial feed plants across Saudi Arabia operate on 60 Hz industrial power (220 V / 380 V / 440 V / 480 V, 60 Hz), whereas standard domestic machinery in China is built for 380 V / 50 Hz three-phase or 220 V / 50 Hz single-phase grids (units at 4 kW and above generally require three-phase power, Industry Reference Value).
+- Section 2. Saudi 60 Hz Equipment Matrix: TMR Mixers, Balers & Feed Pellet Mills — Whether starting with a single forage baler or commissioning a 3–5 t/h commercial compound feed plant (MOQ is 1 unit across all Fodderax models), every machine must match Saudi voltage, ambient heat, and container geometry. All capacities, motor ratings, dimensions, weights, and container counts below are Industry Reference Values subject to final crop density and factory confirmation.
+- Section 3. Desert Heat Control (40–45 °C+): Hydraulic Oil Cooling & Heavy Wear Specs — Ambient temperatures in Riyadh, Al-Kharj, Qassim, and Dammam routinely exceed 40–45 °C during summer feeding and hay baling shifts. Equipment engineered only for temperate climates often suffers hydraulic thermal tripping, bearing seizure, and rapid UV degradation.
+- Section 4. SABER Clearance Paperwork & 40HQ Container Loading for Jeddah / Dammam — Beyond machine hardware, smooth Saudi customs clearance and ocean container sizing determine how quickly equipment reaches your farm.
+- Section 5. Six Engineering Inputs Before Requesting a Saudi 60 Hz Quote — Share these six site parameters with Fodderax engineers to receive a 60 Hz electrical spec sheet, container loading plan, and Jeddah or Dammam FOB/CIF quotation within 12 hours:
+
 ### Silage Round Baler-Wrapper (FX-RB) vs. Hydraulic Square Baler (FX-SB): Storage & Transport Math
 - URL: https://www.fodderax.com/news/silage-round-baler-wrapper-vs-hydraulic-square-baler/
 - Date: 2026-12-07 | Category: Buying Guides | Read Time: 7 min read

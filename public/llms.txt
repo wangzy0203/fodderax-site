@@ -12,7 +12,7 @@
 - Product Coding Policy: All machinery models use standardized proprietary FX-XX codes across 4 pillars and 35 models.
 - Parameter Notice: All published capacity, kW, PTO HP, dimension, weight and container load numbers are Industry Reference Values confirmed per formula, moisture and grid order.
 - Custom Power & Mobility: 220V 1-phase, 380-415V 50Hz 3-phase, 380-440V 60Hz 3-phase (e.g., Saudi Arabia / Philippines), diesel engine and 540/1000 rpm tractor PTO.
-- Updated: 2026-12-07
+- Updated: 2026-12-09
 
 ## Turnkey Solutions & Dedicated Export Guides (P1–P5)
 - [Pillar 01: Cattle & Sheep Forage, TMR & Bedding](https://www.fodderax.com/solutions/ruminant-forage-tmr/): Closed-loop forage cutting, straw rubbing, anaerobic silage baling, pit unloading, weighed TMR mixing, bunk dispensing and sawdust bedding.
@@ -85,7 +85,8 @@ Category overview: https://www.fodderax.com/products/poultry-self-mix-workshops/
 ### Pillar 04: Ranch & Feed Mill Retrofit & Smart Upgrade
 - [L1–L3 Retrofit & FX-PL PLC Upgrade](https://www.fodderax.com/products/retrofit-smart-upgrade/): Phased mechanical linking, dust capture, PLC weighing and smart silo/barn sensors
 
-## Engineering Buying Guides & Articles (10 Published)
+## Engineering Buying Guides & Articles (11 Published)
+- [Specifying 380V / 60Hz Feed & TMR Machinery for Saudi Arabia (SABER, Motors & Heat Control)](https://www.fodderax.com/news/specifying-380v-60hz-feed-tmr-machinery-saudi-arabia/): (2026-12-09 · Buying Guides) Saudi 380V/60Hz feed & TMR buyer guide: native 60Hz motors, 45°C hydraulic oil cooling, FX-PM/FX-SB/FX-TV specs, 40HQ knockdown & SABER clearance.
 - [Silage Round Baler-Wrapper (FX-RB) vs. Hydraulic Square Baler (FX-SB): Storage & Transport Math](https://www.fodderax.com/news/silage-round-baler-wrapper-vs-hydraulic-square-baler/): (2026-12-07 · Buying Guides) Compare FX-RB silage round baler-wrappers (45–260 kg) vs. FX-SB hydraulic square balers (40–80 t): film sealing, 40HQ bale loads & storage math.
 - [How to Size a Cattle & Sheep TMR Feed Mixer (3–20 m³) by Herd Count and Alley Width](https://www.fodderax.com/news/cattle-sheep-tmr-feed-mixer-sizing-guide/): (2026-12-07 · Buying Guides) Calculate the right 3–20 m³ vertical, trailed PTO or horizontal TMR feed mixer by cow/sheep count, barn alley width, kW/HP power, and 40HQ shipping.
 - [Ring-Die vs. Flat-Die Feed Pellet Mill: Which Machine Fits Your Capacity and Budget?](https://www.fodderax.com/news/ring-die-vs-flat-die-feed-pellet-mill/): (2026-12-07 · Buying Guides) Compare FX-PF boiler-free flat-die (90–1,100 kg/h) vs. FX-PM steam ring-die (1.0–18.0 t/h) feed pellet mills: power, die wear, and upgrade thresholds.
