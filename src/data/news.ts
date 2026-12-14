@@ -40,6 +40,143 @@ export const NEWS_CATEGORIES: { key: NewsCategoryKey; label: string; desc: strin
 
 export const NEWS_ARTICLES: NewsArticle[] = [
   {
+    slug: '1-5-tph-halal-poultry-cattle-feed-plant-indonesia',
+    category: 'guides',
+    categoryLabel: 'Buying Guides',
+    title: 'Building a 1–5 t/h Halal Poultry & Cattle Feed Plant in Indonesia: 380V/50Hz, Grinding & Shipping',
+    seoTitle: 'Halal Poultry Feed Plant Indonesia (1–5 t/h) | Fodderax',
+    excerpt: 'Build a 1–5 t/h Halal poultry & cattle feed plant in Indonesia: 380V/50Hz motors, FX-WD/MP/PM specs, ≤12.5% cooling, SNI/LS docs & 40HQ shipping.',
+    date: '2026-12-14',
+    readTime: '7 min read',
+    author: 'Fodderax Engineering Team',
+    cover: '/images/cases/case-02-shandong-elevators.webp',
+    tags: [
+      'poultry feed plant indonesia',
+      'halal animal feed production line',
+      'indonesia feed pellet mill machine',
+      'surabaya jakarta feed plant container',
+      'sni ls feed machine export',
+    ],
+    recommendedProductSlug: 'ring-die-pellet-mill',
+    relatedProductSlugs: [
+      'ring-die-pellet-mill',
+      'water-drop-hammer-mill',
+      'twin-shaft-paddle-mixer',
+      'counterflow-pellet-cooler',
+      'automatic-bagging-scale',
+    ],
+    relatedSolution: {
+      href: '/solutions/poultry-aquafeed-mill-indonesia/',
+      kicker: 'Indonesia Feed Mill Solution',
+      title: 'Halal Poultry Feed Pellet & Floating Aquafeed Plants for Indonesia',
+      desc: 'Compare 0.3–5 t/h 380V/50Hz self-mix workshops, commercial FX-PM ring-die lines and Jakarta/Surabaya CIF shipping with SNI/LS export documents.',
+      ctaLabel: 'Explore Indonesia Feed Setups →',
+    },
+    sections: [
+      {
+        id: 'halal-dedicated-architecture',
+        heading: '1. Halal-Dedicated Line Design & Tropical Humidity Protection',
+        paragraphs: [
+          'Feed integrators, broiler and layer farms, and beef feedlots across Java, Sumatra, Kalimantan, and Sulawesi prioritize two non-negotiable standards when specifying imported feed machinery: dedicated Halal-clean production scope and reliable moisture control in tropical humidity.',
+          'Every Fodderax production line is engineered exclusively around poultry (broiler, layer, duck), ruminant (beef cattle, dairy cattle, sheep, goat), and aquaculture species—preventing cross-sector contamination risks from the ground up. In coastal and rainy-season Indonesian sheds, mineral premixes and salt rapidly corrode mild steel while warm, uncooled pellets mold inside woven sacks within days. Combining 304 stainless steel contact chambers (FX-MR / FX-MP mixers and FX-PM conditioners) with FX-CL counterflow cooling protects pellet durability and shelf life.',
+        ],
+        bullets: [
+          'Flexible entry scale with MOQ 1 unit: Farms can start with a compact 0.5–1.5 t/h layer mash workshop or 0.4–0.8 t/h boiler-free FX-PF flat-die starter line before expanding into a 1–5 t/h steam ring-die commercial plant (Industry Reference Value).',
+          'Adding floating fish feed later: Because FX-PM ring-die pellet mills produce dense sinking feed, mills also serving tilapia or catfish farms can share upstream FX-WD grinding and branch into an FX-EX floating aquafeed extruder plus FX-DRB mesh-belt dryer (target ≤ 10% moisture, Industry Reference Value).',
+          'See a compact Indonesian benchmark: Review how a 70 m² local barn handles 2.5–3.0 t/h mash and Ø 3.5 mm pellets in our Indonesia 3 t/h Poultry Feed Workshop Case (/cases/indonesia-poultry-feed-mill/).',
+        ],
+      },
+      {
+        id: 'indonesia-line-tiers',
+        heading: '2. 0.4–5 t/h Indonesia Feed Line Tiers: Equipment, Power & Shed Height',
+        paragraphs: [
+          'Selecting between a single-floor self-mix workshop and a multi-shift steel-mezzanine commercial plant depends on daily tonnage, steam boiler availability, and shed eaves height. All hourly outputs, installed kW ratings, footprints, and container loads below are Industry Reference Values confirmed per raw formula density and factory build.',
+        ],
+        table: {
+          headers: [
+            'Plant Tier (Industry Ref.)',
+            'Matched FX Equipment Package',
+            'Installed Power (Ref.)',
+            'Shed Size / Height (Ref.)',
+            'Container Load (Ref.)',
+          ],
+          rows: [
+            [
+              '0.5–1.5 t/h Layer Mash Workshop',
+              'FX-MS30C (opt.) · FX-HM50 Cyclone Grinder · FX-SLC Auger · FX-MR500 304 SS Mixer',
+              '~22 kW (380V/50Hz)',
+              '~30 m² single floor',
+              '20GP: 2–3 complete sets',
+            ],
+            [
+              '0.4–0.8 t/h Boiler-Free Pellet Line',
+              'FX-HM40 Grinder · FX-MR250 304 SS Mixer · FX-PF260/300 Flat-Die Mill + Screen/Cooler',
+              '~30 kW (no boiler)',
+              '40–80 m² · 4–5 m eaves',
+              '1× 20GP complete',
+            ],
+            [
+              '1–2 t/h Entry Commercial Line',
+              'FX-HM50 or FX-WD5640 · FX-MP500 or FX-MR1000 · FX-PM250 (22 kW) · FX-CL15 · FX-CR80S · FX-BG50',
+              '~55–75 kW + ~80–120 kg/h steam',
+              '≥ 5.0–6.0 m clear height',
+              '1× 40HQ container',
+            ],
+            [
+              '3–5 t/h Regional Feed Plant',
+              'FX-WD6660 (55 kW) · FX-MP1000 (15 kW) · FX-PM320/350 (37–55 kW) · FX-CL30 · FX-CR50 · FX-CR80S · FX-DF36 · FX-BG50 + 0.5 t boiler',
+              '~140–185 kW + 150–350 kg/h steam',
+              '≥ 7.5–9.0 m clear height',
+              '2× 40HQ containers',
+            ],
+          ],
+        },
+      },
+      {
+        id: 'grinding-mixing-pelleting-cooling',
+        heading: '3. 380V/50Hz Power, Tropical Grinding, Mixing & ≤12.5% Pellet Cooling',
+        paragraphs: [
+          'Indonesia runs on 380V–415V / 50Hz three-phase industrial grids (with 220V / 50Hz single-phase available only on small units below 4 kW, Industry Reference Value). For rural feedlots facing voltage drops or unreliable grid connections, off-grid diesel drives are sized at motor kW × 1.5–1.8 for torque margin (for example, 18–22 HP diesel replacing an 11 kW electric rating, Industry Reference Value).',
+          'Local Indonesian feed formulations rely heavily on whole maize, soybean meal, rice bran, palm kernel meal, and mineral premixes—ingredients that demand matched screen apertures, dust-free fine grinding, and disciplined post-pellet moisture removal.',
+        ],
+        bullets: [
+          'Pre-cleaning & teardrop grinding (FX-SL63 + FX-WD vs. FX-HM): Commercial 1–5 t/h mills place an FX-SL63 drum pre-cleaner (10–30 t/h) and permanent magnetic separator (≥98% tramp-iron capture, Industry Reference Value) ahead of an FX-WD5640 (2.5–5.0 t/h, 30/37 kW) or FX-WD6660 (6.0–10.0 t/h, 55/75 kW) water-drop hammer mill. The teardrop chamber eliminates circular flow and delivers 25%–40% higher output per kW than ordinary round grinders when paired with negative-pressure FX-DF24/36 pulse dust collection (2,500–7,500 m³/h). Smaller farms select FX-HM40/50/60 cyclone hammer mills (0.8–3.5 t/h) using 1.5–2.0 mm screens for starter chicks, 3.5–5.0 mm for coarse layer grits, and 4.0–6.0 mm for beef cattle concentrates (Industry Reference Values).',
+          'Corrosion-resistant mixing (FX-MP vs. FX-MR): Commercial lines use FX-MP500/1000 twin-shaft paddle mixers (0.5–1.0 m³, 250–600 kg/batch, 5.5–15 kW) to reach CV ≤ 5% homogeneity in 45–90 seconds with ≤0.1% bomb-bay discharge residue (Industry Reference Value). On-farm workshops prefer FX-MR500/1000 304 stainless horizontal ribbon mixers (1.0–2.0 m³, 500–1,000 kg/batch, 3–6 min, CV ≤ 7%) to prevent premix rust.',
+          'Dual poultry & cattle pelleting on FX-PM250/320/350 (1.0–6.0 t/h): A 304 stainless conditioner treats mash at 75–85 °C with 0.2–0.4 MPa saturated steam (15%–17% moisture) before extrusion through vacuum-hardened 4Cr13 stainless ring dies (~800–1,500 t die life, Industry Reference Value). Keep spare dies by species: 1:6–1:8 compression ratio (Ø 2.0–4.0 mm) for broiler/layer feed and 1:5–1:7 (Ø 4.0–10.0 mm) for beef cattle rations containing 20%–40% grass meal (use vertical FX-PV mills if grass/alfalfa share reaches 60%–100%).',
+          'Stopping rainy-season bag mold (FX-CL + FX-CR + FX-BG): Hot pellets exit FX-PM at 80–90 °C and 16%–17% moisture. An FX-CL15 (1.5–3.0 t/h, 5.5 kW total) or FX-CL30 (3.0–6.0 t/h, 9.7 kW total) counterflow cooler draws ambient air upward for 8–12 minutes, cooling pellets to ambient +3–5 °C and ≤12.5% moisture without surface cracking (Industry Reference Value). Pair an FX-CR50 twin-roll crumbler (2.0–4.0 t/h, 4–5.5 kW) to crack 3–4 mm pellets into 1.0–2.0 mm starter chick crumbles, grade fines on FX-CR80S (3.0–8.0 t/h), and stitch 10–50 kg sacks at ±0.2% accuracy on FX-BG50 (240–360 bags/h).',
+        ],
+      },
+      {
+        id: 'shipping-sni-ls-customs',
+        heading: '4. Shipping to Jakarta & Surabaya: 40HQ Container Math & SNI / LS Docs',
+        paragraphs: [
+          'Regular container sailings connect Qingdao, Shanghai, and Lianyungang directly to Tanjung Priok (Jakarta) and Tanjung Perak (Surabaya), as well as feeder ports such as Belawan (Medan) and Makassar. Planning container geometry and import verification paperwork ahead of fabrication avoids port storage fees.',
+          'Fodderax supports your licensed Indonesian importer or customs broker with itemized commercial invoices, HS-coded packing lists, 380V/50Hz rated machine nameplates, English engineering manuals, and serial-numbered factory test-run videos and reports—giving inspection agencies clear documentation when coordinating LS (Laporan Surveyor) pre-shipment verification or SNI compliance.',
+        ],
+        bullets: [
+          'Standard container dimensions (Industry Reference Values): A 20GP holds 5,898 × 2,352 × 2,393 mm internally (2,280 mm door height, ~28 m³, ≤ 21–24 t safe payload)—enough for a complete 0.4–0.8 t/h boiler-free line or 6× FX-PM250 / 4× FX-PM320 / 6× FX-WD5640 standalone units. A 40HQ high-cube container holds 12,032 × 2,352 × 2,698 mm (2,585 mm door height, ~68 m³, ≤ 26 t payload), fitting a complete 1–2 t/h commercial line in 1× 40HQ or a 3–5 t/h steel-platform plant in 2× 40HQ.',
+          'Tropical spares inside the first container: Pack 1–2 spare 4Cr13 ring dies (or flat dies), 2–3 roller shells per die, 1–2 sets of tungsten-carbide or 65Mn reversible hammers, 2/4/6 mm perforated screens, and spare FX-DF pulse filter bags alongside the machines.',
+          'Pre-dispatch load verification: Every unit undergoes running inspection at our Zhengzhou test base, and motors ≥37 kW (such as FX-PM320/350 and FX-WD5640/6660) ship with star-delta or soft-starter cabinets matched to 380–415 V / 50 Hz.',
+        ],
+      },
+      {
+        id: 'indonesia-pre-quote-checklist',
+        heading: '5. Six Inputs to Confirm Before Requesting an Indonesia Feed Mill Quote',
+        paragraphs: [
+          'Send these six engineering details to Fodderax to receive a 380V/50Hz electrical schedule, 2D shed layout suggestion, and Tanjung Priok or Surabaya FOB/CIF quotation within 12 hours:',
+        ],
+        bullets: [
+          'Target capacity and operating model (0.5–1.5 t/h self-mix mash, 0.4–0.8 t/h boiler-free pellets, 1–2 t/h entry commercial, or 3–5 t/h steel-platform mill — MOQ 1 unit).',
+          'Target animal mix (broiler/layer poultry, duck, beef cattle/sheep pellets, or optional FX-EX floating fish feed branch).',
+          'Local ingredient list (whole maize, rice bran, soybean meal, palm kernel meal, chopped Napier grass or forage meal percentage).',
+          'Available workshop footprint (m²) and clear roof/truss height (4–5 m vs. ≥5.0–9.0 m) plus steam boiler fuel choice (biomass, gas, diesel, or boiler-free).',
+          'Site power confirmation (380V/50Hz 3-phase transformer capacity, 220V/50Hz for small units, or off-grid diesel).',
+          'Destination Indonesian port (Tanjung Priok Jakarta, Tanjung Perak Surabaya, or Medan) and whether your import permit requires LS pre-shipment inspection.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'specifying-380v-60hz-feed-tmr-machinery-saudi-arabia',
     category: 'guides',
     categoryLabel: 'Buying Guides',

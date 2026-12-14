@@ -720,6 +720,17 @@
 
 ## Published Engineering Guides & Articles
 
+### Building a 1–5 t/h Halal Poultry & Cattle Feed Plant in Indonesia: 380V/50Hz, Grinding & Shipping
+- URL: https://www.fodderax.com/news/1-5-tph-halal-poultry-cattle-feed-plant-indonesia/
+- Date: 2026-12-14 | Category: Buying Guides | Read Time: 7 min read
+- Summary: Build a 1–5 t/h Halal poultry & cattle feed plant in Indonesia: 380V/50Hz motors, FX-WD/MP/PM specs, ≤12.5% cooling, SNI/LS docs & 40HQ shipping.
+- Linked Turnkey Solution: https://www.fodderax.com/solutions/poultry-aquafeed-mill-indonesia/
+- Section 1. Halal-Dedicated Line Design & Tropical Humidity Protection — Feed integrators, broiler and layer farms, and beef feedlots across Java, Sumatra, Kalimantan, and Sulawesi prioritize two non-negotiable standards when specifying imported feed machinery: dedicated Halal-clean production scope and reliable moisture control in tropical humidity.
+- Section 2. 0.4–5 t/h Indonesia Feed Line Tiers: Equipment, Power & Shed Height — Selecting between a single-floor self-mix workshop and a multi-shift steel-mezzanine commercial plant depends on daily tonnage, steam boiler availability, and shed eaves height. All hourly outputs, installed kW ratings, footprints, and container loads below are Industry Reference Values confirmed per raw formula density and factory build.
+- Section 3. 380V/50Hz Power, Tropical Grinding, Mixing & ≤12.5% Pellet Cooling — Indonesia runs on 380V–415V / 50Hz three-phase industrial grids (with 220V / 50Hz single-phase available only on small units below 4 kW, Industry Reference Value). For rural feedlots facing voltage drops or unreliable grid connections, off-grid diesel drives are sized at motor kW × 1.5–1.8 for torque margin (for example, 18–22 HP diesel replacing an 11 kW electric rating, Industry Reference Value).
+- Section 4. Shipping to Jakarta & Surabaya: 40HQ Container Math & SNI / LS Docs — Regular container sailings connect Qingdao, Shanghai, and Lianyungang directly to Tanjung Priok (Jakarta) and Tanjung Perak (Surabaya), as well as feeder ports such as Belawan (Medan) and Makassar. Planning container geometry and import verification paperwork ahead of fabrication avoids port storage fees.
+- Section 5. Six Inputs to Confirm Before Requesting an Indonesia Feed Mill Quote — Send these six engineering details to Fodderax to receive a 380V/50Hz electrical schedule, 2D shed layout suggestion, and Tanjung Priok or Surabaya FOB/CIF quotation within 12 hours:
+
 ### Specifying 380V / 60Hz Feed & TMR Machinery for Saudi Arabia (SABER, Motors & Heat Control)
 - URL: https://www.fodderax.com/news/specifying-380v-60hz-feed-tmr-machinery-saudi-arabia/
 - Date: 2026-12-09 | Category: Buying Guides | Read Time: 7 min read
