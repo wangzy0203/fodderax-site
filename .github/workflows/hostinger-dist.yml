@@ -32,6 +32,8 @@ jobs:
         env:
           SITE_URL: "https://www.fodderax.com"
           BASE_PATH: "/"
+          PUBLIC_VIDEO_BASE_URL: "https://media.fodderax.com/explainers"
+          VERIFIED_VIDEO_BASE_URL: "https://media.fodderax.com/explainers"
         run: npm run build
 
       - name: Push dist/ contents to hostinger-dist branch

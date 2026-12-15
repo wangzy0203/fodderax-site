@@ -11,8 +11,54 @@ const siteUrl = (process.env.SITE_URL || 'https://www.fodderax.com')
   .trim()
   .replace(/\/+$/, '');
 
+// A separate, server-only confirmation binds approval to the exact media
+// directory. Never infer readiness from a local file or probe a host at build time.
+export function videoBase(source, verified, base) {
+  const clean = value => (value || '').trim().replace(/\/+$/, '');
+  const url = clean(source);
+  if (!url || url !== clean(verified)) return '';
+  const validPath = value => value.split('/').slice(1).every(segment =>
+    /^[a-zA-Z0-9._~-]+$/.test(segment) && segment !== '.' && segment !== '..');
+  if (url.startsWith('/')) {
+    if (!validPath(url)) return '';
+    return base === '/' || url === base || url.startsWith(base + '/') ? url : base + url;
+  }
+  const absolute = /^https:\/\/[a-zA-Z0-9.-]+(?::\d+)?(\/.*)?$/.exec(url);
+  if (!absolute || !validPath(absolute[1] || '')) return '';
+  try {
+    const parsed = new URL(url);
+    const host = parsed.hostname.split('.');
+    if (host.length < 2 || !host.every(label => /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(label))) return '';
+    return parsed.origin + (absolute[1] || '');
+  } catch {
+    return '';
+  }
+}
+
+const mediaBase = videoBase(process.env.PUBLIC_VIDEO_BASE_URL, process.env.VERIFIED_VIDEO_BASE_URL, normalizedBase);
+
+// Static builds normally copy the whole public directory, including ignored
+// preview files. The media directory belongs exclusively to the media host.
+function excludeLocalExplainers() {
+  return {
+    name: 'fodderax-external-media',
+    hooks: {
+      'astro:build:setup': async ({ target, vite, updateConfig }) => {
+        if (target !== 'server' || !vite.build.copyPublicDir) return;
+        const from = path.resolve(vite.publicDir);
+        const media = path.join(from, 'media', 'explainers');
+        updateConfig({ build: { copyPublicDir: false } });
+        await fs.cp(from, vite.build.outDir, {
+          recursive: true,
+          filter: file => path.resolve(file) !== media,
+        });
+      },
+    },
+  };
+}
+
 const KNOWN_PREFIXES =
-  'images|fonts|downloads|vendor|products|solutions|cases|news|about|service|contact|distributor|privacy|terms|thank-you|api|lp|t00-global|sitemap-index\\.xml|es|fr|ar|ru';
+  'images|fonts|media|downloads|vendor|products|solutions|cases|news|about|service|contact|distributor|privacy|terms|thank-you|api|lp|t00-global|sitemap-index\\.xml|es|fr|ar|ru';
 
 async function walkFiles(dir) {
   const entries = await fs.readdir(dir, { withFileTypes: true });
@@ -95,7 +141,11 @@ export default defineConfig({
   base: normalizedBase,
   output: 'static',
   trailingSlash: 'always',
+  vite: {
+    define: { 'import.meta.env.EXPLAINER_BASE': JSON.stringify(mediaBase) },
+  },
   integrations: [
+    excludeLocalExplainers(),
     sitemap({
       filter: (page) =>
         !page.includes('/t00-global/') &&

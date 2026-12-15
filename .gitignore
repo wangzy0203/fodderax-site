@@ -16,3 +16,6 @@ Thumbs.db
 # Environment files
 .env
 .env.*
+
+# Locally generated video, captions and posters
+/public/media/explainers/

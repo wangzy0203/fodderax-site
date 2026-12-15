@@ -5,6 +5,10 @@ import { SITE, PRODUCT_CATEGORIES, ALL_PRODUCTS, SOLUTIONS, whatsappUrl } from '
 import { RETROFIT_STAGES } from '../data/products';
 import { imgSize } from '../utils/img';
 
+const ExplainerVideoShowcase = import.meta.env.EXPLAINER_BASE
+  ? (await import('../components/ExplainerVideoShowcase.astro')).default
+  : null;
+
 const STATS = [
   { num: '50+', target: 50, suffix: '+', label: 'Years Since 1973' },
   { num: '100,000 m²', target: 100000, suffix: ' m²', label: '3 Production Campuses' },
@@ -470,6 +474,8 @@ const websiteSchema = {
       </div>
     </div>
   </section>
+
+  {ExplainerVideoShowcase && <ExplainerVideoShowcase />}
 
   <!-- =================================================================
        SECTION 5 · FACTORY TRUST PROOF (HERITAGE + QC + ORIGINAL PLAQUES)
