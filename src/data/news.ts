@@ -83,7 +83,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
         bullets: [
           'Flexible entry scale with MOQ 1 unit: Farms can start with a compact 0.5–1.5 t/h layer mash workshop or 0.4–0.8 t/h boiler-free FX-PF flat-die starter line before expanding into a 1–5 t/h steam ring-die commercial plant (Industry Reference Value).',
           'Adding floating fish feed later: Because FX-PM ring-die pellet mills produce dense sinking feed, mills also serving tilapia or catfish farms can share upstream FX-WD grinding and branch into an FX-EX floating aquafeed extruder plus FX-DRB mesh-belt dryer (target ≤ 10% moisture, Industry Reference Value).',
-          'See a compact Indonesian benchmark: Review how a 70 m² local barn handles 2.5–3.0 t/h mash and Ø 3.5 mm pellets in our Indonesia 3 t/h Poultry Feed Workshop Case (/cases/indonesia-poultry-feed-mill/).',
+          'See a compact Indonesian benchmark: Review how a 70 m² local barn handles a 2.5–3.0 t/h mash target with 1.0–2.0 t/h pelleting reference (FX-PM250, Ø 3.5 mm) in our Indonesia 3 t/h Poultry Feed Workshop Case (/cases/indonesia-poultry-feed-mill/).',
         ],
       },
       {
@@ -163,7 +163,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
         id: 'indonesia-pre-quote-checklist',
         heading: '5. Six Inputs to Confirm Before Requesting an Indonesia Feed Mill Quote',
         paragraphs: [
-          'Send these six engineering details to Fodderax to receive a 380V/50Hz electrical schedule, 2D shed layout suggestion, and Tanjung Priok or Surabaya FOB/CIF quotation within 12 hours:',
+          'Use these six details to plan your 380V/50Hz electrical system and 2D shed layout. For a quote, confirm the equipment configuration and quantity, then specify the FOB loading port or the CIF destination, such as Tanjung Priok or Surabaya.',
         ],
         bullets: [
           'Target capacity and operating model (0.5–1.5 t/h self-mix mash, 0.4–0.8 t/h boiler-free pellets, 1–2 t/h entry commercial, or 3–5 t/h steel-platform mill — MOQ 1 unit).',
@@ -322,7 +322,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
         heading: '4. SABER Clearance Paperwork & 40HQ Container Loading for Jeddah / Dammam',
         paragraphs: [
           'Beyond machine hardware, smooth Saudi customs clearance and ocean container sizing determine how quickly equipment reaches your farm.',
-          'For Saudi SABER compliance, Fodderax works directly with your appointed importer or customs broker by supplying standardized commercial invoices, itemized packing lists, Harmonized System (HS) product descriptions, rated 380 V / 60 Hz machine nameplates, English engineering datasheets, and serial-numbered running test reports so your local entity can complete Product Certificate of Conformity (PCoC) and Shipment Certificate of Conformity (SCoC) filings cleanly.',
+          'Ask your Saudi importer or customs broker which documents are needed for SABER. Confirm the machine description, invoice, packing list and nameplate details before preparing any Product Certificate of Conformity (PCoC) or Shipment Certificate of Conformity (SCoC) application.',
         ],
         bullets: [
           'Check 40HQ door height (2,585 mm) before shipping TMRs: Standard 40HQ containers measure 12,032 × 2,352 × 2,698 mm internally with a 2,585 mm door height (~68 m³, ≤ 26 t safe payload, while 20GP units hold 5,898 × 2,352 × 2,393 mm / 2,280 mm door / ≤ 21–24 t, Industry Reference Values). FX-TV08/12 and FX-TT08/12 wagons ship inside 40HQ containers once wheels, top spill rings, legs, and side conveyors are unbolted; larger 16–20 m³ twin-auger FX-TV16/20 or FX-TT16/20 units ship knocked down or via 40OT/40FR open-top/flat-rack containers.',
@@ -334,7 +334,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
         id: 'saudi-pre-quote-checklist',
         heading: '5. Six Engineering Inputs Before Requesting a Saudi 60 Hz Quote',
         paragraphs: [
-          'Share these six site parameters with Fodderax engineers to receive a 60 Hz electrical spec sheet, container loading plan, and Jeddah or Dammam FOB/CIF quotation within 12 hours:',
+          'These six details help us plan the 60 Hz electrical system and container loading. To request a quote, confirm the configuration and quantity and name the FOB loading port or CIF destination, such as Jeddah or Dammam.',
         ],
         bullets: [
           'Target operation (single forage/TMR machine, baling station, or 1–5 t/h commercial poultry/ruminant/alfalfa pellet plant — MOQ is 1 unit).',
@@ -1078,7 +1078,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
         heading: '5. Container Loading, Wear Parts & Pre-Quote Checklist',
         paragraphs: [
           'A complete 1–2 t/h feed pellet line normally loads into 1× 40HQ container, while 3–5 t/h steel-platform plants require 2× 40HQ containers (Industry Reference Values). Every machine completes no-load and loaded test runs at our factory test base prior to crating, with numbered wiring harnesses and bolted flanges designed for straightforward field assembly.',
-          'Before requesting a formal factory layout and port CIF quotation, prepare these five site details so our engineers can size your exact motor list, container plan and spare-part kit within 12 hours:',
+          'Use these five site details to plan the motors, container loading and spare parts. For a CIF quote, confirm the equipment configuration, quantity and destination port.',
         ],
         bullets: [
           'Target hourly output (0.5–1 t/h starter, 1–2 t/h, 2–3 t/h or 3–5 t/h) and daily operating hours.',
@@ -1192,7 +1192,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     date: '2026-11-08',
     readTime: '5 min read',
     author: 'Fodderax Engineering Team',
-    cover: '/images/cases/case-13-anhui-compact.webp',
+    cover: '/images/cases/case-indonesia-compact.webp',
     tags: ['poultry feed', 'FX-PF flat-die', 'FX-PM pellet mill', 'feed cost'],
     recommendedProductSlug: 'flat-die-pellet-mill',
     relatedProductSlugs: ['hammer-mill-grinder', 'horizontal-ribbon-mixer', 'flat-die-pellet-mill'],
@@ -1279,13 +1279,13 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     slug: 'factory-test-base-iso-quality-control',
     category: 'company',
     categoryLabel: 'Company News',
-    title: 'Inside Our Factory Test Base: Why Every FX Machine Ships With a Unit Report',
-    excerpt: 'How no-load trials, rotor balance checks and serial component records prevent day-one breakdowns on overseas farms.',
+    title: 'How to Check an FX Machine Trial Report Before Shipment',
+    excerpt: 'Compare the model, test material, motor readings and inspection notes with your order before packing.',
     date: '2026-10-15',
     readTime: '4 min read',
     author: 'Fodderax Quality Team',
     cover: '/images/service/service-02-production.webp',
-    tags: ['quality control', 'ISO 9001', 'factory', 'testing'],
+    tags: ['quality control', 'inspection records', 'factory', 'testing'],
     recommendedProductSlug: 'straw-rubbing-shredder',
     relatedProductSlugs: ['chaff-cutter', 'ring-die-pellet-mill', 'water-drop-hammer-mill'],
     sections: [
@@ -1294,14 +1294,14 @@ export const NEWS_ARTICLES: NewsArticle[] = [
         heading: '1. Why Remote Farms Cannot Afford Untested Machinery',
         paragraphs: [
           'When a machine travels thousands of kilometers by sea to a ranch in East Africa, Indonesia or Central Asia, a loose bearing housing or unbalanced rotor delays an entire harvest window.',
-          'At our Henan campuses, every new FX model is validated under multi-condition loads at our dedicated test base, and every production unit undergoes individual running inspection before crating.',
+          'Before a trial, agree on the material, moisture content and target feed form. Note whether the test uses material or runs without a load.',
         ],
       },
       {
         id: 'checklist',
-        heading: '2. What Our Pre-Dispatch Checklist Records',
+        heading: '2. What to Look for in a Trial Report',
         paragraphs: [
-          'Each machine ships with its own archived inspection sheet and test-run video.',
+          'Match the model and serial number on the report to the machine. Ask which of the following checks apply to your order.',
         ],
         bullets: [
           'Rotor dynamic balance and bearing temperature stability under continuous run.',

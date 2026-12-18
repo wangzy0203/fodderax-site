@@ -11,12 +11,12 @@ export interface Props {
 const {
   kicker = 'Get a Quote',
   heading = 'Tell Us What You Need to Process',
-  subheading = 'Material, capacity and voltage — we reply within 12 hours.',
+  subheading = 'Tell us about your material, target capacity and voltage.',
   defaultProduct = '',
 } = Astro.props;
 
 const PRESETS = [
-  { label: 'Request 2026 PDF Catalogue', product: 'Complete Feed / Forage Line', note: 'Please send the 2026 PDF product catalogue and price list.' },
+  { label: 'Request the PDF catalogue', product: 'Complete Feed / Forage Line', note: 'Please send the product catalogue in PDF format and the price list.' },
   { label: 'Ask for Machine Price', product: 'Chaff Cutter', note: 'Please send FOB / CIF quotation and lead time.' },
   { label: 'Book Video Factory Audit', product: 'Complete Feed / Forage Line', note: 'I would like to schedule a live WhatsApp video factory audit.' },
   { label: 'Apply as Distributor', product: 'Distributor Partnership', note: 'Interested in becoming a regional Fodderax dealer/importer.' },
@@ -62,14 +62,14 @@ const PRESETS = [
             <option value="Complete Feed / Forage Line">Complete Feed / Forage Line</option>
             <option value="Distributor Partnership">Distributor Partnership</option>
           </optgroup>
-          <optgroup label="Core FX Machines (25 Models)">
+          <optgroup label="Core FX Machines">
             {ALL_PRODUCTS.filter((p) => !p.isAuxiliary).map((p) => (
               <option value={`${p.fxCode} ${p.name}`} selected={defaultProduct === p.name || defaultProduct === `${p.fxCode} ${p.name}`}>
                 {p.fxCode} · {p.name}
               </option>
             ))}
           </optgroup>
-          <optgroup label="Feed-Line Auxiliaries (10 Models)">
+          <optgroup label="Feed-Line Auxiliaries">
             {ALL_PRODUCTS.filter((p) => p.isAuxiliary).map((p) => (
               <option value={`${p.fxCode} ${p.name}`} selected={defaultProduct === p.name || defaultProduct === `${p.fxCode} ${p.name}`}>
                 {p.fxCode} · {p.name}
@@ -81,7 +81,7 @@ const PRESETS = [
         <input type="text" name="message" class="field full" placeholder="Short note (optional): herd size, raw material, or click a quick tag on the left" aria-label="Additional requirements" data-cta-note />
         <div class="full cta-submit-row">
           <button type="submit" class="btn btn-grn">Send Inquiry</button>
-          <span class="cta-note">We reply within 12 hours. Never shared with third parties.</span>
+          <span class="cta-note">Your contact details are never shared with third parties.</span>
         </div>
         <div class="full form-msg cta-msg" data-form-msg aria-live="polite"></div>
       </div>

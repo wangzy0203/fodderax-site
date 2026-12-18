@@ -49,11 +49,8 @@
       }
     ],
     "dropdownOverrides": {
-      "productsCatalogueTitle": "2026 Catalogue (44P)",
-      "productsCatalogueSub": "All 4 pillars, core FX models, and line auxiliaries in one PDF",
-      "productsCatalogueAlt": "Fodderax 2026 Product Catalogue cover",
-      "productsCatalogueCta": "Download PDF",
-      "productsViewAll": "View All 35 Machines",
+      "productsCatalogueAlt": "Fodderax product catalogue cover",
+      "productsViewAll": "View All Equipment",
       "solutionsHeading": "Solutions",
       "solutionsGuidesHeading": "Line & Country Guides",
       "solutionsCasesLabel": "Project Cases",
@@ -76,7 +73,7 @@
     "search": {
       "dialogAriaLabel": "Site search",
       "inputAriaLabel": "Search FX machines or solutions",
-      "placeholder": "Search 35 FX models or solutions (e.g. FX-PM, FX-EX, FX-TT, TMR)...",
+      "placeholder": "Search by equipment, FX code or solution",
       "closeAriaLabel": "Close search",
       "emptyMessage": "No matching machines or solutions found for \"{query}\".",
       "emptyCta": "Request a Quote"
@@ -84,8 +81,8 @@
     "mobileDrawer": {
       "dialogAriaLabel": "Mobile navigation menu",
       "solutionsAll": "All Solutions & Cases",
-      "productsAll": "All 35 FX Models",
-      "productsCountSuffix": "35 FX Models",
+      "productsAll": "All Equipment",
+      "productsCountSuffix": "Equipment",
       "casesLink": "Project Cases",
       "languageAriaLabel": "Language switcher",
       "quoteLabel": "Get a Quote"
@@ -112,7 +109,7 @@
       },
       {
         "key": "ranch",
-        "label": "Farm Feeding",
+        "label": "Cattle & Sheep",
         "href": "#ranch-feeding",
         "ariaLabel": "Jump to ranch feeding equipment"
       },
@@ -138,7 +135,8 @@
       "cutawayAlt": "Cutaway illustration of a steel-tower feed mill building",
       "wallOverlayAlt": "",
       "brandMarkOverlayAlt": ""
-    }
+    },
+    "ranchLink": "Cattle & Sheep Equipment"
   },
   "layoutStage": {
     "sectionId": "solutions",
@@ -176,7 +174,7 @@
     "sectionId": "business-lines",
     "headingId": "business-lines-heading",
     "sectionAriaLabel": "Core feed production lines and ranch feeding equipment",
-    "visualDisclosure": "Conceptual design illustrations for local preview only, not customer site photos.",
+    "visualDisclosure": "These illustrations show typical layouts.",
     "linesColumn": {
       "sectionId": "feed-lines",
       "heading": "Feed Production Lines",
@@ -242,36 +240,56 @@
     },
     "ranchColumn": {
       "sectionId": "ranch-feeding",
-      "heading": "Ranch Feeding Equipment",
+      "heading": "Cattle & Sheep Equipment",
       "audience": "Dairy farms, beef feedlots, and sheep or goat ranches",
-      "summary": "Daily silage unloading, weighed TMR mixing, and bunk dispensing.",
+      "summary": "Choose the job you need equipment for.",
       "detailId": "detail-ranch-feeding",
       "media": {
         "alt": "Design illustration of a tractor-towed vertical TMR mixer wagon discharging mixed forage along a dairy barn feed rail",
         "caption": "Design illustration. On-farm TMR mixing and bunk discharge."
       },
-      "stepsAriaLabel": "Three ranch feeding stages",
+      "stepsAriaLabel": "Feeding tasks",
       "steps": [
         {
-          "key": "unload",
-          "stage": "Unloading",
-          "equipment": "Silage Pit Unloader (FX-SU)",
-          "href": "/products/silage-pit-unloader/"
+          "key": "chop",
+          "stage": "Chop & shred",
+          "desc": "Cut long forage to length or shred straw to separate the fibres.",
+          "codes": [
+            "CC",
+            "SR"
+          ],
+          "cutaway": ""
+        },
+        {
+          "key": "bale",
+          "stage": "Bale & wrap",
+          "desc": "Form chopped forage into round bales and wrap them for silage storage.",
+          "codes": [
+            "RB"
+          ],
+          "cutaway": "Rollers compress chopped forage in the FX-RB baling chamber."
         },
         {
           "key": "mix",
-          "stage": "TMR Mixing",
-          "equipment": "TMR Mixers (FX-TT / FX-TV / FX-TH)",
-          "href": "/solutions/tmr-feed-mixer-manufacturer/"
+          "stage": "Mix TMR",
+          "desc": "Blend forage, concentrates and minerals into a total mixed ration (TMR).",
+          "codes": [
+            "TV",
+            "TT",
+            "TH"
+          ],
+          "cutaway": "A vertical auger lifts feed inside the stationary FX-TV mixer."
         },
         {
-          "key": "dispense",
-          "stage": "Bunk Dispensing",
-          "equipment": "Feed Delivery Dispenser (FX-FD)",
-          "href": "/products/feed-delivery-dispenser/"
+          "key": "deliver",
+          "stage": "Deliver feed",
+          "desc": "Carry mixed feed along the aisle and discharge it into the trough.",
+          "codes": [
+            "FD"
+          ],
+          "cutaway": ""
         }
       ],
-      "mobileStepLine": "Unload · Mix TMR · Dispense",
       "cta": {
         "label": "Ranch Feeding Solutions",
         "href": "/solutions/ruminant-forage-tmr/"
@@ -312,7 +330,7 @@
         },
         {
           "key": "farm-feeding",
-          "label": "Farm Feeding",
+          "label": "Cattle & Sheep",
           "href": "#product-showcase",
           "pageHref": "/products/cattle-sheep-forage-tmr/"
         }
@@ -436,7 +454,7 @@
         "title": "Aquafeed Extrusion",
         "scope": "Floating fish feed · Single-screw or twin-screw extrusion",
         "summary": "Floating feed for tilapia, catfish, carp, and bass requires fine grinding, single- or twin-screw extrusion, multi-layer belt drying to cut moisture before storage, oil coating, and cooling. Sinking shrimp and crab feed takes a separate small-hole ring-die pelleting route with conditioning and stabilizing.",
-        "scaleNote": "Site FX-EX models list 120–1,000 kg/h floating fish feed output (industry reference). Contact us for higher-capacity or sinking-feed configurations.",
+        "scaleNote": "Compare wet and dry extruders by feed type.",
         "equipmentLinks": [
           {
             "label": "FX-WD Hammer Mill",
@@ -517,7 +535,7 @@
         "key": "ranch-feeding",
         "title": "Ranch Feeding Equipment",
         "scope": "Daily forage preparation, TMR mixing, and bunk dispensing",
-        "summary": "Built for daily herd feeding on the farm, separate from bagged pellet manufacturing. Match bunker-silo unloading (FX-SU), weighed TMR mixing (stationary vertical FX-TV, tractor-towed FX-TT, or low-height horizontal FX-TH), and narrow-aisle bunk dispensing (FX-FD) to herd size, barn clearance, and available tractor or electric power.",
+        "summary": "Choose a cutter or shredder for forage preparation, a baler for storage, a mixer for total mixed rations or a dispenser for the feed aisle. A silage unloader can also take forage from a bunker.",
         "scaleNote": "Forage cutting, shredding, and wrapped silage baling (FX-CC, FX-SR, FX-RB) connect upstream when harvesting or storing roughage on site.",
         "equipmentLinks": [
           {
@@ -556,7 +574,7 @@
           }
         ],
         "inquiryPreset": {
-          "ctaLabel": "Inquire About Farm Feeding",
+          "ctaLabel": "Inquire About Cattle & Sheep",
           "quoteContext": "Cattle & Sheep Forage, TMR & Bedding",
           "note": "Interested in cattle and sheep farm feeding or TMR equipment."
         }
@@ -584,9 +602,9 @@
     "sectionId": "product-showcase",
     "headingId": "product-showcase-heading",
     "eyebrow": "Product Center",
-    "heading": "Core FX-Series Equipment",
-    "intro": "Eight representative machines across grinding, mixing, pelleting, extrusion, cooling, bagging, and ranch feeding.",
-    "specBasisNote": "Industry reference values. Final specifications are confirmed per order.",
+    "heading": "Find Equipment",
+    "intro": "Compare equipment for feed mills and cattle and sheep farms.",
+    "specBasisNote": "Industry Reference Value · Confirm capacity and power for your feed and site.",
     "filterAllLabel": "All 8",
     "items": [
       {
@@ -615,7 +633,7 @@
         "stage": "Pelleting",
         "stageKey": "pelleting",
         "specLabel": "Pellet output",
-        "keySpec": "1.0–12.0 t/h",
+        "keySpec": "1–33 t/h",
         "href": "/products/ring-die-pellet-mill/",
         "alt": "Fodderax FX-PM Ring-Die Pellet Mill"
       },
@@ -624,8 +642,8 @@
         "name": "Feed & Aquafeed Extruder",
         "stage": "Extrusion",
         "stageKey": "extrusion",
-        "specLabel": "Floating feed output",
-        "keySpec": "120–1,000 kg/h",
+        "specLabel": "Wet twin-screw output",
+        "keySpec": "1–15 t/h",
         "href": "/products/feed-aquafeed-extruder/",
         "alt": "Fodderax FX-EX Feed & Aquafeed Extruder"
       },
@@ -652,7 +670,7 @@
       {
         "fxCode": "FX-TT",
         "name": "Trailed TMR Mixer Wagon",
-        "stage": "Farm Feeding",
+        "stage": "Cattle & Sheep",
         "stageKey": "farm-feeding",
         "specLabel": "Chamber volume",
         "keySpec": "5–20 m³",
@@ -662,7 +680,7 @@
       {
         "fxCode": "FX-FD",
         "name": "Feed Delivery Dispenser",
-        "stage": "Farm Feeding",
+        "stage": "Cattle & Sheep",
         "stageKey": "farm-feeding",
         "specLabel": "Hopper volume",
         "keySpec": "1.5–5.0 m³",
@@ -673,19 +691,19 @@
     "cardCtaLabel": "View Specs",
     "actions": {
       "allProducts": {
-        "label": "Browse All 35 Models",
+        "label": "All Equipment",
         "href": "/products/"
-      },
-      "catalogue": {
-        "label": "Download 2026 PDF Catalogue",
-        "href": "/downloads/fodderax-catalogue-2026-en.pdf"
       },
       "search": {
         "label": "Search Equipment",
         "ariaLabel": "Search FX machines and solutions",
         "targetId": "searchOverlay"
       }
-    }
+    },
+    "groups": [
+      "Feed Mills",
+      "Ranch Equipment"
+    ]
   },
   "videos": {
     "sectionId": "process-explainers",
@@ -695,7 +713,7 @@
     "coverageNote": "Current animations cover forage, TMR, ruminant, and poultry lines. Contact us for aquafeed or pet food process details.",
     "previewHint": "One silent preview plays at a time. Select a card to watch the full animation.",
     "note": "All six videos are 2D process animations for industry reference only, with final configurations confirmed per project.",
-    "unavailableNote": "Video playback is unavailable in this preview. Use the links below to view matching solutions.",
+    "unavailableNote": "Video unavailable. Explore the related equipment below.",
     "galleryAriaLabel": "Six feed and forage process animations",
     "displayOrder": [
       "06",
@@ -904,9 +922,9 @@
         "note": "Interested in cattle and sheep farm feeding or TMR equipment."
       },
       {
-        "label": "2026 PDF Catalogue",
-        "productValue": "2026 PDF Catalogue",
-        "note": "Please send the 2026 PDF product catalogue."
+        "label": "PDF catalogue",
+        "productValue": "PDF catalogue",
+        "note": "Please send the product catalogue in PDF format."
       }
     ],
     "form": {
@@ -938,7 +956,7 @@
       "submitLabel": "Send Inquiry",
       "privacyNote": "We use your contact details only to respond to your inquiry.",
       "validationError": "Please enter your name and email or WhatsApp.",
-      "staticPreviewNotice": "Form checked in local preview. No message was sent. Contact WhatsApp +86 175 0399 6333 or sales@fodderax.com directly."
+      "unsentNotice": "Your message was not sent. Please contact us on WhatsApp at +86 175 0399 6333 or email sales@fodderax.com."
     },
     "resourcesAriaLabel": "Related Fodderax pages",
     "resources": [
@@ -949,10 +967,6 @@
       {
         "label": "Solutions",
         "href": "/solutions/"
-      },
-      {
-        "label": "PDF Catalogue",
-        "href": "/downloads/fodderax-catalogue-2026-en.pdf"
       },
       {
         "label": "Service & Support",
@@ -1046,7 +1060,7 @@
     "submitLabel": "Send Inquiry",
     "hint": "We use your contact details only to respond to your inquiry.",
     "validationError": "Please enter your name and email address.",
-    "staticPreviewNotice": "Form checked in local preview. No message was sent. Contact WhatsApp +86 175 0399 6333 or sales@fodderax.com directly."
+    "unsentNotice": "Your message was not sent. Please contact us on WhatsApp at +86 175 0399 6333 or email sales@fodderax.com."
   },
   "controls": {
     "more": "More",

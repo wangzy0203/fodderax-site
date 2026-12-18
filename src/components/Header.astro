@@ -1,7 +1,11 @@
 ---
+import Catalogues from './Catalogues.astro';
 import { SITE, PRODUCT_CATEGORIES, SOLUTIONS, DEDICATED_GUIDES, ALL_PRODUCTS, whatsappUrl } from '../data/site';
 import { getSwitchHref } from '../data/i18n';
 import { imgSize } from '../utils/img';
+
+import { formerNotice } from '../data/formerQueries';
+import { menuLabels, searchFields } from '../data/productLookup';
 
 export interface Props {
   activeNav?: 'home' | 'products' | 'solutions' | 'service' | 'about' | 'news' | 'contact' | '';
@@ -12,10 +16,11 @@ const { activeNav = '', quoteContext = '' } = Astro.props;
 const waHref = whatsappUrl(quoteContext);
 const searchItems = [
   ...ALL_PRODUCTS.map((p) => ({
-    title: `${p.name} (${p.fxCode})`,
-    sub: `${p.categoryShort} · ${p.spec}`,
+    title: `${p.name} (${p.series.replace(/ SERIES$/, "")})`,
+    sub: menuLabels[p.slug] ? `${p.fxCode} ${menuLabels[p.slug]}` : `${p.categoryShort} · ${p.spec}`,
     href: p.href,
     type: p.fxCode,
+    ...searchFields(p.slug),
   })),
   ...SOLUTIONS.map((s) => ({
     title: s.name,
@@ -114,7 +119,7 @@ const auxCount = ALL_PRODUCTS.filter((p) => p.isAuxiliary).length;
                     {cat.products.map((prod) => (
                       <li>
                         <a href={`/products/${prod.slug}/`}>
-                          <span class:list={['fx-mini', prod.isAuxiliary && 'aux']}>{prod.fxCode}</span> {prod.name}
+                          <span class:list={['fx-mini', prod.isAuxiliary && 'aux']}>{prod.fxCode}</span> {menuLabels[prod.slug] ?? prod.name}
                         </a>
                       </li>
                     ))}
@@ -124,16 +129,15 @@ const auxCount = ALL_PRODUCTS.filter((p) => p.isAuxiliary).length;
             ))}
             <div class="mega-promo">
               <div class="mega-promo-cover">
-                <img src={SITE.catalogueCover} alt="Fodderax V2 44-Page 2026 Product Catalogue" {...imgSize(SITE.catalogueCover)} loading="lazy" />
+                <img src={SITE.feedCover} alt="Feed production lines catalogue cover" width="720" height="1019" loading="lazy" />
+                <img src={SITE.catalogueCover} alt="Cattle and sheep equipment catalogue cover" {...imgSize(SITE.catalogueCover)} loading="lazy" />
               </div>
-              <div class="mega-promo-title">2026 Catalogue (44P)</div>
-            {activeNav !== 'home' && <p class="mega-promo-sub">All 4 pillars, core FX lineup, line auxiliaries &amp; 14 real sites in one PDF.</p>}
-              <a href={SITE.cataloguePdf} download class="btn btn-pri btn-sm btn-block">PDF Download</a>
+              <Catalogues legacy />
             </div>
           </div>
           <div class="mega-footer">
-            <span>4 Business Pillars · {totalModels} FX Models ({coreCount} Core + {auxCount} Feed-Line Auxiliaries) · 220–415 V / Diesel / PTO</span>
-            <a href="/products/" class="mega-all">View All {totalModels} Machines →</a>
+            <span>4 Business Pillars · {totalModels} equipment pages ({coreCount} Core + {auxCount} Feed-Line Auxiliaries) · 220–415 V / Diesel / PTO</span>
+            <a href="/products/" class="mega-all">Browse FX equipment →</a>
           </div>
         </div>
       </div>
@@ -192,7 +196,7 @@ const auxCount = ALL_PRODUCTS.filter((p) => p.isAuxiliary).length;
       <button type="button" class="btn btn-pri header-quote" data-open-quote data-product={quoteContext}>
         Get a Quote
       </button>
-      <button type="button" class="icon-btn mobile-menu-btn" aria-label="Open menu" aria-expanded="false" data-open-drawer>
+      <button type="button" class="icon-btn mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer" data-open-drawer>
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
       </button>
     </div>
@@ -204,7 +208,7 @@ const auxCount = ALL_PRODUCTS.filter((p) => p.isAuxiliary).length;
   <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Site search">
     <div class="search-input-row">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-      <input type="search" id="siteSearchInput" aria-label="Search FX machines or business pillars" placeholder={`Search ${totalModels} FX machines or 4 pillars (e.g. FX-TT, TMR, FX-FE, conveyor, cooler, bagger)...`} autocomplete="off" />
+      <input type="search" id="siteSearchInput" aria-label="Search FX machines or business pillars" placeholder={`Search by FX code or solution (e.g. FX-TT, TMR, FX-FE, conveyor, cooler, bagger)...`} autocomplete="off" />
       <button type="button" class="search-close" aria-label="Close search" data-close-search>✕</button>
     </div>
     <div class="search-results" id="siteSearchResults"></div>
@@ -225,9 +229,9 @@ const auxCount = ALL_PRODUCTS.filter((p) => p.isAuxiliary).length;
       <a href="/about/" class="drawer-link">About Us</a>
 
       <details class="drawer-acc" open>
-        <summary>Products <span>({totalModels} FX Models)</span></summary>
+        <summary>Products <span>({totalModels} equipment pages)</span></summary>
         <div class="drawer-sub">
-          <a href="/products/" class="drawer-sub-all">All 4 Pillars &amp; {totalModels} Models →</a>
+          <a href="/products/" class="drawer-sub-all">Browse FX equipment →</a>
           {PRODUCT_CATEGORIES.map((cat) => (
             <a href={`/products/${cat.slug}/`}>
               {cat.num} · {cat.shortName} {cat.isEngineeringPillar ? '(L1–L3)' : `(${cat.products.length})`}
@@ -278,7 +282,7 @@ const auxCount = ALL_PRODUCTS.filter((p) => p.isAuxiliary).length;
   </div>
 </div>
 
-<script define:vars={{ searchItems }}>
+<script define:vars={{ formerNotice, searchItems }}>
   (() => {
     const langBtn = document.querySelector('[data-lang-toggle]');
     const langWrap = langBtn?.closest('.lang-wrap');
@@ -299,16 +303,21 @@ const auxCount = ALL_PRODUCTS.filter((p) => p.isAuxiliary).length;
 
     function renderSearch(q) {
       if (!resultsEl) return;
-      const term = q.trim().toLowerCase();
-      const matched = term
+      const term = q.trim().toLowerCase().replace(/[‐‑–—]/g, '-').replace(/\s+/g, ' ').replace(/^fx[ -]?([a-z])/, 'fx-$1');
+      const plain = term.replace(/-/g, ' ');
+      const exact = searchItems.filter(i => i.keys?.includes(term));
+      const former = exact.length ? [] : searchItems.filter(i => i.former?.includes(term.toUpperCase()));
+      const matched = exact.length ? exact : former.length ? former : term
         ? searchItems.filter(
             (i) =>
               i.title.toLowerCase().includes(term) ||
-              i.sub.toLowerCase().includes(term)
+              i.sub.toLowerCase().includes(term) ||
+              i.keys?.some(key => key.replace(/-/g, ' ').includes(plain))
           )
         : searchItems.slice(0, 8);
       if (!matched.length) {
-        resultsEl.innerHTML = `<div class="search-empty">No matching machines found for "${q}". <button type="button" class="btn btn-pri btn-sm" data-open-quote>Ask Our Engineer</button></div>`;
+        resultsEl.innerHTML = `<div class="search-empty">No matching machines found for "<span></span>". <button type="button" class="btn btn-pri btn-sm" data-open-quote>Ask Our Engineer</button></div>`;
+        resultsEl.querySelector(".search-empty span").textContent = q;
         return;
       }
       resultsEl.innerHTML = matched
@@ -318,7 +327,7 @@ const auxCount = ALL_PRODUCTS.filter((p) => p.isAuxiliary).length;
           <a href="${item.href}" class="search-hit">
             <div>
               <strong>${item.title}</strong>
-              <span>${item.sub}</span>
+              <span>${former.length ? formerNotice : item.sub}</span>
             </div>
             <span class="search-badge">${item.type}</span>
           </a>`
@@ -344,26 +353,9 @@ const auxCount = ALL_PRODUCTS.filter((p) => p.isAuxiliary).length;
     });
     input?.addEventListener('input', () => renderSearch(input.value));
 
-    // Mobile drawer
-    const drawer = document.getElementById('mobileDrawer');
-    document.querySelectorAll('[data-open-drawer]').forEach((btn) =>
-      btn.addEventListener('click', () => {
-        if (drawer) drawer.hidden = false;
-      })
-    );
-    document.querySelectorAll('[data-close-drawer]').forEach((btn) =>
-      btn.addEventListener('click', () => {
-        if (drawer) drawer.hidden = true;
-      })
-    );
-    drawer?.addEventListener('click', (e) => {
-      if (e.target === drawer) drawer.hidden = true;
-    });
-
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         if (overlay) overlay.hidden = true;
-        if (drawer) drawer.hidden = true;
       }
     });
   })();
@@ -541,6 +533,8 @@ const auxCount = ALL_PRODUCTS.filter((p) => p.isAuxiliary).length;
 
   /* Mega Menu */
   .mega-menu {
+    max-height:calc(100dvh - 126px);
+    overflow:auto;
     display: none;
     position: absolute;
     left: 28px;
@@ -642,6 +636,7 @@ const auxCount = ALL_PRODUCTS.filter((p) => p.isAuxiliary).length;
     flex-direction: column;
   }
   .mega-promo-cover {
+    display: flex; gap: 5px;
     height: 148px;
     border-radius: 3px;
     overflow: hidden;
@@ -651,6 +646,7 @@ const auxCount = ALL_PRODUCTS.filter((p) => p.isAuxiliary).length;
     padding: 4px;
   }
   .mega-promo-cover img {
+    min-width: 0; flex: 1 1 0;
     width: 100%;
     height: 100%;
     object-fit: contain;

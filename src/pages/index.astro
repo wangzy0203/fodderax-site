@@ -6,7 +6,7 @@ import content from '../components/home/content.json';
 import Chat from '../components/home/Chat.astro';
 import { SITE } from '../data/site';
 import '../styles/home.css';
-import '../styles/mill.css';
+import '../styles/yard.css';
 import '../styles/applications.css';
 
 const ExplainerVideoShowcase = import.meta.env.EXPLAINER_BASE
@@ -18,8 +18,7 @@ const websiteSchema = {
 const {inquiry, floatingInquiry:{desktopRail:{quote}}}=content;
 const {serviceAndDelivery:service,technicalGuides:guides}=content;
 const {form,directContact}=inquiry;
-// Keep only the two complete customer-facing sentences in the approved fallback.
-const unsent=form.staticPreviewNotice.slice(form.staticPreviewNotice.indexOf('. ')+2);
+const unsent=form.unsentNotice;
 ---
 <BaseLayout
   title="Fodderax — Feed Pellet Lines, TMR &amp; Forage Machinery"
@@ -27,9 +26,6 @@ const unsent=form.staticPreviewNotice.slice(form.staticPreviewNotice.indexOf('. 
   activeNav="home"
   hideFloating
 >
-  <link slot="head" rel="preload" as="image" href="/vendor/plant/m0.webp" media="(max-aspect-ratio: 7/10)" fetchpriority="high" />
-  <link slot="head" rel="preload" as="image" href="/vendor/plant/t0.webp" media="(min-aspect-ratio: 7001/10000) and (max-aspect-ratio: 5/4)" fetchpriority="high" />
-  <link slot="head" rel="preload" as="image" href="/vendor/plant/d0.webp" media="(min-aspect-ratio: 5001/4000)" fetchpriority="high" />
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
   <Mill />
   <Applications />
@@ -72,7 +68,8 @@ const unsent=form.staticPreviewNotice.slice(form.staticPreviewNotice.indexOf('. 
       </form>
     </div>
     <nav class="resources" aria-label={inquiry.resourcesAriaLabel}>
-      {inquiry.resources.map(r=><a href={r.href} download={r.href===SITE.cataloguePdf} id={r.href==='/news/'?'latest-news':undefined}>{r.label}</a>)}
+      <a href={SITE.cataloguePdf} download>PDF Catalogue</a>
+      {inquiry.resources.map(r=><a href={r.href} id={r.href==='/news/'?'latest-news':undefined}>{r.label}</a>)}
     </nav>
   </section>
   <aside class="rail" aria-label={content.floatingInquiry.desktopRail.ariaLabel}>

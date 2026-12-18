@@ -6,49 +6,18 @@ import FactoryTour360 from '../../components/FactoryTour360.astro';
 import { SITE, whatsappUrl } from '../../data/site';
 import { imgSize } from '../../utils/img';
 
-const KPIS = [
-  { val: '1973', target: 1973, from: 1940, suffix: '', nocomma: true, label: 'Founded in Henan · 50+ years in machinery manufacturing' },
-  { val: '100,000 m²', target: 100000, from: 0, suffix: ' m²', nocomma: false, label: '3 owned manufacturing campuses + independent test base' },
-  { val: '400+', target: 400, from: 0, suffix: '+', nocomma: false, label: 'Employees (>20% R&D & technical specialists)' },
-  { val: '50+', target: 50, from: 0, suffix: '+', nocomma: false, label: 'Export countries · RMB 200M (~US$28M) annual sales' },
-];
-
 const JOURNEY = [
-  { year: '1973', title: 'Single-Machine Craft', desc: 'Started manufacturing agricultural & fodder machinery in Henan, building foundational steel fabrication, welding and rotor craft.' },
-  { year: '1998', title: 'Complete Sets & TQM', desc: 'Built the second plant, earned Ministry of Agriculture Total Quality Management recognition, and moved into matched grinding, mixing and pelleting sets.' },
-  { year: '2006', title: 'Three Campuses & Test Base', desc: 'Expanded to three owned campuses across 100,000 m² with an independent machine test base for multi-condition durability validation.' },
-  { year: 'Today', title: 'Global Direct Export', desc: 'ISO 9001 / 14001 / 45001 certified factory exporting 35 FX-series machines (25 core farm & mill models + 10 feed-line auxiliaries) across 4 turnkey pillars to 50+ countries.' },
-  { year: 'Future', title: 'Smart & Modular Feeding', desc: 'Expanding PLC batching, dust-controlled conveying retrofits and modular farm feeding systems built for long-term serviceability.' },
-];
-
-const HONOR_BOARDS = [
-  {
-    num: '01',
-    count: '15 Certificates',
-    title: 'ISO Management & AAA Enterprise Credit',
-    desc: 'ISO 9001:2015, ISO 14001 and ISO 45001 (English & Chinese) alongside AAA Enterprise Credit, Integrity Supplier and Quality-Service honors.',
-    img: '/images/honors/board-01-iso-credit.webp',
-  },
-  {
-    num: '02',
-    count: '12 National Patents',
-    title: 'Invention & Utility Model Patents',
-    desc: '3 CNIPA National Invention Patents and 9 Utility Model Patents covering feed, crushing, rotor and process equipment engineering.',
-    img: '/images/honors/board-02-patents.webp',
-  },
-  {
-    num: '03',
-    count: '11 Original Plaques',
-    title: 'Historical Factory Honor Plaques (1987–1999)',
-    desc: 'Ministry of Agriculture TQM Qualified, Top 100 Industrial Enterprise, Continuous Contract-Honoring (1987–1991), Top Taxpayer and Provincial Key Protected Unit.',
-    img: '/images/honors/board-03-plaques.webp',
-  },
+  { year: '01', title: 'Material', desc: 'Identify the crop or grain and its moisture content.' },
+  { year: '02', title: 'Feed form', desc: 'Specify the required cut length, particle size or pellet diameter.' },
+  { year: '03', title: 'Volume', desc: 'Give the batch weight or the amount of feed needed per shift.' },
+  { year: '04', title: 'Site', desc: 'Check the power supply, floor space and access for loading.' },
+  { year: '05', title: 'Trial', desc: 'Agree on a sample, test conditions and acceptance criteria.' },
 ];
 
 const VALUES = [
-  { title: 'Fifty Years, One Craft', desc: 'We stay focused on fodder and feed processing machinery rather than chasing unrelated short-term trading categories.' },
+  { title: 'Feed preparation', desc: 'We work with forage, silage and grain processing equipment for farms and feed mills.' },
   { title: 'Steel Over Shortcuts', desc: 'Thickened steel decks, 304 stainless contact zones where needed, and heat-treated wear blades built for dusty farm reality.' },
-  { title: 'Proof Before Shipment', desc: 'No machine leaves without a running trial, inspection sheet and transparent test video shared with the buyer.' },
+  { title: 'Inspection records', desc: 'Agree on the checks to record and the format of the test report before ordering.' },
   { title: 'Long-Term Parts Accountability', desc: 'A machine is only as dependable as its blades, screens and engineering support two harvests after purchase.' },
 ];
 
@@ -56,15 +25,15 @@ const waAudit = whatsappUrl('booking a factory visit or live WhatsApp video audi
 ---
 
 <BaseLayout
-  title="About Fodderax — Feed Machinery Manufacturer Since 1973"
-  description="Founded in 1973 in Zhengzhou, Henan: 3 campuses across 100,000 m², 400+ staff, ISO 9001/14001/45001 certified, exporting feed lines to 50+ countries."
+  title="About Fodderax | Feed and Forage Equipment"
+  description="Explore Fodderax equipment for farm feeding and feed mills, view workshops and learn what to check before selecting a machine."
   activeNav="about"
   quoteContext="Factory Audit / Company Inquiry"
   preloadImage="/images/company/aerial-campus-west.webp"
 >
   <PageBanner
-    title="About Fodderax — Making Feed Machinery Since 1973"
-    description="Three owned manufacturing campuses across 100,000 m² in Henan, China — combining half a century of workshop manufacturing with direct export support to 50+ countries."
+    title="About Fodderax"
+    description="Feed and forage machinery for farms and feed mills. Explore the equipment and the practical checks behind a purchase."
     breadcrumbs={[
       { label: 'Home', href: '/' },
       { label: 'About Us' },
@@ -76,10 +45,10 @@ const waAudit = whatsappUrl('booking a factory visit or live WhatsApp video audi
   <nav class="anchor-bar" aria-label="About sections">
     <div class="container anchor-inner">
       <a href="#profile">Profile</a>
-      <a href="#history">History (1973–Today)</a>
+      <a href="#history">Selection steps</a>
       <a href="#factory">360° Factory Tour</a>
       <a href="#quality">R&amp;D &amp; QC</a>
-      <a href="#honors">Certificates, Patents &amp; Plaques</a>
+      <a href="#honors">Document checks</a>
       <a href="#culture">Team &amp; Values</a>
       <a href="#visit">Visit Factory</a>
     </div>
@@ -91,37 +60,22 @@ const waAudit = whatsappUrl('booking a factory visit or live WhatsApp video audi
       <div class="profile-grid">
         <div class="profile-copy">
           <div class="kick">Company Profile</div>
-          <h2>Real Factory Scale, Direct to Global Farms</h2>
+          <h2>Equipment for farm feeding and feed production</h2>
           <p class="lead">
-            Fodderax designs and builds complete agricultural &amp; livestock machinery across four business pillars — cattle &amp; sheep forage/TMR/bedding, 1–10 t/h commercial feed mills, poultry self-mix workshops and phased smart PLC retrofits — at our own campuses in Zhengzhou, Henan.
+            Fodderax supplies machines for chopping forage, wrapping bales, mixing rations and distributing feed. Feed mill equipment covers grinding, mixing, pelleting and extrusion.
           </p>
           <p class="body-p">
-            Founded as an agricultural machinery workshop in 1973, we have spent over five decades refining rotor balance, heat-treated alloy cutting geometry and heavy welded frames. Today, 400+ staff (&gt;20% R&amp;D &amp; technical) operate three owned campuses totaling 100,000 m², delivering RMB 200M (~US$28M) in annual output across 50+ countries.
+            Tell us what you process and how you handle it today. For a retrofit, include the existing machines and the part of the line you want to change.
           </p>
         </div>
         <div class="profile-media">
           <div class="profile-img-wrap">
-            <img src="/images/company/aerial-campus-west.webp" alt="Aerial view of Fodderax manufacturing campuses in Henan, China" {...imgSize('/images/company/aerial-campus-west.webp')} fetchpriority="high" decoding="async" />
+            <img src="/images/company/aerial-campus-west.webp" alt="Aerial view of workshop buildings" {...imgSize('/images/company/aerial-campus-west.webp')} fetchpriority="high" decoding="async" />
           </div>
-          <div class="media-cap">Three owned campuses in Zhengzhou, Henan (100,000 m²): CNC blanking, assembly halls, independent test base &amp; showroom stock.</div>
+          <div class="media-cap">Workshop buildings in Zhengzhou, Henan.</div>
         </div>
       </div>
 
-      <div class="kpi-grid">
-        {KPIS.map((k) => (
-          <div class="kpi-box">
-            <strong
-              data-count-target={k.target}
-              data-count-from={k.from}
-              data-count-suffix={k.suffix}
-              data-count-nocomma={k.nocomma ? '' : undefined}
-            >
-              {k.val}
-            </strong>
-            <span>{k.label}</span>
-          </div>
-        ))}
-      </div>
     </div>
   </section>
 
@@ -130,8 +84,8 @@ const waAudit = whatsappUrl('booking a factory visit or live WhatsApp video audi
     <div class="container">
       <div class="sec-head">
         <div>
-          <div class="kick">Heritage</div>
-          <h2>Five Decades of Focused Growth</h2>
+          <div class="kick">Equipment selection</div>
+          <h2>Five questions to settle before choosing a machine</h2>
         </div>
       </div>
       <div class="hist-grid">
@@ -152,8 +106,8 @@ const waAudit = whatsappUrl('booking a factory visit or live WhatsApp video audi
       <div class="sec-head">
         <div>
           <div class="kick">360° Virtual Factory Tour</div>
-          <h2>Walk Inside Our Showroom, Workshops &amp; Campuses</h2>
-          <p class="sec-sub">Drag across each 360° panorama or select any of the six campus locations below to inspect our showroom lineup, welding bays, machining floor and headquarters.</p>
+          <h2>Explore the showroom and workshops</h2>
+          <p class="sec-sub">Drag the panorama to look around or choose one of the five views below.</p>
         </div>
         <a href={waAudit} target="_blank" rel="noopener" class="btn btn-grn btn-sm">Book Live Video Walkthrough</a>
       </div>
@@ -168,10 +122,10 @@ const waAudit = whatsappUrl('booking a factory visit or live WhatsApp video audi
       <div class="qc-head">
         <div>
           <div class="kick">R&amp;D &amp; Quality System</div>
-          <h2>Independent Test Base &amp; Per-Unit Verification</h2>
+          <h2>What to check during a machine trial</h2>
         </div>
         <p class="qc-intro">
-          More than 20% of our workforce is dedicated to mechanical design, metallurgical blade testing and process engineering. Every new model runs under multi-moisture forage and grain loads at our factory test base before entering mass production.
+          Agree on the test material, moisture content and run time before comparing results. Ask which measurements will be recorded for your machine.
         </p>
       </div>
 
@@ -180,13 +134,13 @@ const waAudit = whatsappUrl('booking a factory visit or live WhatsApp video audi
           <div class="qc-img-wrap">
             <img src="/images/service/service-02-production.webp" alt="Fodderax engineers reviewing mechanical drawings and production quality tolerances" {...imgSize('/images/service/service-02-production.webp')} loading="lazy" decoding="async" style="object-position: center 22%;" />
           </div>
-          <figcaption><strong>01 · Engineering &amp; Blueprint Verification</strong> — In-house drawing sign-off, tolerance inspection and electrical configuration review.</figcaption>
+          <figcaption><strong>01 · Drawings</strong> — Check clearances, connections and electrical requirements.</figcaption>
         </figure>
         <figure>
           <div class="qc-img-wrap">
             <img src="/images/company/showroom-arch-v2.webp" alt="Completed Fodderax FX-series machinery aligned inside the factory showroom" {...imgSize('/images/company/showroom-arch-v2.webp')} loading="lazy" decoding="async" />
           </div>
-          <figcaption><strong>02 · Finished Showroom &amp; Pre-Dispatch Inspection</strong> — Standardized FX-series units lined up for loaded running trials and export crating.</figcaption>
+          <figcaption><strong>02 · Inspection</strong> — Check the selected machine and its accessories against the order.</figcaption>
         </figure>
       </div>
 
@@ -209,41 +163,19 @@ const waAudit = whatsappUrl('booking a factory visit or live WhatsApp video audi
           <span>03</span>
           <div>
             <strong>Traceable Unit Test Sheet</strong>
-            <p>Every machine receives a serial plate and documented inspection sheet archived alongside its pre-shipment running test video.</p>
+            <p>Ask for the machine serial number on any inspection sheet or trial record supplied with the order.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 3-Board Unified Certifications, Patents & Historical Plaques Wall (Non-Clickable Display) -->
   <section class="sec" id="honors">
     <div class="container">
-      <div class="sec-head">
-        <div>
-          <div class="kick">Verified Credentials · 38 Factory Honors</div>
-          <h2>ISO Certifications, National Patents &amp; Historical Plaques (1987–2026)</h2>
-          <p class="sec-sub">Organized into three compact display boards for fast viewing across desktop and mobile — ISO 9001 / 14001 / 45001 &amp; AAA Enterprise Credit, CNIPA Invention &amp; Utility Model Patents, and original factory honor plaques dating back to 1987.</p>
-        </div>
-      </div>
-
-      <div class="honors-boards">
-        {HONOR_BOARDS.map((b) => (
-          <article class="honor-board">
-            <div class="honor-board-img">
-              <img src={b.img} alt={`${b.title} — ${b.count}`} {...imgSize(b.img)} loading="lazy" decoding="async" />
-            </div>
-            <div class="honor-board-meta">
-              <div class="hb-top">
-                <span class="hb-num">{b.num}</span>
-                <span class="hb-cnt">{b.count}</span>
-              </div>
-              <h3>{b.title}</h3>
-              <p>{b.desc}</p>
-            </div>
-          </article>
-        ))}
-      </div>
+      <div class="kick">Order documents</div>
+      <h2>Check which equipment a document covers</h2>
+      <p class="sec-sub">Compare the name on the document, the model, the stated scope and the validity dates with your order. A management system certificate alone does not establish that a particular machine meets your requirements.</p>
+      <a href="/service/#downloads" class="btn btn-sm">Find catalogues and manuals →</a>
     </div>
   </section>
 
@@ -267,7 +199,7 @@ const waAudit = whatsappUrl('booking a factory visit or live WhatsApp video audi
         <div class="team-img-wrap">
           <img src="/images/service/service-03-aftersales.webp" alt="Fodderax sheet-metal, assembly and after-sales technical team outside workshop bay" {...imgSize('/images/service/service-03-aftersales.webp')} loading="lazy" decoding="async" />
         </div>
-        <div class="media-cap">Over 400 manufacturing, R&amp;D, quality control and after-sales specialists in Zhengzhou, Henan.</div>
+        <div class="media-cap">Workshop team in Zhengzhou, Henan.</div>
       </div>
     </div>
   </section>
@@ -290,7 +222,7 @@ const waAudit = whatsappUrl('booking a factory visit or live WhatsApp video audi
       <div class="visit-acts">
         <a href={waAudit} target="_blank" rel="noopener" class="btn btn-grn btn-block">Book WhatsApp Video Audit</a>
         <button type="button" class="btn btn-pri btn-block" data-open-quote data-product="Factory Visit / Inspection">Schedule In-Person Visit</button>
-        <a href={SITE.cataloguePdf} download class="btn btn-block">Download 2026 PDF Catalogue</a>
+        <a href={SITE.cataloguePdf} download class="btn btn-block">Download PDF catalogue</a>
         <div class="visit-note">Address: {SITE.address} · Hours: {SITE.hours}</div>
       </div>
     </div>

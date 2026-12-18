@@ -46,8 +46,10 @@ export interface RichProduct {
   stand: string;
   hero: string;
   insets: ProductInset[];
-  input: ProductIO;
-  output: ProductIO;
+  heroCaption?: string;
+  selection?: string[];
+  input: ProductIO | null;
+  output: ProductIO | null;
   materials: string;
   pills: string[];
   uses: ProductFeature[];
@@ -216,7 +218,7 @@ const CATEGORY_DETAILS: Record<
   },
   'commercial-feed-mills': {
     seoIntroLead:
-      'Pillar 02 delivers industrial 1–10 t/h commercial feed mill equipment and complete turnkey production lines: 5 core processing flagships (FX-WD Water-Drop Hammer Mill, FX-MP Twin-Shaft Paddle Mixer, FX-PM Horizontal & FX-PV Vertical Ring-Die Pellet Mills, FX-EX Floating Aquafeed Extruder) plus 10 standalone upstream-to-downstream auxiliary & handling machines (FX-SL63 pre-cleaner, FX-FE uniform feeder, FX-SLC screw/drag conveyor, FX-SLE bucket elevator, FX-SLB galvanized silo, FX-DF pulse dust filter, FX-DR dryer, FX-CL counterflow cooler, FX-CR crumbler & grading sieve, FX-BG bagging scale).',
+      'Select equipment for intake, grinding, mixing, pelleting, extrusion and packing. You can also compare conveyors, valves and other accessories for an existing mill.',
     seoIntroMore:
       'Whether you manufacture regional poultry and ruminant compound feed, 12–24 hour water-stable floating tilapia/catfish pellets, or high-fiber alfalfa and wood biomass pellets, our Zhengzhou engineers supply CAD plant layouts, steel platform drawings, pre-wired FX-PL control panels and factory load-tested delivery.',
     faqs: [
@@ -226,11 +228,11 @@ const CATEGORY_DETAILS: Record<
       },
       {
         q: 'Horizontal Ring-Die (FX-PM) vs. Vertical Ring-Die (FX-PV) vs. Extruder (FX-EX) — which should I specify?',
-        a: 'Specify FX-PM (1–12 t/h) with 304 stainless steam conditioning for commercial poultry, cattle, sheep and sinking fish pellets. Specify FX-PV (0.8–5 t/h) for light, bulky high-fiber grass meal, alfalfa, straw or wood sawdust pellets. Specify FX-EX (120–1,000 kg/h) for expanded floating fish feed, shrimp pellets and cooked soybean meal.',
+        a: 'Compare the FX-PM for compound feed with the vertical FX-PV or horizontal FX-FP for forage. Choose the FX-EX for extruded feed.',
       },
       {
         q: 'Can I buy individual feed-line auxiliaries (feeder, conveyor, elevator, cooler, sieve, bagger) or only turnkey lines?',
-        a: 'Both. All 10 auxiliary systems (FX-SL63, FX-FE, FX-SLC, FX-SLE, FX-SLB, FX-DF, FX-DR, FX-CL, FX-CR and FX-BG) can be ordered individually with custom flange transitions to retrofit an existing plant, or supplied as one matched 1–10 t/h turnkey package.',
+        a: 'You can request a single machine or a complete line. For a retrofit, include the inlet and discharge dimensions.',
       },
       {
         q: 'Do you provide layout engineering and commissioning for turnkey plants?',
@@ -460,6 +462,10 @@ function buildWorkflow(p: (typeof extractedRaw)[number]): { step: string; title:
 }
 
 function buildProductFaqs(p: (typeof extractedRaw)[number]): ProductFAQ[] {
+  if (p.heroCaption) return [
+    { q: 'What should I include in a request for a quote?', a: p.selection?.join(' ') || 'Tell us about your material, the amount you need to process and the power supply at your site.' },
+    { q: 'What does the model table show?', a: 'The figures apply to individual machines. Ask us to confirm performance for your material and site.' },
+  ];
   const firstModel = p.specTable.rows[0]?.[0] || p.fxCode;
   const lastModel = p.specTable.rows[p.specTable.rows.length - 1]?.[0] || p.fxCode;
   return [
@@ -481,7 +487,7 @@ function buildProductFaqs(p: (typeof extractedRaw)[number]): ProductFAQ[] {
     },
     {
       q: `Are replacement wear parts for the ${p.fxCode} kept in stock?`,
-      a: `Yes. Every machine carries a 12-month whole-machine warranty (excluding normal wear parts), 48-hour technical response via WhatsApp/video, and year-round factory stock of matched wear parts.`,
+      a: `Yes. We stock matching wear parts year-round. Your written agreement sets out the warranty terms for the model and configuration you order. For standard faults, we respond within 48 hours via WhatsApp or video.`,
     },
   ];
 }
@@ -564,6 +570,8 @@ export const RICH_PRODUCTS: RichProduct[] = extractedRaw.map((raw) => {
     stand: raw.stand,
     hero: raw.hero,
     insets: raw.insets,
+    heroCaption: raw.heroCaption,
+    selection: raw.selection,
     input: raw.input,
     output: raw.output,
     materials: raw.materials,
@@ -576,7 +584,7 @@ export const RICH_PRODUCTS: RichProduct[] = extractedRaw.map((raw) => {
     animals: raw.animals,
     drives: inferDrives(raw),
     scales: raw.scales as ('small' | 'medium' | 'large')[],
-    workflow: buildWorkflow(raw),
+    workflow: raw.selection ? [] : buildWorkflow(raw),
     faqs: buildProductFaqs(raw),
     relatedSolutionSlug: cat.solutionSlug,
     relatedSlugs,

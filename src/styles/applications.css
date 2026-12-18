@@ -361,3 +361,39 @@ body:has(#quoteModal:not([hidden]), #mobileDrawer:not([hidden]), .nav-item:is(:h
  .direct .chat-direct {font-size:15px;padding-inline:10px}
 }
 .rail button {background:var(--deep);border:0}
+
+#mill .jump-ranch {
+ display:flex; align-items:center; width:fit-content; padding:10px 18px;
+ margin-top:16px; border:1px solid #ffffff99; border-radius:24px;
+ background:#052949d9; color:white; font-weight:650; font-size:clamp(16px,1.3vw,22px)
+}
+#mill .jump-ranch:hover, #mill .jumpbar a[href="#ranch-feeding"] {background:#126437}
+@media(max-aspect-ratio: 5/4), (max-height:520px) {#mill .jump-ranch {display:none}}
+.chapter [data-panel][hidden] {display:none}
+.farm .task-intro {margin:18px 0 12px;font-size:17px}
+.choices {display:flex;flex-wrap:wrap;gap:6px}
+.choices button,.inspect-farm {
+ cursor:pointer; background:white; border:1px solid #bdcddd;
+ color:#133b67; border-radius:6px; min-height:44px; padding:9px 15px;
+ font:inherit; font-size:16px; font-weight:650; line-height:1.25
+}
+.choices button[aria-pressed=true] {background:#123b70;color:white;border-color:#123b70}
+.choices button:hover,.inspect-farm:hover {box-shadow:inset 0 0 0 2px #31915b}
+.farm .choices {display:grid;grid-template-columns:repeat(2,1fr)}
+.farm .choices button {padding-inline:4px}
+.task-info {padding:16px 0; line-height:1.45;min-height:165px}
+.task-links {display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;margin-top:10px}
+.task-links a {font-weight:620;color:#13558b;text-decoration:underline;text-underline-offset:3px}
+.inspect-farm {color:#146334;border-color:#4d9661}
+.collection-bar {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.machines .media img {object-fit:contain;padding:5%;mix-blend-mode:multiply}
+.farm .farm-cut {width:min(92vw,920px);max-height:88dvh;overflow:auto}
+.farm-cut img {width:100%;height:auto;display:block}
+.farm-cut .spec {padding:18px 26px}
+.farm-cut .spec p {margin-block:10px}
+@media(max-width:480px) {
+ .choices button {padding:8px;font-size:15px}
+ .farm .task-info {min-height:0}
+ .farm-cut .spec {padding:14px}
+ .farm .task-links a {padding-block:6px}
+}

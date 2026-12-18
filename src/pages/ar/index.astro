@@ -6,7 +6,7 @@ import { imgSize } from '../../utils/img';
 
 const TITLE = 'مصنع خطوط الأعلاف وخلاطات TMR ومكابس السيلاج | Fodderax';
 const DESCRIPTION =
-  'مصنع Fodderax منذ 1973: خطوط إنتاج أعلاف 1–5 طن/ساعة، خلاطات TMR 3–20 م³، مكابس السيلاج والبرسيم. كهرباء 380V/60Hz للسعودية ودعم مستندات سابر.';
+  'قارن بين خطوط إنتاج الأعلاف وخلاطات الحصص الكاملة ومكابس السيلاج من Fodderax. راجع مواصفات الكهرباء ومستندات الشحن المطلوبة للسعودية.';
 const waHref = whatsappUrlAr('خطوط إنتاج الأعلاف أو خلاطات TMR أو مكابس السيلاج (380V/60Hz)');
 
 const CORE_LINES = [
@@ -64,7 +64,7 @@ const FAQS = [
   },
   {
     q: 'هل توفرون المستندات اللازمة لمساعدة المخلص الجمركي في شهادة سابر (SABER)؟',
-    a: 'نعم. نوفر الفاتورة التجارية، قائمة التعبئة التفصيلية، رموز النظام المنسق HS، أوراق المواصفات الإنجليزية، والأرقام التسلسلية مع فيديو اختبار التشغيل؛ مما يسهل على المخلص الجمركي أو وكيلك في السعودية إصدار شهادتي PCoC و SCoC عبر منصة سابر.',
+    a: 'اسأل المستورد أو المخلص الجمركي عن المستندات المطلوبة لطراز الماكينة على منصة سابر، ثم أرسل إلينا القائمة لنؤكد ما يمكن توفيره قبل الشحن.',
   },
   {
     q: 'هل يمكن طلب ماكينة واحدة فقط للتجربة أم يشترط شراء خط إنتاج كامل؟',
@@ -110,7 +110,7 @@ const faqLd = {
     <div class="container ar-hero-grid">
       <div class="ar-hero-left">
         <div class="ar-badges">
-          <span class="ar-badge grn">مصنع مباشر في الصين منذ 1973</span>
+          <span class="ar-badge grn">معدات الأعلاف والمزارع</span>
           <span class="ar-badge">محركات أصلية <span class="ltr-inline">380V / 60Hz</span> و <span class="ltr-inline">50Hz</span></span>
           <span class="ar-badge">دعم مستندات سابر SABER</span>
         </div>
@@ -122,7 +122,7 @@ const faqLd = {
 
         <div class="dl-offer">
           <span class="dl-offer-dot" aria-hidden="true"></span>
-          <span>تصنيع مباشر بتردد <span class="ltr-inline">380V / 60Hz</span> للسعودية · من وحدة واحدة لمصنع كامل · مخطط 2D وسعر CIF خلال 12 ساعة</span>
+          <span>تصنيع مباشر بتردد <span class="ltr-inline">380V / 60Hz</span> للسعودية · من وحدة واحدة لمصنع كامل · مخطط 2D وسعر CIF حسب ميناء الوصول</span>
         </div>
 
         <ul class="dl-chips">
@@ -154,16 +154,16 @@ const faqLd = {
             </div>
             <div class="dl-kpis dl-kpis-card">
               <div>
-                <strong>منذ 1973</strong>
-                <span>3 مجمعات تصنيع</span>
+                <strong>نوع العلف</strong>
+                <span>أخضر أو جاف</span>
               </div>
               <div>
-                <strong>35 موديل FX</strong>
+                <strong>معدات FX</strong>
                 <span>الحد الأدنى وحدة واحدة</span>
               </div>
               <div>
-                <strong>ISO 9001</strong>
-                <span>اختبار فيديو قبل الشحن</span>
+                <strong>مصدر الطاقة</strong>
+                <span>الجهد والتردد</span>
               </div>
             </div>
           </div>
@@ -181,7 +181,7 @@ const faqLd = {
         <div class="dl-form-badge">مباشرة من المصنع · مخطط 2D وسعر جدة / الدمام</div>
         <div class="ar-form-head">
           <h2>اطلب عرض سعر ومواصفات المصنع</h2>
-          <p>اذكر المعدات أو الطاقة الإنتاجية المطلوبة — نرسل لك جدول موديلات FX وفيديو التشغيل وسعر FOB أو CIF جدة / الدمام خلال 12 ساعة.</p>
+          <p>اذكر المعدات أو الطاقة الإنتاجية المطلوبة والكمية. نحدّد معك تجهيزات موديل FX وشروط التسليم وميناء الشحن أو الوصول قبل إعداد العرض.</p>
         </div>
         <form action={SITE.inquiryAction} method="POST" data-ar-inquiry-form class="ar-form">
           <input type="hidden" name="lang" value="ar" />
@@ -219,7 +219,7 @@ const faqLd = {
             <div class="ar-or">
               للتواصل المباشر: <a href={waHref} target="_blank" rel="noopener">واتساب</a> · <a href={`mailto:${SITE.email}`} class="ltr-inline">{SITE.email}</a>
             </div>
-            <p class="dl-form-trust">الحد الأدنى وحدة واحدة · سعر المصنع مباشرة · رد خلال 12 ساعة</p>
+            <p class="dl-form-trust">الحد الأدنى وحدة واحدة · سعر المصنع حسب التجهيزات والكمية</p>
           </div>
         </form>
       </div>
@@ -237,7 +237,7 @@ const faqLd = {
         <span>تبريد هوائي لزيت الهيدروليك وألواح فولاذية سميكة ضد التآكل</span>
       </div>
       <div class="dl-trust-item">
-        <strong>تجهيز كامل لملف سابر SABER</strong>
+        <strong>مستندات سابر SABER</strong>
         <span>فاتورة تجارية، قائمة تعبئة، رموز HS وكتيبات تدعم PCoC/SCoC</span>
       </div>
       <div class="dl-trust-item">
@@ -301,7 +301,7 @@ const faqLd = {
             يمكن شحنها بشكل فردي أو تجميعها داخل حاوية 40HQ واحدة مع خلاط TMR أو خط الأعلاف لتوفير تكلفة الشحن البحري.
           </p>
         </div>
-        <a href="/products/" hreflang="en" class="btn btn-sm">تصفح كل 35 موديل (EN) ←</a>
+        <a href="/products/" hreflang="en" class="btn btn-sm">تصفح الكتالوج (EN) ←</a>
       </div>
 
       <div class="extra-grid">
@@ -331,7 +331,7 @@ const faqLd = {
         <div class="kick">جاهزية التصدير للسعودية والخليج</div>
         <h2>من اختبار التشغيل في المصنع حتى ميناء جدة والدمام</h2>
         <p class="sec-sub">
-          ثلاثة مجمعات تصنيع في تشنغتشو بمساحة 100,000 م² وشهادات ISO 9001/14001/45001، مع خبرة عملية في تجهيز شحنات 60Hz وتفكيك الماكينات الكبيرة لتقليل تكلفة الحاويات.
+          حدّد جهد التشغيل والتردد في موقعك، وتحقق من أبعاد الماكينة بعد التغليف ومن الأجزاء التي قد تحتاج إلى فك قبل تحميل الحاوية.
         </p>
 
         <div class="log-steps">
@@ -352,8 +352,8 @@ const faqLd = {
           <div class="log-step">
             <span>03</span>
             <div>
-              <strong>تجهيز كامل لملف التصدير ودعم سابر (SABER)</strong>
-              <p>فاتورة تجارية، قائمة تعبئة، رموز HS، كتيبات إنجليزية وأرقام تسلسلية لدعم المخلص الجمركي في إصدار PCoC و SCoC.</p>
+              <strong>مستندات الشحن ومنصة سابر (SABER)</strong>
+              <p>راجع مع المستورد متطلبات الفاتورة وقائمة التعبئة وبيانات الماكينة قبل تقديم الطلب.</p>
             </div>
           </div>
           <div class="log-step">
@@ -421,7 +421,7 @@ const faqLd = {
       <div>
         <div class="ar-cta-kick">تواصل مباشر مع المصنع</div>
         <h2>هل تخطط لتجهيز مزرعة أو مصنع أعلاف جديد؟</h2>
-        <p>أرسل لنا عدد المواشي أو الطاقة الإنتاجية المطلوبة (طن/ساعة) واسم الميناء — نجهز لك المواصفات وفيديو التشغيل وعرض السعر خلال 12 ساعة.</p>
+        <p>أرسل عدد رؤوس الماشية أو الطاقة المطلوبة (طن/ساعة). نعدّ العرض بعد تحديد التجهيزات والكمية وشروط التسليم والميناء المعني.</p>
       </div>
       <div class="ar-cta-acts">
         <button type="button" class="btn btn-grn" data-open-quote data-product="طلب عرض سعر مخصص (AR)">

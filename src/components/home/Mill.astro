@@ -1,89 +1,86 @@
 ---
+import cameras from './cameras.json';
+import { layouts, labels } from './line';
 import content from './content.json';
-const {hero,layoutStage:stage,products,controls}=content;
-
-const path=import.meta.env.BASE_URL.replace(/\/$/,'')+'/vendor/plant/';
-const stops=[0,1,2,4].map(i=>products.items[i]);
-const arrows={down:'M12 4v16m-7-7 7 7 7-7',next:'M4 12h16m-7-7 7 7-7 7'};
-const icons=[
- 'M9 3h14l-3 6H12Z M8 26v-9a8 8 0 0 1 16 0v9Z M5 29h22 M16 13v8 M12 17h8 M13 14l6 6m0-6-6 6',
- 'M3 8h26v13l-6 5H9l-6-5Z M2 5h28 M3 16h26 M8 12l4 8m2-8 4 8m2-8 4 8 M13 26v3h6v-3',
- 'M29 16a13 13 0 1 1-26 0 13 13 0 1 1 26 0 M15 16a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M25 16a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M14 7h4m-4 18h4',
- 'M6 29V6h20v23M6 17l8 9h4l8-9M6 17h20 M4 6h24M12 6V3h8v3 M10 10h12m-12 3h12'
-];
+const {hero,layoutStage:stage}=content;
+const dialog=stage.pelletDialog;
+const mobile='(max-aspect-ratio: 7/10)';
+const base=import.meta.env.BASE_URL.replace(/\/$/,'');
+const path=base+'/images/cutaway/';
+const machine='Ring-Die Pellet Mill';
 ---
-<section id="mill" aria-label={hero.sectionAriaLabel} data-path={path}>
-  <div id="solutions" tabindex="-1"></div>
-  <div class="flight">
-    <div class="hangar">
+<section id="mill" aria-label={hero.sectionAriaLabel}>
+  <div class="pin-yard">
+    <div class="yard">
       <picture>
-        <source media="(max-aspect-ratio: 7/10)" srcset={path+'m0.webp'}/>
-        <source media="(max-aspect-ratio: 5/4)" srcset={path+'t0.webp'}/>
-        <img src={path+'d0.webp'} width="1580" height="847" alt={hero.media.cutawayAlt} fetchpriority="high" draggable="false"/>
+        <source media={mobile} srcset={path+'portrait.webp'}/>
+        <img src={path+'land.webp'} width={cameras.land.w} height={cameras.land.h} alt={hero.media.cutawayAlt} fetchpriority="high" draggable="false"/>
       </picture>
-      <canvas tabindex="-1" role="img" aria-hidden="true"></canvas>
+      <div class="wall-depth" aria-hidden="true"></div>
+      <picture class="wall">
+        <source media={mobile} srcset={path+'portrait-wall.webp'}/>
+        <img src={path+'land-wall.webp'} width="1148" height="1580" alt="" fetchpriority="high" draggable="false"/>
+      </picture>
+      <picture class="mark">
+        <source media={mobile} srcset={path+'portrait-mark.webp'}/>
+        <img src={path+'land-mark.webp'} width="1148" height="1580" alt="" fetchpriority="high" draggable="false"/>
+      </picture>
+      <div class="seam" aria-hidden="true"></div>
+      <a href="#solutions" aria-label={machine} tabindex="-1" class="die-target"></a>
+      <div class="mix-target" aria-hidden="true"></div>
     </div>
-    <div class="shade"></div>
-    <div class="broadcast">
-      <div data-frame="0">
-        <h1>{hero.h1Lines[0]} <br/>{hero.h1Lines[1]}</h1>
-        <a class="advance" href="#solutions" data-tour>
-          <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 20 12 7 20Z" fill="currentColor"/></svg></i>
-          {hero.primaryCta.label}
-        </a>
-      </div>
-      {stops.map((item,i)=>
-        <div data-frame={i+1} hidden>
-          <div class="legend">0{i+1} <b></b>{item.stage}</div>
-          <h2><a href={item.href}>{item.name} <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a></h2>
-          {i===2&&<button class="advance inspect" data-ring aria-haspopup="dialog" aria-label={stage.inspectPelletMill.ariaLabel}><i><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="M16 16l6 6M6 10h8m-4-4v8"/></svg></i>{hero.callouts.pelletMillAction}</button>}
-        </div>
-      )}
-      <div data-frame="5" hidden>
-        <h2>{stage.heading}</h2>
-        <div class="plans" role="group" aria-label={stage.switcherGroupAriaLabel}>
-          {(['tower','flat'] as const).map((k,i)=>
-            <button data-choice={k} aria-label={stage.layouts[k].ariaLabel} aria-pressed={i?'false':'true'}>
-              <svg viewBox="0 0 44 32" aria-hidden="true">
-                <path d={i?'M1 28h42M3 26V14l19-8 19 8v12H3Zm0-12h38':'M8 30h28M12 30l2-22h16l2 22M12 8l10-6 10 6M14 9l17 10-19 10M30 9L13 19l19 10M13 19h18'}/>
-              </svg>{stage.layouts[k].label}
-            </button>)}
-        </div>
-      </div>
+    <div class="intro">
+      <h1>{hero.h1Lines[0]} <br/>{hero.h1Lines[1]}</h1>
+      <a href="#solutions">View Process &amp; Sizing<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+      <a class="jump-ranch" href="#ranch-feeding">{hero.ranchLink} ↓</a>
     </div>
-    <button class="pin" data-ring aria-haspopup="dialog" aria-label={stage.inspectPelletMill.ariaLabel} hidden><span class="machine-hit"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
-    <button class="plan-detail" type="button" data-ring aria-label="Ring-Die Pellet Mill, open close-up" aria-haspopup="dialog" hidden>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.6"/><path d="M16 16l6 6M6 10h8m-4-4v8"/></svg>
-      {stage.inspectPelletMill.label}
+    <button type="button" class="splitter" aria-label={hero.cutawayToggle.openLabel} title={hero.cutawayToggle.openLabel} data-open={hero.cutawayToggle.openLabel} data-reset={hero.cutawayToggle.resetLabel} aria-pressed="false">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M9 9l-5 5 5 5m10-10 5 5-5 5M14 5v18"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 1 1 1 7M3 3v7h7"/></svg>
     </button>
-    <button class="compare" data-to="6" aria-label={stage.switcherGroupAriaLabel}>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V4h7v16z M14 20v-9h7v9z M3 9h7M3 14h7M14 15h7"/></svg>
-      {stage.switcherGroupAriaLabel}
-    </button>
-    <button class="disc close-flight" aria-label={controls.close} hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19 M5 19 19 5"/></svg></button>
-    <div class="track" role="group" aria-label={hero.callouts.pelletMillAction} hidden>
-      <div class="steps">
-        {stops.map((item,i)=>
-          <button data-to={[1,2,3,5][i]} aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><path d={icons[i]}/></svg>{item.stage}</button>
-        )}
-      </div>
-      <button class="disc" data-next aria-label={controls.next}><svg aria-hidden="true" viewBox="0 0 24 24"><path d={arrows.next}/></svg></button>
-    </div>
-    <button class="run disc" data-run aria-label={controls.pause} hidden>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3L21 12 6 21Z"/><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
-    </button>
+    <strong class="mix-copy">Twin-Shaft Paddle Mixer</strong>
+    <a href="#solutions" class="process-link" inert>
+      <strong>{machine}</strong>
+      <span>Process Flow <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></span>
+    </a>
     <nav class="jumpbar" aria-label={hero.quickLinksAriaLabel}>
-      {hero.quickLinks.map(link=><a href={link.href} aria-label={link.ariaLabel}>{link.label}<svg viewBox="0 0 24 24" aria-hidden="true"><path d={arrows.down}/></svg></a>)}
+      {hero.quickLinks.map(link=><a href={link.href} aria-label={link.ariaLabel}>{link.label}</a>)}
     </nav>
   </div>
-  <noscript><style is:inline>#mill .compare,#mill .advance{display:none}</style></noscript>
 </section>
-<dialog id="ring-view" aria-label="Ring-die pellet mill close-up">
- <div class="ring-still" role="img" aria-label={stage.pelletDialog.fallbackAlt}></div>
- <button type="button" autofocus aria-label={stage.pelletDialog.closeAriaLabel}>
-   <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M5 5 19 19 M5 19 19 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
- </button>
-</dialog>
+<section class="stage" id="solutions" data-module={base+'/vendor/cutaway/index.js'}>
+  <div class="stage-head">
+    <h2>View Process &amp; Sizing</h2>
+    <div class="plans" role="group" aria-label={stage.switcherGroupAriaLabel}>
+      {layouts.map(l=><button data-choice={l} aria-label={stage.layouts[l].ariaLabel} data-alt={stage.layouts[l].fallbackAlt} aria-pressed={l==='tower'?'true':'false'}>
+        <svg viewBox="0 0 44 32" aria-hidden="true">
+          {l==='tower'? <path d="M8 30h28M12 30l2-22h16l2 22M12 8l10-6 10 6M14 9l17 10-19 10M30 9L13 19l19 10M13 19h18"/>:
+          <path d="M1 28h42M3 26V14l19-8 19 8v12H3Zm0-12h38"/>}
+        </svg>
+        {labels[l]}
+      </button>)}
+    </div>
+  </div>
+  <div id="layout-view"></div>
+  <noscript><picture>
+    <source media="(max-aspect-ratio: 1/1)" srcset={base+'/vendor/cutaway/tower-p.webp'}/>
+    <img src={base+'/vendor/cutaway/tower.webp'} width="1800" height="1000" alt={stage.layouts.tower.fallbackAlt} loading="lazy"/>
+  </picture></noscript>
+  <button type="button" class="open-die" aria-label={stage.inspectPelletMill.ariaLabel} aria-haspopup="dialog" disabled>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.6"/><path d="M16 16l6 6M6 10h8m-4-4v8"/></svg>
+    {machine}
+  </button>
+  <dialog class="inside" aria-labelledby="die-title">
+    <div class="inside-head">
+      <h2 id="die-title"><a href="/products/ring-die-pellet-mill/">{machine} ↗</a></h2>
+      <button type="button" aria-label={dialog.closeAriaLabel} autofocus class="close-die">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+      </button>
+    </div>
+    <div id="pellet-view" data-alt={dialog.fallbackAlt}></div>
+  </dialog>
+</section>
 <script>
- import './flight';
+  import './cut';
+  import './stage';
 </script>

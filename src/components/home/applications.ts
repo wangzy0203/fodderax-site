@@ -1,13 +1,3 @@
-const mount = (el:Element)=>{
- for(const template of el.querySelectorAll<HTMLTemplateElement>('template[data-art]'))template.replaceWith(template.content)
-}
-const nearby=new IntersectionObserver(entries=>{
- for(const e of entries)if(e.isIntersecting){
-  nearby.unobserve(e.target);
-  mount(e.target)
- }
-},{rootMargin:'330px 0px'})
-for(const box of document.querySelectorAll('.media'))if(!box.closest('dialog')) nearby.observe(box);
 const triggers=Array.from(document.querySelectorAll<HTMLAnchorElement>('a[data-line]'));
 function show(trigger:HTMLAnchorElement,direct=false){
  const modal=document.getElementById(trigger.hash.slice(1)) as HTMLDialogElement;
@@ -54,7 +44,6 @@ zoom.addEventListener('click',toggleZoom);
 pane.addEventListener('click',e=>{if(e.target instanceof HTMLImageElement)toggleZoom()});
 for(const button of document.querySelectorAll<HTMLButtonElement>('[data-photo]')){
   button.addEventListener('click',()=>{
-    mount(button);
     const photo=button.querySelector('img')!;
     const before=photo.sizes;
     const y=window.scrollY;
@@ -76,3 +65,24 @@ viewer.addEventListener('click',event=>{
   if(event.target===viewer||event.target===pane||(event.target as HTMLElement).closest('button[autofocus]'))viewer.close();
 });
 export {};
+
+for (const picker of document.querySelectorAll('[data-picker]')) {
+  const choices = picker.querySelectorAll<HTMLButtonElement>('.choices button');
+  function select(active: HTMLButtonElement) {
+    for (const choice of choices) {
+      choice.setAttribute('aria-pressed', String(choice === active));
+      document.getElementById(choice.getAttribute('aria-controls')!)!.hidden = choice !== active;
+    }
+  }
+  choices.forEach(choice => choice.addEventListener('click', () => select(choice)));
+  select(choices[0]);
+}
+for (const button of document.querySelectorAll<HTMLButtonElement>('[data-cut]')) {
+  button.addEventListener('click', () => {
+    const modal = document.getElementById('cut-' + button.dataset.cut) as HTMLDialogElement;
+    const frame = modal.querySelector('img')!;
+    frame.src = frame.dataset.still!;
+    modal.showModal();
+    modal.addEventListener('close', () => button.focus({ preventScroll: true }), { once:true });
+  });
+}

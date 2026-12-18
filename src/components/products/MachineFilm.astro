@@ -1,0 +1,137 @@
+---
+const { film } = Astro.props;
+const id = 'machine-' + film.key;
+const t = film.ui;
+---
+{film.schema && <script type="application/ld+json" set:html={JSON.stringify(film.schema).replaceAll('<','\\u003c')} />}
+<dialog id={id} aria-labelledby={id+'-title'} data-machine={film.key} data-base={film.base}
+        data-unavailable={t.unavailable} data-nocc={t.noCC} data-language={t.language}>
+  <button type="button" autofocus aria-label={t.close}>×</button>
+  <h2 id={id+'-title'}>{film.title}</h2>
+  <p>{t.caption}</p>
+  <video controls playsinline preload="none" crossorigin="anonymous" aria-labelledby={id+'-title'}></video>
+  <div class="choices-film">
+    <label>{t.quality}
+      <select><option value="720">720p</option><option value="1080">1080p</option></select>
+    </label>
+    <button type="button" data-cc aria-pressed="true">{t.cc}</button>
+  </div>
+  <p role="status"></p>
+  <details><summary>{t.transcript}</summary><p>{film.text}</p></details>
+</dialog>
+<script>
+ for (const modal of document.querySelectorAll<HTMLDialogElement>('dialog[data-machine]')) {
+  const trigger = document.querySelector<HTMLButtonElement>('[data-film-trigger="'+modal.dataset.machine+'"]');
+  if (!trigger) continue;
+  const base = modal.dataset.base;
+  if (!base) continue;
+  const video = modal.querySelector('video')!;
+  const tools = modal.querySelector<HTMLElement>('.choices-film')!;
+  const cc = modal.querySelector<HTMLButtonElement>('[data-cc]')!;
+  const quality = modal.querySelector('select')!;
+  const status = modal.querySelector<HTMLElement>('[role=status]')!;
+  const details = modal.querySelector('details')!;
+  let track:HTMLTrackElement|undefined;
+  let generation = 0;
+  let timer = 0;
+  function stop(){
+    generation++;
+    clearTimeout(timer);
+    video.onerror = video.onloadedmetadata = video.onloadeddata = null;
+    video.pause();
+    if (track) {
+      track.onerror = track.onload = null;
+      track.track.mode='disabled';
+      track.remove();
+      track=undefined;
+    }
+    video.removeAttribute('src');
+    video.removeAttribute('poster');
+    video.load();
+  }
+  function fail(){
+    if (!modal.open) return;
+    stop();
+    video.hidden = tools.hidden = true;
+    details.open = true;
+    status.textContent = modal.dataset.unavailable!;
+    modal.querySelector('summary')!.focus({preventScroll:true});
+  }
+  function load(time:number, resume:boolean, captions:boolean) {
+    stop();
+    const active=generation;
+    video.hidden = tools.hidden = cc.hidden = false;
+    status.textContent = '';
+    video.preload='auto';
+    video.poster=base+'.webp';
+    video.onerror=fail;
+    timer=window.setTimeout(fail,18000);
+    video.onloadeddata=()=>clearTimeout(timer);
+    video.onloadedmetadata=()=>{
+      if (time>0) video.currentTime=Math.min(time,video.duration);
+    };
+    track=document.createElement('track');
+    track.kind='captions';track.srclang='en';track.label=modal.dataset.language!;
+    track.src=base+'.en.vtt';
+    track.onerror=()=>{
+      cc.hidden=true;
+      status.textContent=modal.dataset.nocc!;
+    };
+    video.append(track);
+    track.track.mode=captions?'showing':'hidden';
+    cc.setAttribute('aria-pressed',String(captions));
+    video.src=base+'-'+quality.value+'p.mp4';
+    if (resume) video.play().catch(err=>{
+      if (generation===active && err.name!=='NotAllowedError' && err.name!=='AbortError') fail();
+    });
+  }
+  cc.addEventListener('click',()=>{
+    if(track)track.track.mode=track.track.mode==='showing'?'hidden':'showing';
+  });
+  video.textTracks.addEventListener('change',()=>{
+    if(track)cc.setAttribute('aria-pressed',String(track.track.mode==='showing'));
+  });
+  quality.addEventListener('change',()=>{
+    if (modal.open) load(video.currentTime,!video.paused,track?.track.mode==='showing');
+  });
+  trigger.hidden=false;
+  trigger.addEventListener('click',()=>{
+    if (modal.open) return;
+    quality.value='720';
+    details.open=false;
+    modal.showModal();
+    modal.scrollTop=0;
+    load(0,true,true);
+  });
+  const close=()=>{stop();modal.close()};
+  modal.querySelector('button')!.onclick=close;
+  modal.addEventListener('cancel',e=>{e.preventDefault();close()});
+  modal.addEventListener('click',e=>{if(e.target===modal) {
+    const r=modal.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close();
+  }});
+  modal.addEventListener('close',()=>{
+    if(!modal.open) {
+      if(video.hasAttribute('src'))stop();
+      if(trigger.getClientRects().length)trigger.focus({preventScroll:true});
+    }
+  });
+  window.addEventListener('pagehide',()=>{if(modal.open)close()});
+ }
+</script>
+<style>
+ dialog {margin:auto;border:0;border-radius:10px;width:min(94vw,900px);max-height:92dvh;padding:20px;color:#123b70;background:white;overscroll-behavior:contain;overflow:auto;text-align:left;line-height:1.45}
+ dialog::backdrop {background:#02172eca}
+ dialog [hidden] {display:none!important}
+ h2 {padding-right:46px;font-size:clamp(18px,3vw,26px);line-height:1.2;margin:0 0 8px}
+ button {font:inherit;color:inherit;cursor:pointer;border:1px solid #92a9b9;background:#fff;min-height:44px;border-radius:6px;padding:6px 10px}
+ button[autofocus] {position:absolute;top:10px;right:10px;font-size:26px;width:44px;height:44px;line-height:1}
+ button[aria-pressed=true] {background:#123b70;color:white}
+ video {display:block;width:100%;aspect-ratio:16/9;max-height:55dvh;background:#051d37;margin-block:12px}
+ .choices-film {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+ summary,select {cursor:pointer;padding:10px 4px;font:inherit;min-height:44px}
+ select {margin-left:6px}
+ details {border-top:1px solid #b7cad8;margin-top:12px}
+ :focus-visible {outline:3px solid #268252;outline-offset:2px}
+ @media(max-width:540px){dialog{padding:14px}.choices-film{font-size:14px}button{padding-inline:8px}}
+</style>

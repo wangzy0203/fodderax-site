@@ -8,7 +8,7 @@ const waDirect = whatsappUrl('machinery specifications and quotation');
 
 <BaseLayout
   title="Contact Us | Direct Factory Quote — Fodderax"
-  description="Contact Fodderax in Zhengzhou, China via WhatsApp +86 175 0399 6333 or sales@fodderax.com for machine specs, test videos and 12-hour FOB quotes."
+  description="Contact Fodderax in Zhengzhou, China via WhatsApp +86 175 0399 6333 or sales@fodderax.com for machine specs, test videos and FOB quotes."
   activeNav="contact"
   quoteContext="Direct Factory Inquiry"
   preloadImage="/images/company/aerial-campus-east.webp"
@@ -47,7 +47,7 @@ const waDirect = whatsappUrl('machinery specifications and quotation');
       <div class="c-card">
         <span class="c-lbl">Working Hours</span>
         <strong>{SITE.hours}</strong>
-        <p>Email &amp; web inquiries replied within 12 hours; 48-hour after-sales technical response.</p>
+        <p>Send inquiries by email or through this form. For standard equipment faults, we respond within 48 hours.</p>
         <span class="c-muted">English export desk · 50+ countries</span>
       </div>
     </div>
@@ -95,10 +95,10 @@ const waDirect = whatsappUrl('machinery specifications and quotation');
                 <optgroup label="4 Business Pillars">
                   {PRODUCT_CATEGORIES.map((c) => <option value={`Pillar ${c.num} — ${c.name}`}>{c.num} · {c.name}</option>)}
                 </optgroup>
-                <optgroup label="Core FX Machines (25 Models)">
+                <optgroup label="Core FX Machines">
                   {ALL_PRODUCTS.filter((p) => !p.isAuxiliary).map((p) => <option value={`${p.fxCode} ${p.name}`}>{p.fxCode} · {p.name}</option>)}
                 </optgroup>
-                <optgroup label="Feed-Line Auxiliaries (10 Models)">
+                <optgroup label="Feed-Line Auxiliaries">
                   {ALL_PRODUCTS.filter((p) => p.isAuxiliary).map((p) => <option value={`${p.fxCode} ${p.name}`}>{p.fxCode} · {p.name}</option>)}
                 </optgroup>
                 <option value="Spare Parts / Technical Support">Spare Parts / Technical Support</option>
@@ -125,7 +125,7 @@ const waDirect = whatsappUrl('machinery specifications and quotation');
             </label>
             <div class="full submit-row">
               <button type="submit" class="btn btn-pri">Send Factory Inquiry</button>
-              <span class="privacy-note">Direct to {SITE.email} · Replied within 12 hours · Never shared with third parties.</span>
+              <span class="privacy-note">Direct to {SITE.email} · Never shared with third parties.</span>
             </div>
             <div class="full form-msg" data-form-msg aria-live="polite"></div>
           </div>
@@ -137,12 +137,12 @@ const waDirect = whatsappUrl('machinery specifications and quotation');
           <h3>What Happens Next</h3>
           <ol class="next-steps">
             <li>
-              <strong>01 · Technical Review (≤ 12 Hours)</strong>
+              <strong>01 · Technical Review</strong>
               <p>An export engineer reviews your raw material, capacity and local voltage to match the exact model or line.</p>
             </li>
             <li>
               <strong>02 · Specs, Videos &amp; Formal Quote</strong>
-              <p>You receive machine specifications, factory test-run videos, container loading advice and itemized FOB / CIF pricing.</p>
+              <p>We prepare itemized pricing once we confirm your configuration, quantity and delivery terms. For FOB, specify the loading port. For CIF, specify the destination port.</p>
             </li>
             <li>
               <strong>03 · Optional Video Audit or Sample Trial</strong>
@@ -167,7 +167,7 @@ const waDirect = whatsappUrl('machinery specifications and quotation');
             ))}
           </div>
           <a href={SITE.cataloguePdf} download class="btn btn-sm btn-block cat-dl">
-            Download 2026 PDF Catalogue ↓
+            Download PDF catalogue ↓
           </a>
         </div>
       </aside>

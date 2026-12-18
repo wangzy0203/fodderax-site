@@ -71,6 +71,10 @@
     1140,
     760
   ],
+  "/images/cases/case-indonesia-compact.webp": [
+    1140,
+    760
+  ],
   "/images/cases/case-14-zz-dispatch-silos.webp": [
     1140,
     760
@@ -82,10 +86,6 @@
   "/images/company/aerial-campus-west.webp": [
     1600,
     883
-  ],
-  "/images/company/heritage-red-gate-1973.webp": [
-    1376,
-    768
   ],
   "/images/company/mfg-01-cutting.webp": [
     1376,
@@ -419,18 +419,6 @@
     600,
     450
   ],
-  "/images/honors/board-01-iso-credit.webp": [
-    1200,
-    960
-  ],
-  "/images/honors/board-02-patents.webp": [
-    1200,
-    960
-  ],
-  "/images/honors/board-03-plaques.webp": [
-    1200,
-    960
-  ],
   "/images/materials/mat-01-shred.webp": [
     500,
     500
@@ -479,10 +467,6 @@
     600,
     600
   ],
-  "/images/panoramas/pano-01-heritage.webp": [
-    4096,
-    2048
-  ],
   "/images/panoramas/pano-02-showroom.webp": [
     4096,
     2048
@@ -502,10 +486,6 @@
   "/images/panoramas/pano-06-headquarters.webp": [
     4096,
     2048
-  ],
-  "/images/panoramas/thumb-01-heritage.webp": [
-    640,
-    360
   ],
   "/images/panoramas/thumb-02-showroom.webp": [
     640,

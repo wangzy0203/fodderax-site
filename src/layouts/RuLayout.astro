@@ -49,7 +49,6 @@ const orgSchema = {
   legalName: SITE.legalName,
   url: SITE.url,
   logo: `${SITE.url}/images/brand/logo-light.png`,
-  foundingDate: '1973',
   email: SITE.email,
   telephone: SITE.phoneDisplay,
   contactPoint: {
@@ -191,7 +190,7 @@ const RU_NAV = [
               {item.label}
             </a>
           ))}
-          <a href="/products/" class="nav-link nav-en-ref" hreflang="en">Каталог EN (35 мод.)</a>
+          <a href="/products/" class="nav-link nav-en-ref" hreflang="en">Каталог на английском</a>
         </nav>
 
         <div class="header-actions">
@@ -220,7 +219,7 @@ const RU_NAV = [
               {item.label}
             </a>
           ))}
-          <a href="/products/" class="drawer-link" hreflang="en">Весь каталог EN (35 моделей FX)</a>
+          <a href="/products/" class="drawer-link" hreflang="en">Каталог техники на английском</a>
           <a href="/about/" class="drawer-link" hreflang="en">О заводе и 360° тур (EN)</a>
 
           <div class="drawer-langs" aria-label="Выбор языка">
@@ -254,14 +253,15 @@ const RU_NAV = [
               <img src="/images/brand/logo-dark.png" alt="fodderax" width="136" height="38" />
             </a>
             <p class="footer-desc">
-              Завод кормового и кормозаготовительного оборудования с 1973 года. Прямые поставки в Казахстан, Узбекистан, Кыргызстан и страны СНГ.
+              Оборудование Fodderax для заготовки кормов, смешивания рационов и производства комбикорма. Уточните условия поставки для вашего региона.
             </p>
             <div class="footer-socials">
               <a href={enHref} hreflang="en">English Site</a>
               <span aria-hidden="true">·</span>
               <a href={arHref} hreflang="ar">العربية</a>
               <span aria-hidden="true">·</span>
-              <a href={SITE.cataloguePdf} download>Каталог PDF (44 стр., EN)</a>
+              <a href={SITE.feedPdf} download>Линии производства кормов (PDF на английском, 36 стр., 7,8 МБ)</a>
+              <a href={SITE.cataloguePdf} download>Техника для КРС и овец (PDF на английском, 44 стр., 12,1 МБ)</a>
             </div>
           </div>
 
@@ -278,7 +278,7 @@ const RU_NAV = [
           <div>
             <p class="footer-col-title">Подробные разделы (EN)</p>
             <ul>
-              <li><a href="/products/" hreflang="en">Все 35 моделей серии FX</a></li>
+              <li><a href="/products/" hreflang="en">Каталог техники на английском</a></li>
               <li><a href="/cases/kazakhstan-dairy-tmr/" hreflang="en">Кейс: МТФ в Казахстане (TMR)</a></li>
               <li><a href="/cases/uzbekistan-beef-forage/" hreflang="en">Кейс: Откормплощадка в Узбекистане</a></li>
               <li><a href="/about/" hreflang="en">О заводе и 360° панорамы</a></li>
@@ -344,7 +344,7 @@ const RU_NAV = [
         <div class="quote-head">
           <div>
             <h2 id="ruQuoteModalTitle">Запросить коммерческое предложение</h2>
-            <p>Ответим в течение 12 часов: подбор моделей FX, спецификация, видео испытаний и расчёт FOB / Хоргос / CIF.</p>
+            <p>Укажите модель FX, комплектацию и количество. Для FOB нужен порт отгрузки, для CIF — порт назначения. Для доставки через Хоргос укажите город.</p>
           </div>
           <button type="button" class="quote-close" aria-label="Закрыть окно" data-close-quote>✕</button>
         </div>

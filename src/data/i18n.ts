@@ -36,7 +36,9 @@ export const HREFLANG_GROUPS: HreflangGroup[] = [
 
 function normalizePath(pathname: string): string {
   if (!pathname) return '/';
-  const clean = pathname.split('?')[0].split('#')[0];
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+  const path = pathname.split('?')[0].split('#')[0];
+  const clean = base && path.startsWith(base + '/') ? path.slice(base.length) : path;
   if (clean === '/') return '/';
   return clean.endsWith('/') ? clean : `${clean}/`;
 }
@@ -52,7 +54,7 @@ export function getHreflangAlternates(
 ): { hreflang: string; href: string }[] {
   const group = findHreflangGroup(pathname);
   if (!group) return [];
-  const base = siteUrl.replace(/\/+$/, '');
+  const base = siteUrl.replace(/\/+$/, '') + import.meta.env.BASE_URL.replace(/\/$/, '');
   const list: { hreflang: string; href: string }[] = [
     { hreflang: 'en', href: `${base}${group.en}` },
   ];

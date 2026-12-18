@@ -19,21 +19,8 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 const PANO_SCENES: PanoScene[] = [
   {
-    id: 'heritage',
-    num: '01',
-    title: 'Original 1973 Heritage Campus',
-    shortTitle: '1973 Heritage',
-    caption: 'Our original Henan machinery campus founded in 1973 — marking over five decades of continuous manufacturing.',
-    pano: `${BASE}/images/panoramas/pano-01-heritage.webp`,
-    thumb: `${BASE}/images/panoramas/thumb-01-heritage.webp`,
-    yaw: -98,
-    pitch: 20,
-    hfov: 106,
-    minPitch: -18,
-  },
-  {
     id: 'showroom',
-    num: '02',
+    num: '01',
     title: 'Main Machinery Showroom',
     shortTitle: 'Showroom Hall',
     caption: 'Completed chaff cutters, straw shredders, TMR mixers and ring-die pellet mills staged for buyer inspection and dispatch.',
@@ -46,7 +33,7 @@ const PANO_SCENES: PanoScene[] = [
   },
   {
     id: 'assembly',
-    num: '03',
+    num: '02',
     title: 'Heavy Assembly & Packing Hall',
     shortTitle: 'Assembly & Packing',
     caption: 'High-bay assembly lines under 25-ton overhead cranes alongside export plywood crating and container prep stations.',
@@ -59,7 +46,7 @@ const PANO_SCENES: PanoScene[] = [
   },
   {
     id: 'fabrication',
-    num: '04',
+    num: '03',
     title: 'Steel Fabrication & Welding Bay',
     shortTitle: 'Welding Bay',
     caption: 'Structural frame welding, thickened steel deck assembly and twin overhead bridge cranes serving heavy feed machinery builds.',
@@ -72,7 +59,7 @@ const PANO_SCENES: PanoScene[] = [
   },
   {
     id: 'machining',
-    num: '05',
+    num: '04',
     title: 'Precision Machining & Lathe Workshop',
     shortTitle: 'Machining Shop',
     caption: 'In-house turning, boring and dynamic balancing of drive pulleys, heavy shafts, bearing housings and cutting rotors.',
@@ -85,7 +72,7 @@ const PANO_SCENES: PanoScene[] = [
   },
   {
     id: 'headquarters',
-    num: '06',
+    num: '05',
     title: 'Headquarters & Office Plaza',
     shortTitle: 'Headquarters',
     caption: 'Engineering, quality archive and international export team offices at our Zhengzhou, Henan manufacturing campus.',
@@ -116,7 +103,7 @@ const PANO_SCENES: PanoScene[] = [
         </svg>
         360° Interactive View
       </span>
-      <span class="scene-counter" id="panoCounter">01 / 06</span>
+      <span class="scene-counter" id="panoCounter">01 / 05</span>
     </div>
 
     <!-- Custom Brand Controls (top-right) -->
@@ -571,7 +558,7 @@ const PANO_SCENES: PanoScene[] = [
   /* 6-Scene Switcher Strip */
   .tour-strip {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     gap: 12px;
   }
   .scene-card {

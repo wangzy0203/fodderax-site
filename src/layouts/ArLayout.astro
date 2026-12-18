@@ -49,7 +49,6 @@ const orgSchema = {
   legalName: SITE.legalName,
   url: SITE.url,
   logo: `${SITE.url}/images/brand/logo-light.png`,
-  foundingDate: '1973',
   email: SITE.email,
   telephone: SITE.phoneDisplay,
   contactPoint: {
@@ -191,7 +190,7 @@ const AR_NAV = [
               {item.label}
             </a>
           ))}
-          <a href="/products/" class="nav-link nav-en-ref" hreflang="en">الكتالوج الكامل EN (35 موديل)</a>
+          <a href="/products/" class="nav-link nav-en-ref" hreflang="en">الكتالوج بالإنجليزية</a>
         </nav>
 
         <div class="header-actions">
@@ -220,7 +219,7 @@ const AR_NAV = [
               {item.label}
             </a>
           ))}
-          <a href="/products/" class="drawer-link" hreflang="en">جميع الماكينات (35 موديل FX · EN)</a>
+          <a href="/products/" class="drawer-link" hreflang="en">كتالوج المعدات بالإنجليزية</a>
           <a href="/about/" class="drawer-link" hreflang="en">عن المصنع وجولة 360° (EN)</a>
 
           <div class="drawer-langs" aria-label="تبديل اللغة">
@@ -254,14 +253,15 @@ const AR_NAV = [
               <img src="/images/brand/logo-dark.png" alt="fodderax" width="136" height="38" />
             </a>
             <p class="footer-desc">
-              مصنع متخصص في ماكينات وخطوط تصنيع الأعلاف ومعدات المزارع منذ عام 1973. تصدير مباشر من الصين إلى السعودية والخليج والشرق الأوسط.
+              معدات Fodderax لتجهيز الأعلاف وخلط الحصص وتغذية الأبقار والأغنام. تواصل معنا لاختيار الماكينة المناسبة لمزرعتك.
             </p>
             <div class="footer-socials">
               <a href={enHref} hreflang="en">English</a>
               <span aria-hidden="true">·</span>
               <a href={ruHref} hreflang="ru">Русский</a>
               <span aria-hidden="true">·</span>
-              <a href={SITE.cataloguePdf} download>تحميل الكتالوج PDF (EN)</a>
+              <a href={SITE.feedPdf} download>خطوط إنتاج الأعلاف (PDF بالإنجليزية، 36 صفحة، 7.8 ميغابايت)</a>
+              <a href={SITE.cataloguePdf} download>معدات الأبقار والأغنام (PDF بالإنجليزية، 44 صفحة، 12.1 ميغابايت)</a>
             </div>
           </div>
 
@@ -278,7 +278,7 @@ const AR_NAV = [
           <div>
             <p class="footer-col-title">صفحات فنية إضافية (EN)</p>
             <ul>
-              <li><a href="/products/" hreflang="en">كتالوج 35 موديل من سلسلة FX</a></li>
+              <li><a href="/products/" hreflang="en">كتالوج المعدات بالإنجليزية</a></li>
               <li><a href="/solutions/cattle-tmr-feed-plant-saudi-arabia/" hreflang="en">دليل معدات السعودية 60Hz (EN)</a></li>
               <li><a href="/solutions/alfalfa-grass-pellet-line/" hreflang="en">خط مكعبات البرسيم FX-PV (EN)</a></li>
               <li><a href="/about/" hreflang="en">عن المصنع وجولة 360° داخل الورش</a></li>
@@ -344,7 +344,7 @@ const AR_NAV = [
         <div class="quote-head">
           <div>
             <h2 id="arQuoteModalTitle">اطلب عرض سعر ومواصفات المصنع</h2>
-            <p>نرد خلال 12 ساعة بتحديد الموديل المناسب من سلسلة FX، فيديو التشغيل وعرض السعر FOB أو CIF جدة / الدمام.</p>
+            <p>حدّد موديل FX والتجهيزات والكمية المطلوبة. لعرض سعر FOB، اذكر ميناء الشحن، ولعرض CIF اذكر ميناء الوصول.</p>
           </div>
           <button type="button" class="quote-close" aria-label="إغلاق النافذة" data-close-quote>✕</button>
         </div>
@@ -382,7 +382,7 @@ const AR_NAV = [
             ></textarea>
             <div class="full quote-foot">
               <button type="submit" class="btn btn-grn">إرسال طلب السعر ←</button>
-              <span class="quote-hint">الحد الأدنى للطلب وحدة واحدة · دعم فني وتخليص SABER.</span>
+              <span class="quote-hint">اذكر الطراز وبلد التسليم للاستفسار عن مستندات الشحن.</span>
             </div>
             <div class="full form-msg" data-form-msg aria-live="polite"></div>
           </div>

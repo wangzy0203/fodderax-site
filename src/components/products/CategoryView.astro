@@ -1,4 +1,5 @@
 ---
+import Catalogues from '../Catalogues.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageBanner from '../PageBanner.astro';
 import CtaBand from '../CtaBand.astro';
@@ -49,11 +50,11 @@ const crumbSchema = {
 const CATEGORY_SEO: Record<string, { title: string; desc: string }> = {
   'cattle-sheep-forage-tmr': {
     title: 'Cattle & Sheep Forage, TMR & Bedding Machines | Fodderax',
-    desc: 'Compare 16 FX-series cattle & sheep machines: chaff cutters, straw shredders, silage balers, TMR mixers, feed dispensers and wood bedding crushers.',
+    desc: 'Compare FX chaff cutters, straw shredders, silage balers, TMR mixers, feed dispensers and bedding crushers for cattle and sheep farms.',
   },
   'commercial-feed-mills': {
     title: 'Commercial Feed Mill & Pellet Lines (1–10 t/h) | Fodderax',
-    desc: 'Compare 15 FX-series commercial feed mill machines: hammer mills, paddle mixers, ring-die pellet mills, extruders and matched conveying & bagging units.',
+    desc: 'Compare FX-series commercial feed mill machines: hammer mills, paddle mixers, ring-die pellet mills, extruders and matched conveying & bagging units.',
   },
   'poultry-self-mix-workshops': {
     title: 'Poultry Feed Machines & Self-Mix Workshops | Fodderax',
@@ -95,6 +96,7 @@ const waHref = whatsappUrl(category.name);
     ]}
     backgroundImage={bannerBg}
   />
+  <div class="container" style="padding-top:18px"><Catalogues /><small>Industry Reference Value · Confirm capacity and power for your feed and site.</small></div>
 
   <!-- ① Sidebar + Pillar Content -->
   <section class="cat-main">
@@ -121,7 +123,7 @@ const waHref = whatsappUrl(category.name);
         {showFilters && (
           <div class="side-box">
             <div class="filter-head">
-              <p class="side-title">Filter Models</p>
+              <p class="side-title">Filter equipment</p>
               <button type="button" class="reset-btn" id="resetCatFilters">Reset</button>
             </div>
 
@@ -143,7 +145,7 @@ const waHref = whatsappUrl(category.name);
 
         <div class="side-help">
           <p class="side-help-title">Need Help Choosing?</p>
-          <p>Tell us your livestock, feedstock and local voltage — our engineers recommend the exact model within 12 hours.</p>
+          <p>Tell us about your livestock, feedstock and local voltage so we can recommend a model.</p>
           <div class="sh-acts">
             <a href={waHref} target="_blank" rel="noopener" class="btn btn-grn btn-sm btn-block">WhatsApp Us</a>
             <button type="button" class="btn btn-ghost btn-sm btn-block" data-open-quote data-product={category.name}>
@@ -166,10 +168,8 @@ const waHref = whatsappUrl(category.name);
         {!category.isEngineeringPillar ? (
           <>
             <div class="list-toolbar">
-              <span class="list-count" id="catListCount">
-                {hasAuxSplit
-                  ? `Showing ${products.length} FX systems (${coreProducts.length} core + ${auxProducts.length} line auxiliaries)`
-                  : `Showing ${products.length} FX ${products.length === 1 ? 'machine' : 'machines'}`}
+              <span class="list-count" id="catListCount" aria-live="polite">
+                {`${products.length} equipment ${products.length === 1 ? 'page' : 'pages'}`}
               </span>
               <div class="view-toggles" role="group" aria-label="Switch layout view">
                 <button type="button" class="vbtn on" data-view-mode="grid" title="Grid view">▦ Grid</button>
@@ -181,7 +181,7 @@ const waHref = whatsappUrl(category.name);
               <>
                 <div class="cat-sub-group" data-sub-group>
                   <div class="cat-sub-head">
-                    <h2>Core Processing Machinery ({coreProducts.length} Flagships)</h2>
+                    <h2>Core Processing Machinery</h2>
                     <span>Grinding · Mixing · Ring-Die Pelleting · Aquafeed Extrusion</span>
                   </div>
                   <div class="cat-grid" data-cat-grid>
@@ -225,7 +225,7 @@ const waHref = whatsappUrl(category.name);
                   <div class="cat-sub-head aux">
                     <div>
                       <div class="kick">Complete 1–10 t/h Plant Support · Upstream Intake to Downstream Bagging</div>
-                      <h2>Line Auxiliary &amp; Handling Equipment ({auxProducts.length} Standalone Systems)</h2>
+                      <h2>Line Auxiliary &amp; Handling Equipment</h2>
                     </div>
                     <button type="button" class="btn btn-pri btn-sm" data-open-quote data-product="Turnkey 1-10 t/h Feed Mill Auxiliary Suite">
                       Quote Complete Line
@@ -312,7 +312,7 @@ const waHref = whatsappUrl(category.name);
             )}
 
             <div class="filter-empty" id="catFilterEmpty" hidden>
-              No machines match the current filter combination.
+              No results match these filters.
               <button type="button" class="btn btn-sm" id="resetCatFilters2">Reset Filters</button>
             </div>
           </>
@@ -374,7 +374,7 @@ const waHref = whatsappUrl(category.name);
             <div class="kick">Side-by-Side Specs</div>
             <h2>Quick Comparison — {category.shortName}</h2>
           </div>
-          <a href={SITE.cataloguePdf} download class="btn btn-sm">⤓ Download V2 44P Catalogue PDF</a>
+          <Catalogues legacy />
         </div>
 
         <div class="tbl-wrap">
@@ -383,22 +383,16 @@ const waHref = whatsappUrl(category.name);
               <tr>
                 <th>FX Series</th>
                 <th>Machine</th>
-                <th>Models</th>
-                <th>Capacity / Output</th>
-                <th>Core Parameter</th>
-                <th>Power / Drive</th>
+                <th colspan="4">Reference specifications</th>
                 <th></th>
               </tr>
             </thead>
             <tbody>
               {(hasAuxSplit ? coreProducts : products).map((p) => (
                 <tr>
-                  <td><strong class="fx-cell">{p.fxCode}</strong></td>
+                  <td><strong class="fx-cell">{p.series.replace(/ SERIES$/, '')}</strong></td>
                   <td><a href={`/products/${p.slug}/`} class="tbl-prod">{p.title}</a></td>
-                  <td>{p.specs[0]?.value}</td>
-                  <td><strong>{p.specs[1]?.value}</strong></td>
-                  <td>{p.specs[2]?.value}</td>
-                  <td>{p.specs[3]?.value}</td>
+                  <td colspan="4">{p.specs.map(s => s.label + ' · ' + s.value).join(' / ')}</td>
                   <td class="tbl-acts">
                     <a href={`/products/${p.slug}/`} class="more-link">Specs →</a>
                     <button type="button" class="btn btn-pri btn-sm" data-open-quote data-product={`${p.fxCode} ${p.title}`}>Quote</button>
@@ -412,12 +406,9 @@ const waHref = whatsappUrl(category.name);
               )}
               {hasAuxSplit && auxProducts.map((p) => (
                 <tr>
-                  <td><strong class="fx-cell aux">{p.fxCode}</strong></td>
+                  <td><strong class="fx-cell aux">{p.series.replace(/ SERIES$/, '')}</strong></td>
                   <td><a href={`/products/${p.slug}/`} class="tbl-prod">{p.title}</a></td>
-                  <td>{p.specs[0]?.value}</td>
-                  <td><strong>{p.specs[1]?.value}</strong></td>
-                  <td>{p.specs[2]?.value}</td>
-                  <td>{p.specs[3]?.value}</td>
+                  <td colspan="4">{p.specs.map(s => s.label + ' · ' + s.value).join(' / ')}</td>
                   <td class="tbl-acts">
                     <a href={`/products/${p.slug}/`} class="more-link">Specs →</a>
                     <button type="button" class="btn btn-pri btn-sm" data-open-quote data-product={`${p.fxCode} ${p.title}`}>Quote</button>
@@ -521,7 +512,7 @@ const waHref = whatsappUrl(category.name);
         if (grp instanceof HTMLElement) grp.style.display = anyVis ? '' : 'none';
       });
 
-      if (countEl) countEl.textContent = `Showing ${visible} FX ${visible === 1 ? 'machine' : 'machines'}`;
+      if (countEl) countEl.textContent = `${visible} equipment ${visible === 1 ? 'page' : 'pages'}`;
       if (emptyEl) emptyEl.hidden = visible > 0;
     }
 
@@ -772,7 +763,7 @@ const waHref = whatsappUrl(category.name);
     transition: opacity 0.22s;
   }
   .pcard:hover .img-detail { opacity: 1; }
-  .pcard:hover .img-main { opacity: 0; }
+  .pcard:has(.img-detail):hover .img-main { opacity: 0; }
   .detail-pill {
     position: absolute;
     right: 8px;

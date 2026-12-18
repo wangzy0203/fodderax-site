@@ -19,3 +19,13 @@ Thumbs.db
 
 # Locally generated video, captions and posters
 /public/media/explainers/
+
+# Supplied separately from the website repository
+/public/images/mill/
+/public/downloads/fodderax-feed-mills-en.pdf
+/public/media/machines/
+
+/public/images/cutaway/
+/public/vendor/cutaway/*
+!/public/vendor/cutaway/index.js
+/public/images/cases/case-indonesia-compact.webp

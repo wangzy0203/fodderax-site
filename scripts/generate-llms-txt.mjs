@@ -1,3 +1,4 @@
+import { dual } from './site-assets.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -7,6 +8,7 @@ const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const siteDir = path.resolve(scriptDir, '..');
 const srcDataDir = path.join(siteDir, 'src', 'data');
 const publicDir = path.join(siteDir, 'public');
+fs.mkdirSync(publicDir, { recursive:true });
 
 /**
  * Extracts a top-level JS literal (array or object) assigned to `export const <name>`
@@ -158,18 +160,19 @@ const shortLines = [];
 shortLines.push(`# ${SITE.brand} (${SITE.legalName})`);
 shortLines.push('');
 shortLines.push(
-  `> Factory-direct agricultural, livestock forage, TMR feed mixing, silage baling and commercial feed pelleting machinery manufacturer since 1973. Headquartered in ${SITE.address}. Exported to 50+ countries across a 100% halal-universal product line for dairy cattle, beef cattle, sheep, goats, camels, poultry, rabbits and aquaculture. MOQ 1 unit with no minimum project budget threshold.`,
+  `> Fodderax supplies forage and feed processing machinery for farms and feed mills.`,
 );
 shortLines.push('');
 shortLines.push('## Key Brand & Export Facts');
 shortLines.push(`- Brand: ${SITE.brand} (${SITE.legalName})`);
-shortLines.push(`- Founded: 1973 | Location: ${SITE.address}`);
+shortLines.push(`- Location: ${SITE.address}`);
 shortLines.push(`- Website: ${baseUrl}/`);
 shortLines.push(`- Direct Inquiry: ${SITE.email} | WhatsApp: ${SITE.whatsappDisplay} | ${baseUrl}/contact/`);
 shortLines.push(`- Business Hours: ${SITE.hours}`);
-shortLines.push(`- Catalogue PDF (44 Pages, EN): ${baseUrl}${SITE.cataloguePdf}`);
-shortLines.push('- Product Coding Policy: All machinery models use standardized proprietary FX-XX codes across 4 pillars and 35 models.');
-shortLines.push('- Parameter Notice: All published capacity, kW, PTO HP, dimension, weight and container load numbers are Industry Reference Values confirmed per formula, moisture and grid order.');
+shortLines.push(`- Cattle and sheep equipment (English PDF, 44 pages, 12.1 MB): ${baseUrl}${SITE.cataloguePdf}`);
+shortLines.push('- FX equipment is grouped by application.');
+if (dual) shortLines.push(`- Feed production lines (English PDF, 36 pages, 7.8 MB): ${baseUrl}${SITE.feedPdf}`);
+shortLines.push('- Parameter Notice: All published capacity, kW, PTO HP, dimension, weight and container load numbers are industry estimates (Industry Reference Value). Confirm the configuration for your material and site.');
 shortLines.push('- Custom Power & Mobility: 220V 1-phase, 380-415V 50Hz 3-phase, 380-440V 60Hz 3-phase (e.g., Saudi Arabia / Philippines), diesel engine and 540/1000 rpm tractor PTO.');
 shortLines.push('- Updated: ' + today);
 shortLines.push('');
@@ -182,20 +185,20 @@ for (const g of DEDICATED_GUIDES) {
 }
 shortLines.push('');
 shortLines.push('## Multilingual Hubs (EN / RU / AR)');
-shortLines.push(`- [English Hub](${baseUrl}/): Full ${extractedProducts.length}-model FX catalog, engineering guides and turnkey solutions`);
+shortLines.push(`- [English Hub](${baseUrl}/): FX equipment catalogue, engineering guides and turnkey solutions`);
 for (const hub of multilingualHubs) {
   for (const item of hub.items) {
     shortLines.push(`- [${hub.lang}: ${item.title}](${item.url})`);
   }
 }
 shortLines.push('');
-shortLines.push(`## Full Machine Directory (${extractedProducts.length} FX-Series Models)`);
+shortLines.push(`## FX Equipment Directory`);
 for (const cat of categoryMeta) {
   shortLines.push('');
   shortLines.push(`### Pillar ${cat.num}: ${cat.name}`);
   shortLines.push(`Category overview: ${baseUrl}/products/${cat.slug}/`);
   for (const p of productsByCat.get(cat.slug) || []) {
-    shortLines.push(`- [${p.fxCode} ${p.title}](${baseUrl}/products/${p.slug}/): ${p.summarySpec} — ${p.pitch}`);
+    shortLines.push(`- [${p.series.replace(/ SERIES$/, "")} ${p.title}](${baseUrl}/products/${p.slug}/): ${p.summarySpec} — ${p.pitch}`);
   }
 }
 shortLines.push('');
@@ -213,10 +216,10 @@ for (const c of PROJECT_CASES) {
 }
 shortLines.push('');
 shortLines.push('## Core Pages & AI Reference');
-shortLines.push(`- [Products Hub](${baseUrl}/products/): Interactive machine selector across all ${extractedProducts.length} FX models`);
+shortLines.push(`- [Products Hub](${baseUrl}/products/): Interactive machine selector across all ${extractedProducts.length} equipment pages`);
 shortLines.push(`- [Solutions & Cases Hub](${baseUrl}/solutions/): Turnkey plant engineering & project archive`);
 shortLines.push(`- [Service, Delivery & Spare Parts](${baseUrl}/service/): Pre-shipment testing, 20GP/40HQ loading & remote commissioning`);
-shortLines.push(`- [About Fodderax](${baseUrl}/about/): Manufacturing heritage since 1973, test base & OEM capability`);
+shortLines.push(`- [About Fodderax](${baseUrl}/about/): Product range`);
 shortLines.push(`- [Become a Distributor](${baseUrl}/distributor/): Regional importer & agricultural machinery dealer program`);
 shortLines.push(`- [XML Sitemap](${baseUrl}/sitemap-index.xml)`);
 shortLines.push(`- [Full Technical Reference (llms-full.txt)](${baseUrl}/llms-full.txt)`);
@@ -227,11 +230,12 @@ const fullLines = [];
 fullLines.push(`# ${SITE.brand} — Full Technical & Product Reference`);
 fullLines.push('');
 fullLines.push(`- Brand: ${SITE.brand} (${SITE.legalName})`);
-fullLines.push(`- Founded: 1973 | Headquarters: ${SITE.address}`);
+fullLines.push(`- Headquarters: ${SITE.address}`);
 fullLines.push(`- Canonical Site: ${baseUrl}/`);
+if (dual) fullLines.push(`- Feed production lines (English PDF, 36 pages, 7.8 MB): ${baseUrl}${SITE.feedPdf}`, `- Cattle and sheep equipment (English PDF, 44 pages, 12.1 MB): ${baseUrl}${SITE.cataloguePdf}`);
 fullLines.push(`- Contact Email: ${SITE.email} | Phone / WhatsApp: ${SITE.whatsappDisplay}`);
 fullLines.push(`- Export Scope: 50+ countries | MOQ: 1 unit | All capacities welcome (farm scale to commercial plants)`);
-fullLines.push(`- Livestock Scope: 100% halal-universal product line for dairy cattle, beef cattle, sheep, goats, camels, layers, broilers, ducks, rabbits and fish/shrimp aquafeed.`);
+fullLines.push(`- Livestock Scope: Equipment for dairy cattle, beef cattle, sheep, goats, camels, layers, broilers, ducks, rabbits and fish/shrimp aquafeed.`);
 fullLines.push('- Technical Reference Disclaimer: All capacity, power (kW / HP), dimension (mm), weight (kg) and 20GP/40HQ container counts below are Industry Reference Values confirmed against local raw ingredients, moisture content and voltage/frequency on final order.');
 fullLines.push(`- Container Loading Standards (Industry Reference Value): 20GP (~28 m³, door height 2,280 mm, internal 5,898×2,352×2,393 mm), 40HQ (~68 m³, door height 2,585 mm, internal 12,032×2,352×2,698 mm), 40OT/40FR for oversized 16–20 m³ TMR tubs.`);
 fullLines.push(`- Power Customization Standards: 220V 50/60Hz 1-phase (small flat-die/chaff units), 380–415V 50Hz 3-phase (Indonesia, Vietnam, Africa, Central Asia, Europe), native 380–440V 60Hz 3-phase (Saudi Arabia, Philippines, Americas), off-grid diesel engines and 540/1000 rpm tractor PTO.`);
@@ -264,7 +268,7 @@ for (const hub of multilingualHubs) {
 }
 
 fullLines.push('');
-fullLines.push(`## Complete FX-Series Equipment Specifications (${extractedProducts.length} Models · Industry Reference Values)`);
+fullLines.push(`## FX Equipment Specifications (Industry Reference Values)`);
 for (const cat of categoryMeta) {
   fullLines.push('');
   fullLines.push(`### Pillar ${cat.num}: ${cat.name} (${baseUrl}/products/${cat.slug}/)`);

@@ -1,4 +1,5 @@
 ---
+import Catalogues from '../../components/Catalogues.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageBanner from '../../components/PageBanner.astro';
 import CtaBand from '../../components/CtaBand.astro';
@@ -10,32 +11,33 @@ import {
 } from '../../data/products';
 import { imgSize } from '../../utils/img';
 
+import { lookup } from '../../data/productLookup';
+
 const totalCount = CATEGORIES.reduce((sum, c) => sum + getProductsByCategory(c.slug).length, 0);
-const coreTotal = CATEGORIES.reduce((sum, c) => sum + getProductsByCategory(c.slug).filter((p) => !p.isAuxiliary).length, 0);
-const auxTotal = totalCount - coreTotal;
 ---
 
 <BaseLayout
-  title={`Feed & Forage Machinery — ${totalCount} FX Models | Fodderax`}
-  description="Explore 35 FX-series machines across 4 pillars: cattle & sheep forage/TMR, 1–10 t/h commercial feed mills, poultry self-mix lines and smart retrofits."
+  title={`Feed & Forage Machinery — ${totalCount} Equipment Pages | Fodderax`}
+  description="Browse feed mill equipment, cattle and sheep machinery, on-farm mixers and retrofit options. Compare FX models and specifications."
   activeNav="products"
   preloadImage="/images/company/showroom-arch-v2.webp"
 >
   <PageBanner
     title="Products &amp; 4 Business Pillars"
-    description={`${totalCount} standardized FX-series machines (${coreTotal} core farm & mill models + ${auxTotal} commercial feed-line auxiliaries) and 3-stage smart retrofit systems — organized by real farm and feed-mill scenarios.`}
+    description="Browse equipment by application or search by FX code. Explore retrofit options for an existing line."
     breadcrumbs={[
       { label: 'Home', href: '/' },
       { label: 'Products' },
     ]}
     backgroundImage="/images/company/showroom-arch-v2.webp"
   />
+  <div class="container" style="padding-top:18px"><Catalogues /><small>Industry Reference Value · Confirm capacity and power for your feed and site.</small></div>
 
   <!-- ① Sticky 4-Pillar Quick-Jump & Instant Filter Bar -->
   <div class="cat-bar-wrap">
     <div class="container cat-bar">
       <div class="cat-chips" role="navigation" aria-label="Jump to business pillar">
-        <a href="#top-list" class="cchip on" data-jump-all>All ({totalCount})</a>
+        <a href="#top-list" class="cchip on" data-jump-all>All equipment</a>
         {CATEGORIES.map((cat) => {
           const cnt = getProductsByCategory(cat.slug).length;
           return (
@@ -66,8 +68,8 @@ const auxTotal = totalCount - coreTotal;
                   Pillar {cat.num} · {cat.isEngineeringPillar
                     ? '3-Stage Engineering Upgrade'
                     : auxItems.length > 0
-                      ? `${coreItems.length} Core Flagships + ${auxItems.length} Feed-Line Auxiliaries`
-                      : `${items.length} FX Models`}
+                      ? 'Processing and auxiliary equipment'
+                      : 'FX equipment'}
                 </div>
                 <h2><a href={`/products/${cat.slug}/`}>{cat.name}</a></h2>
                 <p>{cat.description}</p>
@@ -83,13 +85,14 @@ const auxTotal = totalCount - coreTotal;
                   <div class="sub-group" data-sub-group>
                     <div class="sub-head">
                       <h3>Core Processing Machinery</h3>
-                      <span class="sub-pill">{coreItems.length} Flagship Systems · Grinding · Mixing · Pelleting · Extrusion</span>
+                      <span class="sub-pill">Grinding · Mixing · Pelleting · Extrusion</span>
                     </div>
                     <div class="pgrid-4">
                       {coreItems.map((p) => (
                         <article
                           class="pcard"
-                          data-filter-text={`${p.fxCode} ${p.title} ${p.series} ${p.categoryName} ${p.materials} ${p.summarySpec} ${p.pills.join(' ')}`.toLowerCase()}
+                          data-filter-text={`${p.fxCode} ${p.title} ${p.series} ${p.categoryName} ${p.materials} ${p.summarySpec} ${p.pills.join(' ')} ${lookup(p.slug).join(' ')}`.toLowerCase()}
+                          data-lookup={p.slug}
                         >
                           <a href={`/products/${p.slug}/`} class:list={['pcard-stage', p.heroIsPhoto && 'is-photo']}>
                             <span class="fx-tag">{p.fxCode}</span>
@@ -120,7 +123,7 @@ const auxTotal = totalCount - coreTotal;
                     <div class="aux-banner-strip">
                       <div class="aux-banner-copy">
                         <span class="aux-kicker">Complete 1–10 t/h Plant Support · Upstream to Downstream</span>
-                        <h3>Line Auxiliary &amp; Handling Equipment ({auxItems.length} Standalone Systems)</h3>
+                        <h3>Line Auxiliary &amp; Handling Equipment</h3>
                         <p>From raw grain pre-cleaning, VFD uniform feeding, screw/drag conveying, vertical elevation, galvanized storage silos and pulse dust control to drying, counterflow cooling, crumbling/grading and automated bagging.</p>
                       </div>
                       <div class="aux-banner-img">
@@ -132,7 +135,8 @@ const auxTotal = totalCount - coreTotal;
                       {auxItems.map((p) => (
                         <article
                           class="pcard"
-                          data-filter-text={`auxiliary feed-line ${p.fxCode} ${p.title} ${p.series} ${p.categoryName} ${p.materials} ${p.summarySpec} ${p.pills.join(' ')}`.toLowerCase()}
+                          data-filter-text={`auxiliary feed-line ${p.fxCode} ${p.title} ${p.series} ${p.categoryName} ${p.materials} ${p.summarySpec} ${p.pills.join(' ')} ${lookup(p.slug).join(' ')}`.toLowerCase()}
+                          data-lookup={p.slug}
                         >
                           <a href={`/products/${p.slug}/`} class:list={['pcard-stage', p.heroIsPhoto && 'is-photo']}>
                             <span class="fx-tag aux">{p.fxCode}</span>
@@ -164,7 +168,8 @@ const auxTotal = totalCount - coreTotal;
                   {items.map((p) => (
                     <article
                       class="pcard"
-                      data-filter-text={`${p.fxCode} ${p.title} ${p.series} ${p.categoryName} ${p.materials} ${p.summarySpec} ${p.pills.join(' ')}`.toLowerCase()}
+                      data-filter-text={`${p.fxCode} ${p.title} ${p.series} ${p.categoryName} ${p.materials} ${p.summarySpec} ${p.pills.join(' ')} ${lookup(p.slug).join(' ')}`.toLowerCase()}
+                          data-lookup={p.slug}
                     >
                       <a href={`/products/${p.slug}/`} class:list={['pcard-stage', p.heroIsPhoto && 'is-photo']}>
                         <span class="fx-tag">{p.fxCode}</span>
@@ -220,7 +225,7 @@ const auxTotal = totalCount - coreTotal;
   </div>
 
   <div class="container filter-empty" id="filterEmpty" hidden>
-    No machines matched your keyword. <button type="button" class="btn btn-sm" id="clearQuickFilter">Show All {totalCount} Machines</button>
+    No results for this search. <button type="button" class="btn btn-sm" id="clearQuickFilter">Clear search</button>
   </div>
 
   <!-- ③ Selection Help Band -->
@@ -229,9 +234,9 @@ const auxTotal = totalCount - coreTotal;
       <div>
         <div class="kick">Not Sure Which FX Model Fits?</div>
         <h2>Tell Us Your Livestock, Raw Crop and Local Power</h2>
-        <p>Our engineers prepare a written FX-series model recommendation, power configuration and FOB / CIF quote within 12 hours — or send your setup directly on WhatsApp.</p>
+        <p>Tell us which FX model, power option and quantity you need. For a quote, specify the FOB loading port or CIF destination port. You can also message us on WhatsApp.</p>
         <div class="help-links">
-          <a href={SITE.cataloguePdf} download class="btn btn-sm">⤓ Download V2 44P PDF Catalogue</a>
+          <Catalogues legacy />
           <a href={whatsappUrl('FX Machine Selection Advice')} target="_blank" rel="noopener" class="btn btn-grn btn-sm">WhatsApp an Engineer</a>
         </div>
       </div>
@@ -270,22 +275,40 @@ const auxTotal = totalCount - coreTotal;
 </BaseLayout>
 
 <script>
+  import { formerQueries, formerNotice } from '../../data/formerQueries';
   (() => {
     const input = document.getElementById('prodQuickFilter');
     const emptyEl = document.getElementById('filterEmpty');
     const clearBtn = document.getElementById('clearQuickFilter');
     const sections = document.querySelectorAll('[data-cat-section]');
 
+    let restoreCard: (() => void) | undefined;
     function applyFilter() {
       if (!(input instanceof HTMLInputElement)) return;
-      const q = input.value.trim().toLowerCase();
+      const q = input.value.trim().toLowerCase().replace(/[‐‑–—]/g, '-').replace(/\s+/g, ' ').replace(/^fx[ -]?([a-z])/, 'fx-$1');
+      const all = Array.from(document.querySelectorAll<HTMLElement>('[data-lookup]'));
+      const exact = q.startsWith('fx-') && all.some(card => card.dataset.filterText?.split(' ').includes(q));
+      const former = exact ? undefined : all.find(card => formerQueries[card.dataset.lookup!]?.includes(q.toUpperCase()));
+      // Some tags also contain capacities. Keep both original nodes for the next query.
+      restoreCard?.();
+      restoreCard = undefined;
+      if (former) {
+        const spec = former.querySelector('.pcard-spec')!;
+        const tags = former.querySelector('.pcard-pills')!;
+        const note = spec.cloneNode(false) as HTMLElement;
+        note.textContent = formerNotice;
+        spec.replaceWith(note);
+        tags.remove();
+        restoreCard = () => note.replaceWith(spec, tags);
+      }
       let totalVisible = 0;
 
       sections.forEach((sec) => {
         let secVisible = 0;
         sec.querySelectorAll('[data-filter-text]').forEach((card) => {
           const hay = card.getAttribute('data-filter-text') || '';
-          const match = !q || hay.includes(q);
+          const match = exact ? hay.split(' ').includes(q) : former ? card === former :
+            !q || hay.includes(q) || hay.replace(/-/g, ' ').includes(q.replace(/-/g, ' '));
           if (card instanceof HTMLElement) {
             card.style.display = match ? '' : 'none';
             if (match) card.classList.add('fx-in');
@@ -472,7 +495,7 @@ const auxTotal = totalCount - coreTotal;
     transition: opacity 0.24s;
   }
   .pcard:hover .img-detail { opacity: 1; }
-  .pcard:hover .img-main { opacity: 0; }
+  .pcard:has(.img-detail):hover .img-main { opacity: 0; }
   .detail-pill {
     position: absolute;
     right: 8px;

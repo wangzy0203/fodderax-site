@@ -1,11 +1,21 @@
 ---
+import MachineFilm from '../products/MachineFilm.astro';
+import Catalogues from '../Catalogues.astro';
+import { ALL_PRODUCTS } from '../../data/site';
+import { imgSize } from '../../utils/img';
 import content from './content.json';
 
 import Illustration from './Illustration.astro';
 const {dualBusiness:business,products,controls,workshopFeature:workshop,photos}=content;
 const {linesColumn:lines,ranchColumn:ranch}=business;
 const scenes=['poultry','ruminant','aqua','pet','farm'] as const;
-const equipment=['wd','mp','pm','ex','cl','bg','tt','fd'] as const;
+const machine=(code:string)=>ALL_PRODUCTS.find(p=>p.fxCode==='FX-'+code)!;
+const cuts = Object.values(import.meta.env.MACHINE_FILMS as Record<string,any>).filter(f =>
+  ['fx-rb','fx-tv'].includes(f.key) && f.ui && import.meta.env.FARM_CUTS);
+const collections=[
+ ['WD','MP','PM','EX','UP','SP','CL','BG'],
+ ['CC','SR','RB','TV','TT','TH','SU','FD']
+];
 const photographs = [
   {key:'aisle',id:'workshop-floor',...photos.aisle,sizes:'(max-width:760px) 92vw, (max-width:1500px) 70vw, 1030px'},
   {key:'steel',id:'feed-line-frame',...photos.steel,sizes:'(max-width:760px) 92vw, (max-width:1500px) 22vw, 320px'},
@@ -30,9 +40,33 @@ const half='(max-width:980px) 91vw, (max-width:1600px) 55vw, 880px';
    <div id={ranch.sectionId} class="farm">
     <h2>{ranch.heading}</h2>
     <a class="media" href={ranch.detailCta.href} aria-label={ranch.detailCta.label} data-line aria-haspopup="dialog"><Illustration name="farm" alt={ranch.media.alt} sizes={half}/></a>
-    <dl aria-label={ranch.stepsAriaLabel}>
-      {ranch.steps.map(step=><div><dt>{step.stage}</dt><dd><a href={step.href}>{step.equipment}</a></dd></div>)}
-    </dl>
+    <p class="task-intro">{ranch.summary}</p>
+    <div data-picker>
+     <div class="choices" role="group" aria-label={ranch.stepsAriaLabel}>
+      {ranch.steps.map((step,i)=><button type="button" aria-controls={'task-'+step.key} aria-pressed={i===0}>{step.stage}</button>)}
+     </div>
+     {ranch.steps.map(step=><div id={'task-'+step.key} data-panel class="task-info">
+       <p>{step.desc}</p>
+       <div class="task-links">
+        {step.codes.map(machine).map(p=><a href={p.href}>{p.fxCode} · {p.name}</a>)}
+        {import.meta.env.FARM_CUTS && step.cutaway && <button class="inspect-farm" aria-haspopup="dialog" data-cut={step.key}>＋ View cutaway</button>}
+       </div>
+     </div>)}
+    </div>
+    {ranch.steps.filter(s=>import.meta.env.FARM_CUTS && s.cutaway).map(step=>
+      <dialog class="line-detail farm-cut" id={'cut-'+step.key} aria-labelledby={'cut-title-'+step.key}>
+        <button type="button" class="dismiss-line" autofocus aria-label="Close cutaway">×</button>
+        <img data-still={'/images/mill/fx-'+step.codes[0].toLowerCase()+'-cutaway.webp'} width="1280" height="720" alt={step.cutaway}/>
+        <div class="spec">
+         <h3 id={'cut-title-'+step.key}>{machine(step.codes[0]).name}</h3>
+         <p>{step.cutaway}</p>
+         {cuts.filter(f=>f.key === 'fx-'+step.codes[0].toLowerCase()).map(f=>
+           <button type="button" class="inspect-farm" hidden data-film-trigger={f.key}
+             aria-controls={'machine-'+f.key} aria-haspopup="dialog">{f.ui.play} · {f.key.toUpperCase()}</button>)}
+
+         <a class="action" href={machine(step.codes[0]).href}>{machine(step.codes[0]).fxCode}</a>
+        </div>
+      </dialog>)}
     <a class="action" href={ranch.cta.href}>{ranch.cta.label}</a>
    </div>
   </div>
@@ -53,21 +87,28 @@ const half='(max-width:980px) 91vw, (max-width:1600px) 55vw, 880px';
   </dialog>)}
  </div>
 </section>
+{cuts.map(f=><MachineFilm film={{...f, schema: undefined}}/>)}
 <section class="chapter equipment" id={products.sectionId} aria-labelledby={products.headingId}>
  <div class="measure" id="product-range">
   <div class="headline">
    <h2 id={products.headingId}>{products.heading}</h2>
    <a class="route" href={products.actions.allProducts.href}>{products.actions.allProducts.label}</a>
   </div>
-  <div class="machines">
-   {products.items.map((item,i)=><a href={item.href}>
-    <span class="media" data-machine={equipment[i]}>
-      <span class="specimen"><Illustration name={equipment[i]} alt={item.alt} sizes={gallerySize}/></span>
-    </span>
-    <span class="caption">{item.fxCode}</span>
-    <h3>{item.name}</h3>
-    <p>{item.specLabel}<br/><b>{item.keySpec}</b></p>
-   </a>)}
+  <div data-picker>
+   <div class="collection-bar">
+    <div class="choices" role="group" aria-label="Equipment groups">
+     {products.groups.map((label,i)=><button type="button" aria-pressed={i===0} aria-controls={'collection-'+i}>{label}</button>)}
+    </div>
+    <Catalogues />
+   </div>
+   {collections.map((codes,i)=><div id={'collection-'+i} data-panel class="machines">
+    {codes.map(machine).map(p=><a href={p.href}>
+     <span class="media"><img src={p.heroImage} {...imgSize(p.heroImage)} alt="" loading="lazy" decoding="async" /></span>
+     <span class="caption">{p.fxCode}</span>
+     <h3>{p.name}</h3>
+     <p>{p.spec.split(' · ')[0]}</p>
+    </a>)}
+   </div>)}
   </div>
   <p class="note">{products.specBasisNote}</p>
  </div>

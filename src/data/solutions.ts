@@ -339,11 +339,11 @@ export const PROJECT_CASES: ProjectCase[] = [
     solutionName: 'Poultry & Self-Mix Feed Workshops',
     title: '3 t/h On-Farm Poultry Feed Workshop, Indonesia',
     delivered: '2026-09',
-    capacity: '2.5–3.0 t/h mash & Ø 3.5 mm pellets',
+    capacity: '2.5–3.0 t/h mash target; 1.0–2.0 t/h pelleting reference (FX-PM250, Ø 3.5 mm)',
     power: '380 V / 50 Hz 3-Phase',
-    heroImage: '/images/cases/case-13-anhui-compact.webp',
+    heroImage: '/images/cases/case-indonesia-compact.webp',
     gallery: [
-      '/images/cases/case-13-anhui-compact.webp',
+      '/images/cases/case-indonesia-compact.webp',
       '/images/solutions/sol02-poultry-hero.webp',
       '/images/delivery/del-v2-01-crane-loading.webp',
       '/images/delivery/del-v2-02-container-crate.webp',
@@ -359,7 +359,7 @@ export const PROJECT_CASES: ProjectCase[] = [
       { name: 'FX-PM Ring-Die Pellet Mill', slug: 'ring-die-pellet-mill', qty: '1 set' },
     ],
     outcomes: [
-      { metric: '3 t/h', label: 'Fresh daily on-farm feed output' },
+      { metric: 'Up to 3 t/h mash', label: 'FX-PM250 pelleting reference: 1.0–2.0 t/h' },
       { metric: 'CV ≤ 5%', label: 'Uniform vitamin & premix blend' },
       { metric: '70 m²', label: 'Compact existing barn footprint' },
     ],
@@ -369,7 +369,7 @@ export const PROJECT_CASES: ProjectCase[] = [
       { stage: 'Test Run', caption: 'Pelleting test video approved by client', img: '/images/company/workshop-assembly-hall.webp' },
       { stage: 'Loading', caption: 'Overhead crane loading at Zhengzhou bay', img: '/images/delivery/del-v2-01-crane-loading.webp' },
       { stage: 'Container', caption: 'CIF Surabaya 40HQ branded plywood crate', img: '/images/delivery/del-v2-02-container-crate.webp' },
-      { stage: 'Operation', caption: 'Daily fresh mash & pellet production', img: '/images/cases/case-13-anhui-compact.webp' },
+      { stage: 'Operation', caption: 'Daily fresh mash & pellet production', img: '/images/cases/case-indonesia-compact.webp' },
     ],
   },
   {
@@ -490,7 +490,7 @@ export const PROJECT_CASES: ProjectCase[] = [
     outcomes: [
       { metric: 'Whole bale', label: 'Direct bale feeding without manual untying' },
       { metric: '12 m³', label: 'Consistent weighed finishing rations' },
-      { metric: '48 h', label: 'Direct remote technical support' },
+      { metric: '48 h', label: 'Response to standard fault reports' },
     ],
     timeline: [
       { stage: 'Consult', caption: 'Bale size & tractor PTO HP reviewed', img: '/images/service/service-01-presales.webp' },

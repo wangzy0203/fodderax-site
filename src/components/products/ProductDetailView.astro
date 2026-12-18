@@ -1,8 +1,10 @@
 ---
+import MachineFilm from './MachineFilm.astro';
+import Catalogues from '../Catalogues.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SITE, whatsappUrl } from '../../data/site';
 import { imgSize } from '../../utils/img';
-import { clampDesc } from '../../utils/seo';
+import descriptions from '../../data/productDescriptions.json';
 import {
   getProductBySlug,
   getSolutionBySlug,
@@ -14,6 +16,25 @@ export interface Props {
 }
 
 const { product } = Astro.props;
+// Preserve the established packing links on these existing detail pages.
+const confirmPacking = [
+  'automatic-bagging-scale',
+  'counterflow-pellet-cooler',
+  'drum-pre-cleaner-magnetic-separator',
+  'feed-aquafeed-extruder',
+  'feed-belt-rotary-dryer',
+  'feed-bucket-elevator',
+  'horizontal-ribbon-mixer',
+  'pellet-crumbler-grading-sieve',
+  'pulse-jet-dust-collector',
+  'ring-die-pellet-mill',
+  'screw-drag-feed-conveyor',
+  'twin-shaft-paddle-mixer',
+  'water-drop-hammer-mill',
+].includes(product.slug);
+const multipleMachines = ['drum-pre-cleaner-magnetic-separator', 'pellet-crumbler-grading-sieve'].includes(product.slug);
+const candidate = import.meta.env.MACHINE_FILMS[product.slug];
+const film = candidate?.key === product.fxCode.toLowerCase() ? candidate : null;
 const waHref = whatsappUrl(product.title);
 const waVideoHref = whatsappUrl(`a factory running video of the ${product.title}`);
 const relatedProducts = product.relatedSlugs
@@ -24,12 +45,12 @@ const relatedSolution = getSolutionBySlug(product.relatedSolutionSlug);
 const gallery = [
   {
     src: product.hero,
-    label: product.heroIsPhoto ? `${product.title} — Industrial View` : `${product.title} — Studio View`,
+    label: product.heroCaption || (product.heroIsPhoto ? `${product.title} — Industrial View` : `${product.title} — Studio View`),
     isCutout: !product.heroIsPhoto,
   },
-  ...product.insets.map((ins) => ({ src: ins.image, label: ins.caption, isCutout: false })),
-  { src: product.input.image, label: `${product.input.tag}: ${product.input.sub}`, isCutout: false },
-  { src: product.output.image, label: `${product.output.tag}: ${product.output.sub}`, isCutout: false },
+  ...product.insets.map((ins) => ({ src: ins.image, label: ins.caption, isCutout: ins.image.startsWith('/images/mill/') })),
+  ...(product.input && product.output ? [{ src: product.input.image, label: `${product.input.tag}: ${product.input.sub}`, isCutout: false },
+  { src: product.output.image, label: `${product.output.tag}: ${product.output.sub}`, isCutout: false }] : []),
 ];
 
 const faqSchema = {
@@ -54,7 +75,7 @@ const crumbSchema = {
 };
 
 const PRODUCT_TITLE_OVERRIDES: Record<string, string> = {
-  'drum-pre-cleaner-magnetic-separator': 'Drum Pre-Cleaner & Magnetic Separator (FX-SL) | Fodderax',
+  'drum-pre-cleaner-magnetic-separator': 'Feed Cleaners & Magnets (FX-SL & FX-PS) | Fodderax',
   'ring-die-pellet-mill': 'Ring-Die Feed Pellet Mill (FX-PM) | Fodderax',
   'water-drop-hammer-mill': 'Water-Drop Feed Hammer Mill (FX-WD) | Fodderax',
   'silage-pit-unloader': 'Silage Pit Unloader & Defacer (FX-SU) | Fodderax',
@@ -70,7 +91,7 @@ const PRODUCT_TITLE_OVERRIDES: Record<string, string> = {
 
 const seriesCode = product.series.replace(/\s+SERIES$/i, '');
 const seoTitle = PRODUCT_TITLE_OVERRIDES[product.slug] || `${product.title} (${seriesCode}) | Fodderax`;
-const seoDesc = clampDesc(`${product.title} (${seriesCode}): ${product.summarySpec}. ${product.stand}`, 154);
+const seoDesc = (descriptions as Record<string, string>)[product.slug] || product.stand;
 ---
 
 <BaseLayout
@@ -78,7 +99,7 @@ const seoDesc = clampDesc(`${product.title} (${seriesCode}): ${product.summarySp
   description={seoDesc}
   activeNav="products"
   quoteContext={product.title}
-  ogImage={`/images/og/prod-${product.slug}.jpg`}
+  ogImage={product.heroCaption ? product.hero : `/images/og/prod-${product.slug}.jpg`}
   preloadImage={gallery[0].src}
 >
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
@@ -107,7 +128,7 @@ const seoDesc = clampDesc(`${product.title} (${seriesCode}): ${product.summarySp
         </button>
 
         <div class="pd-thumbs" role="group" aria-label="Product gallery thumbnails">
-          {gallery.map((g, idx) => (
+          {gallery.map((g, idx) => (<>
             <button
               type="button"
               class:list={['pd-thumb', idx === 0 && 'on', g.isCutout && 'cutout']}
@@ -118,8 +139,13 @@ const seoDesc = clampDesc(`${product.title} (${seriesCode}): ${product.summarySp
             >
               <img src={g.src} alt={g.label} {...imgSize(g.src)} loading="lazy" decoding="async" />
             </button>
-          ))}
+            {idx === 0 && film && <button type="button" hidden data-film-trigger={film.key} aria-controls={"machine-"+film.key} aria-label={film.ui.watch+" · "+film.title} aria-haspopup="dialog">
+              <img src={g.src} alt="" width="160" height="90" loading="lazy" />
+              <span aria-hidden="true">▶ 3D</span>
+            </button>}
+          </>))}
         </div>
+        {film && <MachineFilm film={film} />}
       </div>
 
       <div class="pd-summary">
@@ -127,6 +153,7 @@ const seoDesc = clampDesc(`${product.title} (${seriesCode}): ${product.summarySp
         <h1>{product.title}</h1>
         <p class="pd-stand">{product.stand}</p>
 
+        <small>Industry Reference Value</small>
         <div class="pd-spec-grid">
           {product.specs.map((s) => (
             <div class="pd-spec-box">
@@ -147,14 +174,14 @@ const seoDesc = clampDesc(`${product.title} (${seriesCode}): ${product.summarySp
         <div class="pd-actions">
           <button type="button" class="btn btn-pri" data-open-quote data-product={product.title}>Get a Quote</button>
           <a href={waHref} target="_blank" rel="noopener" class="btn btn-grn">WhatsApp</a>
-          <a href={SITE.cataloguePdf} download class="btn">⤓ Catalogue PDF</a>
+          <Catalogues legacy />
         </div>
 
-        <div class="pd-trust">
-          <span>✓ 12-month warranty</span>
+        {!product.heroCaption && <div class="pd-trust">
+          <span>Warranty terms by model</span>
           <span>✓ Per-unit test report</span>
           <span>✓ Spare parts in stock</span>
-        </div>
+        </div>}
       </div>
     </div>
   </section>
@@ -165,8 +192,8 @@ const seoDesc = clampDesc(`${product.title} (${seriesCode}): ${product.summarySp
       <a href="#overview" class="on">Overview</a>
       <a href="#features">Key Features</a>
       <a href="#specifications">Specifications</a>
-      <a href="#applications">Applications</a>
-      <a href="#packing">Packing &amp; Delivery</a>
+      {!product.selection && <a href="#applications">Applications</a>}
+      {(!product.heroCaption || confirmPacking) && <a href="#packing">Packing &amp; Delivery</a>}
       <a href="#faq">FAQ &amp; Inquire</a>
       <a href="#related">Related Machines</a>
     </div>
@@ -174,7 +201,7 @@ const seoDesc = clampDesc(`${product.title} (${seriesCode}): ${product.summarySp
 
   <!-- ④ Overview: Before/After Material Slider + Materials + How It Works -->
   <section class="pd-sec" id="overview">
-    <div class="container split-2">
+    {product.input && product.output ? <div class="container split-2">
       <div>
         <div class="kick">Material Result</div>
         <h2>Raw Input to Finished Output</h2>
@@ -197,7 +224,7 @@ const seoDesc = clampDesc(`${product.title} (${seriesCode}): ${product.summarySp
 
       <div>
         <div class="kick">Working Process</div>
-        <h2>How the {product.title} Works</h2>
+        <h2>How the {product.title} {multipleMachines ? 'Work' : 'Works'}</h2>
         <p class="sec-lead">{product.stand}</p>
         <div class="wf-list">
           {product.workflow.map((w) => (
@@ -211,7 +238,11 @@ const seoDesc = clampDesc(`${product.title} (${seriesCode}): ${product.summarySp
           ))}
         </div>
       </div>
-    </div>
+    </div> : <div class="container">
+      <div class="kick">Selection guide</div>
+      <h2>What to include in your inquiry</h2>
+      {product.selection?.map(question => <p class="sec-lead">{question}</p>)}
+    </div>}
   </section>
 
   <!-- ⑤ Key Features + 2 Real Mechanical Detail Photos -->
@@ -224,7 +255,7 @@ const seoDesc = clampDesc(`${product.title} (${seriesCode}): ${product.summarySp
         </div>
       </div>
 
-      <div class="detail-duo">
+      {product.insets.length > 0 && <div class="detail-duo">
         {product.insets.map((ins, i) => (
           <div class="dd-card">
             <img src={ins.image} alt={`${product.title} — ${ins.caption}`} {...imgSize(ins.image)} loading="lazy" decoding="async" />
@@ -234,7 +265,7 @@ const seoDesc = clampDesc(`${product.title} (${seriesCode}): ${product.summarySp
             </div>
           </div>
         ))}
-      </div>
+      </div>}
 
       <div class="feat-4">
         {product.features.map((f, i) => (
@@ -254,9 +285,9 @@ const seoDesc = clampDesc(`${product.title} (${seriesCode}): ${product.summarySp
       <div class="sec-head">
         <div>
           <div class="kick">Representative Models · {product.series}</div>
-          <h2>Technical Specifications &amp; Model Matrix</h2>
+          <h2>Compare models</h2>
         </div>
-        <a href={SITE.cataloguePdf} download class="btn btn-sm">⤓ Download V2 44P Catalogue PDF</a>
+        <Catalogues legacy />
       </div>
 
       <div class="tbl-wrap">
@@ -271,7 +302,7 @@ const seoDesc = clampDesc(`${product.title} (${seriesCode}): ${product.summarySp
             {product.specTable.rows.map((row) => (
               <tr>
                 {row.map((cell, ci) => (
-                  <td>{ci === 0 ? <strong>{cell}</strong> : cell}</td>
+                  <td data-label={product.specTable.headers[ci]}>{ci === 0 ? <strong>{cell}</strong> : cell}</td>
                 ))}
                 <td>
                   <button
@@ -289,18 +320,19 @@ const seoDesc = clampDesc(`${product.title} (${seriesCode}): ${product.summarySp
         </table>
       </div>
       <p class="spec-footnote">
-        * Custom voltage (220–440 V, 50/60 Hz), standalone diesel engine or tractor PTO builds available. Exact dimensions, shipping weight and 20GP/40HQ container loading plans are provided with every quotation.
+        Industry Reference Value. The figures apply to individual machines. Ask us to confirm performance for your material and site.
       </p>
     </div>
   </section>
 
   <!-- ⑦ Applications + Factory Running Video Request -->
+  {!product.selection && <>
   <section class="pd-sec cream" id="applications">
     <div class="container">
       <div class="sec-head">
         <div>
-          <div class="kick">Farm Applications</div>
-          <h2>Where Farms Use the {product.title}</h2>
+          <div class="kick">{product.title}</div>
+          <h2>Applications</h2>
         </div>
       </div>
 
@@ -308,7 +340,7 @@ const seoDesc = clampDesc(`${product.title} (${seriesCode}): ${product.summarySp
         {product.uses.map((u, idx) => (
           <div class="app-card">
             <div class="app-thumb">
-              <img src={idx === 0 ? product.input.image : product.output.image} alt={u.title} {...imgSize(idx === 0 ? product.input.image : product.output.image)} loading="lazy" decoding="async" />
+              <img src={idx === 0 ? product.input!.image : product.output!.image} alt={u.title} {...imgSize(idx === 0 ? product.input!.image : product.output!.image)} loading="lazy" decoding="async" />
             </div>
             <div class="app-body">
               <span class="tag-g">Use Case 0{idx + 1}</span>
@@ -318,7 +350,7 @@ const seoDesc = clampDesc(`${product.title} (${seriesCode}): ${product.summarySp
           </div>
         ))}
 
-        <div class="video-card">
+        {!product.heroCaption && <div class="video-card">
           <img src="/images/company/workshop-assembly-hall.webp" alt="Fodderax factory running trial" {...imgSize('/images/company/workshop-assembly-hall.webp')} loading="lazy" decoding="async" />
           <div class="vc-overlay">
             <span class="vc-pill">▶ Live Trial Available</span>
@@ -326,11 +358,21 @@ const seoDesc = clampDesc(`${product.title} (${seriesCode}): ${product.summarySp
             <p>Send us your crop or grain type — our factory team sends a real running video or hosts a live WhatsApp video test.</p>
             <a href={waVideoHref} target="_blank" rel="noopener" class="btn btn-grn btn-sm">Request Running Video →</a>
           </div>
-        </div>
+        </div>}
       </div>
     </div>
   </section>
 
+  </>}
+  {confirmPacking ? (
+    <section class="pd-sec alt" id="packing">
+      <div class="container">
+        <h2>Packing &amp; Delivery</h2>
+        <p class="sec-lead">Confirm the packing method for your machine configuration before shipment.</p>
+        <a href="/service/" class="more-link">View packing and shipping options →</a>
+      </div>
+    </section>
+  ) : !product.heroCaption && <>
   <!-- ⑧ Export Packing & Delivery -->
   <section class="pd-sec alt" id="packing">
     <div class="container">
@@ -360,6 +402,7 @@ const seoDesc = clampDesc(`${product.title} (${seriesCode}): ${product.summarySp
     </div>
   </section>
 
+  </>}
   <!-- ⑨ FAQ + Dedicated Machine Inquiry Form -->
   <section class="pd-sec" id="faq">
     <div class="container faq-inq-grid">
@@ -379,7 +422,7 @@ const seoDesc = clampDesc(`${product.title} (${seriesCode}): ${product.summarySp
       <div class="pd-inq-box">
         <div class="kick">Direct Factory Quote</div>
         <h2>Inquire About {product.title}</h2>
-        <p class="inq-sub">Share your feedstock, hourly output and local voltage — our engineers reply within 12 hours.</p>
+        <p class="inq-sub">Tell us about your material, the amount you need to process and the power supply at your site.</p>
         <form class="form-grid" action={SITE.inquiryAction} method="POST" data-inquiry-form>
           <input type="hidden" name="source" value={`product-${product.slug}`} />
           <input type="text" name="name" class="field" placeholder="Name *" aria-label="Your name" required />
@@ -527,6 +570,8 @@ const seoDesc = clampDesc(`${product.title} (${seriesCode}): ${product.summarySp
     gap: 42px;
     align-items: start;
   }
+  .feat-4:has(> :last-child:nth-child(2)), .app-grid:has(> :last-child:nth-child(2)) {grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+  .pd-gallery, .pd-summary { min-width:0; overflow-wrap:anywhere }
   .pd-main-stage {
     position: relative;
     width: 100%;
@@ -546,6 +591,8 @@ const seoDesc = clampDesc(`${product.title} (${seriesCode}): ${product.summarySp
     height: 100%;
     object-fit: cover;
   }
+  .pd-main-stage.is-cutout:has(img[src*="/images/mill/"]) {background:white}
+  .pd-main-stage.is-cutout:has(img[src*="/images/mill/"]) img {filter:none}
   .pd-main-stage.is-cutout {
     padding: 24px 24px 44px;
   }
@@ -553,7 +600,7 @@ const seoDesc = clampDesc(`${product.title} (${seriesCode}): ${product.summarySp
     width: auto;
     height: auto;
     max-width: 92%;
-    max-height: 340px;
+    max-height: 100%;
     object-fit: contain;
     filter: drop-shadow(0 12px 18px rgba(27, 47, 69, 0.18));
   }
@@ -586,6 +633,9 @@ const seoDesc = clampDesc(`${product.title} (${seriesCode}): ${product.summarySp
     gap: 10px;
     margin-top: 10px;
   }
+  [data-film-trigger] { position:relative; cursor:pointer; height:74px; border:2px solid var(--navy); border-radius:4px; overflow:hidden; padding:0; }
+  [data-film-trigger] img { width:100%; height:100%; object-fit:contain; background:white }
+  [data-film-trigger] span { position:absolute; inset:auto 0 0; background:#062851e6; color:white; font-size:14px; }
   .pd-thumb {
     height: 74px;
     border: 2px solid var(--g2);
@@ -879,6 +929,7 @@ const seoDesc = clampDesc(`${product.title} (${seriesCode}): ${product.summarySp
     border: 1px solid var(--g2);
     background: var(--white);
   }
+  .dd-card img[src*="/images/mill/"] { object-fit:contain; background:white }
   .dd-card img { width: 100%; height: 100%; object-fit: cover; }
   .dd-cap {
     position: absolute;
@@ -1142,6 +1193,15 @@ const seoDesc = clampDesc(`${product.title} (${seriesCode}): ${product.summarySp
     .app-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 680px) {
+    .spec-tbl, .spec-tbl tbody { display:block; border:0 }
+    .spec-tbl thead { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
+    .spec-tbl tr { display:block; margin-bottom:14px; border:1px solid var(--g2); border-radius:6px; overflow:hidden }
+    .spec-tbl td { display:flex; gap:10px; justify-content:space-between; text-align:right; padding:9px 12px; font-size:14px; overflow-wrap:anywhere }
+    .spec-tbl td[data-label]::before { content:attr(data-label); text-align:left; flex:0 0 45%; color:inherit }
+    .spec-tbl tr td:first-child { background:var(--navy); color:white }
+    .spec-tbl td:first-child strong { color:inherit }
+    .spec-tbl td:last-child { border-bottom:0 }
+    .spec-tbl td button { min-height:44px; width:100% }
     .pd-main-stage { height: 290px; }
     .pd-summary h1 { font-size: 26px; }
     .pd-spec-grid, .feat-4, .pack-grid, .rel-4 { grid-template-columns: 1fr; }

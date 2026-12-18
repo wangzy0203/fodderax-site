@@ -1,53 +1,86 @@
-name: Deploy Fodderax Site to GitHub Pages
+name: Publish approved Pages release only
 
 on:
-  push:
-    branches: ["main"]
   workflow_dispatch:
+    inputs:
+      release:
+        description: Approved Pages release ID
+        type: string
+        required: true
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+permissions: {}
 
 concurrency:
-  group: "pages"
+  group: pages
   cancel-in-progress: false
 
 jobs:
-  build:
+  verify:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.run_attempt == '1'
+    environment: pages-verification
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      ready: ${{ steps.checked.outputs.ready }}
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
         with:
-          node-version: "22"
-          cache: "npm"
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build Astro static site
+          ref: main
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/pages.py
+      - id: source
         env:
-          SITE_URL: "https://${{ github.repository_owner }}.github.io"
-          BASE_PATH: "${{ github.event.repository.name == format('{0}.github.io', github.repository_owner) && '/' || format('/{0}', github.event.repository.name) }}"
-        run: npm run build
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+          PAGES_RECEIPT: ${{ vars.PAGES_RECEIPT }}
+          RELEASE: ${{ inputs.release }}
+        run: python3 -I -B scripts/pages.py authorize
+      - uses: actions/github-script@v7
+        env:
+          PRODUCER: ${{ steps.source.outputs.producer }}
+          ARTIFACT: ${{ steps.source.outputs.artifact }}
+          RUN: ${{ steps.source.outputs.run }}
         with:
-          path: ./dist
+          script: |
+            const {data: a} = await github.rest.actions.getArtifact({...context.repo, artifact_id: Number(process.env.ARTIFACT)})
+            if (a.expired || String(a.workflow_run.id) !== process.env.RUN || a.workflow_run.head_sha !== process.env.PRODUCER) core.setFailed("producer mismatch")
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.source.outputs.run }}
+          artifact-ids: ${{ steps.source.outputs.artifact }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/incoming
+      - id: checked
+        env:
+          PAGES_RECEIPT: ${{ vars.PAGES_RECEIPT }}
+          RELEASE: ${{ inputs.release }}
+        run: python3 -I -B scripts/pages.py verify
+      - uses: actions/upload-pages-artifact@v3
+        if: success() && steps.checked.outputs.ready == 'true'
+        with:
+          path: ${{ runner.temp }}/pages-release
 
   deploy:
+    needs: verify
+    if: success() && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && needs.verify.outputs.ready == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
-    needs: build
     steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const {data: branch} = await github.rest.repos.getBranch({...context.repo, branch:"main"})
+            if (branch.commit.sha !== context.sha || process.env.GITHUB_RUN_ATTEMPT !== "1") core.setFailed("stale release")
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

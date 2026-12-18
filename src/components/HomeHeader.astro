@@ -1,7 +1,11 @@
 ---
+import Catalogues from './Catalogues.astro';
 import { SITE, PRODUCT_CATEGORIES, SOLUTIONS, DEDICATED_GUIDES, ALL_PRODUCTS, whatsappUrl } from '../data/site';
 import { getSwitchHref } from '../data/i18n';
 import { imgSize } from '../utils/img';
+
+import { formerNotice } from '../data/formerQueries';
+import { menuLabels, searchFields } from '../data/productLookup';
 
 export interface Props {
   activeNav?: 'home' | 'products' | 'solutions' | 'service' | 'about' | 'news' | 'contact' | '';
@@ -15,10 +19,11 @@ const {actions,dropdownOverrides:menu,search,mobileDrawer:mobile}=nav;
 const waHref = whatsappUrl(quoteContext);
 const searchItems = [
   ...ALL_PRODUCTS.map((p) => ({
-    title: `${p.name} (${p.fxCode})`,
-    sub: `${p.categoryShort} · ${p.spec}`,
+    title: `${p.name} (${p.series.replace(/ SERIES$/, "")})`,
+    sub: menuLabels[p.slug] ? `${p.fxCode} ${menuLabels[p.slug]}` : `${p.categoryShort} · ${p.spec}`,
     href: p.href,
     type: p.fxCode,
+    ...searchFields(p.slug),
   })),
   ...SOLUTIONS.map((s) => ({
     title: s.name,
@@ -94,7 +99,7 @@ const totalModels = ALL_PRODUCTS.length;
                     {cat.products.map((prod) => (
                       <li>
                         <a href={`/products/${prod.slug}/`}>
-                          <span class:list={['fx-mini', prod.isAuxiliary && 'aux']}>{prod.fxCode}</span> {prod.name}
+                          <span class:list={['fx-mini', prod.isAuxiliary && 'aux']}>{prod.fxCode}</span> {menuLabels[prod.slug] ?? prod.name}
                         </a>
                       </li>
                     ))}
@@ -104,11 +109,10 @@ const totalModels = ALL_PRODUCTS.length;
             ))}
             <div class="mega-promo">
               <div class="mega-promo-cover">
-                <img src={SITE.catalogueCover} alt={menu.productsCatalogueAlt} {...imgSize(SITE.catalogueCover)} loading="lazy" />
+                <img src={SITE.feedCover} alt="Feed production lines catalogue cover" width="720" height="1019" loading="lazy" />
+                <img src={SITE.catalogueCover} alt="Cattle and sheep equipment catalogue cover" {...imgSize(SITE.catalogueCover)} loading="lazy" />
               </div>
-              <div class="mega-promo-title">2026 Catalogue (44P)</div>
-            <p class="mega-promo-sub">{menu.productsCatalogueSub}</p>
-              <a href={SITE.cataloguePdf} download class="btn btn-pri btn-sm btn-block">{menu.productsCatalogueCta}</a>
+              <Catalogues legacy />
             </div>
           </div>
           <div class="mega-footer">
@@ -174,7 +178,7 @@ const totalModels = ALL_PRODUCTS.length;
       <button type="button" class="btn btn-pri header-quote" data-open-quote data-product={quoteContext}>
         Get a Quote
       </button>
-      <button type="button" class="icon-btn mobile-menu-btn" aria-label={actions.openMenuAriaLabel} aria-expanded="false" data-open-drawer>
+      <button type="button" class="icon-btn mobile-menu-btn" aria-label={actions.openMenuAriaLabel} aria-expanded="false" aria-controls="mobileDrawer" data-open-drawer>
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
       </button>
     </div>
@@ -219,7 +223,7 @@ const totalModels = ALL_PRODUCTS.length;
       </details>
 
       <details class="drawer-acc">
-        <summary>Products <span>({totalModels} FX Models)</span></summary>
+        <summary>Products <span>({totalModels} equipment pages)</span></summary>
         <div class="drawer-sub">
           <a href="/products/" class="drawer-sub-all">{mobile.productsAll}</a>
           {PRODUCT_CATEGORIES.map((cat) => (
@@ -261,7 +265,7 @@ const totalModels = ALL_PRODUCTS.length;
   </div>
 </div>
 
-<script define:vars={{ searchItems, search }}>
+<script define:vars={{ formerNotice, searchItems, search }}>
   (() => {
     const langBtn = document.querySelector('[data-lang-toggle]');
     const langWrap = langBtn?.closest('.lang-wrap');
@@ -282,12 +286,16 @@ const totalModels = ALL_PRODUCTS.length;
 
     function renderSearch(q) {
       if (!resultsEl) return;
-      const term = q.trim().toLowerCase();
-      const matched = term
+      const term = q.trim().toLowerCase().replace(/[‐‑–—]/g, '-').replace(/\s+/g, ' ').replace(/^fx[ -]?([a-z])/, 'fx-$1');
+      const plain = term.replace(/-/g, ' ');
+      const exact = searchItems.filter(i => i.keys?.includes(term));
+      const former = exact.length ? [] : searchItems.filter(i => i.former?.includes(term.toUpperCase()));
+      const matched = exact.length ? exact : former.length ? former : term
         ? searchItems.filter(
             (i) =>
               i.title.toLowerCase().includes(term) ||
-              i.sub.toLowerCase().includes(term)
+              i.sub.toLowerCase().includes(term) ||
+              i.keys?.some(key => key.replace(/-/g, ' ').includes(plain))
           )
         : searchItems.slice(0, 8);
       if (!matched.length) {
@@ -310,7 +318,7 @@ const totalModels = ALL_PRODUCTS.length;
           <a href="${item.href}" class="search-hit">
             <div>
               <strong>${item.title}</strong>
-              <span>${item.sub}</span>
+              <span>${former.length ? formerNotice : item.sub}</span>
             </div>
             <span class="search-badge">${item.type}</span>
           </a>`
@@ -336,27 +344,10 @@ const totalModels = ALL_PRODUCTS.length;
     });
     input?.addEventListener('input', () => renderSearch(input.value));
 
-    // Mobile drawer
-    const drawer = document.getElementById('mobileDrawer');
-    document.querySelectorAll('[data-open-drawer]').forEach((btn) =>
-      btn.addEventListener('click', () => {
-        if (drawer) drawer.hidden = false;
-      })
-    );
-    document.querySelectorAll('[data-close-drawer]').forEach((btn) =>
-      btn.addEventListener('click', () => {
-        if (drawer) drawer.hidden = true;
-      })
-    );
-    drawer?.addEventListener('click', (e) => {
-      if (e.target === drawer) drawer.hidden = true;
-    });
-
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         if (langWrap?.classList.contains('open')) langBtn.click();
         if (overlay) overlay.hidden = true;
-        if (drawer) drawer.hidden = true;
       }
     });
   })();
@@ -534,6 +525,8 @@ const totalModels = ALL_PRODUCTS.length;
 
   /* Mega Menu */
   .mega-menu {
+    max-height:calc(100dvh - 126px);
+    overflow:auto;
     display: none;
     position: absolute;
     left: 28px;
@@ -635,6 +628,7 @@ const totalModels = ALL_PRODUCTS.length;
     flex-direction: column;
   }
   .mega-promo-cover {
+    display: flex; gap: 5px;
     height: 148px;
     border-radius: 3px;
     overflow: hidden;
@@ -644,6 +638,7 @@ const totalModels = ALL_PRODUCTS.length;
     padding: 4px;
   }
   .mega-promo-cover img {
+    min-width: 0; flex: 1 1 0;
     width: 100%;
     height: 100%;
     object-fit: contain;

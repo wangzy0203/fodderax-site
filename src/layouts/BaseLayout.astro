@@ -9,6 +9,8 @@ import AnalyticsHead from '../components/AnalyticsHead.astro';
 import { profiles } from '../components/home/socials'; import { SITE } from '../data/site';
 import { getHreflangAlternates, getOgLocaleAlternates } from '../data/i18n';
 
+import { imgSize } from '../utils/img';
+
 export interface Props {
   title: string;
   description?: string;
@@ -36,6 +38,7 @@ const {
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site || SITE.url).toString();
+const ogSize = ogImage.startsWith('/images/mill/') ? imgSize(ogImage) : imgSize();
 const ogImageUrl = new URL(ogImage, Astro.site || SITE.url).toString();
 const hreflangAlternates = !noindex ? getHreflangAlternates(Astro.url.pathname, String(Astro.site || SITE.url)) : [];
 const ogLocaleAlternates = !noindex ? getOgLocaleAlternates(Astro.url.pathname, 'en') : [];
@@ -47,7 +50,6 @@ const orgSchema = {
   legalName: SITE.legalName,
   url: SITE.url,
   logo: `${SITE.url}/images/brand/logo-light.png`,
-  foundingDate: activeNav === 'home' ? undefined : '1973',
   email: SITE.email,
   telephone: SITE.phoneDisplay,
   contactPoint: {
@@ -103,8 +105,8 @@ const orgSchema = {
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImageUrl} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image:width" content={ogSize.width ?? 1200} />
+    <meta property="og:image:height" content={ogSize.height ?? 630} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -116,6 +118,81 @@ const orgSchema = {
   <body>
     <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
     {activeNav === 'home' ? <HomeHeader activeNav={activeNav} quoteContext={quoteContext} /> : <Header activeNav={activeNav} quoteContext={quoteContext} />}
+<script is:inline>
+  (() => {
+    const drawer = document.getElementById('mobileDrawer');
+    const trigger = document.querySelector('[data-open-drawer]');
+    const menuVisible = () => trigger.getClientRects().length > 0;
+    const root = document.documentElement;
+    let active = null;
+    let overflow;
+
+    function show(panel) {
+      if (!active && panel) {
+        overflow = root.style.overflow;
+        root.style.overflow = 'hidden';
+      }
+      active = panel;
+      drawer.hidden = panel !== drawer;
+      trigger.setAttribute('aria-expanded', String(!drawer.hidden));
+      if (!panel) {
+        root.style.overflow = overflow;
+        const back = menuVisible() ? trigger : document.querySelector('#siteHeader [data-open-search]');
+        // The home page clears inert in its modal observer.
+        const restore = () => { if (!active) back.focus({ preventScroll: true }); };
+        if (back.closest('[inert]')) queueMicrotask(restore);
+        else restore();
+      } else if (panel === drawer) {
+        drawer.querySelector('[data-close-drawer]').focus({ preventScroll: true });
+      } else {
+        panel.querySelector('input[name="name"]').focus({ preventScroll: true });
+      }
+    }
+
+    trigger.addEventListener('click', () => {
+      if (menuVisible()) show(active === drawer ? null : drawer);
+    });
+    window.addEventListener('resize', () => {
+      if (!menuVisible() && active === drawer) show(null);
+    });
+
+    // The existing document handler opens the quote before the click reaches window.
+    window.addEventListener('click', (event) => {
+      if (active !== drawer || !drawer.contains(event.target)) return;
+      const action = event.target.closest('a[href], [data-close-drawer]');
+      if (!action && event.target !== drawer) return;
+      const quote = document.getElementById('quoteModal');
+      if (action?.matches('[data-open-quote]') && quote && !quote.hidden) {
+        show(quote);
+        const observer = new MutationObserver(() => {
+          if (!quote.hidden) return;
+          observer.disconnect();
+          show(null);
+        });
+        observer.observe(quote, { attributes: true, attributeFilter: ['hidden'] });
+      } else {
+        show(null);
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (!active) return;
+      if (event.key === 'Escape' && active === drawer) {
+        event.preventDefault();
+        show(null);
+      }
+      if (event.key !== 'Tab') return;
+      const stops = [...active.querySelectorAll('a[href], button, summary, input, select, textarea')]
+        .filter(el => !el.disabled && el.tabIndex >= 0 && el.getClientRects().length);
+      const first = stops[0];
+      const last = stops[stops.length - 1];
+      if (!active.contains(document.activeElement) || document.activeElement === (event.shiftKey ? first : last)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      }
+    });
+  })();
+</script>
     <main>
       <slot />
     </main>

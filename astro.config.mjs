@@ -1,9 +1,22 @@
 import { defineConfig } from 'astro/config';
+import { stageAssets, dual, cuts } from './scripts/site-assets.mjs';
+import { readVideos } from './scripts/machine-videos.mjs';
 import sitemap from '@astrojs/sitemap';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+const approvalFile = process.env.MACHINE_APPROVALS;
+const approvals = approvalFile ? JSON.parse(await fs.readFile(approvalFile, 'utf8')) : {};
+const films = await readVideos(process.env.MACHINE_PACKAGE, approvals);
+const labels = JSON.parse(await fs.readFile(new URL('./scripts/machine-labels.json', import.meta.url), 'utf8'));
+const ui = Object.fromEntries(Object.entries(labels).filter(([key]) => !key.startsWith('fx-')));
+for (const film of Object.values(films)) {
+  film.title = labels[film.key];
+  film.ui = ui;
+}
+if (!approvalFile || Object.keys(films).length !== 8) throw new Error('Incomplete machine evidence');
+console.log('production=' + Object.keys(films).length);
 const rawBase = (process.env.BASE_PATH || '/').trim();
 const normalizedBase =
   !rawBase || rawBase === '/' ? '/' : '/' + rawBase.replace(/^\/+|\/+$/g, '');
@@ -46,12 +59,13 @@ function excludeLocalExplainers() {
       'astro:build:setup': async ({ target, vite, updateConfig }) => {
         if (target !== 'server' || !vite.build.copyPublicDir) return;
         const from = path.resolve(vite.publicDir);
-        const media = path.join(from, 'media', 'explainers');
+        const excluded = new Set(["vendor/plant",".nojekyll","downloads/fodderax-catalogue-2026-en.pdf","images/company/heritage-red-gate-1973.webp","images/honors/board-01-iso-credit.webp","images/honors/board-02-patents.webp","images/honors/board-03-plaques.webp","images/panoramas/pano-01-heritage.webp","images/panoramas/thumb-01-heritage.webp",'media/explainers', 'media/machines', 'images/mill', 'downloads']);
         updateConfig({ build: { copyPublicDir: false } });
         await fs.cp(from, vite.build.outDir, {
           recursive: true,
-          filter: file => path.resolve(file) !== media,
+          filter: file => !excluded.has(path.relative(from, file).split(path.sep).join('/')) && !/\.pdf$/i.test(file),
         });
+        await stageAssets(from, vite.build.outDir);
       },
     },
   };
@@ -79,6 +93,10 @@ function rewriteSubpath(content, ext, base) {
   let out = content;
 
   if (ext === '.html') {
+    // Resolve site-owned JSON-LD and social images within the Pages project.
+    out = out.replace(/<script type="application\/ld\+json"[^>]*>[^<]*<\/script>/g,
+      tag => tag.replaceAll('https://www.fodderax.com', siteUrl + base));
+    out = out.replaceAll('content="' + siteUrl + '/images/', 'content="' + siteUrl + base + '/images/');
     // The language switcher on the subpath 404 page should return to the English home.
     out = out.replaceAll(`href="${base}/404/"`, `href="${base}/"`);
     // 1. Exact root href="/" or href="/#anchor"
@@ -127,6 +145,11 @@ function subpathBaseIntegration(base) {
         const files = await walkFiles(distDir);
         for (const file of files) {
           const ext = path.extname(file).toLowerCase();
+          if (ext === '.txt' && /^(robots|llms|llms-full)\.txt$/.test(path.basename(file))) {
+            let text = (await fs.readFile(file, 'utf8')).replaceAll('https://www.fodderax.com', siteUrl + base);
+            if (path.basename(file) === 'robots.txt') text = text.replace(/^Disallow: \//gm, 'Disallow: ' + base + '/');
+            await fs.writeFile(file, text);
+          }
           if (ext !== '.html' && ext !== '.css' && ext !== '.js') continue;
           const orig = await fs.readFile(file, 'utf8');
           const next = rewriteSubpath(orig, ext, base);
@@ -141,11 +164,12 @@ function subpathBaseIntegration(base) {
 
 export default defineConfig({
   site: siteUrl,
+  outDir: './dist',
   base: normalizedBase,
   output: 'static',
   trailingSlash: 'always',
   vite: {
-    define: { 'import.meta.env.EXPLAINER_BASE': JSON.stringify(mediaBase) },
+    define: { 'import.meta.env.MACHINE_FILMS': JSON.stringify(films), 'import.meta.env.DUAL_BOOKS': JSON.stringify(dual), 'import.meta.env.FARM_CUTS': JSON.stringify(cuts), 'import.meta.env.EXPLAINER_BASE': JSON.stringify(mediaBase) },
   },
   integrations: [
     excludeLocalExplainers(),

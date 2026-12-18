@@ -5,7 +5,7 @@
     "series": "FX-TV SERIES",
     "slug": "vertical-tmr-mixer",
     "categorySlug": "cattle-sheep-forage-tmr",
-    "title": "Vertical TMR Mixer",
+    "title": "Stationary Vertical TMR Mixer",
     "stand": "Stationary heavy-duty vertical conical mixer with hardened auger knives and load-cell weighing for consistent Total Mixed Rations on cattle and sheep ranches.",
     "pitch": "Stationary vertical conical TMR mixer with load-cell weighing that preserves effective forage fiber.",
     "hero": "/images/products/p11-tmr-hero.webp",
@@ -66,8 +66,8 @@
     "specs": [
       {
         "label": "FX Models",
-        "value": "FX-TV05–TV16",
-        "note": "4 stationary vertical sizes"
+        "value": "FX-TV05–TV20",
+        "note": "Five stationary sizes"
       },
       {
         "label": "Volume",
@@ -81,8 +81,8 @@
       },
       {
         "label": "Power",
-        "value": "15–55 kW",
-        "note": "380–415V 3-phase · 50/60Hz"
+        "value": "15–60 kW",
+        "note": "Single or dual drive"
       }
     ],
     "specTable": {
@@ -113,13 +113,19 @@
         ],
         [
           "FX-TV16",
-          "16–20 m³ · Twin Auger",
-          "500–1,200 cattle",
-          "45–55 kW"
+          "16 m³ · Twin auger",
+          "500–800 cattle",
+          "45 or 2 × 22 kW"
+        ],
+        [
+          "FX-TV20",
+          "20 m³ · Twin auger",
+          "800–1,200 cattle",
+          "55 or 2 × 30 kW"
         ]
       ]
     },
-    "summarySpec": "5–20 m³ · 80–1,200 cattle · 15–55 kW",
+    "summarySpec": "5–20 m³ · Single or twin auger",
     "animals": [
       "cattle",
       "sheep"
@@ -2144,10 +2150,10 @@
     "series": "FX-PM SERIES",
     "slug": "ring-die-pellet-mill",
     "categorySlug": "commercial-feed-mills",
-    "title": "Ring-Die Pellet Mill",
-    "stand": "Industrial ring-die pelletizer with stainless variable-speed feeder and steam conditioner for durable poultry, cattle, sheep and commercial compound pellets.",
-    "pitch": "Industrial ring-die feed pelletizer with variable-speed feeder and 304 stainless steam conditioner for commercial lines.",
-    "hero": "/images/products/fx-pm-hero.webp",
+    "title": "Horizontal Ring-Die Feed Pellet Mill",
+    "stand": "The horizontal ring die presses conditioned mash into pellets. Choose the die opening to suit the feed formula and the animals you feed.",
+    "pitch": "The horizontal ring die presses conditioned mash into pellets.",
+    "hero": "/images/mill/fx-pm.webp",
     "insets": [
       {
         "image": "/images/details/p12-d1.webp",
@@ -2166,7 +2172,7 @@
     "output": {
       "image": "/images/materials/mat2-04-pellets.webp",
       "tag": "Dense Pellets",
-      "sub": "Smooth 2.0–8.0 mm feed"
+      "sub": "Pellet size depends on the die"
     },
     "materials": "Materials: Poultry broiler/layer mash, cattle & sheep concentrate-forage blends, rabbit & sinking fish feed.",
     "pills": [
@@ -2176,89 +2182,121 @@
     ],
     "uses": [
       {
-        "title": "Higher Feed Conversion",
-        "desc": "Steam conditioning gelatinizes starch for digestible, low-fines pellets with minimal waste."
+        "title": "Poultry feed",
+        "desc": "Choose a die for the target pellet diameter."
       },
       {
-        "title": "Multi-Species Flexibility",
-        "desc": "Interchangeable ring dies switch output smoothly from 2 mm starter to 8 mm ruminant pellets."
+        "title": "Compound feed",
+        "desc": "Check the recipe and moisture before selecting a motor."
       }
     ],
     "features": [
       {
-        "title": "Stainless feeder & conditioner",
-        "desc": "VFD feeding prevents overload and improves steam ripening."
+        "title": "Steam conditioning",
+        "desc": "Steam heats and moistens the mash before pressing."
       },
       {
-        "title": "Precision alloy ring die",
-        "desc": "Vacuum-hardened stainless dies deliver smooth pellet surfaces and long ton-life."
-      },
-      {
-        "title": "Overload safety pin & magnet",
-        "desc": "Protects rollers and main gearbox against tramp metal or sudden choke."
-      },
-      {
-        "title": "Line-ready modular frame",
-        "desc": "Pairs directly with counterflow coolers, crumblers and baggers."
+        "title": "Ring die",
+        "desc": "The die openings determine pellet diameter."
       }
     ],
     "specs": [
       {
-        "label": "FX Models",
-        "value": "FX-PM250–PM420",
-        "note": "4 commercial ring-die sizes"
+        "label": "Pellet output",
+        "value": "1–33 t/h",
+        "note": "Single mill"
       },
       {
-        "label": "Pellet Output",
-        "value": "1.0–12.0 t/h",
-        "note": "Poultry, cattle, sheep & fish"
-      },
-      {
-        "label": "Ring Die",
-        "value": "Ø 250–420 mm",
-        "note": "Quick-swap Ø 2–12 mm holes"
-      },
-      {
-        "label": "Power",
-        "value": "22–110 kW",
-        "note": "304 SS conditioner + feeder"
+        "label": "Main motor",
+        "value": "22–315 kW",
+        "note": "Depends on model"
       }
     ],
     "specTable": {
       "headers": [
         "Model",
-        "Ring Die Dia.",
-        "Pellet Output",
-        "Main Power"
+        "Ring die (mm)",
+        "Output (t/h)",
+        "Main motor (kW)",
+        "Feeder + conditioner (kW)",
+        "Pellet diameter (mm)"
       ],
       "rows": [
         [
           "FX-PM250",
-          "Ø 250 mm · Ø2–8 mm",
-          "1.0–2.0 t/h",
-          "22 kW (+2.6 kW)"
+          "250",
+          "1.0–2.0",
+          "22",
+          "1.1+1.5",
+          "2.0–8.0"
         ],
         [
           "FX-PM320",
-          "Ø 320 mm · Ø2–10 mm",
-          "2.5–4.0 t/h",
-          "37 kW (+3.7 kW)"
+          "320",
+          "2.5–4.0",
+          "37",
+          "1.5+2.2",
+          "2.0–10.0"
         ],
         [
           "FX-PM350",
-          "Ø 350 mm · Ø2–10 mm",
-          "4.0–6.0 t/h",
-          "55 kW (+5.5 kW)"
+          "350",
+          "4.0–6.0",
+          "55",
+          "1.5+3–4",
+          "2.0–10.0"
+        ],
+        [
+          "FX-PM400",
+          "",
+          "6.0–8.0",
+          "90",
+          "",
+          ""
         ],
         [
           "FX-PM420",
-          "Ø 420 mm · Ø2.5–12 mm",
-          "8.0–12.0 t/h",
-          "90–110 kW (+9.7 kW)"
+          "420",
+          "8.0–12.0",
+          "90/110",
+          "2.2+5.5–7.5",
+          "2.5–12.0"
+        ],
+        [
+          "FX-PM508",
+          "508",
+          "13.0–18.0",
+          "132/160",
+          "3+7.5–11",
+          "2.5–12.0"
+        ],
+        [
+          "FX-PM578",
+          "",
+          "18.0–22.0",
+          "180/200",
+          "",
+          ""
+        ],
+        [
+          "FX-PM678",
+          "",
+          "20.0–28.0",
+          "220/250",
+          "",
+          ""
+        ],
+        [
+          "FX-PM768",
+          "",
+          "25.0–33.0",
+          "280/315",
+          "",
+          ""
         ]
       ]
     },
-    "summarySpec": "1.0–12.0 t/h · Ø 2–12 mm · 304 SS Conditioner",
+    "summarySpec": "1–33 t/h · 22–315 kW",
     "animals": [
       "commercial",
       "poultry",
@@ -2274,7 +2312,8 @@
     ],
     "featured": true,
     "isAuxiliary": false,
-    "heroIsPhoto": false
+    "heroIsPhoto": false,
+    "heroCaption": "FX-PM horizontal ring-die pellet mill with two conditioners"
   },
   {
     "pid": "p24",
@@ -2421,10 +2460,14 @@
     "slug": "feed-aquafeed-extruder",
     "categorySlug": "commercial-feed-mills",
     "title": "Feed & Aquafeed Extruder",
-    "stand": "Single-screw dry and twin-screw wet extrusion systems producing floating fish feed, slow-sinking shrimp pellets and cooked full-fat soybean meal.",
-    "pitch": "Single- and twin-screw extrusion systems producing 12–24 h water-stable floating fish feed, shrimp pellets and cooked soy.",
-    "hero": "/images/products/fx-ex-hero.webp",
+    "stand": "The wet twin-screw extruder processes conditioned feed for aquaculture and pets. The dry single-screw machine makes floating feed without steam.",
+    "pitch": "Compare wet twin-screw extrusion for aquafeed and pet food with dry single-screw extrusion for floating feed.",
+    "hero": "/images/mill/fx-ex-wet.webp",
     "insets": [
+      {
+        "image": "/images/mill/fx-ex-dry.webp",
+        "caption": "FX-EX single-screw dry extruder"
+      },
       {
         "image": "/images/details/fx-ex-d1.webp",
         "caption": "Extrusion Barrel & Cutter"
@@ -2442,7 +2485,7 @@
     "output": {
       "image": "/images/materials/mat3-03-extruded.webp",
       "tag": "Floating Pellets",
-      "sub": "12–24 h water stability"
+      "sub": "Extruded aquafeed"
     },
     "materials": "Materials: Fine-milled maize, soybean meal, fishmeal, wheat flour, starch binders & vitamin premixes.",
     "pills": [
@@ -2452,89 +2495,95 @@
     ],
     "uses": [
       {
-        "title": "High-Float Water Stability",
-        "desc": "110–140°C pressure cooking expands starch so pellets float 12–24 hours without fouling pond water."
+        "title": "Fish feed",
+        "desc": "Specify the pellet size and whether the feed should float or sink."
       },
       {
-        "title": "Dry or Wet Scalability",
-        "desc": "Dry single-screw starts boiler-free; twin-screw wet models extrude micro 0.8–1.5 mm fry feed."
+        "title": "Pet food",
+        "desc": "For wet extrusion, include the recipe and final kibble size."
       }
     ],
     "features": [
       {
-        "title": "38CrMoAl alloy screws",
-        "desc": "Nitrided segmented barrels resist high-pressure wear across abrasive fishmeal recipes."
+        "title": "Wet extrusion",
+        "desc": "A feeder supplies mash to the conditioner ahead of the twin screws."
       },
       {
-        "title": "Inverter rotary cutter",
-        "desc": "Stepless blade speed dials exact pellet length while interchangeable dies tune Ø0.8–15 mm."
-      },
-      {
-        "title": "Independent temp cabinet",
-        "desc": "Multi-zone digital PID heating and motor amp gauges simplify operator recipe control."
-      },
-      {
-        "title": "Dryer-line ready",
-        "desc": "Pairs cleanly with Fodderax multi-layer mesh-belt dryers and oil coaters (see P28)."
+        "title": "Dry extrusion",
+        "desc": "The single screw works without an external steam supply."
       }
     ],
     "specs": [
       {
-        "label": "FX Models",
-        "value": "FX-EX60–EX85T",
-        "note": "Dry single & wet twin screw"
+        "label": "Twin-screw wet",
+        "value": "1–15 t/h",
+        "note": "Conditioned feed"
       },
       {
-        "label": "Aqua Output",
-        "value": "120–1,000 kg/h",
-        "note": "12–24 h floating stability"
-      },
-      {
-        "label": "Pellet Size",
-        "value": "Ø 0.8–15 mm",
-        "note": "Inverter rotary cutter"
-      },
-      {
-        "label": "Power",
-        "value": "15–90 kW",
-        "note": "PID multi-zone temp cabinet"
+        "label": "Single-screw dry",
+        "value": "120–600 kg/h",
+        "note": "Floating feed"
       }
     ],
     "specTable": {
       "headers": [
         "Model",
-        "Screw & Pellet Size",
-        "Floating Feed Output",
-        "Main Power"
+        "Configuration",
+        "Output",
+        "Main motor (kW)"
       ],
       "rows": [
         [
+          "FX-EX80T",
+          "Twin-screw wet",
+          "1–1.5 t/h",
+          "55/75"
+        ],
+        [
+          "FX-EX100T",
+          "Twin-screw wet",
+          "1.5–2.5 t/h",
+          "75/90"
+        ],
+        [
+          "FX-EX120T",
+          "Twin-screw wet",
+          "3–5 t/h",
+          "110/132/160"
+        ],
+        [
+          "FX-EX150T",
+          "Twin-screw wet",
+          "5–7 t/h",
+          "185/200"
+        ],
+        [
+          "FX-EX180T",
+          "Twin-screw wet",
+          "12–15 t/h",
+          "400"
+        ],
+        [
           "FX-EX60",
-          "Single Dry · Ø1.5–10 mm",
+          "Single-screw dry",
           "120–150 kg/h",
-          "15 kW"
+          "15"
         ],
         [
           "FX-EX80",
-          "Single Dry · Ø1.5–12 mm",
+          "Single-screw dry",
           "300–350 kg/h",
-          "22 kW"
+          "22"
         ],
         [
-          "FX-EX70T",
-          "Twin Screw · Ø0.8–12 mm",
-          "200–350 kg/h",
-          "37–45 kW"
-        ],
-        [
-          "FX-EX85T",
-          "Twin Wet · Ø0.8–15 mm",
-          "500–1,000 kg/h",
-          "75–90 kW"
+          "FX-EX100",
+          "Single-screw dry",
+          "450–600 kg/h",
+          "37"
         ]
       ]
     },
-    "summarySpec": "120–1,000 kg/h · Floating Ø 0.8–15 mm · Single/Twin",
+    "summarySpec": "Wet 1–15 t/h · Dry 120–600 kg/h",
     "animals": [
       "commercial"
     ],
@@ -2547,7 +2596,8 @@
     ],
     "featured": true,
     "isAuxiliary": false,
-    "heroIsPhoto": false
+    "heroIsPhoto": false,
+    "heroCaption": "FX-EX twin-screw wet extruder"
   },
   {
     "pid": "p26",
@@ -2556,9 +2606,9 @@
     "slug": "twin-shaft-paddle-mixer",
     "categorySlug": "commercial-feed-mills",
     "title": "Twin-Shaft Paddle Mixer",
-    "stand": "Counter-rotating twin-shaft stainless paddle mixer engineered for rapid 60–90 second cycles and commercial-grade uniformity across high-volume lines.",
-    "pitch": "Counter-rotating twin-shaft paddle mixer delivering rapid 45–90 second weightless blending with bomb-bay bottom discharge.",
-    "hero": "/images/products/p10-paddle-hero.webp",
+    "stand": "Two shafts turn in opposite directions to mix meal and minor ingredients. Check the batch weight and mixing time against your recipe.",
+    "pitch": "Two shafts turn in opposite directions to mix meal and minor ingredients.",
+    "hero": "/images/mill/fx-mp.webp",
     "insets": [
       {
         "image": "/images/details/p10-d1.webp",
@@ -2587,89 +2637,81 @@
     ],
     "uses": [
       {
-        "title": "High-Throughput Batching",
-        "desc": "Short 60–90 s cycles keep 3–10 t/h commercial pellet and extruder lines fed steadily."
+        "title": "Premix blending",
+        "desc": "List the smallest addition in each recipe."
       },
       {
-        "title": "Liquid Spray Ready",
-        "desc": "Optional nozzle manifold coats mash evenly with oil or molasses without clumping."
+        "title": "Liquid additions",
+        "desc": "Check the amount of oil or molasses per batch."
       }
     ],
     "features": [
       {
-        "title": "Weightless mixing zone",
-        "desc": "Dual counter-rotating paddles interleave particles across densities."
+        "title": "Twin shafts",
+        "desc": "Opposing paddles lift and fold the mash."
       },
       {
-        "title": "Bomb-bay bottom doors",
-        "desc": "Pneumatic twin doors dump full batches cleanly in under 15 s."
-      },
-      {
-        "title": "Stainless wetted parts",
-        "desc": "Resists corrosive fishmeal, salt and mineral premix formulas."
-      },
-      {
-        "title": "PLC batching ready",
-        "desc": "Mounts directly on load cells under multi-silo weighing hoppers."
+        "title": "Bottom discharge",
+        "desc": "The discharge doors release the batch into a bin below."
       }
     ],
     "specs": [
       {
-        "label": "FX Models",
-        "value": "FX-MP500–MP4000",
-        "note": "4 commercial batch sizes"
-      },
-      {
-        "label": "Batch Capacity",
+        "label": "Batch weight",
         "value": "250–2,000 kg",
-        "note": "0.5–4.0 m³ effective volume"
+        "note": "Twin shaft"
       },
       {
-        "label": "Cycle & CV",
-        "value": "45–90 s · CV ≤ 5%",
-        "note": "Pneumatic bomb-bay doors"
-      },
-      {
-        "label": "Power",
-        "value": "5.5–37 kW",
-        "note": "304 SS + liquid spray option"
+        "label": "Mixing time",
+        "value": "45–90 s",
+        "note": "Excludes loading"
       }
     ],
     "specTable": {
       "headers": [
         "Model",
-        "Effective Vol. / Cycle",
-        "Batch Capacity",
-        "Main Power"
+        "Volume (m³)",
+        "Batch (kg)",
+        "Mixing (s)",
+        "CV (%)",
+        "Main motor (kW)"
       ],
       "rows": [
         [
           "FX-MP500",
-          "0.5 m³ · 45–90 s (CV≤5%)",
-          "250–300 kg/batch",
-          "5.5–7.5 kW"
+          "0.5",
+          "250–300",
+          "45–90",
+          "≤5",
+          "5.5–7.5"
         ],
         [
           "FX-MP1000",
-          "1.0 m³ · 45–90 s (CV≤5%)",
-          "500–600 kg/batch",
-          "11–15 kW"
+          "1.0",
+          "500–600",
+          "45–90",
+          "≤5",
+          "11–15"
         ],
         [
           "FX-MP2000",
-          "2.0 m³ · 60–90 s (CV≤5%)",
-          "1,000–1,200 kg/batch",
-          "18.5–22 kW"
+          "2.0",
+          "1,000–1,200",
+          "60–90",
+          "≤5",
+          "18.5–22"
         ],
         [
           "FX-MP4000",
-          "4.0 m³ · 60–90 s (CV≤5%)",
-          "2,000 kg/batch",
-          "30–37 kW"
+          "4.0",
+          "2,000",
+          "60–90",
+          "≤5",
+          "30–37"
         ]
       ]
     },
-    "summarySpec": "250–2,000 kg/batch · 45–90 s · CV ≤ 5%",
+    "summarySpec": "250–2,000 kg/batch · 45–90 s",
     "animals": [
       "commercial",
       "poultry"
@@ -2683,7 +2725,8 @@
     ],
     "featured": false,
     "isAuxiliary": false,
-    "heroIsPhoto": false
+    "heroIsPhoto": false,
+    "heroCaption": "FX-MP Twin-Shaft Paddle Mixer"
   },
   {
     "pid": "p27",
@@ -2692,9 +2735,9 @@
     "slug": "water-drop-hammer-mill",
     "categorySlug": "commercial-feed-mills",
     "title": "Water-Drop Hammer Mill",
-    "stand": "Industrial teardrop-chamber hammer mill engineered for 1–15 t/h commercial feed lines, delivering 25–40% higher throughput per kilowatt than round grinders.",
-    "pitch": "Industrial teardrop-chamber hammer mill delivering 25–40% higher fine-grinding throughput per kW for 1–15 t/h commercial lines.",
-    "hero": "/images/products/fx-wd-hero.webp",
+    "stand": "A water-drop grinding chamber holds grain in the path of the hammers until it passes through the screen. The maize figures below use a 3 mm screen.",
+    "pitch": "A water-drop grinding chamber holds grain in the path of the hammers until it passes through the screen.",
+    "hero": "/images/mill/fx-wd.webp",
     "insets": [
       {
         "image": "/images/details/fx-wd-d1.webp",
@@ -2717,95 +2760,82 @@
     },
     "materials": "Materials: Dry maize, wheat, barley, sorghum, soybean meal, rapeseed cake & dried alfalfa meal.",
     "pills": [
-      "1–15 t/h Mills",
-      "Poultry & Aqua",
-      "Continuous Duty"
+      "Maize",
+      "Wheat",
+      "Soybean meal"
     ],
     "uses": [
       {
-        "title": "High-Efficiency Fine Milling",
-        "desc": "Secondary U-shaped grinding groove breaks material circulation layers for uniform particle curves."
+        "title": "Maize grinding",
+        "desc": "Compare output at the same moisture and screen size."
       },
       {
-        "title": "Zero-Dust Line Integration",
-        "desc": "Pairs with top magnetic impeller feeder and negative-pressure pulse bag dust capture (P28)."
+        "title": "Meal preparation",
+        "desc": "Include the target particle size when sizing the grinder."
       }
     ],
     "features": [
       {
-        "title": "Reversible balanced rotor",
-        "desc": "Bidirectional rotation utilizes all four tungsten-carbide hammer corners to double wear life."
+        "title": "Hammer rotor",
+        "desc": "Rotating hammers break grain inside the chamber."
       },
       {
-        "title": "Quick-slide inspection doors",
-        "desc": "Full-width safety-interlocked doors allow fast screen swaps without unbolting the housing."
-      },
-      {
-        "title": "Heavy base & bearings",
-        "desc": "Precision dynamic balancing and oversized pillow-block bearings cut vibration on steel frames."
-      },
-      {
-        "title": "Flexible fineness control",
-        "desc": "Adjustable hammer-to-screen clearance handles coarse layer mash or fine aquafeed meal."
+        "title": "Screen",
+        "desc": "The openings limit the size of particles leaving the chamber."
       }
     ],
     "specs": [
       {
-        "label": "FX Models",
-        "value": "FX-WD5640–66100",
-        "note": "4 commercial teardrop mills"
+        "label": "Maize output",
+        "value": "2.5–20 t/h",
+        "note": "3 mm screen"
       },
       {
-        "label": "Maize Output",
-        "value": "2.5–20.0 t/h",
-        "note": "At Ø 3 mm commercial screen"
-      },
-      {
-        "label": "Rotor",
-        "value": "Ø 560–660 mm",
-        "note": "Reversible 4-corner hammers"
-      },
-      {
-        "label": "Power",
+        "label": "Main motor",
         "value": "30–132 kW",
-        "note": "Full-width quick screen doors"
+        "note": "Depends on rotor size"
       }
     ],
     "specTable": {
       "headers": [
         "Model",
-        "Rotor Dia. × Width",
-        "Maize Output (Ø3 mm)",
-        "Main Power"
+        "Rotor diameter × width (mm)",
+        "Maize (t/h)",
+        "Hammers",
+        "Main motor (kW)"
       ],
       "rows": [
         [
           "FX-WD5640",
-          "Ø560 × 400 mm · 40–48 H",
-          "2.5–5.0 t/h",
-          "30–37 kW"
+          "560×400",
+          "2.5–5.0",
+          "40–48",
+          "30/37"
         ],
         [
           "FX-WD6660",
-          "Ø660 × 600 mm · 60–72 H",
-          "6.0–10.0 t/h",
-          "55–75 kW"
+          "660×600",
+          "6.0–10.0",
+          "60–72",
+          "55/75"
         ],
         [
           "FX-WD6680",
-          "Ø660 × 800 mm · 80–96 H",
-          "9.0–14.0 t/h",
-          "75–110 kW"
+          "660×800",
+          "9.0–14.0",
+          "80–96",
+          "75/90/110"
         ],
         [
           "FX-WD66100",
-          "Ø660 × 1000 mm · 100–120 H",
-          "13.0–20.0 t/h",
-          "110–132 kW"
+          "660×1000",
+          "13.0–20.0",
+          "100–120",
+          "110/132"
         ]
       ]
     },
-    "summarySpec": "2.5–20.0 t/h · Teardrop Chamber · 30–132 kW",
+    "summarySpec": "2.5–20 t/h · 30–132 kW",
     "animals": [
       "commercial",
       "poultry"
@@ -2819,7 +2849,8 @@
     ],
     "featured": true,
     "isAuxiliary": false,
-    "heroIsPhoto": false
+    "heroIsPhoto": false,
+    "heroCaption": "FX-WD Water-Drop Hammer Mill"
   },
   {
     "pid": "p31",
@@ -2828,9 +2859,9 @@
     "slug": "horizontal-ribbon-mixer",
     "categorySlug": "poultry-self-mix-workshops",
     "title": "Horizontal Ribbon Mixer",
-    "stand": "304 stainless-steel double-helix ribbon mixer that blends ground grains, soybean meal and trace premixes into uniform mash with minimal residue.",
-    "pitch": "304 stainless steel double-helix ribbon mixer blending ground grains, soybean meal and mineral premixes cleanly on farm.",
-    "hero": "/images/products/p09-ribbon-hero.webp",
+    "stand": "Inner and outer ribbons move ingredients in opposite directions along the horizontal trough. Select a batch size for the bulk density of your mash.",
+    "pitch": "Inner and outer ribbons move ingredients in opposite directions along the horizontal trough.",
+    "hero": "/images/mill/fx-mr.webp",
     "insets": [
       {
         "image": "/images/details/p09-d1.webp",
@@ -2859,89 +2890,81 @@
     ],
     "uses": [
       {
-        "title": "Even Nutrition Per Bite",
-        "desc": "Opposing inner and outer ribbons eliminate dead corners and premix segregation."
+        "title": "Concentrates",
+        "desc": "Compare batch volume and weight for each recipe."
       },
       {
-        "title": "Corrosion-Free Hygiene",
-        "desc": "Food-grade 304 stainless barrel resists salt, mineral premixes and humid barn air."
+        "title": "On-farm mixing",
+        "desc": "Calculate the number of batches needed per feeding."
       }
     ],
     "features": [
       {
-        "title": "Double-helix ribbon auger",
-        "desc": "Moves material axially in both directions for rapid batch homogeneity."
+        "title": "Inner ribbon",
+        "desc": "The inner ribbon carries material towards the ends of the trough."
       },
       {
-        "title": "304 stainless steel drum",
-        "desc": "Smooth polished interior cleans quickly between different flock recipes."
-      },
-      {
-        "title": "Full-seal bottom discharge",
-        "desc": "Manual or pneumatic flap gate empties cleanly with near-zero carryover."
-      },
-      {
-        "title": "Heavy helical gearmotor",
-        "desc": "High-torque reducer starts smoothly even under full dense grain loads."
+        "title": "Outer ribbon",
+        "desc": "The outer ribbon returns material towards the centre."
       }
     ],
     "specs": [
       {
-        "label": "FX Models",
-        "value": "FX-MR250–MR2000",
-        "note": "4 on-farm stainless sizes"
-      },
-      {
-        "label": "Batch Capacity",
+        "label": "Batch weight",
         "value": "250–2,000 kg",
-        "note": "0.5–4.0 m³ 304 SS drum"
+        "note": "Single shaft"
       },
       {
-        "label": "Mix Cycle",
-        "value": "3–8 min/batch",
-        "note": "Zero dead-corner dual ribbon"
-      },
-      {
-        "label": "Power",
-        "value": "4.0–22 kW",
-        "note": "Helical gearmotor drive"
+        "label": "Mixing time",
+        "value": "3–8 min",
+        "note": "Ribbon mixer"
       }
     ],
     "specTable": {
       "headers": [
         "Model",
-        "Volume / Cycle",
-        "Batch Capacity",
-        "Main Power"
+        "Volume (m³)",
+        "Batch (kg)",
+        "Mixing (min)",
+        "Main motor (kW)",
+        "Weight (kg)"
       ],
       "rows": [
         [
           "FX-MR250",
-          "0.5 m³ · 3–5 min",
-          "250–300 kg/batch",
-          "4.0–5.5 kW"
+          "0.5",
+          "250–300",
+          "3–5",
+          "4.0–5.5",
+          "450–650"
         ],
         [
           "FX-MR500",
-          "1.0 m³ · 3–5 min",
-          "500–600 kg/batch",
-          "7.5 kW"
+          "1.0",
+          "500–600",
+          "3–5",
+          "7.5",
+          "750–980"
         ],
         [
           "FX-MR1000",
-          "2.0 m³ · 4–6 min",
-          "1,000 kg/batch",
-          "11–15 kW"
+          "2.0",
+          "1,000",
+          "4–6",
+          "11–15",
+          "1,250–1,600"
         ],
         [
           "FX-MR2000",
-          "4.0 m³ · 5–8 min",
-          "2,000 kg/batch",
-          "18.5–22 kW"
+          "4.0",
+          "2,000",
+          "5–8",
+          "18.5–22",
+          "2,100–2,600"
         ]
       ]
     },
-    "summarySpec": "250–2,000 kg/batch · 304 SS Drum · 3–8 min",
+    "summarySpec": "250–2,000 kg/batch · 3–8 min",
     "animals": [
       "poultry",
       "sheep",
@@ -2956,7 +2979,8 @@
     ],
     "featured": true,
     "isAuxiliary": false,
-    "heroIsPhoto": false
+    "heroIsPhoto": false,
+    "heroCaption": "FX-MR Horizontal Ribbon Mixer"
   },
   {
     "pid": "p32",
@@ -3368,16 +3392,24 @@
   {
     "pid": "aux01",
     "fxCode": "FX-SL63",
-    "series": "FX-SL CLEAN SERIES",
+    "series": "FX-SL63 / FX-PS / FX-SLM",
     "slug": "drum-pre-cleaner-magnetic-separator",
     "categorySlug": "commercial-feed-mills",
     "isAuxiliary": true,
-    "heroIsPhoto": true,
-    "title": "Drum Pre-Cleaner & Magnetic Separator",
-    "stand": "Upstream raw-grain rotary drum pre-cleaner and permanent magnetic iron separator removing twine, stalks, stones and tramp metal before grinding and pelleting.",
-    "pitch": "Protects hammer mill screens and ring dies by stripping coarse debris and ≥98% of ferrous metal at line intake.",
-    "hero": "/images/products/fx-slclean-hero.webp",
+    "heroIsPhoto": false,
+    "title": "Feed Cleaners & Magnetic Separator",
+    "stand": "Choose the FX-SL63 drum for incoming grain or the FX-PS sifter for powders. The FX-SLM magnet removes iron from the material stream.",
+    "pitch": "Screen grain or powder and remove iron before grinding.",
+    "hero": "/images/mill/fx-sl63.webp",
     "insets": [
+      {
+        "image": "/images/mill/fx-slm.webp",
+        "caption": "FX-SLM magnetic separator"
+      },
+      {
+        "image": "/images/mill/fx-ps.webp",
+        "caption": "FX-PS powder sifter cleaner"
+      },
       {
         "image": "/images/details/fx-slclean-d1.webp",
         "caption": "304 SS Enclosed Chutes & Valves"
@@ -3395,99 +3427,90 @@
     "output": {
       "image": "/images/materials/mat-03-grain.webp",
       "tag": "Clean Feedstock",
-      "sub": "Debris- & iron-free grain"
+      "sub": "Screened grain"
     },
-    "materials": "Materials: Raw maize, wheat, soybean meal, sorghum, rice bran and incoming bulk feed ingredients.",
+    "materials": "Grain and powdered feed ingredients",
     "pills": [
-      "1–10 t/h Feed Mills",
-      "Hammer Mill Protection",
-      "Zero-Power Magnet"
+      "Grain intake",
+      "Powder screening",
+      "Iron removal"
     ],
     "uses": [
       {
-        "title": "Protect Screens & Ring Dies",
-        "desc": "Removes stones, bolts, nails and sack strings before raw grain enters high-speed FX-WD hammers or FX-PM dies."
+        "title": "Raw grain",
+        "desc": "Check the size and type of debris before choosing a screen."
       },
       {
-        "title": "Continuous Low-Power Cleaning",
-        "desc": "Rotary drum requires just 0.55–0.75 kW while permanent magnetic drum operates power-free with ≥3,000 GS pull."
+        "title": "Powder intake",
+        "desc": "Give the normal feed rate and the largest particle that should pass."
       }
     ],
     "features": [
       {
-        "title": "Cantilever rotary screen drum",
-        "desc": "High open-area perforated cylinder separates large stalks, cobs and twine cleanly without choking."
+        "title": "FX-SL63 drum",
+        "desc": "The drum separates coarse debris from grain."
       },
       {
-        "title": "Quick-open inspection doors",
-        "desc": "Side access panels allow rapid screen brushing and drum replacement during shift changes."
+        "title": "FX-PS sifter",
+        "desc": "The powder sifter screens fine feed ingredients."
       },
       {
-        "title": "High-gauss permanent magnet",
-        "desc": "304 stainless magnetic cylinder captures ≥98% of iron fragments with pull-out cleaning handle."
-      },
-      {
-        "title": "Enclosed dust-tight flanges",
-        "desc": "Bolted top and bottom intake flanges connect cleanly to FX-SLE elevators and FX-DF dust ducts."
+        "title": "FX-SLM magnet",
+        "desc": "The magnetic separator captures iron in the incoming material."
       }
     ],
     "specs": [
       {
-        "label": "FX Models",
-        "value": "FX-SL63 / SL80 / SLM",
-        "note": "Pre-cleaner & magnet suite"
+        "label": "Drum",
+        "value": "10–30 t/h",
+        "note": "Raw grain"
       },
       {
-        "label": "Throughput",
-        "value": "10–70 t/h",
-        "note": "Matches 1–15 t/h mill intake"
+        "label": "Sifter",
+        "value": "20–55 t/h",
+        "note": "Powder"
       },
       {
-        "label": "Iron Removal",
-        "value": "≥ 98% (≥ 3,000 GS)",
-        "note": "Zero-power stainless magnet"
-      },
-      {
-        "label": "Drive Power",
-        "value": "0.55–0.75 kW / 0 kW",
-        "note": "380–415V 3-phase · 50/60Hz"
+        "label": "Magnet",
+        "value": "≥ 3,000 GS",
+        "note": "Iron removal"
       }
     ],
     "specTable": {
       "headers": [
         "Model",
-        "Equipment Type",
-        "Intake Capacity",
-        "Power / Spec"
+        "Device",
+        "Output (t/h)",
+        "Power (kW)"
       ],
       "rows": [
         [
           "FX-SL63",
-          "Ø630 mm Drum Pre-Cleaner",
-          "10–20 t/h",
-          "0.55 kW · Dust-tight housing"
+          "Drum pre-cleaner",
+          "10–30",
+          "0.55–0.75"
         ],
         [
-          "FX-SL80",
-          "Ø800 mm Drum Pre-Cleaner",
-          "20–35 t/h",
-          "0.75 kW · Quick-swap drum"
+          "FX-PS6050100",
+          "Powder sifter",
+          "20–30",
+          "5.5"
         ],
         [
-          "FX-SLM25",
-          "Ø250 mm Permanent Magnet",
-          "30–45 t/h",
-          "0 kW · ≥ 3,000 GS · 304 SS"
+          "FX-PS9080110",
+          "Powder sifter",
+          "30–55",
+          "11"
         ],
         [
-          "FX-SLM30",
-          "Ø300 mm Permanent Magnet",
-          "45–70 t/h",
-          "0 kW · ≥ 3,200 GS · 304 SS"
+          "FX-SLM",
+          "Magnet ≥ 3,000 GS",
+          "30–70",
+          "0"
         ]
       ]
     },
-    "summarySpec": "10–70 t/h · Debris & ≥ 98% Iron Removal · 0.55–0.75 kW",
+    "summarySpec": "10–30 t/h · 20–55 t/h · ≥ 3,000 GS",
     "animals": [
       "commercial",
       "poultry",
@@ -3500,7 +3523,8 @@
       "medium",
       "large"
     ],
-    "featured": false
+    "featured": false,
+    "heroCaption": "FX-SL63 drum pre-cleaner"
   },
   {
     "pid": "aux02",
@@ -3648,10 +3672,14 @@
     "isAuxiliary": true,
     "heroIsPhoto": false,
     "title": "Screw & Drag Feed Conveyor",
-    "stand": "Enclosed U-trough screw augers for powder/mash transfer and gentle chain-flight drag conveyors for finished pellets — built for dust-free horizontal and inclined line linking.",
-    "pitch": "Connects silos, grinders, mixers and pellet mills cleanly with stainless helical augers and low-breakage drag flights.",
-    "hero": "/images/products/fx-slc-hero.webp",
+    "stand": "Use a screw conveyor for meal or a drag conveyor for pellets. Specify the length, incline and transfer points for your line.",
+    "pitch": "Use a screw conveyor for meal or a drag conveyor for pellets.",
+    "hero": "/images/mill/fx-slc-screw.webp",
     "insets": [
+      {
+        "image": "/images/mill/fx-slc-drag.webp",
+        "caption": "FX-SLC drag conveyor"
+      },
       {
         "image": "/images/details/fx-slc-d1.webp",
         "caption": "304 SS Helical Auger & Open Hatch"
@@ -3679,89 +3707,51 @@
     ],
     "uses": [
       {
-        "title": "Dust-Free Powder & Mash Conveying",
-        "desc": "Enclosed U-trough screw augers move ground meal and premix cleanly between bins and mixers."
+        "title": "Mash transfer",
+        "desc": "Measure the distance from the mill to the mixer."
       },
       {
-        "title": "Low-Breakage Pellet Transfer",
-        "desc": "Wear-pad drag chain conveyors move cooled pellets horizontally without cracking finished feed."
+        "title": "Pellet transfer",
+        "desc": "Include the number and positions of discharge points."
       }
     ],
     "features": [
       {
-        "title": "Thickened helical flighting",
-        "desc": "Precision cold-rolled carbon or 304 stainless screw blades minimize residue and resist abrasive grain wear."
+        "title": "Screw",
+        "desc": "A rotating helix moves meal along a trough."
       },
       {
-        "title": "Quick-clamp inspection lids",
-        "desc": "Hinged top covers open fast for wash-down between different feed recipes or medicated batches."
-      },
-      {
-        "title": "Heavy helical gearmotor drive",
-        "desc": "Compact sealed drive with guarded belt/chain transmission and outboard pillow-block bearings."
-      },
-      {
-        "title": "Custom length & incline",
-        "desc": "Fabricated from 2 m to 18 m lengths with adjustable A-frame supports or suspended ceiling hangers."
+        "title": "Drag chain",
+        "desc": "Flights pull material along the conveyor casing."
       }
     ],
     "specs": [
       {
-        "label": "FX Models",
-        "value": "FX-SLC200–320 / TG",
-        "note": "Screw auger & drag chain"
-      },
-      {
-        "label": "Conveying Rate",
+        "label": "Output",
         "value": "5–30 t/h",
-        "note": "Horizontal or 0–45° incline"
+        "note": "Bulk feed"
       },
       {
-        "label": "Trough Size",
-        "value": "Ø 200–320 mm",
-        "note": "Carbon steel or 304 stainless"
-      },
-      {
-        "label": "Drive Power",
+        "label": "Power",
         "value": "1.5–5.5 kW",
-        "note": "380–415V 3-phase · 50/60Hz"
+        "note": "Confirm layout"
       }
     ],
     "specTable": {
       "headers": [
         "Model",
-        "Conveyor Type & Size",
-        "Conveying Capacity",
-        "Typical Power"
+        "Output (t/h)",
+        "Power (kW)"
       ],
       "rows": [
         [
-          "FX-SLC200",
-          "Ø200 mm Enclosed Screw Auger",
-          "5–10 t/h",
-          "1.5–3.0 kW"
-        ],
-        [
-          "FX-SLC250",
-          "Ø250 mm Enclosed Screw Auger",
-          "10–18 t/h",
-          "3.0–4.0 kW"
-        ],
-        [
-          "FX-SLC320",
-          "Ø320 mm Heavy Screw Auger",
-          "18–30 t/h",
-          "4.0–5.5 kW"
-        ],
-        [
-          "FX-SLC-TG25",
-          "250 mm Anti-Break Drag Conveyor",
-          "15–30 t/h (Pellets)",
-          "2.2–5.5 kW"
+          "FX-SLC",
+          "5–30",
+          "1.5–5.5"
         ]
       ]
     },
-    "summarySpec": "5–30 t/h · Ø200–320 mm Screw / Drag · 1.5–5.5 kW",
+    "summarySpec": "5–30 t/h · 1.5–5.5 kW",
     "animals": [
       "commercial",
       "poultry",
@@ -3775,7 +3765,8 @@
       "medium",
       "large"
     ],
-    "featured": false
+    "featured": false,
+    "heroCaption": "FX-SLC screw conveyor"
   },
   {
     "pid": "aux04",
@@ -3784,11 +3775,11 @@
     "slug": "feed-bucket-elevator",
     "categorySlug": "commercial-feed-mills",
     "isAuxiliary": true,
-    "heroIsPhoto": true,
+    "heroIsPhoto": false,
     "title": "Commercial Feed Bucket Elevator",
-    "stand": "Enclosed vertical belt-and-bucket elevator lifting raw grain, ground mash and finished pellets cleanly from 6 m to 20 m across multi-floor commercial feed towers.",
-    "pitch": "Vertical backbone of 1–10 t/h feed mills with anti-backstop drive, belt alignment sensors and explosion-vent hood.",
-    "hero": "/images/products/fx-sle-hero.webp",
+    "stand": "Buckets lift grain, meal or pellets between floors. Check the inlet and discharge heights against your building layout.",
+    "pitch": "Buckets lift grain, meal or pellets between floors.",
+    "hero": "/images/mill/fx-sle.webp",
     "insets": [
       {
         "image": "/images/details/fx-sle-d1.webp",
@@ -3817,83 +3808,51 @@
     ],
     "uses": [
       {
-        "title": "Compact Multi-Tier Plant Flow",
-        "desc": "Lifts material vertically into overhead surge bins, FX-MP mixers and FX-CL coolers inside tight footprints."
+        "title": "Grain intake",
+        "desc": "Check the receiving height at the storage bin."
       },
       {
-        "title": "Gentle Zero-Spill Elevation",
-        "desc": "Deep-drawn polymer or steel buckets lift cooled pellets smoothly without crushing or dust leakage."
+        "title": "Pellet handling",
+        "desc": "Allow clearance above the discharge chute."
       }
     ],
     "features": [
       {
-        "title": "Anti-backstop head drive",
-        "desc": "Shaft-mounted gearmotor with mechanical backstop prevents reverse belt drop during sudden power outages."
+        "title": "Buckets",
+        "desc": "Buckets pick up material at the foot of the elevator."
       },
       {
-        "title": "Bolt-flanged rigid leg trunking",
-        "desc": "Precision folded steel casing with sealed joints resists torsion up to 20 m discharge height."
-      },
-      {
-        "title": "Speed & misalignment protection",
-        "desc": "Optional off-track sensors, zero-speed switch and roof explosion-relief panel protect mill safety."
-      },
-      {
-        "title": "Bottom clean-out boot",
-        "desc": "Screw tensioners and dual hinged clean-out doors simplify seasonal inspection and recipe cleanout."
+        "title": "Head section",
+        "desc": "The buckets discharge into a chute at the top."
       }
     ],
     "specs": [
       {
-        "label": "FX Models",
-        "value": "FX-SLE18–SLE32",
-        "note": "3 vertical capacity tiers"
-      },
-      {
-        "label": "Lifting Capacity",
+        "label": "Output",
         "value": "10–40 t/h",
-        "note": "Grain, mash & finished pellets"
+        "note": "Bulk feed"
       },
       {
-        "label": "Lift Height",
-        "value": "6–20 m Custom",
-        "note": "Sized to workshop roof height"
-      },
-      {
-        "label": "Drive Power",
+        "label": "Power",
         "value": "2.2–7.5 kW",
-        "note": "380–415V with backstop"
+        "note": "Confirm layout"
       }
     ],
     "specTable": {
       "headers": [
         "Model",
-        "Bucket Spec",
-        "Lifting Capacity",
-        "Motor Power (6–20 m)"
+        "Output (t/h)",
+        "Power (kW)"
       ],
       "rows": [
         [
-          "FX-SLE18",
-          "180 mm Deep Bucket",
-          "10–18 t/h",
-          "2.2–4.0 kW"
-        ],
-        [
-          "FX-SLE23",
-          "230 mm Deep Bucket",
-          "18–28 t/h",
-          "4.0–5.5 kW"
-        ],
-        [
-          "FX-SLE32",
-          "320 mm Heavy Bucket",
-          "28–40 t/h",
-          "5.5–7.5 kW"
+          "FX-SLE",
+          "10–40",
+          "2.2–7.5"
         ]
       ]
     },
-    "summarySpec": "10–40 t/h · 6–20 m Lift Height · 2.2–7.5 kW",
+    "summarySpec": "10–40 t/h · 2.2–7.5 kW",
     "animals": [
       "commercial",
       "poultry",
@@ -3906,7 +3865,8 @@
       "medium",
       "large"
     ],
-    "featured": false
+    "featured": false,
+    "heroCaption": "FX-SLE Commercial Feed Bucket Elevator"
   },
   {
     "pid": "aux05",
@@ -4052,11 +4012,11 @@
     "slug": "pulse-jet-dust-collector",
     "categorySlug": "commercial-feed-mills",
     "isAuxiliary": true,
-    "heroIsPhoto": true,
+    "heroIsPhoto": false,
     "title": "Pulse-Jet & Cyclone Dust Collector",
-    "stand": "Negative-pressure pulse-jet baghouse and high-efficiency cyclone dust collection system protecting feed mill air quality, cutting dust explosion risk and recovering fine meal.",
-    "pitch": "Captures fine airborne grain dust at intake pits, FX-WD hammer mills and coolers with automatic pulse bag cleaning.",
-    "hero": "/images/products/fx-df-hero.webp",
+    "stand": "A pulse of air clears dust from the filter bags. Match fan airflow to the intake pit or grinding station.",
+    "pitch": "A pulse of air clears dust from the filter bags.",
+    "hero": "/images/mill/fx-df.webp",
     "insets": [
       {
         "image": "/images/details/fx-df-d1.webp",
@@ -4079,89 +4039,70 @@
     },
     "materials": "Materials: Airborne maize dust, soybean meal fines, wheat bran dust, pelleting fines and biomass dust.",
     "pills": [
-      "2,500–12,000 m³/h",
-      "Auto Pulse Cleaning",
-      "Explosion Safety"
+      "Intake pits",
+      "Grinding stations"
     ],
     "uses": [
       {
-        "title": "Negative-Pressure Hammer Mill Assist",
-        "desc": "Pulls fine meal smoothly through FX-WD grinder screens, raising grinding throughput 15–20% while keeping mills clean."
+        "title": "Grinding",
+        "desc": "Match fan airflow to the grinder and ductwork."
       },
       {
-        "title": "Intake Pit & Multi-Point Dedusting",
-        "desc": "Eliminates operator dust clouds during raw sack dumping and protects electrical panels from fine feed buildup."
+        "title": "Receiving",
+        "desc": "Include the size of the intake opening."
       }
     ],
     "features": [
       {
-        "title": "High-pressure pulse-jet cleaning",
-        "desc": "Programmable solenoid valves blast compressed air into filter bags automatically with zero manual shaking."
+        "title": "Filter bags",
+        "desc": "Air passes through the fabric while dust collects on the surface."
       },
       {
-        "title": "Anti-static polyester filter bags",
-        "desc": "High-permeability bags trap fine flour down to micron scale while lowering static dust explosion hazards."
-      },
-      {
-        "title": "Rotary airlock discharge",
-        "desc": "Continuous sealed airlock returns collected valuable feed fines straight back into the production stream."
-      },
-      {
-        "title": "Quick-access bag replacement",
-        "desc": "Side or top service hatches allow filter bags and cages to be inspected and replaced cleanly."
+        "title": "Pulse cleaning",
+        "desc": "Short bursts of air release dust from the bags."
       }
     ],
     "specs": [
       {
-        "label": "FX Models",
-        "value": "FX-DF24–DF52",
-        "note": "24 to 52 pulse filter bags"
-      },
-      {
-        "label": "Airflow Capacity",
+        "label": "Airflow",
         "value": "2,500–12,000 m³/h",
-        "note": "Matches 1–10 t/h feed lines"
+        "note": "Dust extraction"
       },
       {
-        "label": "Filter Area",
-        "value": "14–42 m²",
-        "note": "Anti-static pulse-jet bags"
-      },
-      {
-        "label": "Fan Power",
-        "value": "3.0–15.0 kW",
-        "note": "380–415V + 0.5 MPa pulse air"
+        "label": "Filter bags",
+        "value": "24–52 bags",
+        "note": "Pulse cleaning"
       }
     ],
     "specTable": {
       "headers": [
         "Model",
-        "Filter Bags / Area",
-        "Airflow Volume",
-        "Exhaust Fan Power"
+        "Bags",
+        "Airflow (m³/h)",
+        "Fan (kW)"
       ],
       "rows": [
         [
           "FX-DF24",
-          "24 Bags · 14–18 m²",
-          "2,500–4,500 m³/h",
-          "3.0–5.5 kW (1–3 t/h line)"
+          "24",
+          "2,500–4,500",
+          "3–5.5"
         ],
         [
           "FX-DF36",
-          "36 Bags · 22–28 m²",
-          "4,500–7,500 m³/h",
-          "5.5–7.5 kW (3–6 t/h line)"
+          "36",
+          "4,500–7,500",
+          "5.5–7.5"
         ],
         [
           "FX-DF52",
-          "52 Bags · 32–42 m²",
-          "7,500–12,000 m³/h",
-          "11–15 kW (6–10 t/h plant)"
+          "52",
+          "7,500–12,000",
+          "11–15"
         ]
       ]
     },
-    "summarySpec": "2,500–12,000 m³/h · 24–52 Pulse Bags · 3–15 kW",
+    "summarySpec": "2,500–12,000 m³/h · 24–52 bags",
     "animals": [
       "commercial",
       "poultry",
@@ -4175,7 +4116,8 @@
       "medium",
       "large"
     ],
-    "featured": false
+    "featured": false,
+    "heroCaption": "FX-DF pulse-jet filter"
   },
   {
     "pid": "aux07",
@@ -4184,11 +4126,11 @@
     "slug": "feed-belt-rotary-dryer",
     "categorySlug": "commercial-feed-mills",
     "isAuxiliary": true,
-    "heroIsPhoto": true,
+    "heroIsPhoto": false,
     "title": "Multi-Layer Belt & Rotary Feed Dryer",
-    "stand": "Multi-layer 304 stainless mesh-belt dryers for gentle floating aquafeed dehydration (to ≤10% moisture) and rotary drum dryers for high-moisture forage, grass and biomass.",
-    "pitch": "Precision staged thermal drying preserving extruded fish pellet integrity or preparing wet grass for FX-PV pelleting.",
-    "hero": "/images/products/fx-dr-hero.webp",
+    "stand": "A belt dryer carries extruded aquafeed through hot air. For wet forage, compare rotary dryers by dry output.",
+    "pitch": "A belt dryer carries extruded aquafeed through hot air.",
+    "hero": "/images/mill/fx-dr.webp",
     "insets": [
       {
         "image": "/images/details/fx-dr-d1.webp",
@@ -4217,89 +4159,71 @@
     ],
     "uses": [
       {
-        "title": "Gentle Aquafeed Mesh-Belt Drying (FX-DRB)",
-        "desc": "Pellets rest steadily on 5-layer stainless mesh belts under 50–140 °C hot air, cutting moisture to ≤10% with zero breakage."
+        "title": "Aquafeed",
+        "desc": "Specify the moisture level as pellets leave the extruder."
       },
       {
-        "title": "High-Volume Wet Forage Drying (FX-DRR)",
-        "desc": "Rotary drum dryers reduce 40–60% wet grass, straw or sawdust down to ~15% ready for FX-PV vertical ring-die pelleting."
+        "title": "Forage",
+        "desc": "Give both the incoming moisture and the target dry output."
       }
     ],
     "features": [
       {
-        "title": "Multi-zone thermal efficiency",
-        "desc": "Insulated double-wall oven chambers and circulating hot-air blowers cut energy spend per ton dried."
+        "title": "Belt",
+        "desc": "The mesh belt supports the pellets as hot air passes through."
       },
       {
-        "title": "304 stainless woven mesh belts",
-        "desc": "Corrosion-resistant belts with stepless VFD retention-time adjustment adapt cleanly to Ø 1–12 mm pellets."
-      },
-      {
-        "title": "Flexible heat source options",
-        "desc": "Available with electric heating banks, natural gas/LPG burners, diesel burners, steam coils or biomass furnaces."
-      },
-      {
-        "title": "Automated PID temperature cabinet",
-        "desc": "Zone-by-zone temperature readouts and moisture exhaust dampers maintain uniform final dryness."
+        "title": "Drum",
+        "desc": "A rotating drum moves loose forage through the drying zone."
       }
     ],
     "specs": [
       {
-        "label": "FX Models",
-        "value": "FX-DRB35–58 / DRR12–18",
-        "note": "Belt (aqua) & rotary (forage)"
+        "label": "Belt dryer",
+        "value": "150–1,000 kg/h",
+        "note": "Aquafeed extrusion line"
       },
       {
-        "label": "Aqua / Forage Rate",
-        "value": "0.15–1.0 / 1.5–6.0 t/h",
-        "note": "Matched to FX-EX or FX-PV"
-      },
-      {
-        "label": "Target Moisture",
-        "value": "≤ 10% / ≤ 15%",
-        "note": "Prevents storage mold"
-      },
-      {
-        "label": "Heat Source",
-        "value": "Elec / Gas / Steam / Bio",
-        "note": "Matched to local energy cost"
+        "label": "Rotary dryer",
+        "value": "1.5–6 t/h",
+        "note": "Dry output"
       }
     ],
     "specTable": {
       "headers": [
         "Model",
-        "Dryer Type",
-        "Matched Capacity",
-        "Heat Source / Blower Power"
+        "Type",
+        "Rated basis",
+        "Drive and fans (kW)"
       ],
       "rows": [
         [
           "FX-DRB35",
-          "5-Layer 5 m SS Mesh Belt",
-          "150–350 kg/h Aquafeed",
-          "Elec / Gas / Steam · 6–10 kW drive"
+          "Belt",
+          "150–350 kg/h extrusion line",
+          "6–10"
         ],
         [
           "FX-DRB58",
-          "5-Layer 8 m SS Mesh Belt",
-          "500–1,000 kg/h Aquafeed",
-          "Gas / Diesel / Steam · 12–18 kW drive"
+          "Belt",
+          "500–1,000 kg/h extrusion line",
+          "12–18"
         ],
         [
           "FX-DRR12",
-          "Ø1.2×12 m Rotary Drum",
-          "1.5–3.0 t/h Dry Forage/Wood",
-          "Biomass / Gas Furnace · 15–22 kW"
+          "Rotary",
+          "1.5–3 t/h dry output",
+          "15–22"
         ],
         [
           "FX-DRR18",
-          "Ø1.8×15 m Rotary Drum",
-          "3.5–6.0 t/h Dry Forage/Wood",
-          "Biomass / Gas Furnace · 30–45 kW"
+          "Rotary",
+          "3.5–6 t/h dry output",
+          "30–45"
         ]
       ]
     },
-    "summarySpec": "Belt (150–1,000 kg/h Aqua) & Rotary (1.5–6 t/h Forage)",
+    "summarySpec": "Belt 150–1,000 kg/h · Rotary 1.5–6 t/h",
     "animals": [
       "commercial",
       "biomass"
@@ -4313,7 +4237,8 @@
       "medium",
       "large"
     ],
-    "featured": false
+    "featured": false,
+    "heroCaption": "FX-DR belt dryer"
   },
   {
     "pid": "aux08",
@@ -4322,11 +4247,11 @@
     "slug": "counterflow-pellet-cooler",
     "categorySlug": "commercial-feed-mills",
     "isAuxiliary": true,
-    "heroIsPhoto": true,
+    "heroIsPhoto": false,
     "title": "Counterflow Pellet Cooler",
-    "stand": "Industrial counterflow ambient-air cooler reducing hot 80–90 °C pellets smoothly down to room temperature +3–5 °C and ≤12.5% moisture to prevent bag condensation and mold.",
-    "pitch": "Essential post-pelleting step after FX-PM / FX-PV mills — hardens pellets without thermal cracking.",
-    "hero": "/images/products/fx-cl-hero.webp",
+    "stand": "Air moves up through the pellet bed as hot pellets move down. Check the cooling volume and fan power for your pellet line.",
+    "pitch": "Air moves up through the pellet bed as hot pellets move down.",
+    "hero": "/images/mill/fx-cl.webp",
     "insets": [
       {
         "image": "/images/details/fx-cl-d1.webp",
@@ -4349,89 +4274,70 @@
     },
     "materials": "Materials: Hot poultry, cattle, sheep, rabbit, sinking fish and biomass pellets straight from ring-die mills.",
     "pills": [
-      "1.5–12 t/h Cooling",
-      "Zero Thermal Shock",
-      "Auto Level Control"
+      "Pellet cooling",
+      "Compound feed"
     ],
     "uses": [
       {
-        "title": "Prevent Bag Mold & Clumping",
-        "desc": "Hot steam-conditioned pellets sweat inside sacks if bagged directly; counterflow air removes 3–4% moisture safely."
+        "title": "After pelleting",
+        "desc": "Check pellet temperature and moisture at the press outlet."
       },
       {
-        "title": "Eliminate Surface Pellet Cracks",
-        "desc": "Cold air enters from the bottom and warms gradually as it rises, avoiding cold-air shock on hot incoming pellets."
+        "title": "Before packing",
+        "desc": "Allow enough time for pellets to cool before bagging."
       }
     ],
     "features": [
       {
-        "title": "True counterflow heat exchange",
-        "desc": "Coldest air meets coolest pellets at the bottom while warmed air meets hot top pellets — zero thermal cracking."
+        "title": "Cooling bed",
+        "desc": "Air rises through pellets entering from the top."
       },
       {
-        "title": "Octagonal dead-corner-free bin",
-        "desc": "Evenly spreads incoming pellets via rotary distributor cone for uniform 8–12 min residence time."
-      },
-      {
-        "title": "Smooth reciprocating grid discharger",
-        "desc": "Electric or hydraulic slat mechanism empties cooled pellets gently with low fines generation."
-      },
-      {
-        "title": "Automated level-sensor discharge",
-        "desc": "Upper/lower level switches automatically regulate discharge speed to match real pellet mill output."
+        "title": "Discharge",
+        "desc": "The discharge mechanism regulates the depth of the bed."
       }
     ],
     "specs": [
       {
-        "label": "FX Models",
-        "value": "FX-CL15 / CL30 / CL60",
-        "note": "1.5, 3.0 & 6.0 m³ bins"
+        "label": "Pellet output",
+        "value": "1.5–12 t/h",
+        "note": "After pelleting"
       },
       {
-        "label": "Cooling Capacity",
-        "value": "1.5–12.0 t/h",
-        "note": "Matches 1–12 t/h pellet mills"
-      },
-      {
-        "label": "Final Temp / Moist",
-        "value": "Room +3–5 °C · ≤12.5%",
-        "note": "8–12 min cooling cycle"
-      },
-      {
-        "label": "Total Power",
-        "value": "5.5–14.0 kW",
-        "note": "Airlock + discharge + fan"
+        "label": "Volume",
+        "value": "1.5–6 m³",
+        "note": "Cooling chamber"
       }
     ],
     "specTable": {
       "headers": [
         "Model",
-        "Cooling Bin Volume",
-        "Pellet Capacity",
-        "Airlock + Discharge + Fan"
+        "Volume (m³)",
+        "Output (t/h)",
+        "Discharge + airlock + fan (kW)"
       ],
       "rows": [
         [
           "FX-CL15",
-          "1.5 m³ Octagonal Bin",
-          "1.5–3.0 t/h",
-          "0.75 + 0.75 + 4.0 kW Fan"
+          "1.5",
+          "1.5–3.0",
+          "0.75+0.75+4"
         ],
         [
           "FX-CL30",
-          "3.0 m³ Octagonal Bin",
-          "3.0–6.0 t/h",
-          "1.1 + 1.1 + 7.5 kW Fan"
+          "3.0",
+          "3.0–6.0",
+          "1.1+1.1+7.5"
         ],
         [
           "FX-CL60",
-          "6.0 m³ Octagonal Bin",
-          "6.0–12.0 t/h",
-          "1.5 + 1.5 + 11.0 kW Fan"
+          "6.0",
+          "6.0–12.0",
+          "1.5+1.5+11"
         ]
       ]
     },
-    "summarySpec": "1.5–12 t/h · Room +3–5 °C · ≤ 12.5% Final Moisture",
+    "summarySpec": "1.5–12 t/h · 1.5–6 m³",
     "animals": [
       "commercial",
       "poultry",
@@ -4446,7 +4352,8 @@
       "medium",
       "large"
     ],
-    "featured": false
+    "featured": false,
+    "heroCaption": "FX-CL Counterflow Pellet Cooler"
   },
   {
     "pid": "aux09",
@@ -4455,12 +4362,16 @@
     "slug": "pellet-crumbler-grading-sieve",
     "categorySlug": "commercial-feed-mills",
     "isAuxiliary": true,
-    "heroIsPhoto": true,
+    "heroIsPhoto": false,
     "title": "Pellet Crumbler & Rotary Grading Sieve",
-    "stand": "Post-cooling twin-roll pellet crumbler (producing 1–2 mm starter chick crumbles) and multi-deck rotary/vibrating grading sieve removing fines and oversize before bagging.",
-    "pitch": "Delivers clean, dust-free commercial pellets and uniform baby-chick starter crumbles without changing ring dies.",
-    "hero": "/images/products/fx-cr-hero.webp",
+    "stand": "Rollers break cooled pellets into crumbles for young poultry. A rotary sieve separates fines and oversized pieces before bagging.",
+    "pitch": "Rollers break cooled pellets into crumbles for young poultry.",
+    "hero": "/images/mill/fx-cr-roll.webp",
     "insets": [
+      {
+        "image": "/images/mill/fx-cr-sieve.webp",
+        "caption": "FX-CR rotary grading sieve"
+      },
       {
         "image": "/images/details/fx-cr-d1.webp",
         "caption": "Twin-Roll Crumbler Gap Wheels"
@@ -4488,89 +4399,71 @@
     ],
     "uses": [
       {
-        "title": "Economical Chick Starter Crumbles (FX-CR50/100)",
-        "desc": "Crumbles standard Ø 3–4 mm pellets into uniform 1–2 mm starter feed without running low-output tiny die holes."
+        "title": "Starter feed",
+        "desc": "Specify the size range for the crumbles."
       },
       {
-        "title": "Clean Dust-Free Bagging (FX-CR80S/110S)",
-        "desc": "Separates finished pellets from fine powder and uncrumbled tails, returning fines cleanly back to the pellet mill."
+        "title": "Finished pellets",
+        "desc": "Select a screen to remove fines before packing."
       }
     ],
     "features": [
       {
-        "title": "Hardened grooved twin rolls",
-        "desc": "Differential-speed alloy rollers with precision gap handwheels crumble pellets evenly with minimal powder."
+        "title": "Roll gap",
+        "desc": "The gap between rollers affects the size of the crumbles."
       },
       {
-        "title": "Instant bypass flap gate",
-        "desc": "Switch smoothly between crumbled starter feed and whole grower/finisher pellets in seconds."
-      },
-      {
-        "title": "Smooth rotary / vibrating screen",
-        "desc": "Balanced counterweights and quick-release 304 stainless screens separate 3 grades quietly without blinding."
-      },
-      {
-        "title": "Direct under-cooler footprint",
-        "desc": "Mounts cleanly directly beneath FX-CL counterflow coolers to save vertical tower height."
+        "title": "Sieve",
+        "desc": "Screen openings separate feed by particle size."
       }
     ],
     "specs": [
       {
-        "label": "FX Models",
-        "value": "FX-CR50/100 · CR80S/110S",
-        "note": "Crumblers & grading sieves"
+        "label": "Crumbling",
+        "value": "2–10 t/h",
+        "note": "Twin rolls"
       },
       {
-        "label": "Throughput",
-        "value": "2.0–16.0 t/h",
-        "note": "Matches 1–12 t/h feed lines"
-      },
-      {
-        "label": "Crumble Size",
-        "value": "1.0–2.5 mm Adjustable",
-        "note": "Plus instant whole-pellet bypass"
-      },
-      {
-        "label": "Drive Power",
-        "value": "1.5–11.0 kW",
-        "note": "1.5–3 kW sieve · 4–11 kW crumbler"
+        "label": "Grading",
+        "value": "3–16 t/h",
+        "note": "Rotary sieve"
       }
     ],
     "specTable": {
       "headers": [
         "Model",
-        "Machine Function",
-        "Capacity Range",
-        "Main Motor Power"
+        "Device",
+        "Output (t/h)",
+        "Power (kW)"
       ],
       "rows": [
         [
           "FX-CR50",
-          "Twin-Roll Pellet Crumbler",
-          "2.0–4.0 t/h",
-          "4.0–5.5 kW"
+          "Crumbler",
+          "2.0–4.0",
+          "4–5.5"
         ],
         [
           "FX-CR100",
-          "Heavy Twin-Roll Crumbler",
-          "5.0–10.0 t/h",
-          "7.5–11.0 kW"
+          "Crumbler",
+          "5.0–10.0",
+          "7.5–11"
         ],
         [
           "FX-CR80S",
-          "2-Deck Rotary Grading Sieve",
-          "3.0–8.0 t/h",
-          "1.5–2.2 kW"
+          "Rotary sieve",
+          "3.0–8.0",
+          "1.5–2.2"
         ],
         [
           "FX-CR110S",
-          "Large Rotary Grading Sieve",
-          "8.0–16.0 t/h",
-          "2.2–3.0 kW"
+          "Rotary sieve",
+          "8.0–16.0",
+          "2.2–3.0"
         ]
       ]
     },
-    "summarySpec": "2–16 t/h · 1–2.5 mm Crumbles & 3-Grade Screening",
+    "summarySpec": "2–10 t/h · 3–16 t/h",
     "animals": [
       "commercial",
       "poultry",
@@ -4584,7 +4477,8 @@
       "medium",
       "large"
     ],
-    "featured": false
+    "featured": false,
+    "heroCaption": "FX-CR roller crumbler"
   },
   {
     "pid": "aux10",
@@ -4593,11 +4487,11 @@
     "slug": "automatic-bagging-scale",
     "categorySlug": "commercial-feed-mills",
     "isAuxiliary": true,
-    "heroIsPhoto": true,
+    "heroIsPhoto": false,
     "title": "Automatic Quantitative Bagging Scale",
-    "stand": "High-accuracy automatic animal feed bagging and packing machine with pneumatic bag clamping, belt conveyor and sack stitcher for 10–50 kg bags.",
-    "pitch": "Packs 240–650 sacks/hour at ±0.2% accuracy with 304 stainless contact hoppers and digital weight controller.",
-    "hero": "/images/products/fx-bg-hero.webp",
+    "stand": "The scale weighs each portion before it drops into a clamped bag. Compare single and double hoppers for your bag size and packing rate.",
+    "pitch": "The scale weighs each portion before it drops into a clamped bag.",
+    "hero": "/images/mill/fx-bg.webp",
     "insets": [
       {
         "image": "/images/details/fx-bg-d1.webp",
@@ -4626,77 +4520,62 @@
     ],
     "uses": [
       {
-        "title": "Eliminate Manual Scale Errors",
-        "desc": "Coarse-and-fine dual-stage pneumatic feeding locks sack weight to ±0.2%, preventing costly product giveaway."
+        "title": "Bag filling",
+        "desc": "Include the bag dimensions and target weight."
       },
       {
-        "title": "1–2 Operator End-of-Line Packing",
-        "desc": "Automated bag clamping, timed release, belt transfer and column sewing slash manual bagging labor."
+        "title": "Bag closing",
+        "desc": "Check that the belt height matches the sewing station."
       }
     ],
     "features": [
       {
-        "title": "304 stainless weighing hopper",
-        "desc": "Corrosion-resistant contact hopper and high-sensitivity load cells ensure repeatable accuracy across humid shifts."
+        "title": "Weigh hopper",
+        "desc": "The hopper collects and weighs each portion."
       },
       {
-        "title": "Dual-speed pneumatic feed gate",
-        "desc": "Fast bulk fill followed by fine dribble fill balances high bagging speed with ±0.2% weight precision."
-      },
-      {
-        "title": "Integrated belt & sewing column",
-        "desc": "Height-adjustable industrial sack stitcher and 3 m flat conveyor handle woven PP and kraft paper bags."
-      },
-      {
-        "title": "Digital controller & shift tally",
-        "desc": "Clear LED weight readout stores preset bag weights, automatic tare and cumulative shift bag counts."
+        "title": "Bag clamp",
+        "desc": "A pneumatic clamp holds the bag during filling."
       }
     ],
     "specs": [
       {
-        "label": "FX Models",
-        "value": "FX-BG50 / FX-BG50D",
-        "note": "Single & high-speed twin hopper"
+        "label": "Bag weight",
+        "value": "10–50 kg",
+        "note": "Per bag"
       },
       {
-        "label": "Bagging Speed",
+        "label": "Bagging rate",
         "value": "240–650 bags/h",
-        "note": "10–50 kg woven PP / paper bags"
-      },
-      {
-        "label": "Weigh Accuracy",
-        "value": "±0.2% FS",
-        "note": "Coarse + fine dual-stage fill"
-      },
-      {
-        "label": "Power & Air",
-        "value": "1.5–3.0 kW + 0.5 MPa",
-        "note": "Includes conveyor & stitcher"
+        "note": "Single or double hopper"
       }
     ],
     "specTable": {
       "headers": [
         "Model",
-        "Hopper Configuration",
-        "Bag Range & Accuracy",
-        "Packing Speed / Power"
+        "Bag (kg)",
+        "Accuracy (±%)",
+        "Bags per hour",
+        "Power (kW)"
       ],
       "rows": [
         [
           "FX-BG50",
-          "Single Weigh Hopper (304 SS)",
-          "10–50 kg · ±0.2%",
-          "240–360 bags/h · 1.5–2.2 kW"
+          "10–50",
+          "0.2",
+          "240–360",
+          "1.5–2.2"
         ],
         [
           "FX-BG50D",
-          "Twin High-Speed Hoppers (304 SS)",
-          "10–50 kg · ±0.2%",
-          "450–650 bags/h · 2.5–3.0 kW"
+          "10–50",
+          "0.2",
+          "450–650",
+          "2.5–3.0"
         ]
       ]
     },
-    "summarySpec": "10–50 kg · ±0.2% · 240–650 Bags/h · 304 SS Hopper",
+    "summarySpec": "10–50 kg/bag · 240–650 bags/h",
     "animals": [
       "commercial",
       "poultry",
@@ -4709,6 +4588,715 @@
       "medium",
       "large"
     ],
-    "featured": false
+    "featured": false,
+    "heroCaption": "FX-BG Automatic Quantitative Bagging Scale"
+  },
+  {
+    "pid": "mill-fp",
+    "fxCode": "FX-FP",
+    "series": "FX-FP SERIES",
+    "title": "Horizontal Forage Pellet Mill",
+    "slug": "horizontal-forage-pellet-mill",
+    "categorySlug": "commercial-feed-mills",
+    "stand": "The FX-FP presses ground forage into pellets for cattle and sheep. Compare it with the vertical FX-PV if your line also handles other fibrous materials.",
+    "pitch": "The FX-FP presses ground forage into pellets for cattle and sheep.",
+    "materials": "Ground forage, Forage pellets",
+    "pills": [
+      "Ground forage",
+      "Forage pellets"
+    ],
+    "features": [
+      {
+        "title": "Feed preparation",
+        "desc": "Describe the forage species, moisture and grind size at the mill inlet."
+      },
+      {
+        "title": "Pellet size",
+        "desc": "Specify the pellet diameter and how the pellets will be fed."
+      }
+    ],
+    "selection": [
+      "How much ground forage reaches the press each hour?",
+      "What moisture level can the cooler and storage system handle?"
+    ],
+    "uses": [],
+    "insets": [],
+    "animals": [
+      "cattle",
+      "sheep"
+    ],
+    "materialsFilter": [
+      "forage"
+    ],
+    "scales": [
+      "medium",
+      "large"
+    ],
+    "isAuxiliary": false,
+    "heroIsPhoto": false,
+    "featured": false,
+    "hero": "/images/mill/fx-fp.webp",
+    "heroCaption": "FX-FP Horizontal Forage Pellet Mill",
+    "specTable": {
+      "headers": [
+        "Model",
+        "Output (t/h)",
+        "Main motor (kW)"
+      ],
+      "rows": [
+        [
+          "FX-FP320",
+          "0.4–0.8",
+          "37"
+        ],
+        [
+          "FX-FP350",
+          "0.5–1.2",
+          "55"
+        ],
+        [
+          "FX-FP420",
+          "1.4–2.5",
+          "90/110"
+        ],
+        [
+          "FX-FP508",
+          "2.0–3.0",
+          "132"
+        ],
+        [
+          "FX-FP578",
+          "3.0–4.5",
+          "180/200"
+        ]
+      ]
+    },
+    "specs": [
+      {
+        "label": "Forage pellets",
+        "value": "0.4–4.5 t/h",
+        "note": "Ground forage"
+      },
+      {
+        "label": "Main motor",
+        "value": "37–200 kW",
+        "note": "Depends on die size"
+      }
+    ],
+    "summarySpec": "0.4–4.5 t/h · 37–200 kW",
+    "input": null,
+    "output": null
+  },
+  {
+    "pid": "mill-up",
+    "fxCode": "FX-UP",
+    "series": "FX-UP SERIES",
+    "title": "Vertical Ultra-Fine Pulverizer",
+    "slug": "vertical-ultra-fine-pulverizer",
+    "categorySlug": "commercial-feed-mills",
+    "stand": "The FX-UP grinds ingredients for fish, shrimp and crab feed. Use the percentage passing an 80-mesh screen to compare grind fineness.",
+    "pitch": "The FX-UP grinds ingredients for fish, shrimp and crab feed.",
+    "materials": "Aquafeed ingredients, Fine meal",
+    "pills": [
+      "Aquafeed ingredients",
+      "Fine meal"
+    ],
+    "features": [
+      {
+        "title": "Particle size",
+        "desc": "Tell us the screen size and the percentage of meal that needs to pass through it."
+      },
+      {
+        "title": "Feed rate",
+        "desc": "Match the grinder to the amount of fine meal the mixer needs per batch."
+      }
+    ],
+    "selection": [
+      "Which ingredients need a finer grind?",
+      "How much fine meal goes into each batch?"
+    ],
+    "uses": [],
+    "insets": [],
+    "animals": [
+      "commercial"
+    ],
+    "materialsFilter": [
+      "grain"
+    ],
+    "scales": [
+      "medium",
+      "large"
+    ],
+    "isAuxiliary": false,
+    "heroIsPhoto": false,
+    "featured": false,
+    "hero": "/images/mill/fx-up.webp",
+    "heroCaption": "FX-UP Vertical Ultra-Fine Pulverizer",
+    "specTable": {
+      "headers": [
+        "Model",
+        "Output (t/h)",
+        "Main motor (kW)",
+        "Passing 80 mesh"
+      ],
+      "rows": [
+        [
+          "FX-UP50",
+          "0.4–0.6",
+          "22",
+          "95%"
+        ],
+        [
+          "FX-UP60",
+          "0.5–1.3",
+          "37/45/55",
+          "95%"
+        ],
+        [
+          "FX-UP80",
+          "1–2",
+          "75",
+          "95%"
+        ],
+        [
+          "FX-UP100",
+          "1–3",
+          "90",
+          "95%"
+        ],
+        [
+          "FX-UP110",
+          "2–4",
+          "110",
+          "95%"
+        ],
+        [
+          "FX-UP130",
+          "4–6",
+          "132/160",
+          "95%"
+        ],
+        [
+          "FX-UP150",
+          "5–7",
+          "160/185",
+          "95%"
+        ],
+        [
+          "FX-UP170",
+          "7–12",
+          "200/220",
+          "95%"
+        ]
+      ]
+    },
+    "specs": [
+      {
+        "label": "Fine meal",
+        "value": "0.4–12 t/h",
+        "note": "Aquafeed"
+      },
+      {
+        "label": "Passing 80 mesh",
+        "value": "95%",
+        "note": "Particle size"
+      }
+    ],
+    "summarySpec": "0.4–12 t/h · 95%",
+    "input": null,
+    "output": null
+  },
+  {
+    "pid": "mill-sp",
+    "fxCode": "FX-SP",
+    "series": "FX-SP SERIES",
+    "title": "Single-Shaft Paddle Mixer",
+    "slug": "single-shaft-paddle-mixer",
+    "categorySlug": "commercial-feed-mills",
+    "stand": "Paddles on one shaft blend feed ingredients in batches. Compare the FX-SP with the twin-shaft FX-MP using the same formula and batch weight.",
+    "pitch": "Paddles on one shaft blend feed ingredients in batches.",
+    "materials": "Feed ingredients, Mixed mash",
+    "pills": [
+      "Feed ingredients",
+      "Mixed mash"
+    ],
+    "features": [
+      {
+        "title": "Batch size",
+        "desc": "Include the weight of minor ingredients in the total batch."
+      },
+      {
+        "title": "Mixing cycle",
+        "desc": "Allow time for filling and discharge when you calculate batches per hour."
+      }
+    ],
+    "selection": [
+      "How much does each batch weigh?",
+      "How often does the line change recipes?"
+    ],
+    "uses": [],
+    "insets": [],
+    "animals": [
+      "commercial"
+    ],
+    "materialsFilter": [
+      "grain"
+    ],
+    "scales": [
+      "medium",
+      "large"
+    ],
+    "isAuxiliary": false,
+    "heroIsPhoto": false,
+    "featured": false,
+    "hero": "/images/mill/fx-sp.webp",
+    "heroCaption": "FX-SP Single-Shaft Paddle Mixer",
+    "specTable": {
+      "headers": [
+        "Model",
+        "Batch (kg)",
+        "Main motor (kW)"
+      ],
+      "rows": [
+        [
+          "FX-SP250",
+          "250",
+          "5.5"
+        ],
+        [
+          "FX-SP500",
+          "500",
+          "15"
+        ],
+        [
+          "FX-SP1000",
+          "1000",
+          "22"
+        ],
+        [
+          "FX-SP2000",
+          "2000",
+          "37"
+        ],
+        [
+          "FX-SP3000",
+          "3000",
+          "45/55"
+        ]
+      ]
+    },
+    "specs": [
+      {
+        "label": "Batch weight",
+        "value": "250–3,000 kg",
+        "note": "Feed ingredients"
+      },
+      {
+        "label": "Main motor",
+        "value": "5.5–55 kW",
+        "note": "Single shaft"
+      }
+    ],
+    "summarySpec": "250–3,000 kg/batch · 5.5–55 kW",
+    "input": null,
+    "output": null
+  },
+  {
+    "pid": "mill-fg",
+    "fxCode": "FX-FG",
+    "series": "FX-FG SERIES",
+    "title": "Forage Grinder",
+    "slug": "forage-grinder",
+    "categorySlug": "commercial-feed-mills",
+    "stand": "The FX-FG has a wide hopper and a side fan for grinding forage. For cattle and sheep rations, choose the grind size to suit the forage and the next machine.",
+    "pitch": "The FX-FG has a wide hopper and a side fan for grinding forage.",
+    "materials": "Forage, Ground forage",
+    "pills": [
+      "Forage",
+      "Ground forage"
+    ],
+    "features": [
+      {
+        "title": "Infeed",
+        "desc": "Describe how the forage arrives and give its approximate cut length."
+      },
+      {
+        "title": "Discharge",
+        "desc": "Show where the ground material needs to go and how far it has to travel."
+      }
+    ],
+    "selection": [
+      "Which crop will you grind, and at what moisture level?",
+      "Will the grinder feed a mixer or a pellet mill?"
+    ],
+    "uses": [],
+    "insets": [],
+    "animals": [
+      "cattle",
+      "sheep"
+    ],
+    "materialsFilter": [
+      "forage"
+    ],
+    "scales": [
+      "medium",
+      "large"
+    ],
+    "isAuxiliary": false,
+    "heroIsPhoto": false,
+    "featured": false,
+    "hero": "/images/mill/fx-fg.webp",
+    "heroCaption": "FX-FG Forage Grinder",
+    "specTable": {
+      "headers": [
+        "Model",
+        "Output (t/h)",
+        "Main motor (kW)"
+      ],
+      "rows": [
+        [
+          "FX-FG5030",
+          "0.3–0.8",
+          "15/18.5"
+        ],
+        [
+          "FX-FG5040",
+          "0.5–1.0",
+          "22/30"
+        ],
+        [
+          "FX-FG5060",
+          "0.8–1.3",
+          "37"
+        ],
+        [
+          "FX-FG5080",
+          "",
+          "55"
+        ]
+      ]
+    },
+    "specs": [
+      {
+        "label": "Main motor",
+        "value": "15–55 kW",
+        "note": "Four models"
+      },
+      {
+        "label": "Infeed",
+        "value": "Wide hopper",
+        "note": "Side fan"
+      }
+    ],
+    "summarySpec": "Wide hopper · 15–55 kW",
+    "input": null,
+    "output": null
+  },
+  {
+    "pid": "mill-rc",
+    "fxCode": "FX-RC",
+    "series": "FX-RC SERIES",
+    "title": "Retention Conditioner",
+    "slug": "retention-conditioner",
+    "categorySlug": "commercial-feed-mills",
+    "stand": "The FX-RC holds mash after steam conditioning to give heat and moisture more time to penetrate the feed. It can be used on sinking aquafeed lines.",
+    "pitch": "The FX-RC holds mash after steam conditioning to give heat and moisture more time to penetrate the feed.",
+    "materials": "Conditioned mash, Aquafeed",
+    "pills": [
+      "Conditioned mash",
+      "Aquafeed"
+    ],
+    "features": [
+      {
+        "title": "Holding time",
+        "desc": "Specify how long the mash needs to stay in the conditioner."
+      },
+      {
+        "title": "Line fit",
+        "desc": "Provide the inlet and outlet heights and the location of the steam supply."
+      }
+    ],
+    "selection": [
+      "What temperature does the mash reach at the inlet?",
+      "How long should the mash stay at that temperature?"
+    ],
+    "uses": [],
+    "insets": [],
+    "animals": [
+      "commercial"
+    ],
+    "materialsFilter": [
+      "grain"
+    ],
+    "scales": [
+      "medium",
+      "large"
+    ],
+    "isAuxiliary": true,
+    "heroIsPhoto": false,
+    "featured": false,
+    "hero": "/images/mill/fx-rc.webp",
+    "heroCaption": "FX-RC Retention Conditioner",
+    "specTable": {
+      "headers": [
+        "Model",
+        "Power (kW)"
+      ],
+      "rows": [
+        [
+          "FX-RC60",
+          "3"
+        ],
+        [
+          "FX-RC80",
+          "4"
+        ],
+        [
+          "FX-RC100",
+          "5.5"
+        ]
+      ]
+    },
+    "specs": [
+      {
+        "label": "Power",
+        "value": "3–5.5 kW",
+        "note": "Three models"
+      },
+      {
+        "label": "Process",
+        "value": "Heat retention",
+        "note": "After steam conditioning"
+      }
+    ],
+    "summarySpec": "Heat retention · 3–5.5 kW",
+    "input": null,
+    "output": null
+  },
+  {
+    "pid": "mill-la",
+    "fxCode": "FX-LA",
+    "series": "FX-LA SERIES",
+    "title": "Liquid Adding System",
+    "slug": "liquid-adding-system",
+    "categorySlug": "commercial-feed-mills",
+    "stand": "The FX-LA meters liquids such as oil or molasses into feed. Size the system by the volume needed per batch and the time available for dosing.",
+    "pitch": "The FX-LA meters liquids such as oil or molasses into feed.",
+    "materials": "Oil, Molasses",
+    "pills": [
+      "Oil",
+      "Molasses"
+    ],
+    "features": [
+      {
+        "title": "Flow rate",
+        "desc": "Divide the volume per batch by the dosing time in minutes to estimate the required flow."
+      },
+      {
+        "title": "Liquid properties",
+        "desc": "Share the type of liquid and its temperature at the pump."
+      }
+    ],
+    "selection": [
+      "How many litres go into one batch?",
+      "How far is the storage tank from the mixer?"
+    ],
+    "uses": [],
+    "insets": [],
+    "animals": [
+      "commercial"
+    ],
+    "materialsFilter": [
+      "grain"
+    ],
+    "scales": [
+      "medium",
+      "large"
+    ],
+    "isAuxiliary": true,
+    "heroIsPhoto": false,
+    "featured": false,
+    "hero": "/images/mill/fx-la.webp",
+    "heroCaption": "FX-LA Liquid Adding System",
+    "specTable": {
+      "headers": [
+        "Model",
+        "Flow (L/min)"
+      ],
+      "rows": [
+        [
+          "FX-LA50",
+          "50"
+        ],
+        [
+          "FX-LA100",
+          "100"
+        ],
+        [
+          "FX-LA200",
+          "200"
+        ]
+      ]
+    },
+    "specs": [
+      {
+        "label": "Flow",
+        "value": "50–200 L/min",
+        "note": "Dosing rate"
+      },
+      {
+        "label": "Liquids",
+        "value": "Oil or molasses",
+        "note": "Confirm viscosity"
+      }
+    ],
+    "summarySpec": "50–200 L/min · Oil or molasses",
+    "input": null,
+    "output": null
+  },
+  {
+    "pid": "mill-pt",
+    "fxCode": "FX-PT",
+    "series": "FX-PT / FX-PG / FX-RD",
+    "title": "Feed Valves & Rotary Distributors",
+    "slug": "feed-valves-rotary-distributors",
+    "categorySlug": "commercial-feed-mills",
+    "stand": "Use the FX-PT to switch between two routes, the FX-PG to open or close a chute and the FX-RD to direct feed to several bins.",
+    "pitch": "Direct feed to another line, close a chute or fill several bins from one inlet.",
+    "materials": "Grain, Feed meal",
+    "pills": [
+      "Grain",
+      "Feed meal"
+    ],
+    "features": [
+      {
+        "title": "Pneumatic controls",
+        "desc": "The FX-PT three-way valve diverts the flow. The FX-PG slide gate starts or stops it."
+      },
+      {
+        "title": "Rotary distribution",
+        "desc": "The FX-RD serves multiple destinations from one inlet. Mark each bin on your layout."
+      }
+    ],
+    "selection": [
+      "How many outlets does the line need?",
+      "What are the chute dimensions and available air pressure?"
+    ],
+    "uses": [],
+    "insets": [
+      {
+        "image": "/images/mill/fx-rd.webp",
+        "caption": "FX-RD rotary distributor"
+      },
+      {
+        "image": "/images/mill/fx-pg.webp",
+        "caption": "FX-PG pneumatic slide gate"
+      }
+    ],
+    "animals": [
+      "commercial"
+    ],
+    "materialsFilter": [
+      "grain"
+    ],
+    "scales": [
+      "medium",
+      "large"
+    ],
+    "isAuxiliary": true,
+    "heroIsPhoto": false,
+    "featured": false,
+    "hero": "/images/mill/fx-pt.webp",
+    "heroCaption": "FX-PT pneumatic three-way valve",
+    "specTable": {
+      "headers": [
+        "Model",
+        "Device",
+        "Output (t/h)",
+        "Power (kW)"
+      ],
+      "rows": [
+        [
+          "FX-PT2222",
+          "Three-way valve",
+          "40",
+          ""
+        ],
+        [
+          "FX-PT2525",
+          "Three-way valve",
+          "50",
+          ""
+        ],
+        [
+          "FX-PG3030",
+          "Slide gate",
+          "50–80",
+          ""
+        ],
+        [
+          "FX-PG4040",
+          "Slide gate",
+          "80–120",
+          ""
+        ],
+        [
+          "FX-PG5050",
+          "Slide gate",
+          "120–200",
+          ""
+        ],
+        [
+          "FX-RD4",
+          "Rotary distributor",
+          "30–40",
+          "0.55"
+        ],
+        [
+          "FX-RD6",
+          "Rotary distributor",
+          "30–40",
+          "0.55"
+        ],
+        [
+          "FX-RD8",
+          "Rotary distributor",
+          "30–40",
+          "0.55"
+        ],
+        [
+          "FX-RD10",
+          "Rotary distributor",
+          "30–40",
+          "0.75"
+        ],
+        [
+          "FX-RD12",
+          "Rotary distributor",
+          "30–40",
+          "0.75"
+        ]
+      ]
+    },
+    "specs": [
+      {
+        "label": "Diverter",
+        "value": "FX-PT",
+        "note": "Two routes"
+      },
+      {
+        "label": "Gate",
+        "value": "FX-PG",
+        "note": "Shutoff"
+      },
+      {
+        "label": "Distributor",
+        "value": "FX-RD",
+        "note": "Multiple bins"
+      }
+    ],
+    "summarySpec": "FX-PT / FX-PG / FX-RD",
+    "input": null,
+    "output": null
   }
 ]
