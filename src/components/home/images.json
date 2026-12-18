@@ -1,0 +1,203 @@
+{
+  "poultry": {
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      240,
+      400,
+      600,
+      800,
+      1080
+    ],
+    "position": "65% 75%"
+  },
+  "ruminant": {
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      240,
+      400,
+      600,
+      800,
+      1080
+    ],
+    "position": "33% 65%"
+  },
+  "aqua": {
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      240,
+      400,
+      600,
+      800,
+      1080
+    ],
+    "position": "74% 62%"
+  },
+  "pet": {
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      240,
+      400,
+      600,
+      800,
+      1080
+    ],
+    "position": "57% 62%"
+  },
+  "farm": {
+    "width": 1774,
+    "height": 887,
+    "widths": [
+      480,
+      768,
+      1080,
+      1440
+    ],
+    "position": "51% 51%"
+  },
+  "wd": {
+    "width": 946,
+    "height": 1000,
+    "widths": [
+      210,
+      340,
+      520,
+      700,
+      946
+    ],
+    "position": "50% 50%"
+  },
+  "mp": {
+    "width": 881,
+    "height": 556,
+    "widths": [
+      210,
+      340,
+      520,
+      700,
+      881
+    ],
+    "position": "50% 50%"
+  },
+  "pm": {
+    "width": 827,
+    "height": 950,
+    "widths": [
+      210,
+      340,
+      520,
+      700,
+      827
+    ],
+    "position": "50% 50%"
+  },
+  "ex": {
+    "width": 1000,
+    "height": 718,
+    "widths": [
+      210,
+      340,
+      520,
+      700,
+      1000
+    ],
+    "position": "50% 50%"
+  },
+  "cl": {
+    "width": 484,
+    "height": 720,
+    "widths": [
+      242,
+      484
+    ],
+    "position": "50% 50%"
+  },
+  "bg": {
+    "width": 396,
+    "height": 456,
+    "widths": [
+      198,
+      396
+    ],
+    "position": "50% 50%"
+  },
+  "tt": {
+    "width": 1000,
+    "height": 492,
+    "widths": [
+      210,
+      340,
+      520,
+      700,
+      1000
+    ],
+    "position": "50% 50%"
+  },
+  "fd": {
+    "width": 1000,
+    "height": 608,
+    "widths": [
+      210,
+      340,
+      520,
+      700,
+      1000
+    ],
+    "position": "50% 50%"
+  },
+  "aisle": {
+    "width": 1635,
+    "height": 720,
+    "widths": [
+      480,
+      768,
+      1080,
+      1440,
+      1635
+    ],
+    "position": "50% 50%",
+    "stem": "aisle-r2-abf58446b71b",
+    "alt": "Elevated indoor view of assembled feed machinery, hoppers, and vertical elevators along a central aisle."
+  },
+  "steel": {
+    "width": 938,
+    "height": 1340,
+    "widths": [
+      360,
+      540,
+      768,
+      938
+    ],
+    "position": "50% 50%",
+    "stem": "steel-r2-bab389c74f38",
+    "alt": "Multi-level steel frame with platforms, stairs, handrails, and mounted feed-line machinery inside a workshop."
+  },
+  "units": {
+    "width": 2336,
+    "height": 1314,
+    "position": "50% 50%",
+    "widths": [
+      480,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "stem": "units-a16a669a1044"
+  },
+  "detail": {
+    "width": 2336,
+    "height": 1752,
+    "position": "50% 50%",
+    "widths": [
+      420,
+      640,
+      840,
+      1120
+    ],
+    "stem": "detail-8f303ebf9488"
+  }
+}

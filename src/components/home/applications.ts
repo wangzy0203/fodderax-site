@@ -1,0 +1,78 @@
+const mount = (el:Element)=>{
+ for(const template of el.querySelectorAll<HTMLTemplateElement>('template[data-art]'))template.replaceWith(template.content)
+}
+const nearby=new IntersectionObserver(entries=>{
+ for(const e of entries)if(e.isIntersecting){
+  nearby.unobserve(e.target);
+  mount(e.target)
+ }
+},{rootMargin:'330px 0px'})
+for(const box of document.querySelectorAll('.media'))if(!box.closest('dialog')) nearby.observe(box);
+const triggers=Array.from(document.querySelectorAll<HTMLAnchorElement>('a[data-line]'));
+function show(trigger:HTMLAnchorElement,direct=false){
+ const modal=document.getElementById(trigger.hash.slice(1)) as HTMLDialogElement;
+ if(direct)trigger.scrollIntoView({block:'center',behavior:'instant'});
+ const restore=scrollY;
+ const prior=direct?'#business-lines':location.hash;
+
+ modal.showModal();
+ modal.scrollTop=0;
+ if(!direct)history.replaceState(history.state,'',trigger.hash);
+ modal.addEventListener('close',()=>{
+  if(location.hash===trigger.hash)history.replaceState(history.state,'',location.pathname+location.search+prior);
+  scrollTo({top:restore,behavior:'instant'});
+  if(document.querySelector('#quoteModal[hidden]'))trigger.focus({preventScroll:true})
+ },{once:true});
+}
+for(const trigger of triggers)trigger.addEventListener('click',event=>{
+ if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+ event.preventDefault();
+ show(trigger)
+});
+for(const modal of document.querySelectorAll<HTMLDialogElement>('.line-detail')){
+ modal.addEventListener('click',event=>{
+  if(event.target===modal || (event.target as Element).closest('.dismiss-line,[data-open-quote]'))modal.close();
+ });
+}
+function follow(){
+ const trigger=triggers.find(t=>t.hash===location.hash);
+ if(trigger&&!document.querySelector('dialog[open]'))show(trigger,true);
+}
+addEventListener('hashchange',follow);
+addEventListener('pageshow',()=>requestAnimationFrame(follow),{once:true});
+// Move the loaded photo into the viewer so the gallery never keeps a duplicate.
+const viewer=document.querySelector<HTMLDialogElement>('.photo-viewer')!;
+const pane=viewer.querySelector<HTMLElement>('.photo-scroll')!;
+const zoom=viewer.querySelector<HTMLButtonElement>('.zoom')!;
+function toggleZoom(){
+  const big=pane.classList.toggle('enlarged');
+  zoom.ariaPressed=String(big);
+  pane.scrollLeft=(pane.scrollWidth-pane.clientWidth)/2;
+  pane.scrollTop=(pane.scrollHeight-pane.clientHeight)/2;
+}
+zoom.addEventListener('click',toggleZoom);
+pane.addEventListener('click',e=>{if(e.target instanceof HTMLImageElement)toggleZoom()});
+for(const button of document.querySelectorAll<HTMLButtonElement>('[data-photo]')){
+  button.addEventListener('click',()=>{
+    mount(button);
+    const photo=button.querySelector('img')!;
+    const before=photo.sizes;
+    const y=window.scrollY;
+    pane.append(photo);
+    pane.classList.remove('enlarged');
+    pane.setAttribute('aria-label',photo.alt);
+    zoom.ariaPressed='false';
+    photo.sizes=photo.getAttribute('width')+'px';
+    viewer.showModal();
+    viewer.addEventListener('close',()=>{
+      photo.sizes=before;
+      button.prepend(photo);
+      window.scrollTo({top:y,behavior:'instant'});
+      button.focus({preventScroll:true});
+    },{once:true});
+  });
+}
+viewer.addEventListener('click',event=>{
+  if(event.target===viewer||event.target===pane||(event.target as HTMLElement).closest('button[autofocus]'))viewer.close();
+});
+export {};

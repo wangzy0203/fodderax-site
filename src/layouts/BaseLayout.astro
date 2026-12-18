@@ -1,11 +1,12 @@
 ---
 import '../styles/global.css';
+import HomeHeader from '../components/HomeHeader.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import FloatingActions from '../components/FloatingActions.astro';
 import QuoteModal from '../components/QuoteModal.astro';
 import AnalyticsHead from '../components/AnalyticsHead.astro';
-import { SITE } from '../data/site';
+import { profiles } from '../components/home/socials'; import { SITE } from '../data/site';
 import { getHreflangAlternates, getOgLocaleAlternates } from '../data/i18n';
 
 export interface Props {
@@ -46,7 +47,7 @@ const orgSchema = {
   legalName: SITE.legalName,
   url: SITE.url,
   logo: `${SITE.url}/images/brand/logo-light.png`,
-  foundingDate: '1973',
+  foundingDate: activeNav === 'home' ? undefined : '1973',
   email: SITE.email,
   telephone: SITE.phoneDisplay,
   contactPoint: {
@@ -72,7 +73,7 @@ const orgSchema = {
     'Turnkey Commercial Feed Mills',
     'Floating Aquafeed Extruders',
   ],
-  sameAs: SITE.socials.map((s) => s.href),
+  sameAs: (activeNav === "home" ? profiles : SITE.socials).map((s) => s.href),
 };
 ---
 
@@ -114,13 +115,13 @@ const orgSchema = {
   </head>
   <body>
     <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
-    <Header activeNav={activeNav} quoteContext={quoteContext} />
+    {activeNav === 'home' ? <HomeHeader activeNav={activeNav} quoteContext={quoteContext} /> : <Header activeNav={activeNav} quoteContext={quoteContext} />}
     <main>
       <slot />
     </main>
-    <Footer />
+    <Footer home={activeNav==='home'} />
     {!hideFloating && <FloatingActions quoteContext={quoteContext} />}
-    <QuoteModal />
+    <QuoteModal home={activeNav==='home'} />
 
     <script>
       (() => {

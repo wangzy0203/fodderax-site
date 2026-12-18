@@ -127,7 +127,7 @@ const auxCount = ALL_PRODUCTS.filter((p) => p.isAuxiliary).length;
                 <img src={SITE.catalogueCover} alt="Fodderax V2 44-Page 2026 Product Catalogue" {...imgSize(SITE.catalogueCover)} loading="lazy" />
               </div>
               <div class="mega-promo-title">2026 Catalogue (44P)</div>
-              <p class="mega-promo-sub">All 4 pillars, core FX lineup, line auxiliaries &amp; 14 real sites in one PDF.</p>
+            {activeNav !== 'home' && <p class="mega-promo-sub">All 4 pillars, core FX lineup, line auxiliaries &amp; 14 real sites in one PDF.</p>}
               <a href={SITE.cataloguePdf} download class="btn btn-pri btn-sm btn-block">PDF Download</a>
             </div>
           </div>
@@ -160,7 +160,7 @@ const auxCount = ALL_PRODUCTS.filter((p) => p.isAuxiliary).length;
           <div class="drop-divider"></div>
           <a href="/solutions/#cases" class="drop-link">
             <strong>Project Cases</strong>
-            <span>Real shipments and farm installations worldwide</span>
+            {activeNav !== 'home' && <span>Real shipments and farm installations worldwide</span>}
           </a>
         </div>
       </div>

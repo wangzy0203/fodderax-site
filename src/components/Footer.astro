@@ -2,6 +2,7 @@
 import { SITE, PRODUCT_CATEGORIES, SOLUTIONS, DEDICATED_GUIDES, whatsappUrl } from '../data/site';
 import { getSwitchHref } from '../data/i18n';
 
+import { profiles } from './home/socials';
 const waHref = whatsappUrl();
 ---
 
@@ -12,12 +13,17 @@ const waHref = whatsappUrl();
         <a href="/" class="footer-logo" aria-label="Fodderax Home">
           <img src="/images/brand/logo-dark.png" alt="fodderax" width="136" height="38" />
         </a>
-        <p class="footer-desc">{SITE.tagline}</p>
-        <div class="footer-socials">
+        {!Astro.props.home && <p class="footer-desc">{SITE.tagline}</p>}
+        {Astro.props.home ? <nav class="profiles" aria-label="Fodderax social media">
+          {profiles.map(profile=><a href={profile.href} aria-label={profile.aria} target="_blank" rel="noopener noreferrer">
+             <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24"><path d={profile.path} fill="currentColor" fill-rule="evenodd"/></svg>
+             {profile.label}
+          </a>)}
+        </nav> : <div class="footer-socials">
           {SITE.socials.map((s) => (
             <a href={s.href} target="_blank" rel="noopener">{s.label}</a>
           ))}
-        </div>
+        </div>}
       </div>
 
       <div>

@@ -1,0 +1,108 @@
+---
+import content from './content.json';
+
+import Illustration from './Illustration.astro';
+const {dualBusiness:business,products,controls,workshopFeature:workshop,photos}=content;
+const {linesColumn:lines,ranchColumn:ranch}=business;
+const scenes=['poultry','ruminant','aqua','pet','farm'] as const;
+const equipment=['wd','mp','pm','ex','cl','bg','tt','fd'] as const;
+const photographs = [
+  {key:'aisle',id:'workshop-floor',...photos.aisle,sizes:'(max-width:760px) 92vw, (max-width:1500px) 70vw, 1030px'},
+  {key:'steel',id:'feed-line-frame',...photos.steel,sizes:'(max-width:760px) 92vw, (max-width:1500px) 22vw, 320px'},
+  {key:'units',id:'assembled-units',title:'Assembled Units',alt:'Photograph of feed processing machines standing on a workshop floor',sizes:'(max-width:760px) 92vw, (max-width:1500px) 52vw, 775px'},
+  {key:'detail',id:'equipment-detail',title:'Equipment Detail',alt:'Close photograph of assembled feed-line machinery and framing',sizes:'(max-width:760px) 92vw, (max-width:1500px) 38vw, 590px'}
+] as const;
+const gallerySize='(max-width:980px) 45vw, (max-width:1600px) 25vw, 400px';
+const half='(max-width:980px) 91vw, (max-width:1600px) 55vw, 880px';
+---
+<section id={business.sectionId} class="chapter uses" aria-label={business.sectionAriaLabel}>
+ <div class="measure">
+  <div class="split" id="applications">
+   <div id={lines.sectionId}>
+    <h2 id={business.headingId}>{lines.heading}</h2>
+    <nav class="quad" aria-label={lines.listAriaLabel}>
+     {lines.items.map((item,i)=><a href={item.href} data-line aria-haspopup="dialog">
+      <span class="media"><Illustration name={scenes[i]} alt={i===2?item.media.caption:item.media.alt} sizes={gallerySize}/></span>
+      <span class="caption">{item.title}</span>
+     </a>)}
+    </nav>
+   </div>
+   <div id={ranch.sectionId} class="farm">
+    <h2>{ranch.heading}</h2>
+    <a class="media" href={ranch.detailCta.href} aria-label={ranch.detailCta.label} data-line aria-haspopup="dialog"><Illustration name="farm" alt={ranch.media.alt} sizes={half}/></a>
+    <dl aria-label={ranch.stepsAriaLabel}>
+      {ranch.steps.map(step=><div><dt>{step.stage}</dt><dd><a href={step.href}>{step.equipment}</a></dd></div>)}
+    </dl>
+    <a class="action" href={ranch.cta.href}>{ranch.cta.label}</a>
+   </div>
+  </div>
+  {business.details.map(detail=><dialog class="line-detail" id={detail.id} aria-labelledby={detail.id+'-title'}>
+
+    <button type="button" class="dismiss-line" autofocus aria-label={controls.closeDetails}>×</button>
+    <div class="spec">
+      <h3 id={detail.id+'-title'}>{detail.title}</h3>
+      <p>{detail.summary}</p>
+      <nav class="spec-links" aria-label={business.detailsEquipmentLabel}>
+        {detail.equipmentLinks.map(link=><a href={link.href}>{link.label}</a>)}
+      </nav>
+      <nav class="spec-links" aria-label={business.detailsSolutionLabel}>
+        {detail.solutionLinks.map(link=><a href={link.href}>{link.label}</a>)}
+      </nav>
+      <a class="action" data-open-quote data-product={detail.inquiryPreset.quoteContext} href="#machine-finder">{detail.inquiryPreset.ctaLabel}</a>
+    </div>
+  </dialog>)}
+ </div>
+</section>
+<section class="chapter equipment" id={products.sectionId} aria-labelledby={products.headingId}>
+ <div class="measure" id="product-range">
+  <div class="headline">
+   <h2 id={products.headingId}>{products.heading}</h2>
+   <a class="route" href={products.actions.allProducts.href}>{products.actions.allProducts.label}</a>
+  </div>
+  <div class="machines">
+   {products.items.map((item,i)=><a href={item.href}>
+    <span class="media" data-machine={equipment[i]}>
+      <span class="specimen"><Illustration name={equipment[i]} alt={item.alt} sizes={gallerySize}/></span>
+    </span>
+    <span class="caption">{item.fxCode}</span>
+    <h3>{item.name}</h3>
+    <p>{item.specLabel}<br/><b>{item.keySpec}</b></p>
+   </a>)}
+  </div>
+  <p class="note">{products.specBasisNote}</p>
+ </div>
+</section>
+<section class="chapter works" id={workshop.sectionId} aria-labelledby={workshop.headingId}>
+ <div class="measure" id="factory-proof">
+  <h2 id={workshop.headingId}>{workshop.heading}</h2>
+  <div class="site-photos" role="group" aria-label={workshop.galleryAriaLabel}>
+    {[photographs.slice(0,2),photographs.slice(2)].map(row=><div class="workshop-pair">
+    {row.map(({key,id,alt,title,sizes})=><figure class={key} id={id}>
+      <button class="media" type="button" aria-label={controls.expand} aria-describedby={key+'-title'} aria-haspopup="dialog" data-photo>
+        <Illustration name={key} alt={alt} sizes={sizes}/>
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.7">
+          <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" />
+        </svg>
+      </button>
+      <figcaption id={key+'-title'}>{title}</figcaption>
+    </figure>)}
+    </div>)}
+  </div>
+  <div id="process-examples" class="visit-links">
+    <a class="route" href={workshop.links.about.href}>{workshop.links.about.label}</a>
+    <a class="route" id="cases" href={workshop.links.casesIndex.href}>{workshop.links.casesIndex.label}</a>
+  </div>
+  <dialog class="photo-viewer" aria-labelledby={workshop.headingId}>
+    <button type="button" autofocus aria-label={controls.closePreview}>×</button>
+    <div class="photo-scroll" tabindex="0"></div>
+    <button class="zoom" type="button" aria-pressed="false" aria-label={controls.expand}>
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
+        <circle cx="10" cy="10" r="7"/><path d="M15 15 21 21M6 10h8"/><path class="vertical" d="M10 6v8"/>
+      </svg>
+    </button>
+  </dialog>
+ </div>
+</section>
+<script>
+ import './applications';
+</script>

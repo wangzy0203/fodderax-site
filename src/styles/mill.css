@@ -1,0 +1,706 @@
+#mill {
+  --height: calc(100svh - var(--head));
+
+  --links: clamp(54px, 7svh, 72px);
+  --acid: #68e383;
+  --green: #37ae4f;
+  height: var(--height);
+  background: #05172b;
+  color: white;
+  position: relative;
+  isolation: isolate;
+}
+#solutions {
+  position: absolute;
+  top: 0;
+  pointer-events: none;
+}
+.flight {
+  position: relative;
+  height: var(--height);
+  overflow: clip;
+  isolation: isolate;
+  container-type: size;
+}
+.hangar,
+.shade {
+  position: absolute;
+  inset: 0 0 var(--links);
+  z-index: -2;
+}
+.hangar {
+  touch-action: auto;
+  user-select: none;
+}
+.hangar canvas,
+.hangar picture,
+.hangar img {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hangar canvas {
+  opacity: 0;
+}
+[data-ready] .hangar canvas {
+  opacity: 1;
+}
+[data-ready] .hangar picture {
+  visibility: hidden;
+}
+.shade {
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #031427ed, #041831cc 23%, #02132900 56%),
+    linear-gradient(0deg, #020f1dbc, transparent 19%);
+  z-index: -1;
+}
+#mill svg {
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  width: 22px;
+  height: 22px;
+}
+#mill button,
+#mill a {
+  color: inherit;
+  font-family: inherit;
+}
+#mill :focus-visible {
+  outline-color: var(--acid);
+}
+.broadcast {
+  position: absolute;
+  left: 5.8vw;
+  top: 40%;
+  transform: translateY(-50%);
+  width: 43%;
+  pointer-events: none;
+}
+.broadcast :is(a, button) {
+  pointer-events: auto;
+}
+.broadcast :is(h1, h2) {
+  color: inherit;
+  font-size: min(4.79cqw, 9.2cqh);
+  line-height: 1.01;
+  letter-spacing: -0.054em;
+  font-weight: 710;
+  margin: 0;
+}
+.broadcast h2 {
+  font-size: min(4.29cqw, 8.5cqh);
+  max-width: 8.75em;
+  text-wrap: balance;
+}
+#mill .broadcast h2 svg {
+  width: 0.52em;
+  height: 0.52em;
+  vertical-align: 0.14em;
+  color: var(--acid);
+}
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 1em;
+  letter-spacing: 0.135em;
+  font-weight: 660;
+  font-size: clamp(13px, 1.1cqw, 18px);
+  text-transform: uppercase;
+  color: var(--acid);
+}
+.legend b {
+  width: 38px;
+  height: 1px;
+  background: currentColor;
+}
+.advance,
+.actions,
+.disc,
+.jumpbar,
+.jumpbar a,
+.plans,
+.plans button,
+.track,
+.steps,
+.steps button,
+.advance i,
+.pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.actions,
+.advance {
+  width: fit-content;
+  margin-top: clamp(18px, 4cqh, 42px);
+  gap: 14px;
+}
+#mill .advance {
+  font-weight: 640;
+  font-size: clamp(16px, 1.36cqw, 24px);
+  letter-spacing: -0.016em;
+}
+.advance i,
+#mill .disc {
+  border: 1px solid #ffffff80;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.advance i {
+  width: 50px;
+  height: 50px;
+  background: var(--green);
+  border: none;
+}
+#mill .advance:hover i,
+#mill .disc:hover,
+#mill .disc[aria-pressed='true'] {
+  background: white;
+  color: #103759;
+}
+#mill .run svg {
+  stroke: none;
+  fill: currentColor;
+  height: 17px;
+}
+#mill .run path:first-child,
+#mill .run[data-paused] path:last-child {
+  display: none;
+}
+#mill .run[data-paused] path:first-child {
+  display: block;
+}
+#mill .pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: white;
+  background: #229a40;
+  border: 2px solid white;
+  box-shadow:
+    0 0 0 6px #7de7824d,
+    0 4px 12px #02182780;
+}
+#mill .pin:hover {
+  background: #187f32;
+}
+#mill .pin svg {
+  stroke-width: 2.5;
+}
+.track {
+  position: absolute;
+  bottom: calc(var(--links) + 7.6cqh);
+  left: 5.8vw;
+  gap: 1.35vw;
+  width: min(37vw, 620px);
+}
+.steps {
+  display: flex;
+  flex: 1;
+  position: relative;
+  justify-content: space-between;
+  gap: 0.45vw;
+}
+.steps:before,
+.steps:after {
+  content: '';
+  position: absolute;
+  top: -12px;
+  height: 2px;
+  left: 0;
+  width: 100%;
+  background: #e7f1ff44;
+}
+.steps:after {
+  width: var(--progress, 0%);
+  background: var(--acid);
+}
+#mill .steps button {
+  flex-direction: column;
+  gap: 5px;
+  line-height: 1.13;
+  font-size: clamp(12px, 1.02vw, 17px);
+  font-weight: 560;
+  color: #e6f0f9;
+  min-height: 50px;
+}
+#mill .steps svg {
+  width: 29px;
+  height: 29px;
+}
+#mill .steps button:is(:hover, [aria-pressed='true']) {
+  color: var(--acid);
+}
+#mill .track .disc {
+  flex: none;
+  width: 42px;
+  height: 42px;
+}
+#mill .track .disc svg {
+  width: 20px;
+}
+
+[data-stop='5'] .broadcast {
+  inset: 4cqh 5.8vw auto;
+  width: auto;
+  transform: none;
+}
+[data-frame='5'] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+[data-frame='5'] h2 {
+  max-width: none;
+  font-size: min(3.3vw, 6.4cqh);
+}
+[data-stop='5'] .shade {
+  background: linear-gradient(#031427e6, transparent 32%, transparent 74%, #020e1ded);
+}
+.plans {
+  gap: 4px;
+  background: #021932cc;
+  border-radius: 32px;
+  border: 1px solid #ffffff59;
+  padding: 4px;
+}
+#mill .plans button {
+  border-radius: 28px;
+  gap: 9px;
+  min-height: 46px;
+  padding: 0 20px;
+  font-size: 17px;
+  font-weight: 650;
+}
+#mill .plans button[aria-pressed='true'] {
+  background: white;
+  color: #0d3058;
+}
+#mill .plans svg {
+  width: 30px;
+  height: 24px;
+}
+.jumpbar {
+  position: absolute;
+  bottom: 0;
+  height: var(--links);
+  width: 100%;
+  background: #0c2d50;
+  border-top: 1px solid #ffffff40;
+}
+.jumpbar a {
+  flex: 1;
+  font-size: clamp(15px, 1.3vw, 21px);
+  font-weight: 640;
+  height: 100%;
+  gap: 12px;
+  position: relative;
+}
+.jumpbar a + a:before {
+  content: '';
+  position: absolute;
+  left: 0;
+  height: 40%;
+  border-left: 1px solid #ffffff4d;
+}
+#mill .jumpbar svg {
+  color: var(--acid);
+  width: 18px;
+}
+#mill .jumpbar a:focus-visible {
+  outline-offset: -4px;
+}
+.jumpbar a:hover {
+  background: #15436c;
+}
+@container (max-aspect-ratio: 6/5) {
+  .broadcast {
+    top: 4cqh;
+    left: 6vw;
+    transform: none;
+    width: 88%;
+  }
+  .broadcast h1 {
+    font-size: min(9.96cqw, 6.2cqh);
+  }
+  .broadcast h2 {
+    max-width: 100%;
+    font-size: min(7.45cqw, 5.3cqh);
+    text-wrap: initial;
+  }
+  .legend {
+    font-size: 13px;
+    margin-bottom: 8px;
+  }
+  .actions,
+  .advance {
+    margin-top: 2cqh;
+    gap: 12px;
+  }
+  .advance i {
+    width: 40px;
+    height: 40px;
+  }
+  .shade {
+    background: linear-gradient(#021428fa, #031529b8 21%, transparent 39%, transparent 69%, #031122ed 94%);
+  }
+  .track,
+  [data-stop='5'] .track {
+    width: min(91vw, 520px);
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: calc(var(--links) + 2.55cqh);
+    gap: 3vw;
+  }
+  .steps:before,
+  .steps:after {
+    top: -9px;
+  }
+  #mill .steps button {
+    font-size: clamp(11px, 3.23vw, 16px);
+    min-width: 44px;
+  }
+  [data-frame='5'] {
+    flex-direction: column;
+    gap: 2cqh;
+  }
+  #mill .plans button {
+    font-size: clamp(14px, 3.8vw, 17px);
+    min-height: 42px;
+    padding: 0 14px;
+    gap: 5px;
+  }
+  #mill .plans svg {
+    width: 25px;
+  }
+}
+@media (max-width: 720px) {
+  #mill {
+    --links: clamp(48px, 6.65svh, 60px);
+  }
+  .jumpbar a {
+    font-size: clamp(11px, 3.45vw, 16px);
+    gap: 4px;
+  }
+  #mill .jumpbar svg {
+    width: 14px;
+  }
+}
+@media (max-width: 1080px) and (min-aspect-ratio: 6/5) {
+  .track {
+    width: max(338px, 41vw);
+    gap: 1vw;
+  }
+  #mill .track .disc {
+    width: 35px;
+    height: 35px;
+  }
+  #mill .steps button {
+    font-size: 11px;
+  }
+  #mill .plans button {
+    font-size: 14px;
+    padding: 0 10px;
+    min-height: 38px;
+  }
+}
+@media (max-height: 570px) and (orientation: landscape) {
+  #mill {
+    --links: 40px;
+  }
+  .broadcast {
+    top: 35%;
+  }
+  .broadcast h1,
+  .broadcast h2 {
+    font-size: min(4.6vw, 10cqh);
+  }
+  .legend {
+    font-size: 10px;
+    margin-bottom: 4px;
+  }
+  .advance,
+  .actions {
+    margin-top: 10px;
+  }
+  .track {
+    bottom: calc(var(--links) + 3cqh);
+  }
+  #mill .steps svg {
+    width: 20px;
+    height: 20px;
+  }
+  #mill .steps button {
+    min-height: 36px;
+  }
+  .steps:before,
+  .steps:after {
+    top: -4px;
+  }
+  .advance i,
+  #mill .disc {
+    width: 35px;
+    height: 35px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+#mill .jumpbar a {
+  height: 100%;
+  min-height: 0;
+  padding: 0 3px;
+  white-space: nowrap;
+  border-left: none;
+}
+#mill .inspect {
+  margin-top: 0;
+}
+#mill .pin {
+  width: 36px;
+  height: 36px;
+  box-shadow:
+    0 0 0 5px #66e28638,
+    0 4px 12px #02182780;
+}
+#mill .pin:before {
+  content: '';
+  position: absolute;
+  width: var(--leader);
+  height: 1px;
+  right: 100%;
+  background: #c6f8da;
+  pointer-events: none;
+  box-shadow: 0 1px 2px #041c35;
+}
+#mill .pin:after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  right: calc(100% + var(--leader) - 4px);
+  background: white;
+  box-shadow: 0 0 0 3px #45c86599;
+  pointer-events: none;
+}
+#mill .pin svg {
+  width: 19px;
+}
+
+#mill .compare,
+#mill .run,
+#mill .close-flight {
+  position: absolute;
+  background: #041933b3;
+  border: 1px solid #cfe9ff7d;
+  min-height: 44px;
+}
+#mill .compare {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: clamp(15px, 1.14vw, 19px);
+  font-weight: 620;
+  padding: 0 18px;
+  border-radius: 30px;
+  left: 5.8vw;
+  bottom: calc(var(--links) + 5cqh);
+}
+#mill .compare svg {
+  color: var(--acid);
+}
+#mill .compare:hover {
+  background: #173858;
+}
+#mill .run {
+  right: 4vw;
+  bottom: calc(var(--links) + 5cqh);
+}
+#mill .close-flight {
+  right: 4vw;
+  top: 3cqh;
+  z-index: 2;
+}
+#mill .pin {
+  width: 44px;
+  height: 44px;
+}
+#mill .inspect {
+  margin-top: 2cqh;
+}
+#mill .track {
+  bottom: calc(var(--links) + 5cqh);
+}
+#mill .steps button {
+  min-width: 44px;
+  text-shadow: 0 1px 4px #011328;
+}
+#mill[data-stop='5'] .broadcast {
+  right: calc(4vw + 65px);
+  top: 3cqh;
+}
+#mill[data-stop='3'] h2 {
+  max-width: 7.15em;
+}
+.hangar img {
+  object-fit: contain;
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 981px) {
+  #mill[data-stop='5'][data-ready] canvas {
+    cursor: grab;
+  }
+  #mill[data-stop='5'][data-ready] canvas:active {
+    cursor: grabbing;
+  }
+}
+@container (max-aspect-ratio:6/5) {
+  #mill .compare,
+  #mill .run,
+  #mill .track {
+    bottom: calc(var(--links) + 3cqh);
+  }
+  #mill .compare {
+    left: 5vw;
+    font-size: 15px;
+    padding-inline: 14px;
+  }
+  #mill .track {
+    transform: none;
+    left: 4vw;
+    width: min(530px, calc(92vw - 54px));
+    gap: 2vw;
+  }
+  #mill .steps button {
+    font-size: clamp(10px, 2.76vw, 14px);
+  }
+  #mill .track .disc {
+    width: 40px;
+    height: 40px;
+  }
+  #mill[data-stop='3'] h2 {
+    max-width: 100%;
+  }
+  #mill[data-stop='5'] .broadcast {
+    left: 0;
+    right: 0;
+    width: 100%;
+  }
+  #mill [data-frame='5'] h2 {
+    font-size: min(6vw, 4.4cqh);
+    padding-top: 7px;
+    min-height: 44px;
+  }
+  #mill .legend {
+    min-height: 44px;
+  }
+  #mill .plans button {
+    min-height: 46px;
+  }
+  #mill .broadcast h1 {
+    font-size: min(10.25cqw, 6.15cqh);
+  }
+  #mill .shade {
+    background: linear-gradient(#021428f2, #031529ac 20%, transparent 37%, transparent 74%, #031122df 98%);
+  }
+}
+@media (max-height: 570px) and (orientation: landscape) {
+  #mill .track {
+    bottom: calc(var(--links) + 2cqh);
+    width: min(46vw, 375px);
+  }
+  #mill .steps button {
+    font-size: 10px;
+  }
+  #mill .steps svg {
+    display: none;
+  }
+  #mill .compare,
+  #mill .run {
+    bottom: calc(var(--links) + 2cqh);
+    min-height: 38px;
+    font-size: 14px;
+  }
+  #mill .plans svg {
+    display: none;
+  }
+  #mill .plans button {
+    font-size: 13px;
+    min-height: 34px;
+  }
+  #mill .broadcast {
+    top: 36%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #mill * {
+    transition: none !important;
+  }
+}
+
+#mill .machine-hit {
+  position:absolute;
+  width:var(--hit); height:max(48px,calc(var(--hit)*.78));
+  left:calc(0px - var(--leader)); top:43%;
+  transform:translate(-40%,-50%);
+  cursor:pointer;
+}
+#mill .pin {cursor:zoom-in;touch-action:pan-y pinch-zoom}
+html:has(#ring-view[open]) {overflow:hidden;overscroll-behavior:none}
+#ring-view {
+  position:fixed;inset:0;margin:auto;
+  padding:0;border:0;overflow:hidden;
+  width:min(86vw,108dvh,1200px);
+  height:auto;aspect-ratio:1.38;
+  max-width:none;max-height:none;
+  background:#091b2c;
+  color:white;
+  border-radius:14px;
+  box-shadow:0 0 0 1px #dceafa52,0 24px 88px #0009;
+  touch-action:none;
+}
+#ring-view::backdrop {background:rgba(1,10,22,.81);backdrop-filter:blur(5px);touch-action:none}
+#ring-view canvas,.ring-still {position:absolute;inset:0;width:100%;height:100%}
+#ring-view[data-static] .ring-still {background:url('/vendor/plant/section.webp') center/contain no-repeat}
+#ring-view:has(canvas) .ring-still {display:none}
+#ring-view button {
+  display:grid;place-items:center;
+  border:1px solid #fff7;background:#041322d9;
+  border-radius:50%;color:white;
+  width:48px;height:48px;position:absolute;top:14px;right:14px;cursor:pointer
+}
+#ring-view button:hover {background:#153551}
+#ring-view button:focus-visible {outline:3px solid #73e492;outline-offset:3px}
+@media (max-aspect-ratio:1/1) {
+  #ring-view {width:min(calc(100vw - 48px),72dvh);aspect-ratio:.94}
+  #ring-view button {right:8px;top:8px;width:44px;height:44px}
+}
+#mill .plan-detail {
+  position:absolute;bottom:calc(var(--links) + 5cqh);left:5.8vw;
+  display:flex;gap:10px;align-items:center;justify-content:center;
+  min-height:46px;padding:8px 18px;
+  font-size:clamp(15px,1.14vw,19px);font-weight:650;
+  color:white;background:#041933dd;border:1px solid #cfe9ff8c;border-radius:30px;
+}
+#mill .plan-detail svg {color:var(--acid)}
+#mill .plan-detail:hover {background:#173858}
+@container (max-aspect-ratio: 6/5) {
+ #mill .plan-detail {left:50%;transform:translateX(-50%);white-space:nowrap;bottom:calc(var(--links) + 3cqh)}
+}
+#ring-view[data-static] {aspect-ratio:1.38}

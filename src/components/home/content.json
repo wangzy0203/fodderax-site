@@ -1,0 +1,1115 @@
+{
+  "locale": "en",
+  "dir": "ltr",
+  "brand": "Fodderax",
+  "nav": {
+    "skipToContent": "Skip to main content",
+    "brandAriaLabel": "Fodderax Home",
+    "brandLogoAlt": "Fodderax",
+    "primaryAriaLabel": "Primary navigation",
+    "topbarAriaLabel": "Direct contact and language",
+    "items": [
+      {
+        "key": "home",
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "key": "solutions",
+        "label": "Solutions & Cases",
+        "href": "/solutions/",
+        "menuAriaLabel": "Solutions and project cases menu"
+      },
+      {
+        "key": "products",
+        "label": "Products",
+        "href": "/products/",
+        "menuAriaLabel": "Product categories menu"
+      },
+      {
+        "key": "about",
+        "label": "About Us",
+        "href": "/about/"
+      },
+      {
+        "key": "service",
+        "label": "Service",
+        "href": "/service/"
+      },
+      {
+        "key": "news",
+        "label": "News",
+        "href": "/news/"
+      },
+      {
+        "key": "contact",
+        "label": "Contact",
+        "href": "/contact/",
+        "menuAriaLabel": "Contact and distributor menu"
+      }
+    ],
+    "dropdownOverrides": {
+      "productsCatalogueTitle": "2026 Catalogue (44P)",
+      "productsCatalogueSub": "All 4 pillars, core FX models, and line auxiliaries in one PDF",
+      "productsCatalogueAlt": "Fodderax 2026 Product Catalogue cover",
+      "productsCatalogueCta": "Download PDF",
+      "productsViewAll": "View All 35 Machines",
+      "solutionsHeading": "Solutions",
+      "solutionsGuidesHeading": "Line & Country Guides",
+      "solutionsCasesLabel": "Project Cases",
+      "solutionsCasesSub": "Existing solutions archive and process reference",
+      "contactUsLabel": "Contact Us",
+      "contactUsSub": "Direct inquiry, WhatsApp, and visits by appointment",
+      "distributorLabel": "Become a Distributor",
+      "distributorSub": "Regional dealer and importer partnership"
+    },
+    "actions": {
+      "searchLabel": "Search",
+      "searchAriaLabel": "Search products and solutions",
+      "languageLabel": "Language",
+      "languageButtonAriaLabel": "Select language",
+      "languageMenuAriaLabel": "Available languages",
+      "quoteLabel": "Get a Quote",
+      "openMenuAriaLabel": "Open navigation menu",
+      "closeMenuAriaLabel": "Close navigation menu"
+    },
+    "search": {
+      "dialogAriaLabel": "Site search",
+      "inputAriaLabel": "Search FX machines or solutions",
+      "placeholder": "Search 35 FX models or solutions (e.g. FX-PM, FX-EX, FX-TT, TMR)...",
+      "closeAriaLabel": "Close search",
+      "emptyMessage": "No matching machines or solutions found for \"{query}\".",
+      "emptyCta": "Request a Quote"
+    },
+    "mobileDrawer": {
+      "dialogAriaLabel": "Mobile navigation menu",
+      "solutionsAll": "All Solutions & Cases",
+      "productsAll": "All 35 FX Models",
+      "productsCountSuffix": "35 FX Models",
+      "casesLink": "Project Cases",
+      "languageAriaLabel": "Language switcher",
+      "quoteLabel": "Get a Quote"
+    }
+  },
+  "hero": {
+    "sectionId": "mill",
+    "sectionAriaLabel": "Feed mill building cutaway",
+    "h1Lines": [
+      "Commercial Feed",
+      "Mill & Pellet Lines"
+    ],
+    "primaryCta": {
+      "label": "View Process & Sizing",
+      "href": "#solutions"
+    },
+    "quickLinksAriaLabel": "Jump to main homepage sections",
+    "quickLinks": [
+      {
+        "key": "lines",
+        "label": "Feed Lines",
+        "href": "#feed-lines",
+        "ariaLabel": "Jump to feed production lines"
+      },
+      {
+        "key": "ranch",
+        "label": "Farm Feeding",
+        "href": "#ranch-feeding",
+        "ariaLabel": "Jump to ranch feeding equipment"
+      },
+      {
+        "key": "equipment",
+        "label": "Find Equipment",
+        "href": "#product-showcase",
+        "ariaLabel": "Jump to featured FX equipment"
+      }
+    ],
+    "cutawayToggle": {
+      "openLabel": "Open building cutaway",
+      "resetLabel": "Reset building cutaway"
+    },
+    "callouts": {
+      "mixer": "Twin-Shaft Paddle Mixer",
+      "pelletMill": "Ring-Die Pellet Mill",
+      "pelletMillAction": "Process Flow",
+      "pelletMillHref": "#solutions",
+      "pelletMillTargetAriaLabel": "Ring-Die Pellet Mill"
+    },
+    "media": {
+      "cutawayAlt": "Cutaway illustration of a steel-tower feed mill building",
+      "wallOverlayAlt": "",
+      "brandMarkOverlayAlt": ""
+    }
+  },
+  "layoutStage": {
+    "sectionId": "solutions",
+    "heading": "View Process & Sizing",
+    "switcherGroupAriaLabel": "Plant layout comparison",
+    "layouts": {
+      "tower": {
+        "label": "Steel-Tower",
+        "ariaLabel": "Show steel-tower plant layout",
+        "fallbackAlt": "3D schematic of a steel-tower feed pellet line"
+      },
+      "flat": {
+        "label": "Flat-Floor",
+        "ariaLabel": "Show flat-floor plant layout",
+        "fallbackAlt": "3D schematic of a flat-floor feed pellet line"
+      }
+    },
+    "inspectPelletMill": {
+      "label": "Ring-Die Pellet Mill",
+      "ariaLabel": "Open ring-die pellet mill cutaway"
+    },
+    "pelletDialog": {
+      "titleId": "die-title",
+      "title": "Ring-Die Pellet Mill",
+      "titleHref": "/products/ring-die-pellet-mill/",
+      "closeAriaLabel": "Close pellet mill view",
+      "playAriaLabel": "Play pelleting animation",
+      "pauseAriaLabel": "Pause pelleting animation",
+      "resetAriaLabel": "Reset pelleting view",
+      "fallbackAlt": "3D cutaway schematic of a ring-die pellet mill"
+    },
+    "optionalSchematicNote": "Conceptual 3D illustration for process reference."
+  },
+  "dualBusiness": {
+    "sectionId": "business-lines",
+    "headingId": "business-lines-heading",
+    "sectionAriaLabel": "Core feed production lines and ranch feeding equipment",
+    "visualDisclosure": "Conceptual design illustrations for local preview only, not customer site photos.",
+    "linesColumn": {
+      "sectionId": "feed-lines",
+      "heading": "Feed Production Lines",
+      "listAriaLabel": "Four feed production line types",
+      "items": [
+        {
+          "key": "poultry",
+          "title": "Poultry Feed Pelleting",
+          "audience": "Broilers, layers, and ducks",
+          "stages": "Grind · Mix · Pellet · Cool · Crumble",
+          "href": "#detail-poultry",
+          "fallbackHref": "/solutions/1-5-tph-feed-pellet-production-line/",
+          "detailId": "detail-poultry",
+          "ctaLabel": "View Setup",
+          "media": {
+            "alt": "Design illustration of a multi-level poultry feed pellet line with two ring-die mills and small yellow cylindrical pellets in a tray",
+            "caption": "Design illustration. Poultry pellet line and finished pellets."
+          }
+        },
+        {
+          "key": "cattle-sheep-pellet",
+          "title": "Cattle & Sheep Pelleting",
+          "audience": "Beef cattle, dairy cattle, sheep, and goats",
+          "stages": "Coarse grind · Molasses mix · Pellet · Cool",
+          "href": "#detail-cattle-sheep-pellet",
+          "fallbackHref": "/solutions/1-5-tph-feed-pellet-production-line/",
+          "detailId": "detail-cattle-sheep-pellet",
+          "ctaLabel": "View Setup",
+          "media": {
+            "alt": "Design illustration of a cattle and sheep feed pellet line with overhead bin, mixer, ring-die mill, and coarse greenish-brown pellets in a scoop",
+            "caption": "Design illustration. Ruminant pellet line and finished pellets."
+          }
+        },
+        {
+          "key": "aquafeed",
+          "title": "Aquafeed Extrusion",
+          "audience": "Floating fish feed (tilapia, catfish, carp, bass)",
+          "stages": "Fine grind · Extrude · Belt dry · Coat · Cool",
+          "href": "#detail-aquafeed",
+          "fallbackHref": "/solutions/commercial-feed-aqua/",
+          "detailId": "detail-aquafeed",
+          "ctaLabel": "View Setup",
+          "media": {
+            "alt": "Design illustration of an aquafeed extruder, multi-layer belt dryer, and round brown pellets floating in a glass dish of water",
+            "caption": "Design illustration. Floating fish feed extrusion and belt drying."
+          }
+        },
+        {
+          "key": "pet-food",
+          "title": "Dry Pet Food Extrusion",
+          "audience": "Dry dog and cat kibble",
+          "stages": "Twin-screw extrude · Belt dry · Coat · Cool",
+          "href": "#detail-pet-food",
+          "fallbackHref": "#detail-pet-food",
+          "detailId": "detail-pet-food",
+          "ctaLabel": "View Setup",
+          "media": {
+            "alt": "Design illustration of a dry pet food extruder, belt dryer, coating drum, and triangular brown kibble pieces on a mesh belt",
+            "caption": "Design illustration. Dry kibble extrusion, drying, and coating."
+          }
+        }
+      ]
+    },
+    "ranchColumn": {
+      "sectionId": "ranch-feeding",
+      "heading": "Ranch Feeding Equipment",
+      "audience": "Dairy farms, beef feedlots, and sheep or goat ranches",
+      "summary": "Daily silage unloading, weighed TMR mixing, and bunk dispensing.",
+      "detailId": "detail-ranch-feeding",
+      "media": {
+        "alt": "Design illustration of a tractor-towed vertical TMR mixer wagon discharging mixed forage along a dairy barn feed rail",
+        "caption": "Design illustration. On-farm TMR mixing and bunk discharge."
+      },
+      "stepsAriaLabel": "Three ranch feeding stages",
+      "steps": [
+        {
+          "key": "unload",
+          "stage": "Unloading",
+          "equipment": "Silage Pit Unloader (FX-SU)",
+          "href": "/products/silage-pit-unloader/"
+        },
+        {
+          "key": "mix",
+          "stage": "TMR Mixing",
+          "equipment": "TMR Mixers (FX-TT / FX-TV / FX-TH)",
+          "href": "/solutions/tmr-feed-mixer-manufacturer/"
+        },
+        {
+          "key": "dispense",
+          "stage": "Bunk Dispensing",
+          "equipment": "Feed Delivery Dispenser (FX-FD)",
+          "href": "/products/feed-delivery-dispenser/"
+        }
+      ],
+      "mobileStepLine": "Unload · Mix TMR · Dispense",
+      "cta": {
+        "label": "Ranch Feeding Solutions",
+        "href": "/solutions/ruminant-forage-tmr/"
+      },
+      "detailCta": {
+        "label": "Selection Notes",
+        "href": "#detail-ranch-feeding"
+      }
+    },
+    "stageStrip": {
+      "label": "Find equipment by stage",
+      "href": "#product-showcase",
+      "ariaLabel": "Filter or jump to equipment by process stage",
+      "items": [
+        {
+          "key": "grinding",
+          "label": "Grinding",
+          "href": "#product-showcase",
+          "pageHref": "/products/water-drop-hammer-mill/"
+        },
+        {
+          "key": "mixing",
+          "label": "Mixing",
+          "href": "#product-showcase",
+          "pageHref": "/products/twin-shaft-paddle-mixer/"
+        },
+        {
+          "key": "pelleting",
+          "label": "Pelleting",
+          "href": "#product-showcase",
+          "pageHref": "/products/ring-die-pellet-mill/"
+        },
+        {
+          "key": "extrusion",
+          "label": "Extrusion",
+          "href": "#product-showcase",
+          "pageHref": "/products/feed-aquafeed-extruder/"
+        },
+        {
+          "key": "farm-feeding",
+          "label": "Farm Feeding",
+          "href": "#product-showcase",
+          "pageHref": "/products/cattle-sheep-forage-tmr/"
+        }
+      ]
+    },
+    "detailsHeading": "Process & Selection Notes",
+    "detailsToggleOpen": "Show selection notes",
+    "detailsToggleClose": "Hide selection notes",
+    "detailsEquipmentLabel": "Key machines",
+    "detailsSolutionLabel": "Related pages",
+    "details": [
+      {
+        "id": "detail-poultry",
+        "key": "poultry",
+        "title": "Poultry Feed Pelleting",
+        "scope": "Broilers, layers, and ducks · Mash, pellets, or chick crumbles",
+        "summary": "Commercial poultry lines grind grain, blend formula, and run steam-conditioned ring-die pelleting followed by counterflow cooling. Layer mash can bypass the pellet mill directly to bagging, while starter feed adds post-cooler crumbling and grading. Smaller farms can start with a boiler-free flat-die workshop.",
+        "scaleNote": "On-farm self-mix workshops cover 0.3–3 t/h; commercial pellet lines cover 1–10 t/h (industry reference).",
+        "equipmentLinks": [
+          {
+            "label": "FX-WD Hammer Mill",
+            "href": "/products/water-drop-hammer-mill/"
+          },
+          {
+            "label": "FX-MP Paddle Mixer",
+            "href": "/products/twin-shaft-paddle-mixer/"
+          },
+          {
+            "label": "FX-PM Ring-Die Mill",
+            "href": "/products/ring-die-pellet-mill/"
+          },
+          {
+            "label": "FX-CL Pellet Cooler",
+            "href": "/products/counterflow-pellet-cooler/"
+          },
+          {
+            "label": "FX-CR Crumbler & Sieve",
+            "href": "/products/pellet-crumbler-grading-sieve/"
+          },
+          {
+            "label": "FX-PF Flat-Die Mill",
+            "href": "/products/flat-die-pellet-mill/"
+          }
+        ],
+        "solutionLinks": [
+          {
+            "label": "1–5 t/h Pellet Line",
+            "href": "/solutions/1-5-tph-feed-pellet-production-line/"
+          },
+          {
+            "label": "Commercial Feed Mills",
+            "href": "/solutions/commercial-feed-aqua/"
+          },
+          {
+            "label": "On-Farm Poultry Workshops",
+            "href": "/solutions/on-farm-poultry-feed/"
+          }
+        ],
+        "inquiryPreset": {
+          "ctaLabel": "Inquire About Poultry Line",
+          "quoteContext": "Poultry Feed Pellet Line",
+          "note": "Interested in a poultry feed pellet line. Please share matching options."
+        }
+      },
+      {
+        "id": "detail-cattle-sheep-pellet",
+        "key": "cattle-sheep-pellet",
+        "title": "Cattle & Sheep Pelleting",
+        "scope": "Compound concentrate pellets or high-fiber forage pellets",
+        "summary": "Ruminant concentrate lines use coarse grinding, optional heated molasses blending, larger-hole horizontal ring-die pelleting (typically 5–8 mm), and cooling. High-fiber pure alfalfa or hay pellets take a separate vertical ring-die route with rotary drying when incoming forage is wet. Both differ from daily on-farm TMR mixing.",
+        "scaleNote": "No standalone ruminant-concentrate page exists yet; review 1–5 t/h and commercial mill pages, or the alfalfa line for high-fiber grass.",
+        "equipmentLinks": [
+          {
+            "label": "FX-WD Hammer Mill",
+            "href": "/products/water-drop-hammer-mill/"
+          },
+          {
+            "label": "FX-MP Paddle Mixer",
+            "href": "/products/twin-shaft-paddle-mixer/"
+          },
+          {
+            "label": "FX-PM Ring-Die Mill",
+            "href": "/products/ring-die-pellet-mill/"
+          },
+          {
+            "label": "FX-PV Vertical Ring-Die Mill",
+            "href": "/products/vertical-ring-die-pellet-mill/"
+          },
+          {
+            "label": "FX-DR Feed Dryer",
+            "href": "/products/feed-belt-rotary-dryer/"
+          },
+          {
+            "label": "FX-CL Pellet Cooler",
+            "href": "/products/counterflow-pellet-cooler/"
+          }
+        ],
+        "solutionLinks": [
+          {
+            "label": "1–5 t/h Pellet Line",
+            "href": "/solutions/1-5-tph-feed-pellet-production-line/"
+          },
+          {
+            "label": "Commercial Feed Mills",
+            "href": "/solutions/commercial-feed-aqua/"
+          },
+          {
+            "label": "Alfalfa & Grass Pellet Line",
+            "href": "/solutions/alfalfa-grass-pellet-line/"
+          }
+        ],
+        "inquiryPreset": {
+          "ctaLabel": "Inquire About Cattle & Sheep Line",
+          "quoteContext": "Cattle & Sheep Feed Pellet Line",
+          "note": "Interested in a cattle and sheep feed pellet line. Please share matching options."
+        }
+      },
+      {
+        "id": "detail-aquafeed",
+        "key": "aquafeed",
+        "title": "Aquafeed Extrusion",
+        "scope": "Floating fish feed · Single-screw or twin-screw extrusion",
+        "summary": "Floating feed for tilapia, catfish, carp, and bass requires fine grinding, single- or twin-screw extrusion, multi-layer belt drying to cut moisture before storage, oil coating, and cooling. Sinking shrimp and crab feed takes a separate small-hole ring-die pelleting route with conditioning and stabilizing.",
+        "scaleNote": "Site FX-EX models list 120–1,000 kg/h floating fish feed output (industry reference). Contact us for higher-capacity or sinking-feed configurations.",
+        "equipmentLinks": [
+          {
+            "label": "FX-WD Hammer Mill",
+            "href": "/products/water-drop-hammer-mill/"
+          },
+          {
+            "label": "FX-MP Paddle Mixer",
+            "href": "/products/twin-shaft-paddle-mixer/"
+          },
+          {
+            "label": "FX-EX Aquafeed Extruder",
+            "href": "/products/feed-aquafeed-extruder/"
+          },
+          {
+            "label": "FX-DR Belt Dryer",
+            "href": "/products/feed-belt-rotary-dryer/"
+          },
+          {
+            "label": "FX-CL Pellet Cooler",
+            "href": "/products/counterflow-pellet-cooler/"
+          }
+        ],
+        "solutionLinks": [
+          {
+            "label": "Commercial & Aqua Solutions",
+            "href": "/solutions/commercial-feed-aqua/"
+          },
+          {
+            "label": "All Solutions",
+            "href": "/solutions/"
+          }
+        ],
+        "inquiryPreset": {
+          "ctaLabel": "Inquire About Aquafeed Line",
+          "quoteContext": "Aquafeed Extrusion Line",
+          "note": "Interested in an aquafeed extrusion line. Please share matching options."
+        }
+      },
+      {
+        "id": "detail-pet-food",
+        "key": "pet-food",
+        "title": "Dry Pet Food Extrusion",
+        "scope": "Dry dog and cat kibble · Twin-screw extrusion",
+        "summary": "Dry pet kibble is produced by twin-screw extrusion, multi-layer belt drying, oil and flavor coating, and cooling. This dedicated extrusion line is separate from ring-die livestock pellet mills. Share kibble shape, target output, and formula fat content for a matched line proposal.",
+        "scaleNote": "No dedicated pet food solution page is published yet. Use the FX-EX and FX-DR pages below or send an inquiry for coating and packaging pairing.",
+        "equipmentLinks": [
+          {
+            "label": "FX-MP Paddle Mixer",
+            "href": "/products/twin-shaft-paddle-mixer/"
+          },
+          {
+            "label": "FX-EX Twin-Screw Extruder",
+            "href": "/products/feed-aquafeed-extruder/"
+          },
+          {
+            "label": "FX-DR Belt Dryer",
+            "href": "/products/feed-belt-rotary-dryer/"
+          }
+        ],
+        "solutionLinks": [
+          {
+            "label": "Commercial & Aqua Solutions",
+            "href": "/solutions/commercial-feed-aqua/"
+          },
+          {
+            "label": "All Solutions",
+            "href": "/solutions/"
+          }
+        ],
+        "inquiryPreset": {
+          "ctaLabel": "Inquire About Pet Food Line",
+          "quoteContext": "Dry Pet Food Extrusion Line",
+          "note": "Interested in a dry pet food extrusion line. Please share matching options."
+        }
+      },
+      {
+        "id": "detail-ranch-feeding",
+        "key": "ranch-feeding",
+        "title": "Ranch Feeding Equipment",
+        "scope": "Daily forage preparation, TMR mixing, and bunk dispensing",
+        "summary": "Built for daily herd feeding on the farm, separate from bagged pellet manufacturing. Match bunker-silo unloading (FX-SU), weighed TMR mixing (stationary vertical FX-TV, tractor-towed FX-TT, or low-height horizontal FX-TH), and narrow-aisle bunk dispensing (FX-FD) to herd size, barn clearance, and available tractor or electric power.",
+        "scaleNote": "Forage cutting, shredding, and wrapped silage baling (FX-CC, FX-SR, FX-RB) connect upstream when harvesting or storing roughage on site.",
+        "equipmentLinks": [
+          {
+            "label": "FX-SU Silage Pit Unloader",
+            "href": "/products/silage-pit-unloader/"
+          },
+          {
+            "label": "FX-TT Trailed TMR Wagon",
+            "href": "/products/trailed-tmr-mixer-wagon/"
+          },
+          {
+            "label": "FX-TV Vertical TMR Mixer",
+            "href": "/products/vertical-tmr-mixer/"
+          },
+          {
+            "label": "FX-TH Horizontal TMR Mixer",
+            "href": "/products/horizontal-tmr-mixer/"
+          },
+          {
+            "label": "FX-FD Feed Dispenser",
+            "href": "/products/feed-delivery-dispenser/"
+          }
+        ],
+        "solutionLinks": [
+          {
+            "label": "Cattle & Sheep Forage & TMR",
+            "href": "/solutions/ruminant-forage-tmr/"
+          },
+          {
+            "label": "TMR Feed Mixers (3–20 m³)",
+            "href": "/solutions/tmr-feed-mixer-manufacturer/"
+          },
+          {
+            "label": "All Forage & TMR Machines",
+            "href": "/products/cattle-sheep-forage-tmr/"
+          }
+        ],
+        "inquiryPreset": {
+          "ctaLabel": "Inquire About Farm Feeding",
+          "quoteContext": "Cattle & Sheep Forage, TMR & Bedding",
+          "note": "Interested in cattle and sheep farm feeding or TMR equipment."
+        }
+      }
+    ],
+    "otherScenarios": {
+      "label": "More options",
+      "links": [
+        {
+          "label": "Alfalfa & Grass Pellet Line",
+          "href": "/solutions/alfalfa-grass-pellet-line/"
+        },
+        {
+          "label": "Retrofit & Smart Upgrade",
+          "href": "/solutions/retrofit-smart-upgrade/"
+        },
+        {
+          "label": "Explore All Solutions",
+          "href": "/solutions/"
+        }
+      ]
+    }
+  },
+  "products": {
+    "sectionId": "product-showcase",
+    "headingId": "product-showcase-heading",
+    "eyebrow": "Product Center",
+    "heading": "Core FX-Series Equipment",
+    "intro": "Eight representative machines across grinding, mixing, pelleting, extrusion, cooling, bagging, and ranch feeding.",
+    "specBasisNote": "Industry reference values. Final specifications are confirmed per order.",
+    "filterAllLabel": "All 8",
+    "items": [
+      {
+        "fxCode": "FX-WD",
+        "name": "Water-Drop Hammer Mill",
+        "stage": "Grinding",
+        "stageKey": "grinding",
+        "specLabel": "Maize output",
+        "keySpec": "2.5–20.0 t/h",
+        "href": "/products/water-drop-hammer-mill/",
+        "alt": "Fodderax FX-WD Water-Drop Hammer Mill"
+      },
+      {
+        "fxCode": "FX-MP",
+        "name": "Twin-Shaft Paddle Mixer",
+        "stage": "Mixing",
+        "stageKey": "mixing",
+        "specLabel": "Batch capacity",
+        "keySpec": "250–2,000 kg/batch",
+        "href": "/products/twin-shaft-paddle-mixer/",
+        "alt": "Fodderax FX-MP Twin-Shaft Paddle Mixer"
+      },
+      {
+        "fxCode": "FX-PM",
+        "name": "Ring-Die Pellet Mill",
+        "stage": "Pelleting",
+        "stageKey": "pelleting",
+        "specLabel": "Pellet output",
+        "keySpec": "1.0–12.0 t/h",
+        "href": "/products/ring-die-pellet-mill/",
+        "alt": "Fodderax FX-PM Ring-Die Pellet Mill"
+      },
+      {
+        "fxCode": "FX-EX",
+        "name": "Feed & Aquafeed Extruder",
+        "stage": "Extrusion",
+        "stageKey": "extrusion",
+        "specLabel": "Floating feed output",
+        "keySpec": "120–1,000 kg/h",
+        "href": "/products/feed-aquafeed-extruder/",
+        "alt": "Fodderax FX-EX Feed & Aquafeed Extruder"
+      },
+      {
+        "fxCode": "FX-CL",
+        "name": "Counterflow Pellet Cooler",
+        "stage": "Cooling",
+        "stageKey": "pelleting",
+        "specLabel": "Cooling capacity",
+        "keySpec": "1.5–12.0 t/h",
+        "href": "/products/counterflow-pellet-cooler/",
+        "alt": "FX-CL counterflow pellet cooler on a plain background"
+      },
+      {
+        "fxCode": "FX-BG",
+        "name": "Automatic Quantitative Bagging Scale",
+        "stage": "Bagging",
+        "stageKey": "pelleting",
+        "specLabel": "Bag weight range",
+        "keySpec": "10–50 kg/bag",
+        "href": "/products/automatic-bagging-scale/",
+        "alt": "FX-BG automatic quantitative bagging scale on a plain background"
+      },
+      {
+        "fxCode": "FX-TT",
+        "name": "Trailed TMR Mixer Wagon",
+        "stage": "Farm Feeding",
+        "stageKey": "farm-feeding",
+        "specLabel": "Chamber volume",
+        "keySpec": "5–20 m³",
+        "href": "/products/trailed-tmr-mixer-wagon/",
+        "alt": "Fodderax FX-TT Trailed TMR Mixer Wagon"
+      },
+      {
+        "fxCode": "FX-FD",
+        "name": "Feed Delivery Dispenser",
+        "stage": "Farm Feeding",
+        "stageKey": "farm-feeding",
+        "specLabel": "Hopper volume",
+        "keySpec": "1.5–5.0 m³",
+        "href": "/products/feed-delivery-dispenser/",
+        "alt": "Fodderax FX-FD Feed Delivery Dispenser"
+      }
+    ],
+    "cardCtaLabel": "View Specs",
+    "actions": {
+      "allProducts": {
+        "label": "Browse All 35 Models",
+        "href": "/products/"
+      },
+      "catalogue": {
+        "label": "Download 2026 PDF Catalogue",
+        "href": "/downloads/fodderax-catalogue-2026-en.pdf"
+      },
+      "search": {
+        "label": "Search Equipment",
+        "ariaLabel": "Search FX machines and solutions",
+        "targetId": "searchOverlay"
+      }
+    }
+  },
+  "videos": {
+    "sectionId": "process-explainers",
+    "headingId": "process-explainers-heading",
+    "eyebrow": "Process Animations · Industry Reference",
+    "heading": "Six Process Animations",
+    "coverageNote": "Current animations cover forage, TMR, ruminant, and poultry lines. Contact us for aquafeed or pet food process details.",
+    "previewHint": "One silent preview plays at a time. Select a card to watch the full animation.",
+    "note": "All six videos are 2D process animations for industry reference only, with final configurations confirmed per project.",
+    "unavailableNote": "Video playback is unavailable in this preview. Use the links below to view matching solutions.",
+    "galleryAriaLabel": "Six feed and forage process animations",
+    "displayOrder": [
+      "06",
+      "05",
+      "04",
+      "03",
+      "02",
+      "01"
+    ],
+    "cards": [
+      {
+        "id": "06",
+        "shortTitle": "Tower Poultry",
+        "duration": "1:14",
+        "approvedTitle": "Steel-Tower Poultry Feed Pellet Line (6–10 t/h)",
+        "openAriaLabel": "Watch Steel-Tower Poultry Feed Pellet Line (6–10 t/h), 1:14"
+      },
+      {
+        "id": "05",
+        "shortTitle": "Flat-Floor Poultry",
+        "duration": "1:16",
+        "approvedTitle": "Flat-Floor Poultry Feed Pellet Line (1–2 t/h)",
+        "openAriaLabel": "Watch Flat-Floor Poultry Feed Pellet Line (1–2 t/h), 1:16"
+      },
+      {
+        "id": "04",
+        "shortTitle": "Tower Cattle & Sheep",
+        "duration": "1:18",
+        "approvedTitle": "Commercial Ruminant Feed Pellet Line (2–10 t/h)",
+        "openAriaLabel": "Watch Commercial Ruminant Feed Pellet Line (2–10 t/h), 1:18"
+      },
+      {
+        "id": "03",
+        "shortTitle": "Flat-Floor Cattle & Sheep",
+        "duration": "1:17",
+        "approvedTitle": "Flat-Floor Ruminant Feed Pellet Line (1–3 t/h)",
+        "openAriaLabel": "Watch Flat-Floor Ruminant Feed Pellet Line (1–3 t/h), 1:17"
+      },
+      {
+        "id": "02",
+        "shortTitle": "Alfalfa Pelleting",
+        "duration": "1:04",
+        "approvedTitle": "Ground-Level Forage & Alfalfa Pellet Line",
+        "openAriaLabel": "Watch Ground-Level Forage & Alfalfa Pellet Line, 1:04"
+      },
+      {
+        "id": "01",
+        "shortTitle": "Ranch TMR",
+        "duration": "1:08",
+        "approvedTitle": "Cattle & Sheep Forage-to-TMR Workflow",
+        "openAriaLabel": "Watch Cattle & Sheep Forage-to-TMR Workflow, 1:08"
+      }
+    ],
+    "browseCta": {
+      "label": "Explore All Solutions",
+      "href": "/solutions/"
+    },
+    "previewControls": {
+      "toggleAriaLabel": "Toggle silent motion preview",
+      "enable": "Enable preview",
+      "disable": "Disable preview",
+      "start": "Preview",
+      "stop": "Stop preview"
+    },
+    "modal": {
+      "titleId": "processExplainerModalTitle",
+      "closeAriaLabel": "Close video player"
+    },
+    "extraControls": {
+      "playVideo": "Play video",
+      "pauseVideo": "Pause video",
+      "previousVideo": "Previous video",
+      "nextVideo": "Next video",
+      "muteAudio": "Mute audio",
+      "unmuteAudio": "Unmute audio",
+      "enterFullscreen": "Enter full screen",
+      "exitFullscreen": "Exit full screen",
+      "requestLineSizing": "Request Line Sizing"
+    }
+  },
+  "serviceAndDelivery": {
+    "sectionId": "global-delivery",
+    "headingId": "global-delivery-heading",
+    "eyebrow": "Service & Logistics",
+    "heading": "Overseas Delivery & Support",
+    "intro": "Support runs from pre-order sizing and export shipping to startup manuals and replacement wear parts.",
+    "items": [
+      {
+        "key": "selection",
+        "title": "Selection & Layout",
+        "description": "Model matching based on raw materials, target output, and local power supply, with layout guidance before order."
+      },
+      {
+        "key": "shipping",
+        "title": "Export Shipping",
+        "description": "Ocean container, LCL crate, or overland rail routing arranged with commercial invoice, packing list, and bill of lading or waybill."
+      },
+      {
+        "key": "startup",
+        "title": "Startup & Manuals",
+        "description": "English manuals, wiring diagrams, and remote video startup guidance, with on-site commissioning arranged per contract."
+      },
+      {
+        "key": "parts",
+        "title": "Wear Parts Supply",
+        "description": "Replacement blades, hammers, screens, dies, knives, and belts matched by FX model code, with spare sets confirmed at purchase."
+      }
+    ],
+    "scopeNote": "Lead times, trade terms, warranty terms, and on-site service scope are confirmed in the order contract.",
+    "links": [
+      {
+        "label": "Service & Support",
+        "href": "/service/"
+      },
+      {
+        "label": "Shipping & Delivery",
+        "href": "/service/#delivery"
+      },
+      {
+        "label": "Spare Parts",
+        "href": "/service/#parts"
+      },
+      {
+        "label": "Service FAQ",
+        "href": "/service/#faq"
+      }
+    ]
+  },
+  "technicalGuides": {
+    "sectionId": "technical-guides",
+    "headingId": "technical-guides-heading",
+    "eyebrow": "Resources",
+    "heading": "Technical Guides",
+    "readCtaLabel": "Read Guide",
+    "viewAllCta": {
+      "label": "View All News & Guides",
+      "href": "/news/"
+    },
+    "items": [
+      {
+        "slug": "1-5-tph-feed-pellet-line-equipment-power-shed-height",
+        "category": "Buying Guide",
+        "title": "1–5 t/h Feed Pellet Line: Equipment, Power & Shed Height",
+        "summary": "Core machines, shed height, power planning, and container loading reference for a 1–5 t/h pellet line.",
+        "readTime": "7 min read",
+        "href": "/news/1-5-tph-feed-pellet-line-equipment-power-shed-height/"
+      },
+      {
+        "slug": "cattle-sheep-tmr-feed-mixer-sizing-guide",
+        "category": "Buying Guide",
+        "title": "Cattle & Sheep TMR Mixer Sizing Guide (3–20 m³)",
+        "summary": "Match vertical, trailed, and horizontal TMR mixers to herd count, barn alley width, and power source.",
+        "readTime": "7 min read",
+        "href": "/news/cattle-sheep-tmr-feed-mixer-sizing-guide/"
+      },
+      {
+        "slug": "ring-die-vs-flat-die-feed-pellet-mill",
+        "category": "Buying Guide",
+        "title": "Ring-Die vs. Flat-Die Feed Pellet Mill",
+        "summary": "Compare boiler-free flat-die and steam-conditioned ring-die pellet mills by scale, die wear, and upgrade steps.",
+        "readTime": "7 min read",
+        "href": "/news/ring-die-vs-flat-die-feed-pellet-mill/"
+      }
+    ]
+  },
+  "inquiry": {
+    "sectionId": "machine-finder",
+    "headingId": "inquiry-heading",
+    "eyebrow": "Get a Quote",
+    "heading": "Tell Us What You Need to Process",
+    "intro": "Share your feed type, raw material, target capacity, and local voltage. We will follow up with a matching setup and quotation.",
+    "directContact": {
+      "whatsappLabel": "WhatsApp: +86 175 0399 6333",
+      "whatsappDisplay": "+86 175 0399 6333",
+      "email": "sales@fodderax.com",
+      "emailHref": "mailto:sales@fodderax.com",
+      "phoneHref": "tel:+8617503996333",
+      "location": "Zhengzhou, Henan, China",
+      "hours": "Mon–Sat 8:00–18:00 (GMT+8)"
+    },
+    "quickTopicsAriaLabel": "Quick inquiry topics",
+    "quickTopics": [
+      {
+        "label": "Poultry Feed Pellet Line",
+        "productValue": "Poultry Feed Pellet Line",
+        "note": "Interested in a poultry feed pellet line. Please share matching options."
+      },
+      {
+        "label": "Cattle & Sheep Pellet Line",
+        "productValue": "Cattle & Sheep Feed Pellet Line",
+        "note": "Interested in a cattle and sheep feed pellet line. Please share matching options."
+      },
+      {
+        "label": "Aquafeed Extrusion Line",
+        "productValue": "Aquafeed Extrusion Line",
+        "note": "Interested in an aquafeed extrusion line. Please share matching options."
+      },
+      {
+        "label": "Pet Food Extrusion Line",
+        "productValue": "Dry Pet Food Extrusion Line",
+        "note": "Interested in a dry pet food extrusion line. Please share matching options."
+      },
+      {
+        "label": "Farm Forage & TMR Equipment",
+        "productValue": "Cattle & Sheep Forage, TMR & Bedding",
+        "note": "Interested in cattle and sheep farm feeding or TMR equipment."
+      },
+      {
+        "label": "2026 PDF Catalogue",
+        "productValue": "2026 PDF Catalogue",
+        "note": "Please send the 2026 PDF product catalogue."
+      }
+    ],
+    "form": {
+      "name": {
+        "label": "Name",
+        "placeholder": "Name *",
+        "ariaLabel": "Your name"
+      },
+      "contact": {
+        "label": "Email or WhatsApp",
+        "placeholder": "Email / WhatsApp *",
+        "ariaLabel": "Email or WhatsApp"
+      },
+      "product": {
+        "label": "Feed line or equipment",
+        "placeholder": "Select feed line or equipment (optional)",
+        "ariaLabel": "Feed line or equipment of interest"
+      },
+      "countryVoltage": {
+        "label": "Country & Voltage",
+        "placeholder": "Country & voltage (e.g. 380V / 50Hz)",
+        "ariaLabel": "Country and local voltage"
+      },
+      "message": {
+        "label": "Project requirements",
+        "placeholder": "Raw material, target capacity (t/h), and local voltage (e.g. 380V / 50Hz)...",
+        "ariaLabel": "Inquiry requirements"
+      },
+      "submitLabel": "Send Inquiry",
+      "privacyNote": "We use your contact details only to respond to your inquiry.",
+      "validationError": "Please enter your name and email or WhatsApp.",
+      "staticPreviewNotice": "Form checked in local preview. No message was sent. Contact WhatsApp +86 175 0399 6333 or sales@fodderax.com directly."
+    },
+    "resourcesAriaLabel": "Related Fodderax pages",
+    "resources": [
+      {
+        "label": "Products",
+        "href": "/products/"
+      },
+      {
+        "label": "Solutions",
+        "href": "/solutions/"
+      },
+      {
+        "label": "PDF Catalogue",
+        "href": "/downloads/fodderax-catalogue-2026-en.pdf"
+      },
+      {
+        "label": "Service & Support",
+        "href": "/service/"
+      },
+      {
+        "label": "News & Guides",
+        "href": "/news/"
+      },
+      {
+        "label": "Contact Us",
+        "href": "/contact/"
+      }
+    ]
+  },
+  "floatingInquiry": {
+    "desktopRail": {
+      "ariaLabel": "Quick contact actions",
+      "whatsapp": {
+        "label": "WhatsApp",
+        "title": "WhatsApp +86 175 0399 6333",
+        "ariaLabel": "Chat on WhatsApp"
+      },
+      "email": {
+        "label": "Email",
+        "title": "Email sales@fodderax.com",
+        "ariaLabel": "Send an email to Fodderax"
+      },
+      "quote": {
+        "label": "Quote",
+        "title": "Request a Quote",
+        "ariaLabel": "Open quote inquiry form"
+      },
+      "backToTop": {
+        "label": "Top",
+        "title": "Back to top",
+        "ariaLabel": "Back to top"
+      }
+    },
+    "mobileBar": {
+      "ariaLabel": "Mobile quick contact",
+      "whatsapp": {
+        "label": "WhatsApp",
+        "ariaLabel": "Chat on WhatsApp"
+      },
+      "call": {
+        "label": "Call",
+        "ariaLabel": "Call +86 175 0399 6333"
+      },
+      "email": {
+        "label": "Email",
+        "ariaLabel": "Send an email to Fodderax"
+      },
+      "quote": {
+        "label": "Quote",
+        "ariaLabel": "Open quote inquiry form"
+      }
+    }
+  },
+  "quoteModal": {
+    "titleId": "quoteModalTitle",
+    "heading": "Request a Quote",
+    "subheading": "Share your project details for matching specifications and a quotation.",
+    "closeAriaLabel": "Close quote form",
+    "fields": {
+      "name": {
+        "placeholder": "Name *",
+        "ariaLabel": "Your name"
+      },
+      "email": {
+        "placeholder": "Email *",
+        "ariaLabel": "Email address"
+      },
+      "whatsapp": {
+        "placeholder": "WhatsApp / Phone",
+        "ariaLabel": "WhatsApp or phone number"
+      },
+      "country": {
+        "placeholder": "Country",
+        "ariaLabel": "Country"
+      },
+      "product": {
+        "placeholder": "Select FX machine or feed line (optional)",
+        "ariaLabel": "Product or feed line"
+      },
+      "message": {
+        "placeholder": "Raw material, target capacity (t/h), and local voltage (e.g. 380V / 50Hz)...",
+        "ariaLabel": "Inquiry requirements"
+      }
+    },
+    "submitLabel": "Send Inquiry",
+    "hint": "We use your contact details only to respond to your inquiry.",
+    "validationError": "Please enter your name and email address.",
+    "staticPreviewNotice": "Form checked in local preview. No message was sent. Contact WhatsApp +86 175 0399 6333 or sales@fodderax.com directly."
+  },
+  "controls": {
+    "more": "More",
+    "viewMore": "View more",
+    "showMore": "Show more",
+    "showLess": "Show less",
+    "viewAll": "View all",
+    "learnMore": "Learn more",
+    "play": "Play",
+    "pause": "Pause",
+    "reset": "Reset",
+    "resetView": "Reset view",
+    "close": "Close",
+    "closeDialog": "Close dialog",
+    "closePreview": "Close preview",
+    "open": "Open",
+    "expand": "Expand",
+    "collapse": "Collapse",
+    "previous": "Previous",
+    "next": "Next",
+    "previousItem": "Previous item",
+    "nextItem": "Next item",
+    "previousImage": "Previous image",
+    "nextImage": "Next image",
+    "previousSlide": "Previous slide",
+    "nextSlide": "Next slide",
+    "backToTop": "Back to top",
+    "downloadPdf": "Download PDF",
+    "loading": "Loading",
+    "skipToContent": "Skip to main content",
+    "opensInNewTab": "opens in a new tab",
+    "search": "Search",
+    "clearSearch": "Clear search",
+    "openDetails": "Open selection notes",
+    "closeDetails": "Close selection notes",
+    "enablePreview": "Enable preview",
+    "disablePreview": "Disable preview"
+  },
+  "decorativeAlt": "",
+  "workshopFeature": {
+    "heading": "Workshop & Equipment",
+    "sectionId": "workshop-gallery",
+    "headingId": "workshop-gallery-heading",
+    "galleryAriaLabel": "Workshop and equipment photographs",
+    "links": {
+      "about": {
+        "label": "About Fodderax",
+        "href": "/about/"
+      },
+      "casesIndex": {
+        "label": "Project Cases Index",
+        "href": "/solutions/#cases"
+      }
+    }
+  },
+  "photos": {
+    "aisle": {
+      "title": "Workshop Floor Overview",
+      "alt": "Elevated wide indoor photograph of rows of assembled feed processing machines, hoppers, and vertical elevators lining a central workshop aisle"
+    },
+    "steel": {
+      "title": "Multi-Level Feed Line Frame",
+      "alt": "Indoor workshop photograph of a multi-level steel frame fitted with stairs, handrails, platforms, chutes, and mounted feed-line machinery"
+    }
+  }
+}

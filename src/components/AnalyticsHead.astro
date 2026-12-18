@@ -73,7 +73,7 @@ const { ga4Id, clarityId } = SITE;
         var getClickLocation = function (el) {
           if (el.closest('header, .lp-header')) return 'header';
           if (el.closest('footer, .lp-footer')) return 'footer';
-          if (el.closest('.float-rail')) return 'floating_rail';
+          if (el.closest('.float-rail, .rail')) return 'floating_rail';
           if (el.closest('.mobile-bar')) return 'mobile_bar';
           if (el.closest('.hero, .lp-hero')) return 'hero';
           return 'content';

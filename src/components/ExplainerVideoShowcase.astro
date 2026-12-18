@@ -1,6 +1,10 @@
 ---
 import { explainers, showcase as copy } from '../data/explainerVideos';
-const first = explainers[0];
+import content from './home/content.json';
+const {videos}=content;
+const {modal:{closeAriaLabel:closeLabel},previewControls:toggle}=videos;
+const films=[...explainers].reverse();
+const first = films[0];
 ---
 
 <section class="sec alt" id="process-explainers" aria-labelledby="process-explainers-heading">
@@ -12,21 +16,21 @@ const first = explainers[0];
             <rect x="1" y="1" width="14" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/>
             <path d="M6 4v6l5-3z" fill="currentColor"/>
           </svg>
-          {copy.kicker}
+          {videos.eyebrow}
         </div>
-        <h2 id="process-explainers-heading">{copy.heading}</h2>
-        <p class="sec-sub">{copy.subtitle}</p>
+        <h2 id="process-explainers-heading">{videos.heading}</h2>
+        <p class="sec-sub">{videos.previewHint}</p>
       </div>
-      <a href="/solutions/" class="btn btn-sm">{copy.browse}</a>
+      <button data-preview-toggle type="button" aria-label={toggle.toggleAriaLabel} data-pause={toggle.disable} data-resume={toggle.enable} aria-pressed="false">{toggle.disable}</button>
     </div>
 
     <fx-explainers>
-      <div class="stage">
+      <dialog class="film-stage" aria-labelledby="process-explainers-heading">
+        <button class="dismiss" type="button" autofocus aria-label={closeLabel}>×</button>
         <div class="screen" tabindex="-1">
-          <video controls playsinline preload="none" loading="lazy" width="1280" height="720" crossorigin="anonymous"
-            poster={first.poster} aria-label={first.videoLabel} aria-keyshortcuts="Space K M C F">
-            <source src={first.hd} type="video/mp4" />
-            <track kind="captions" srclang="en" label={copy.controls.captions} src={first.captions} />
+          <video playsinline preload="none" width="1280" height="720" crossorigin="anonymous"
+            aria-label={first.videoLabel} aria-keyshortcuts="Space K M C F">
+            <track kind="captions" srclang="en" label={copy.controls.captions} />
             {copy.controls.fallback}
           </video>
           <button class="start" type="button" hidden aria-label={first.playLabel}>
@@ -53,7 +57,7 @@ const first = explainers[0];
           </div>
           <div class="sr-only" aria-live="polite">{first.selected}</div>
           <div class="details">
-            {explainers.map((film, i) => (
+            {films.map((film, i) => (
               <article data-current={String(i === 0)}>
                 <div class="meta">{film.badge}</div>
                 <h3>{film.title}</h3>
@@ -65,45 +69,35 @@ const first = explainers[0];
             ))}
           </div>
         </div>
-      </div>
-
-      <div class="playlist">
-        {copy.groups.map((group, g) => (
-          <div class="group" role="region" aria-label={copy.controls.region.replace('{Group Name}', group)}>
-            <div class="group-title">{group}</div>
-            {explainers.filter(film => film.group === g).map(film => (
-              <a class="item" href={film.hd} data-full={film.full} data-poster={film.poster}
-                data-captions={film.captions} data-video={film.videoLabel} data-play={film.playLabel}
-                data-selected={film.selected}
-                aria-label={`${film.title.includes(film.label) ? film.title : film.label + ' · ' + film.title} · ${film.duration}`}
-                aria-current={film === first ? 'true' : 'false'}>
-                <span class="number">{film.id}</span>
-                <img loading="lazy" decoding="async" crossorigin="anonymous" src={film.thumbnail} width="480" height="270" alt={film.alt} />
-                <span class="route">
-                  <strong>{film.label}</strong>
-                  <span>{film.spec}</span>
-                </span>
-                <time datetime={`PT${film.duration.replace(':', 'M')}S`}>{film.duration}</time>
-                <span class="signal" aria-hidden="true"><i></i><i></i><i></i></span>
-              </a>
-            ))}
-          </div>
+      </dialog>
+      <nav class="playlist" aria-label={videos.galleryAriaLabel}>
+        {films.map((film,index)=>(
+          <a class="item" id={'process-explainers-'+film.id} data-id={film.id} href={'#process-explainers-'+film.id}
+            data-hd={film.hd} data-full={film.full} data-poster={film.poster} data-captions={film.captions}
+            data-video={film.videoLabel} data-play={film.playLabel} data-selected={film.selected}
+            aria-label={videos.cards[index].openAriaLabel} aria-haspopup="dialog" aria-current={film===first?'true':'false'}>
+            <span class="still">
+              <img loading="lazy" decoding="async" src={'/images/applications/film-'+film.id+'-0.webp'} width="620" height="348" alt=""/>
+              <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" data-still={'/images/applications/film-'+film.id+'-1.webp'} width="380" height="213" alt=""/>
+              <i aria-hidden="true"></i>
+              <time datetime={`PT${film.duration.replace(':','M')}S`}>{film.duration}</time>
+            </span>
+            <strong>{videos.cards[index].shortTitle}</strong><span class="film-name">{videos.cards[index].approvedTitle}</span>
+          </a>
         ))}
-      </div>
+      </nav>
     </fx-explainers>
     <p class="pv-note">{copy.note}</p>
   </div>
 </section>
 
 <script>
+  import {preview} from './home/preview';
   class ExplainerPlayer extends HTMLElement {
     connectedCallback() {
       if (this.classList.contains('enhanced')) return;
       const video = this.querySelector('video')!;
       const screen = this.querySelector<HTMLElement>('.screen')!;
-      // Keep the native fallback until interaction. Resetting an off-screen
-      // lazy video during setup also cancels its pending poster in Chromium.
-      const fallback = video.querySelector('source')!;
       let track = video.querySelector('track')!;
       const start = this.querySelector<HTMLButtonElement>('.start')!;
       const live = this.querySelector<HTMLElement>('[aria-live]')!;
@@ -122,18 +116,18 @@ const first = explainers[0];
         const network = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
         const autoHD = video.clientWidth >= 700 && !network?.saveData;
         return quality.value === '1080p' || (quality.value === 'auto' && autoHD)
-          ? current.dataset.full! : current.href;
+          ? current.dataset.full! : current.dataset.hd!;
       }
 
-      function releaseFallback() {
-        // Finish lazy loading before resetting the source, so a paused
-        // selection can display its new poster without fetching an MP4.
-        video.removeAttribute('loading');
-        fallback.remove();
-      }
+      const posters = new IntersectionObserver(entries => {
+        if (!entries.some(e=>e.isIntersecting)) return;
+        posters.disconnect();
+        video.poster = current.dataset.poster!;
+      },{rootMargin:'280px 0px'});
+      posters.observe(screen);
 
       function play() {
-        releaseFallback();
+        if (!track.hasAttribute('src')) track.src = current.dataset.captions!;
         if (!video.hasAttribute('src') || video.error) video.src = url();
         video.controls = true;
         if (document.activeElement === start) {
@@ -179,13 +173,12 @@ const first = explainers[0];
 
       function select(item: HTMLAnchorElement) {
         if (current === item) return;
-        const playing = !video.paused;
         video.pause();
         player.classList.remove('playing');
         pendingTime = 0;
         // Some browsers retain old cues when only the src of a disabled track changes.
         const nextTrack = track.cloneNode(false) as HTMLTrackElement;
-        nextTrack.src = item.dataset.captions!;
+        nextTrack.removeAttribute('src');
         track.replaceWith(nextTrack);
         track = nextTrack;
         track.track.mode = 'disabled';
@@ -200,14 +193,13 @@ const first = explainers[0];
         start.setAttribute('aria-label', item.dataset.play!);
         video.setAttribute('aria-label', item.dataset.video!);
         live.textContent = item.dataset.selected!;
-        releaseFallback();
+        posters.disconnect();
         video.poster = item.dataset.poster!;
         video.preload = 'none';
         video.removeAttribute('src');
         video.load();
-        video.controls = playing;
-        start.hidden = playing;
-        if (playing) play();
+        video.controls = false;
+        start.hidden = false;
       }
 
       function changeQuality() {
@@ -239,14 +231,49 @@ const first = explainers[0];
       start.addEventListener('click', play);
       quality.addEventListener('change', changeQuality);
 
-      items.forEach(item => {
-        item.addEventListener('click', event => {
-          if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-          event.preventDefault();
-          if (item === current) togglePlay();
-          else select(item);
-          if (video.getBoundingClientRect().top < 72) video.scrollIntoView({ block: 'start' });
-        });
+      const modal=this.querySelector<HTMLDialogElement>('dialog')!;
+      const closer=this.querySelector<HTMLButtonElement>('.dismiss')!;
+      preview(this.closest('section')!,items);
+      let restore=0;
+      let prior='';
+      function openFilm(item:HTMLAnchorElement, direct=false){
+        if(!modal.open){
+          prior=direct?'#process-explainers':location.hash;
+          restore=scrollY;
+        }
+        select(item);
+        video.poster=current.dataset.poster!;
+        if(!modal.open)modal.showModal();
+        if(!direct)history.replaceState(history.state,'',item.hash);
+      }
+      closer.addEventListener('click',()=>modal.close());
+      modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
+      modal.addEventListener('close',()=>{
+        video.pause();
+        video.controls=false;
+        video.removeAttribute('src');
+        video.load();
+        pendingTime=0;
+        start.hidden=false;
+        if(location.hash.match(/^#(process-explainers[-/]|film-|video-)/))
+          history.replaceState(history.state,'',location.pathname+location.search+prior);
+        scrollTo({top:restore,behavior:'instant'});
+        current.focus({preventScroll:true});
+      });
+      function followHash() {
+        const match = location.hash.match(/^#(?:process-explainers[-/]|film-|video-)(0?[1-6])$/);
+        const id=match?.[1]??(location.hash==='#process-explainers'?new URLSearchParams(location.search).get('video'):null);
+        const item=items.find(row=>row.dataset.id===id?.padStart(2,'0'));
+        if(!item){if(modal.open)modal.close();return}
+        item.scrollIntoView({behavior:'instant',block:'center'});
+        openFilm(item,true);
+      }
+      window.addEventListener('hashchange',followHash);
+      window.addEventListener('pageshow',()=>requestAnimationFrame(followHash),{once:true});
+      for(const item of items)item.addEventListener('click',event=>{
+        if(event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return;
+        event.preventDefault();
+        openFilm(item);
       });
 
       this.addEventListener('keydown', event => {
@@ -258,10 +285,10 @@ const first = explainers[0];
           const index = items.indexOf(row) + (key === 'arrowdown' ? 1 : -1);
           const next = items[(index + items.length) % items.length];
           next.focus();
-          select(next);
         } else if (key === ' ' && row) {
           row.click();
-        } else if (key === 'k' || (key === ' ' && target === screen)) {
+        } else if(!modal.open || target===closer || target===cc || target===start) return;
+        else if (key === 'k' || (key === ' ' && target === screen)) {
           // Space on the video itself is already handled by the native controls.
           togglePlay();
         } else if (key === 'm') {
@@ -286,6 +313,7 @@ const first = explainers[0];
 </script>
 
 <style>
+  @media (scripting:none) { .screen { display:none } }
   .sec {
     background: #f2f5f8;
     padding: 36px 0;
@@ -314,14 +342,14 @@ const first = explainers[0];
     font-variant-numeric: tabular-nums;
   }
   [hidden] { display: none; }
-  .stage, .playlist {
+  .film-stage {
     border-radius: calc(var(--radius) * 2);
     background: var(--white);
     border: 1px solid #d9e1e9;
     box-shadow: var(--shadow-sm);
     overflow: hidden;
   }
-  .stage { align-self: stretch; box-shadow: 0 8px 24px rgb(27 47 69 / 8%); }
+  .film-stage { align-self: stretch; box-shadow: 0 8px 24px rgb(27 47 69 / 8%); }
   .screen { position: relative; aspect-ratio: 16/9; background: #0c1b2a; }
   video { display: block; width: 100%; height: 100%; scroll-margin-top: 82px; }
   .start {
@@ -400,7 +428,7 @@ const first = explainers[0];
     padding: 12px 18px;
     gap: 6px;
   }
-  .enhanced article[data-current="false"] { visibility: hidden; }
+  .enhanced article[data-current="false"] { display:none; }
   .meta {
     color: var(--green-ink);
     font-size: 12px;
@@ -423,117 +451,48 @@ const first = explainers[0];
   .related a { color: var(--navy); font-size: 13px; font-weight: 700; }
   .related a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .related a::after { content: ' →'; color: var(--green-btn); }
-  .playlist {
-    align-self: stretch;
-    display: flex;
-    flex-direction: column;
-    padding: 4px 10px 10px;
+  #process-explainers {padding:clamp(44px,5vw,84px) var(--edge);scroll-margin:0;background:white}
+  .container {max-width:1370px;margin:auto;padding:0}
+  .sec-head {align-items:center;margin-bottom:32px}
+  .sec-head h2 {font-size:clamp(28px,3vw,46px);letter-spacing:-.035em;color:var(--deep);line-height:1.06}
+  fx-explainers {display:block}
+  .playlist {display:grid;grid-template-columns:repeat(3,1fr);gap:32px 2%;padding:16px 0}
+  .item {color:var(--deep);display:block;min-width:0;scroll-margin-top:100px}
+  .item:nth-child(3n + 2) {position:relative;top:-16px}
+  .still {position:relative;display:block;overflow:hidden;aspect-ratio:16/9;border-radius:9px;border:1px solid #d3dee8;background:#f3f7fa}
+  .still img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .still img[data-still] {opacity:0}
+  .previewing img[data-still] {animation:glimpse 3.2s cubic-bezier(.22,1,.36,1) both}
+  @keyframes glimpse{0%,100%{opacity:0}16%,77%{opacity:1}}
+  .still i,.still time {position:absolute;bottom:10px;background:#042653ea;color:white;display:grid;place-items:center}
+  .still i {left:10px;width:38px;height:38px;border-radius:50%}
+  .still i:after {content:'';border-left:11px solid white;border-block:7px solid transparent;margin-left:3px}
+  .still time {right:10px;font-weight:650;line-height:1;padding:6px 8px;border-radius:4px;font-size:14px}
+  .item strong {display:block;font-size:clamp(17px,1.38vw,22px);line-height:1.22;margin-top:12px;letter-spacing:-.018em;text-wrap:balance}
+  .item:is(:hover,:focus-visible) {color:var(--green-ink)}
+  .item:is(:hover,:focus-visible) i {background:var(--green-ink)}
+  .pv-note,.sec-sub {font-size:15px;color:#465c72;max-width:85ch;margin-top:16px}
+  .film-stage {position:fixed;inset:0;margin:auto;padding:0;max-width:min(92vw,970px,120svh);width:100%;max-height:94dvh;overflow:auto;overscroll-behavior:contain;border:0}
+  .film-stage::backdrop {background:#031731cf}
+  .dismiss {display:grid;place-items:center;position:absolute;right:6px;top:6px;background:var(--deep);color:white;z-index:2;border:none;font-size:26px;width:44px;height:44px;border-radius:50%;cursor:pointer}
+  [data-preview-toggle] {border:none;cursor:pointer;background:none;font-size:15px;color:var(--green-ink);font-weight:700;min-height:44px}
+  @media(max-width:760px){
+    .sec-head {display:block;margin-bottom:10px}
+    .playlist {grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px;padding:0}
+    .item:nth-child(3n + 2) {top:0}
+    .item strong {font-size:clamp(14px,3.8vw,17px);margin-top:8px}
+    .still i {width:26px;height:26px;bottom:5px;left:5px}
+    .still i:after {border-width:5px 0 5px 8px}
+    .still time {right:5px;bottom:5px;font-size:12px;padding:4px 5px}
+    .pv-note,.sec-sub {font-size:14px}
+    .settings {position:static;padding:10px 14px 0}
+    .meta {padding-right:0}
+    .play-pill {bottom:13%}
+    .details article {padding:10px 14px 18px}
+    .film-stage {max-width:95vw}
   }
-  .group { flex: 1; display: flex; flex-direction: column; }
-  .group + .group { border-top: 1px solid var(--g2); }
-  .group-title {
-    font-size: 14px;
-    line-height: 1.2;
-    font-weight: 800;
-    padding: 13px 10px 8px;
-    justify-content: space-between;
-    gap: 4px;
-    flex-wrap: wrap;
-  }
+  @media(prefers-reduced-motion:reduce){.previewing img[data-still]{animation:none}}
 
-  .item {
-    display: grid;
-    grid-template-columns: 17px 96px 1fr auto 14px;
-    gap: 10px;
-    padding: 7px 10px;
-    align-items: center;
-    border-radius: var(--radius);
-    flex: 1;
-    border: 1px solid transparent;
-    scroll-margin-block: 84px;
-  }
-  .item:hover { background: var(--g1); }
-  .item[aria-current="true"] {
-    background: #edf8ef;
-    border-color: #b9dfc2;
-    box-shadow: inset 3px 0 var(--green-btn);
-    color: var(--green-ink);
-  }
-  .item img { width: 100%; aspect-ratio: 16/9; border-radius: 3px; outline: 1px solid #dce3e9; }
-  .number, time { color: var(--g6); font-size: 12px; font-weight: 650; }
-  .route { display: grid; justify-items: start; gap: 5px; line-height: 1.15; }
-  .route strong { font-size: 14px; font-weight: 750; }
-  .route span {
-    display: inline-block;
-    background: #edf2f7;
-    color: var(--navy);
-    font-size: 11.5px;
-    font-weight: 700;
-    padding: 3px 6px;
-    border-radius: 3px;
-  }
-  .item[aria-current="true"] .route span { color: var(--green-ink); background: #d5efdb; }
-  .signal { display: flex; align-items: center; justify-content: center; gap: 2px; }
-  .signal::before {
-    content: '';
-    border: 5px solid transparent;
-    border-right: 0;
-    border-left: 8px solid var(--g4);
-  }
-  [aria-current="true"] .signal::before { border-left-color: var(--green-btn); }
-  .playing [aria-current="true"] .signal::before { display: none; }
-  .playing [aria-current="true"] i {
-    background: var(--green-btn);
-    width: 3px;
-    height: 15px;
-    animation: pulse .6s ease infinite alternate;
-  }
-  .playing [aria-current="true"] .signal i:nth-child(2) { animation-delay: -.4s; }
-  .playing [aria-current="true"] .signal i:nth-child(3) { animation-delay: -.2s; }
-  @keyframes pulse { from { transform: scaleY(.3); } to { transform: scaleY(1); } }
-  .pv-note { color: var(--g6); margin-top: 14px; font-size: 12.5px; }
-  :focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
-  .start:focus-visible, video:focus-visible { outline: 3px solid var(--green); outline-offset: -3px; }
-  @media (min-width: 768px) and (max-width: 1330px) {
-    .container { padding-right: 82px; }
-    .stage { align-self: start; }
-    .item { grid-template-columns: 16px 80px 1fr auto 14px; gap: 8px; }
-    .related { gap: 6px 14px; }
-    .details h3 { font-size: 17px; }
-    .play-pill { height: 36px; font-size: 13px; padding: 0 12px; }
-  }
-  @media (max-width: 1030px) {
-    fx-explainers { grid-template-columns: minmax(0,1fr); gap: 14px; }
-    .item { flex: auto; }
-    .group { flex: auto; }
-    .playlist { padding-inline: 8px; }
-  }
-  @media (max-width: 767px) {
-    .sec { padding: 36px 0; }
-    .sec-head { display: block; margin-bottom: 16px; }
-    .kick { font-size: 10.5px; letter-spacing: .075em; }
-    .sec-head .btn { margin-top: 10px; }
-    .sec-sub { margin-top: 6px; font-size: 14px; }
-    h2 { font-size: 25px; text-wrap: balance; }
-    .play-pill { font-size: 12px; height: 26px; padding: 0 10px; gap: 5px; }
-    .play-pill svg { width: 12px; }
-    .captions { font-size: 15px; min-height: calc(3.9em + 16px); }
-    .settings { right: 10px; top: 9px; gap: 4px; }
-    .settings button, select, .btn, .related a { min-height: 44px; scroll-margin-block: 80px; }
-    .details article { padding: 9px 12px 10px; gap: 7px; }
-    .meta { min-height: 44px; padding-right: 126px; text-wrap: balance; }
-    .details h3 { font-size: 18px; text-wrap: balance; }
-    .related { display: grid; grid-template-columns: 1fr; gap: 0; padding-top: 0; }
-    .related a { display: flex; align-items: center; justify-content: space-between; }
-    .related a + a { border-top: 1px solid var(--g2); }
-    .item { grid-template-columns: 15px 80px 1fr auto 12px; padding: 7px; gap: 7px; }
-    .group-title { font-size: 13px; padding-inline: 7px; }
-
-    .route strong { font-size: 13px; }
-  }
-  @media (max-width: 360px) {
-    .item { grid-template-columns: 64px 1fr auto 12px; }
-    .number { display: none; }
-    .play-pill { height: 23px; }
-  }
+ .film-name {display:block;color:#445976;margin-top:4px;font-size:15px;line-height:1.3}
+ @media(max-width:760px){.film-name {font-size:13px}}
 </style>

@@ -79,6 +79,8 @@ function rewriteSubpath(content, ext, base) {
   let out = content;
 
   if (ext === '.html') {
+    // The language switcher on the subpath 404 page should return to the English home.
+    out = out.replaceAll(`href="${base}/404/"`, `href="${base}/"`);
     // 1. Exact root href="/" or href="/#anchor"
     out = out.replace(
       /(\bhref=)(["'])\/((?:#[^"']*)?)\2/g,
@@ -86,6 +88,7 @@ function rewriteSubpath(content, ext, base) {
     );
 
     // 2. HTML attributes pointing to root-relative routes/assets (not already prefixed)
+    out = out.replaceAll('href="/llms.txt"', `href="${base}/llms.txt"`);
     const attrRe = new RegExp(
       `(\\b(?:href|src|action|poster|data-[a-z0-9-]+)=)(["'])\\/(?!${escBase.slice(1)}(?:\\/|["']))((?:${KNOWN_PREFIXES})(?:[\\/#?][^"']*)?)\\2`,
       'gi'
@@ -96,7 +99,7 @@ function rewriteSubpath(content, ext, base) {
   if (ext === '.html' || ext === '.css') {
     // 3. CSS url('/images/...') / url(/fonts/...)
     const cssUrlRe = new RegExp(
-      `(url\\(\\s*)(["']?)\\/(?!${escBase.slice(1)}\\/)((?:images|fonts)\\/[^)"'\\s]+)(\\2\\s*\\))`,
+      `(url\\(\\s*)(["']?)\\/(?!${escBase.slice(1)}\\/)((?:images|fonts|vendor)\\/[^)"'\\s]+)(\\2\\s*\\))`,
       'gi'
     );
     out = out.replace(cssUrlRe, (_, pre, q, rest, suf) => `${pre}${q}${base}/${rest}${suf}`);
