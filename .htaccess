@@ -1,0 +1,50 @@
+# Protect Git metadata and dotfiles when deployed via Hostinger Git
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule (^|/)\.git(/|$) - [F,L]
+  RewriteRule (^|/)\.nojekyll$ - [F,L]
+
+  # Force canonical HTTPS + www host (eliminates non-www HTTP 200 duplicate)
+  RewriteCond %{HTTP_HOST} ^fodderax\.com$ [NC]
+  RewriteRule ^(.*)$ https://www.fodderax.com/$1 [R=301,L]
+
+  # 301 Redirects from legacy V1 category & merged model URLs to V2 4-Pillar structure
+  RewriteRule ^products/forage-cutting/?$ /products/cattle-sheep-forage-tmr/ [R=301,L]
+  RewriteRule ^products/baling-silage/?$ /products/cattle-sheep-forage-tmr/ [R=301,L]
+  RewriteRule ^products/wood-biomass/?$ /products/cattle-sheep-forage-tmr/ [R=301,L]
+  RewriteRule ^products/feed-mixing-tmr/?$ /products/cattle-sheep-forage-tmr/ [R=301,L]
+  RewriteRule ^products/feed-pelleting/?$ /products/commercial-feed-mills/ [R=301,L]
+  RewriteRule ^products/grain-processing/?$ /products/poultry-self-mix-workshops/ [R=301,L]
+  RewriteRule ^products/chaff-shredder-all-in-one/?$ /products/straw-rubbing-shredder/ [R=301,L]
+</IfModule>
+
+# Custom Astro 404 page
+ErrorDocument 404 /404.html
+
+# Prevent directory listing
+Options -Indexes
+
+# Cache static versioned assets, fonts and images
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType font/ttf "access plus 1 year"
+  ExpiresByType application/x-font-ttf "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType application/font-woff2 "access plus 1 year"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType application/pdf "access plus 7 days"
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(ttf|woff2|woff)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(webp|png|jpg|jpeg|svg)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
