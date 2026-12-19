@@ -704,8 +704,6 @@ const waHref = whatsappUrl(category.name);
   .cat-grid.list-mode .pcard-stage {
     height: 100%;
     min-height: 200px;
-    border-bottom: 0;
-    border-right: 1px solid var(--g2);
   }
   .cat-grid.list-mode .pcard-stand {
     display: block;
@@ -727,19 +725,17 @@ const waHref = whatsappUrl(category.name);
   .pcard-stage {
     position: relative;
     height: 185px;
-    background: linear-gradient(180deg, #F5F6F8 0%, #EBEEF2 100%);
+    background: var(--white);
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 14px;
-    border-bottom: 1px solid var(--g2);
     overflow: hidden;
   }
   .pcard-stage .img-main {
     max-height: 160px;
     max-width: 90%;
     object-fit: contain;
-    filter: drop-shadow(0 8px 10px rgba(27, 47, 69, 0.15));
     transition: opacity 0.22s;
   }
   .pcard-stage.is-photo {
@@ -1057,7 +1053,7 @@ const waHref = whatsappUrl(category.name);
   .rf-stage-img {
     position: relative;
     min-height: 190px;
-    background: var(--g1);
+    background: var(--white);
   }
   .rf-stage-img img {
     width: 100%;
@@ -1134,7 +1130,7 @@ const waHref = whatsappUrl(category.name);
   .rf-mod-img {
     aspect-ratio: 4 / 3;
     overflow: hidden;
-    background: var(--g1);
+    background: var(--white);
   }
   .rf-mod-img img {
     width: 100%;

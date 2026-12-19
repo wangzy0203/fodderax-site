@@ -176,17 +176,18 @@ const orgSchema = {
     });
 
     document.addEventListener('keydown', (event) => {
-      if (!active) return;
+      const panel = active || document.querySelector('#siteHeader[data-inner] ~ :is(#quoteModal, #searchOverlay):not([hidden])');
+      if (!panel) return;
       if (event.key === 'Escape' && active === drawer) {
         event.preventDefault();
         show(null);
       }
       if (event.key !== 'Tab') return;
-      const stops = [...active.querySelectorAll('a[href], button, summary, input, select, textarea')]
+      const stops = [...panel.querySelectorAll('a[href], button, summary, input, select, textarea')]
         .filter(el => !el.disabled && el.tabIndex >= 0 && el.getClientRects().length);
       const first = stops[0];
       const last = stops[stops.length - 1];
-      if (!active.contains(document.activeElement) || document.activeElement === (event.shiftKey ? first : last)) {
+      if (!panel.contains(document.activeElement) || document.activeElement === (event.shiftKey ? first : last)) {
         event.preventDefault();
         (event.shiftKey ? last : first).focus();
       }
