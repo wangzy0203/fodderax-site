@@ -1,5 +1,6 @@
 ---
 import '../../styles/global.css';
+import SocialLinks from '../../components/SocialLinks.astro';
 import AnalyticsHead from '../../components/AnalyticsHead.astro';
 import { SITE, whatsappUrl } from '../../data/site';
 import { imgSize } from '../../utils/img';
@@ -237,6 +238,7 @@ const waHref = whatsappUrl('FX-CC Chaff Cutter factory price and running video')
     <!-- Minimal Footer -->
     <footer class="lp-footer">
       <div class="container lp-foot-in">
+        <SocialLinks />
         <span>© 2026 {SITE.brand} · {SITE.address} · {SITE.email}</span>
         <div>
           <a href="/products/chaff-cutter/">Full Spec Page</a> ·

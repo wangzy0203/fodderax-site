@@ -6,7 +6,7 @@ import Footer from '../components/Footer.astro';
 import FloatingActions from '../components/FloatingActions.astro';
 import QuoteModal from '../components/QuoteModal.astro';
 import AnalyticsHead from '../components/AnalyticsHead.astro';
-import { profiles } from '../components/home/socials'; import { SITE } from '../data/site';
+import { SITE } from '../data/site';
 import { getHreflangAlternates, getOgLocaleAlternates } from '../data/i18n';
 
 import { imgSize } from '../utils/img';
@@ -75,7 +75,7 @@ const orgSchema = {
     'Turnkey Commercial Feed Mills',
     'Floating Aquafeed Extruders',
   ],
-  sameAs: (activeNav === "home" ? profiles : SITE.socials).map((s) => s.href),
+  sameAs: SITE.socials.map((s) => s.href),
 };
 ---
 

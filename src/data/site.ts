@@ -51,10 +51,10 @@ export const SITE = {
   ga4Id: 'G-D2Z69CJNWH',
   clarityId: 'zn6513q2ho',
   socials: [
-    { label: 'Facebook', href: 'https://www.facebook.com/fodderax' },
-    { label: 'YouTube', href: 'https://www.youtube.com/@fodderax' },
-    { label: 'TikTok', href: 'https://www.tiktok.com/@fodderax' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/company/fodderax' },
+    { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61596979657355', aria: 'Fodderax on Facebook (opens in a new tab)' },
+    { label: 'YouTube', href: 'https://www.youtube.com/@fodderax', aria: 'Fodderax on YouTube (opens in a new tab)' },
+    { label: 'TikTok', href: 'https://www.tiktok.com/@don051220', aria: 'Fodderax on TikTok (opens in a new tab)' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/don-wang-9965a13b6/', aria: 'Don Wang, Fodderax on LinkedIn (opens in a new tab)' },
   ],
   languages: [
     { code: 'en', label: 'English', short: 'EN', href: '/', dir: 'ltr', active: true },

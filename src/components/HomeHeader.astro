@@ -1,6 +1,7 @@
 ---
 import Catalogues from './Catalogues.astro';
-import { SITE, PRODUCT_CATEGORIES, SOLUTIONS, DEDICATED_GUIDES, ALL_PRODUCTS, whatsappUrl } from '../data/site';
+import { productMenu, solutionMenu, feedLines } from './catalogNav';
+import { SITE, SOLUTIONS, DEDICATED_GUIDES, ALL_PRODUCTS, whatsappUrl } from '../data/site';
 import { getSwitchHref } from '../data/i18n';
 import { imgSize } from '../utils/img';
 
@@ -55,7 +56,10 @@ const totalModels = ALL_PRODUCTS.length;
         </a>
         <div class="drop-menu">
           <div class="drop-label">Solutions</div>
-          {SOLUTIONS.map((sol) => (
+          {feedLines.map(line => (
+            <a href={`/solutions/#line-${line.scene}`} class="drop-link compact"><strong>{line.name}</strong></a>
+          ))}
+          {solutionMenu.map((sol) => (
             <a href={`/solutions/${sol.slug}/`} class="drop-link">
               <strong>{sol.name}</strong>
               <span>{sol.summary}</span>
@@ -82,7 +86,7 @@ const totalModels = ALL_PRODUCTS.length;
         </a>
         <div class="mega-menu" role="region" aria-label={nav.items[2].menuAriaLabel}>
           <div class="mega-grid">
-            {PRODUCT_CATEGORIES.map((cat) => (
+            {productMenu.map((cat) => (
               <div class:list={['mega-col', cat.products.length > 8 && 'mega-col-wide']}>
                 <a href={`/products/${cat.slug}/`} class="mega-heading">
                   <span class="mega-num">{cat.num}</span> {cat.shortName}
@@ -212,7 +216,10 @@ const totalModels = ALL_PRODUCTS.length;
         <summary>Solutions &amp; Cases</summary>
         <div class="drawer-sub">
           <a href="/solutions/" class="drawer-sub-all">{mobile.solutionsAll}</a>
-          {SOLUTIONS.map((sol) => (
+          {feedLines.map(line => (
+            <a href={`/solutions/#line-${line.scene}`}>{line.name}</a>
+          ))}
+          {solutionMenu.map((sol) => (
             <a href={`/solutions/${sol.slug}/`}>{sol.name}</a>
           ))}
           {DEDICATED_GUIDES.map((g) => (
@@ -226,7 +233,7 @@ const totalModels = ALL_PRODUCTS.length;
         <summary>Products <span>({totalModels} equipment pages)</span></summary>
         <div class="drawer-sub">
           <a href="/products/" class="drawer-sub-all">{mobile.productsAll}</a>
-          {PRODUCT_CATEGORIES.map((cat) => (
+          {productMenu.map((cat) => (
             <a href={`/products/${cat.slug}/`}>
               {cat.num} · {cat.shortName} {cat.isEngineeringPillar ? '(L1–L3)' : `(${cat.products.length})`}
             </a>
@@ -503,7 +510,7 @@ const totalModels = ALL_PRODUCTS.length;
   }
   .mega-grid {
     display: grid;
-    grid-template-columns: 1.65fr 1.65fr 0.85fr 0.85fr 180px;
+    grid-template-columns: 1.65fr 0.85fr 1.65fr 0.85fr 180px;
     gap: 14px;
   }
   .mega-heading {

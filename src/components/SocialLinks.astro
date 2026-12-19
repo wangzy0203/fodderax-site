@@ -1,0 +1,28 @@
+---
+import { profiles } from './home/socials';
+---
+<nav class="social-links" aria-label="Fodderax social media">
+  {profiles.map(({ label, href, aria, path }) => (
+    <a href={href} aria-label={aria} title={label} target="_blank" rel="noopener noreferrer">
+      <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24">
+        <path d={path} fill="currentColor" fill-rule="evenodd"/>
+      </svg>
+      <span>{label}</span>
+    </a>
+  ))}
+</nav>
+
+<style>
+  .social-links { display:flex; gap:6px; }
+  .social-links a {
+    display:grid;
+    place-items:center;
+    width:44px;
+    height:44px;
+    color:#f2f7fc;
+    border:1px solid #52647a;
+    border-radius:50%;
+  }
+  .social-links a:hover, .social-links a:focus-visible { color:#8bed9d; border-color:currentColor; }
+  .social-links span { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; }
+</style>

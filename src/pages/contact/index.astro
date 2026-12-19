@@ -163,7 +163,7 @@ const waDirect = whatsappUrl('machinery specifications and quotation');
           <h3>Official Channels</h3>
           <div class="soc-links">
             {SITE.socials.map((s) => (
-              <a href={s.href} target="_blank" rel="noopener" class="soc-pill">{s.label} ↗</a>
+              <a href={s.href} aria-label={s.aria} target="_blank" rel="noopener noreferrer" class="soc-pill">{s.label} ↗</a>
             ))}
           </div>
           <a href={SITE.cataloguePdf} download class="btn btn-sm btn-block cat-dl">

@@ -1,8 +1,9 @@
 ---
-import { SITE, PRODUCT_CATEGORIES, SOLUTIONS, DEDICATED_GUIDES, whatsappUrl } from '../data/site';
+import { productMenu, solutionMenu, feedLines } from './catalogNav';
+import { SITE, DEDICATED_GUIDES, whatsappUrl } from '../data/site';
 import { getSwitchHref } from '../data/i18n';
 
-import { profiles } from './home/socials';
+import SocialLinks from './SocialLinks.astro';
 const waHref = whatsappUrl();
 ---
 
@@ -14,22 +15,13 @@ const waHref = whatsappUrl();
           <img src="/images/brand/logo-dark.png" alt="fodderax" width="136" height="38" />
         </a>
         {!Astro.props.home && <p class="footer-desc">{SITE.tagline}</p>}
-        {Astro.props.home ? <nav class="profiles" aria-label="Fodderax social media">
-          {profiles.map(profile=><a href={profile.href} aria-label={profile.aria} target="_blank" rel="noopener noreferrer">
-             <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24"><path d={profile.path} fill="currentColor" fill-rule="evenodd"/></svg>
-             {profile.label}
-          </a>)}
-        </nav> : <div class="footer-socials">
-          {SITE.socials.map((s) => (
-            <a href={s.href} target="_blank" rel="noopener">{s.label}</a>
-          ))}
-        </div>}
+        <SocialLinks />
       </div>
 
       <div>
         <p class="footer-col-title">Products</p>
         <ul>
-          {PRODUCT_CATEGORIES.map((cat) => (
+          {productMenu.map((cat) => (
             <li><a href={`/products/${cat.slug}/`}>{cat.shortName}</a></li>
           ))}
         </ul>
@@ -38,7 +30,10 @@ const waHref = whatsappUrl();
       <div>
         <p class="footer-col-title">Solutions</p>
         <ul>
-          {SOLUTIONS.map((sol) => (
+          {feedLines.map(line => (
+            <li><a href={`/solutions/#line-${line.scene}`}>{line.name}</a></li>
+          ))}
+          {solutionMenu.map((sol) => (
             <li><a href={`/solutions/${sol.slug}/`}>{sol.shortName}</a></li>
           ))}
           {DEDICATED_GUIDES.map((g) => (
@@ -114,18 +109,6 @@ const waHref = whatsappUrl();
     line-height: 1.55;
     color: #B4C3D4;
     max-width: 260px;
-  }
-  .footer-socials {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 12px;
-    font-size: 12.5px;
-  }
-  .footer-socials a {
-    color: #DCE5F0;
-  }
-  .footer-socials a:hover {
-    color: #8FD49D;
   }
   .site-footer .footer-col-title {
     color: var(--white);

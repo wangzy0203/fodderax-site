@@ -6,6 +6,15 @@ import { RICH_SOLUTIONS, PROJECT_CASES, DOMESTIC_BENCHMARK_CASES } from '../../d
 import { DEDICATED_GUIDES, whatsappUrl } from '../../data/site';
 import { imgSize } from '../../utils/img';
 
+import { feedLines } from '../../components/catalogNav';
+import content from '../../components/home/content.json';
+import images from '../../components/home/images.json';
+
+const media = content.dualBusiness.linesColumn.items;
+const ranch = RICH_SOLUTIONS.find(s => s.slug === 'ruminant-forage-tmr')!;
+const retrofit = RICH_SOLUTIONS.find(s => s.slug === 'retrofit-smart-upgrade')!;
+const guides = [0, 2, 1, 3, 4].map(i => DEDICATED_GUIDES[i]);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const regions = [
   { key: 'all', label: 'All Export Regions', count: PROJECT_CASES.length },
   { key: 'central-asia', label: 'Central Asia & Russia', count: PROJECT_CASES.filter((c) => c.regionKey === 'central-asia').length },
@@ -44,88 +53,89 @@ const waCustom = whatsappUrl('a custom feed or forage processing solution');
   <nav class="jump-bar" aria-label="Solution sections">
     <div class="container jump-inner">
       <div class="jump-links">
-        {RICH_SOLUTIONS.map((s) => (
-          <a href={`#sol-${s.slug}`} class="j-link">
-            <span class="j-num">{s.num}</span>
-            <span>{s.shortName}</span>
-          </a>
-        ))}
+        <a href="#feed-lines" class="j-link">Feed Production Lines</a>
+        <a href="#sol-ruminant-forage-tmr" class="j-link">Ranch Feeding</a>
+        <a href="#guides" class="j-link">Regional &amp; Specialized</a>
         <a href="#cases" class="j-link j-cases">Project Cases ({PROJECT_CASES.length})</a>
       </div>
       <a href={waCustom} target="_blank" rel="noopener" class="btn btn-grn btn-sm">Ask an Engineer</a>
     </div>
   </nav>
 
-  <!-- 4 Solution Blocks -->
-  <section class="sol-list-sec">
+  <section class="line-section container" id="feed-lines">
+    <div class="sec-head">
+      <div>
+        <div class="kick">Feed Production Lines</div>
+        <h2>Four Core Feed Production Lines</h2>
+        <p class="sec-sub">Select a processing route by finished feed form and target species. Layouts are arranged as steel-tower or flat-floor plants according to your building.</p>
+      </div>
+    </div>
+    <div class="line-grid">
+      {feedLines.map((line, i) => {
+        const { width, height, widths } = images[line.scene];
+        const url = (w: number) => `${base}/images/applications/${line.scene}-${w}.webp`;
+        const { alt, caption } = media[i].media;
+        return (
+          <article id={`line-${line.scene}`} class="line-card">
+            <img src={url(800)} srcset={widths.map(w => `${url(w)} ${w}w`).join(', ')}
+              sizes="(max-width: 620px) 94vw, (max-width: 1120px) 46vw, 300px"
+              width={width} height={height} alt={line.scene === 'aqua' ? caption : alt} decoding="async" />
+            <div class="line-body" id={i < 2 ? (i ? 'sol-commercial-feed-aqua' : 'sol-on-farm-poultry-feed') : undefined}>
+              <div class="line-target"><b>{line.num}</b>{line.target}</div>
+              <h3>{line.name}</h3>
+              <p>{line.summary}</p>
+              <div class="stages">{line.stages}</div>
+              <a class="btn btn-pri btn-sm" href={line.href}>{line.cta}</a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+    <p class="line-note">Representative configuration illustrations shown. Final capacity, machine count, and layout follow your recipe and site.</p>
+  </section>
+
+  <section class="line-section ranch" id="sol-ruminant-forage-tmr">
     <div class="container">
-      {RICH_SOLUTIONS.map((sol, idx) => (
-        <article id={`sol-${sol.slug}`} class:list={['sol-row', idx % 2 === 1 && 'rev']}>
-          <div class="sol-media">
-            <img src={sol.heroImage} alt={sol.name} {...imgSize(sol.heroImage)} loading={idx === 0 ? 'eager' : 'lazy'} fetchpriority={idx === 0 ? 'high' : undefined} decoding="async" />
-            <span class="sol-num-badge">Solution {sol.num}</span>
-          </div>
-          <div class="sol-body">
-            <div class="sol-tags">
-              {sol.tags.map((t) => <span class="tag-pill">{t}</span>)}
-            </div>
-            <h2><a href={`/solutions/${sol.slug}/`}>{sol.name}</a></h2>
-            <div class="sol-aud">{sol.audience}</div>
-            <p class="sol-desc">{sol.detailIntro}</p>
-
-            <div class="sol-flow">
-              {sol.steps.map((st, i) => (
-                <a href={`/products/${st.slug}/`} class="sf-step">
-                  <span class="sf-num">{st.step}</span>
-                  <strong>{st.label}</strong>
-                  <small>{st.machine}</small>
-                  {i < sol.steps.length - 1 && <span class="sf-arr" aria-hidden="true">→</span>}
-                </a>
-              ))}
-            </div>
-
-            <div class="sol-acts">
-              <a href={`/solutions/${sol.slug}/`} class="btn btn-pri">View Process &amp; Sizing →</a>
-              {sol.slug === 'ruminant-forage-tmr' && (
-                <a href="/solutions/tmr-feed-mixer-manufacturer/" class="btn btn-grn">
-                  TMR Mixers (3–20 m³) →
-                </a>
-              )}
-              {sol.slug === 'commercial-feed-aqua' && (
-                <a href="/solutions/1-5-tph-feed-pellet-production-line/" class="btn btn-grn">
-                  1–5 t/h Pellet Line →
-                </a>
-              )}
-              <a href={`/products/${sol.pillarSlug}/`} class="btn">Pillar {sol.num} Machines</a>
-              <button type="button" class="btn" data-open-quote data-product={sol.name}>
-                Get Proposal
-              </button>
-            </div>
-          </div>
-        </article>
-      ))}
+      <div class="sec-head">
+        <div>
+          <div class="kick">Ranch Feeding</div>
+          <h2>Cattle &amp; Sheep Ranch Feeding Equipment</h2>
+        </div>
+      </div>
+      <article class="line-card ranch-card">
+        <img src={ranch.heroImage} {...imgSize(ranch.heroImage)} alt={ranch.name} loading="lazy" decoding="async" />
+        <div class="line-body">
+          <div class="line-target">Dairy Farms · Beef Feedlots · Sheep &amp; Goat Ranches</div>
+          <h3>Forage, Silage &amp; TMR Feeding</h3>
+          <p>Standalone and matched machines for chopping and shredding forage, baling and wrapping silage, unloading pits, mixing weighed TMR rations, and dispensing feed along the bunk.</p>
+          <a class="btn btn-pri btn-sm" href="/solutions/ruminant-forage-tmr/">View Ranch Feeding</a>
+        </div>
+      </article>
     </div>
   </section>
 
-  <!-- Dedicated Line & Country Guides -->
   <section class="guides-strip" id="guides">
     <div class="container">
       <div class="sec-head">
         <div>
-          <div class="kick">Focused Line &amp; Country Guides</div>
-          <h2>Dedicated Turnkey &amp; Export Configurations</h2>
-          <p class="sec-sub">Direct engineering breakdowns tailored to hourly pelleting scales, desert 60 Hz ranches, tropical poultry/aquafeed mills and pure alfalfa forage lines.</p>
+          <div class="kick">Regional &amp; Specialized</div>
+          <h2>Regional &amp; Specialized Configurations</h2>
+          <p class="sec-sub">Dedicated guides for target output ranges, export markets, forage pellets, and step-by-step plant upgrades.</p>
         </div>
       </div>
       <div class="guides-grid">
-        {DEDICATED_GUIDES.map((g) => (
+        {guides.map((g) => (
           <a href={`/solutions/${g.slug}/`} class="guide-card">
-            <span class="guide-code">{g.code} Guide</span>
             <h3>{g.name}</h3>
             <p>{g.summary}</p>
             <span class="guide-cta">View Line Config &amp; Quote →</span>
           </a>
         ))}
+        <a href={`/solutions/${retrofit.slug}/`} class="guide-card" id="sol-retrofit-smart-upgrade">
+          <h3>{retrofit.name}</h3>
+          <p>{retrofit.detailIntro}</p>
+          <span class="guide-cta">View Process &amp; Sizing →</span>
+        </a>
       </div>
     </div>
   </section>
@@ -336,147 +346,59 @@ const waCustom = whatsappUrl('a custom feed or forage processing solution');
     color: var(--navy);
     background: var(--white);
   }
-  .j-num {
-    color: var(--green-ink);
-    font-weight: 800;
-  }
   .j-cases {
     background: var(--cream);
     border-color: #E7DCC2;
     color: var(--navy);
   }
 
-  .sol-list-sec {
-    padding: 56px 0;
+  .line-section { padding-block:48px; }
+  .line-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
+  .line-card {
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    border-radius:6px;
+    border:1px solid var(--g2);
+    background:white;
   }
-  .sol-row {
-    display: grid;
-    grid-template-columns: 1.05fr 1fr;
-    gap: 44px;
-    align-items: center;
-    padding: 40px 0;
-    border-bottom: 1px solid var(--g2);
-    scroll-margin-top: 132px;
+  .line-card img { width:100%; height:auto; }
+  .line-body { padding:20px; display:flex; flex-direction:column; flex:1; align-items:flex-start; }
+  .line-target { font-size:13px; color:var(--green-ink); font-weight:700; }
+  .line-target b { padding-right:10px; margin-right:10px; border-right:1px solid var(--g3); }
+  .line-body h3 { margin:6px 0 10px; color:var(--ink); font-size:19px; line-height:1.2; }
+  .line-body p { color:var(--g6); font-size:14px; margin:0 0 18px; flex:1; }
+  .stages {
+    width:100%;
+    border-top:1px solid var(--g2);
+    padding-top:14px;
+    color:var(--navy);
+    font-size:13px;
+    font-weight:700;
+    min-height:4.5em;
+    margin-bottom:10px;
   }
-  .sol-row:first-child { padding-top: 8px; }
-  .sol-row:last-child { border-bottom: 0; padding-bottom: 8px; }
-  .sol-row.rev .sol-media { order: 2; }
-  .sol-row.rev .sol-body { order: 1; }
-
-  .sol-media {
-    position: relative;
-    border-radius: 6px;
-    overflow: hidden;
-    border: 1px solid var(--g2);
-    background: var(--g1);
-    aspect-ratio: 16 / 10;
-    box-shadow: var(--shadow-sm);
+  .line-note { font-size:13px; color:var(--g5); margin:16px 0 0; }
+  .ranch { background:var(--g0); }
+  .ranch-card { display:grid; grid-template-columns:40% 1fr; align-items:center; }
+  .ranch-card img { height:100%; object-fit:cover; }
+  .ranch-card .line-body { padding:clamp(22px,3vw,48px); }
+  .ranch-card h3 { font-size:23px; }
+  @media (max-width:1120px) {
+    .line-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
   }
-  .sol-media img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+  @media (min-width:768px) and (max-width:860px) {
+    .j-link { padding-inline:7px; }
   }
-  .sol-num-badge {
-    position: absolute;
-    top: 14px;
-    left: 14px;
-    background: rgba(27, 47, 69, 0.9);
-    color: var(--white);
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    padding: 5px 11px;
-    border-radius: var(--radius);
-    border-left: 3px solid var(--green);
+  @media (max-width:767px) {
+    .ranch-card { grid-template-columns:1fr; }
+    .jump-links { display:grid; grid-template-columns:1fr 1fr; width:100%; gap:5px; }
+    .j-link { padding:7px 2px; justify-content:center; font-size:clamp(10px, 3vw, 12px); }
   }
-
-  .sol-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 10px;
-  }
-  .tag-pill {
-    font-size: 11.5px;
-    font-weight: 700;
-    color: var(--green-ink);
-    background: var(--green-soft);
-    padding: 3px 9px;
-    border-radius: 999px;
-  }
-  .sol-body h2 {
-    margin: 0 0 6px;
-    font-size: 28px;
-    line-height: 1.2;
-    font-weight: 800;
-    color: var(--ink);
-  }
-  .sol-body h2 a:hover { color: var(--navy); }
-  .sol-aud {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--navy);
-    margin-bottom: 12px;
-  }
-  .sol-desc {
-    margin: 0 0 18px;
-    font-size: 14.5px;
-    color: var(--g6);
-    line-height: 1.62;
-  }
-
-  .sol-flow {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-    margin-bottom: 20px;
-  }
-  .sf-step {
-    position: relative;
-    padding: 10px 10px 9px;
-    background: var(--g0);
-    border: 1px solid var(--g2);
-    border-radius: var(--radius);
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    transition: border-color 0.15s, background-color 0.15s;
-  }
-  .sf-step:hover {
-    border-color: var(--navy);
-    background: var(--white);
-  }
-  .sf-num {
-    font-size: 10.5px;
-    font-weight: 800;
-    color: var(--green-ink);
-  }
-  .sf-step strong {
-    font-size: 12.5px;
-    color: var(--ink);
-    line-height: 1.25;
-  }
-  .sf-step small {
-    font-size: 11px;
-    color: var(--g5);
-    line-height: 1.25;
-  }
-  .sf-arr {
-    position: absolute;
-    right: -7px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 11px;
-    color: var(--g4);
-    z-index: 2;
-  }
-
-  .sol-acts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
+  @media (max-width:620px) {
+    .line-section { padding-block:32px; }
+    .line-grid { grid-template-columns:1fr; }
+    .stages { min-height:auto; margin-bottom:18px; }
   }
 
   /* Project Cases */
@@ -760,13 +682,13 @@ const waCustom = whatsappUrl('a custom feed or forage processing solution');
   }
 
   .guides-strip {
-    background: var(--cream);
+    background: var(--white);
     border-top: 1px solid #EAE0C8;
     padding: 46px 0;
   }
   .guides-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
   }
   .guide-card {
@@ -782,14 +704,6 @@ const waCustom = whatsappUrl('a custom feed or forage processing solution');
   .guide-card:hover {
     transform: translateY(-2px);
     box-shadow: var(--shadow-sm);
-  }
-  .guide-code {
-    font-size: 11px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--green-ink);
-    margin-bottom: 6px;
   }
   .guide-card h3 {
     margin: 0 0 8px;
@@ -812,17 +726,12 @@ const waCustom = whatsappUrl('a custom feed or forage processing solution');
   }
 
   @media (max-width: 1024px) {
-    .sol-row { grid-template-columns: 1fr; gap: 24px; }
-    .sol-row.rev .sol-media, .sol-row.rev .sol-body { order: initial; }
     .cases-grid, .bench-grid, .guides-grid { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 767px) {
     .jump-bar { top: 64px; }
     .jump-inner .btn { display: none; }
-    .sol-flow { grid-template-columns: repeat(2, 1fr); }
-    .sf-arr { display: none; }
     .cases-grid, .bench-grid, .guides-grid { grid-template-columns: 1fr; }
-    .sol-body h2 { font-size: 23px; }
     .sec-head h2 { font-size: 24px; }
   }
 </style>
