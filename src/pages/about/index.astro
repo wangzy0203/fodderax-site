@@ -1,24 +1,13 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Books from '../../components/Books.astro';
-import CampusMedia from '../../components/CampusMedia.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import FactoryTour360 from '../../components/FactoryTour360.astro';
+import Tour from '../../components/about/Tour.astro';
+import Gallery from '../../components/about/Gallery.astro';
+import Still from '../../components/about/Still.astro';
+import { photos } from '../../components/about/photos';
 import { SITE, whatsappUrl } from '../../data/site';
 import { imgSize } from '../../utils/img';
-
-const JOURNEY = [
-  { year: '01', title: 'Material', desc: 'Identify the crop or grain and its moisture content.' },
-  { year: '02', title: 'Feed form', desc: 'Specify the required cut length, particle size or pellet diameter.' },
-  { year: '03', title: 'Volume', desc: 'Give the batch weight or the amount of feed needed per shift.' },
-  { year: '04', title: 'Site', desc: 'Check the power supply, floor space and access for loading.' },
-  { year: '05', title: 'Trial', desc: 'Agree on a sample, test conditions and acceptance criteria.' },
-];
-
-const VALUES = [
-  { title: 'Feed preparation', desc: 'We work with forage, silage and grain processing equipment for farms and feed mills.' },
-  { title: 'Inspection records', desc: 'Agree on the checks to record and the format of the test report before ordering.' },
-];
+import '../../components/about/about.css';
 
 const PHASES = [
   {
@@ -112,118 +101,234 @@ const faqLd = {
 };
 
 const waAudit = whatsappUrl('booking a factory visit or live WhatsApp video audit');
+
+const title = "About Fodderax | Factory Since 1973, Support & Downloads";
+const description = "Factory established in 1973 across 3 Zhengzhou campuses (100,000 m², 400+ staff). Tour our workshops, review honors and support, and download catalogues.";
+const pageUrl = SITE.url + '/about/';
+const breadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  '@id': pageUrl + '#breadcrumb',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: "Home", item: SITE.url + '/' },
+    { '@type': 'ListItem', position: 2, name: "About & Factory", item: pageUrl },
+  ],
+};
+const about = {
+  '@context': 'https://schema.org', '@type': 'AboutPage',
+  '@id': pageUrl + '#page', url: pageUrl, name: title, description, inLanguage: 'en',
+  about: { '@id': SITE.url + '/#organization' },
+  breadcrumb: { '@id': breadcrumb['@id'] },
+};
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const hero = photos.F02;
+const heroSet = base + '/images/about/campus/f02-m.webp 624w, ' + base + '/images/about/campus/f02-wide.webp 960w, ' + base + hero.src + ' 1440w';
+const heroSizes = '(max-width: 760px) 100vw, max(54vw, 840px)';
+const milestones = [
+  ['1973', "Our factory was established in 1973 in Xingyang, Zhengzhou, Henan, China."],
+  ['1987–1991', "From 1987 to 1991, the Zhengzhou Administration for Industry and Commerce recognised the factory for honouring its contracts for five consecutive years."],
+  ['1990s', "In the 1990s, the factory expanded into complete-equipment manufacturing."],
+  ['1994 / 1999', "The factory received local recognition for quality in 1994 and 1999."],
+  ['December 1999', "In December 1999, China’s Ministry of Agriculture recognised the factory for meeting its quality management standards."],
+  ['2000s', "In the 2000s, production expanded across three manufacturing campuses."],
+  ['Today', "Today, Fodderax supplies feed and forage machinery to customers in more than 50 countries."],
+];
+const workshop = ['W06', 'W02', 'W04', 'W10', 'W13', 'W11', 'W15', 'W18', 'W26', 'W30',
+  'F12', 'F13', 'M17', 'M01', 'M37', 'M02', 'M20'] as const;
+const filters = ["All", "Workshop Floor Overview", "Ring-Die Pellet Mill", "Showroom Hall", "Machining Shop"].map((label, i) => {
+  const group = String(i).padStart(2, '0');
+  const total = workshop.filter(key => !i || photos[key].group === group).length;
+  return { label, group, count: String(total).padStart(2, '0') };
+});
 ---
-
-<BaseLayout pageClass="t4 page-A"
-  title={"About Fodderax | Factory, Support & Downloads"}
-  description={"Tour Fodderax workshops in Zhengzhou, check pre-shipment testing, export packing and warranty terms, and download our English equipment catalogues."}
-  activeNav="about"
-  quoteContext="Factory Audit / Company Inquiry"
-  preloadImage="/images/company/aerial-campus-west.webp"
->
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
-  <div class="about">
-  <section class="container split" id="profile" tabindex="-1">
-    <div>
-      <div class="kick"><b>01</b> <a href="/">Home</a> / Company Profile</div>
-      <h1>About Fodderax</h1>
-      <p>Fodderax supplies machines for chopping forage, wrapping bales, mixing rations and distributing feed. Feed mill equipment covers grinding, mixing, pelleting and extrusion.</p>
-      <div class="acts">
-        <a class="btn btn-grn" href="#factory">360° Factory Tour</a>
-        <a class="btn" href="#visit">Visit Factory</a>
+<BaseLayout pageClass="t4 page-A" title={title} description={description}
+  activeNav="about" quoteContext="Factory Audit / Company Inquiry">
+  <Fragment slot="head">
+    <link rel="preload" as="image" type="image/webp" href={hero.src} imagesrcset={heroSet}
+      imagesizes={heroSizes} fetchpriority="high" />
+    <script type="application/ld+json" set:html={JSON.stringify(about)} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumb)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  </Fragment>
+  <div class="about feature">
+    <section id="profile" tabindex="-1">
+      <div class="opening">
+        <div class="frame">
+          <div class="lead">
+            <div class="eyebrow"><b>01</b><a href="/">Home</a> <i>/</i> <span>{"About & Factory"}</span></div>
+            <h1>About Fodderax</h1>
+            <p>{"Our factory was established in 1973 in Xingyang, Zhengzhou, Henan, China. Today, more than 400 people work across our three sites, which cover a total of 100,000 square metres."}</p>
+            <div class="actions">
+              <a class="btn btn-grn" href="#factory"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0M2 12h20M12 2c-6 4-6 16 0 20M12 2c6 4 6 16 0 20"></path></svg><span>{"360° Factory Tour"}</span></a>
+              <a class="btn" href="#visit"><span>{"Visit Factory"}</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M4 12h16M13 5l7 7-7 7"></path></svg></a>
+            </div>
+          </div>
+        </div>
+        <figure class="aerial">
+          <img data-key="F02" src={hero.src} srcset={heroSet} sizes={heroSizes} {...imgSize(hero.src)}
+            fetchpriority="high" decoding="async" alt={hero.alt} />
+          <figcaption><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0 M15 10a3 3 0 1 0-6 0 3 3 0 1 0 6 0"></path></svg>{hero.caption}</figcaption>
+        </figure>
       </div>
-    </div>
-    <CampusMedia />
-  </section>
+      <dl class="frame facts">
+        <div><dt><small>Since</small> 1973</dt> <dd>50+ Years</dd></div>
+        <div><dt>3</dt> <dd>Manufacturing Campuses</dd></div>
+        <div><dt>100,000 <small>m²</small></dt> <dd>in total</dd></div>
+        <div><dt>400+</dt> <dd>Staff</dd></div>
+        <div><dt>50+</dt> <dd>Patents</dd></div>
+      </dl>
+    </section>
 
-  <nav class="anchor-bar" aria-label="About sections">
-    <div class="container">
-      <a href="#profile">Profile</a>
-      <a href="#factory">360° Factory Tour</a>
-      <a href="#culture">Team &amp; Values</a>
-      <a href="#quality">R&amp;D &amp; QC</a>
-      <a href="#honors">Document checks</a>
-      <a href="#support">Service &amp; Support</a>
-      <a href="#downloads">Downloads &amp; Docs</a>
-      <a href="#history">Selection steps</a>
-      <a href="#visit">Visit Factory</a>
-    </div>
-  </nav>
+    <nav class="anchor-bar" aria-label={"About sections"}>
+      <div class="frame">
+        <div class="jump" id="aboutLinks">
+          <a href="#profile">Profile</a>
+          <a href="#history">{"History"}</a>
+          <a href="#factory">{"360° Factory Tour"}</a>
+          <a href="#workshop">{"Workshop"}</a>
+          <a href="#honors">{"Honors"}</a>
+          <a href="#delivery">{"Delivery"}</a>
+          <a href="#culture">{"Team"}</a>
+          <a href="#support">{"Support"}</a>
+          <a href="#downloads">{"Downloads"}</a>
+          <a href="#faq">{"Buyer FAQ"}</a>
+        </div>
+        <button type="button" class="jump-more" aria-label={"About sections"} aria-controls="aboutLinks" aria-expanded="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M9 5l7 7-7 7"></path></svg></button>
+      </div>
+    </nav>
 
-  <section class="tint" id="factory" tabindex="-1">
-    <div class="container">
-      <div class="row">
-        <div>
-          <div class="kick"><b>02</b> 360° Factory Tour</div>
+    <section class="chapter" id="history" tabindex="-1">
+      <div class="frame">
+        <div class="eyebrow"><b>02</b><span>{"Company Profile"}</span></div>
+        <h2>{"Company History"}</h2>
+        <div class="chronology">
+          <ol class="timeline">
+            {milestones.map(([year, text]) => <li><strong>{year}</strong><p>{text}</p></li>)}
+          </ol>
+          <div class="estate">
+            <Gallery name="history" items={['F07', 'F03', 'F09', 'F01', 'F17']} />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter pale" id="factory" tabindex="-1">
+      <div class="frame">
+        <div class="eyebrow"><b>03</b><span>{"360° Factory Tour"}</span></div>
+        <div class="spread">
           <h2>Explore the showroom and workshops</h2>
+          <a href={waAudit} target="_blank" rel="noopener" class="btn">Book Live Video Walkthrough</a>
         </div>
-        <a href={waAudit} target="_blank" rel="noopener" class="btn">Book Live Video Walkthrough</a>
+        <Tour />
+        <p class="hint">Drag the panorama to look around or choose one of the five views below.</p>
       </div>
-      <FactoryTour360 />
-      <p class="hint">Drag the panorama to look around or choose one of the five views below.</p>
-    </div>
-  </section>
+    </section>
 
-  <section class="container split" id="culture" tabindex="-1">
-    <img class="team" src="/images/support/service-02-production.webp" alt="Drawings" loading="lazy" />
-    <div>
-      <div class="kick"><b>03</b> Team &amp; Values</div>
-      <h2>Our Engineering &amp; Service Principles</h2>
-      <p>Tell us what you process and how you handle it today. For a retrofit, include the existing machines and the part of the line you want to change.</p>
-      <div class="values">
-        {VALUES.map(v => <div><h3>{v.title}</h3><p>{v.desc}</p></div>)}
+    <section class="chapter" id="workshop" tabindex="-1">
+      <div class="frame">
+        <div class="eyebrow"><b>04</b><span>{"Manufacturing & Showroom"}</span></div>
+        <div class="spread"><h2>{"Workshop & Equipment"}</h2><p>{"Our teams cut steel, weld frames and machine individual parts. They then assemble the equipment and check how it runs."}</p></div>
+        <div class="filters" role="group" aria-label={"Filter equipment"}>
+          {filters.map(({ label, group, count }) => (
+            <button type="button" aria-pressed={group === '00' ? 'true' : 'false'} data-show={group}>
+              {label}<span>{count}</span>
+            </button>
+          ))}
+        </div>
+        <div class="floor matrix"><Gallery name="workshop" items={[...workshop]} /></div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="container work">
-    <h2>Workshop &amp; Equipment</h2>
-    <div class="pair">
-      <img src="/images/company/mfg-01-cutting.webp" alt="" loading="lazy"/>
-      <img src="/images/company/workshop-assembly-hall.webp" alt="Assembled Units" loading="lazy"/>
-    </div>
-  </section>
-  <section class="tint" id="quality" tabindex="-1">
-    <div class="container">
-      <div class="kick"><b>04</b> R&amp;D &amp; QC</div>
-      <h2>What to check during a machine trial</h2>
-      <div class="checks">
-        <div>
-          <h3>01 · Drawings</h3>
-          <p>Check clearances, connections and electrical requirements.</p>
-        </div>
-        <div>
-          <h3>02 · Inspection</h3>
-          <p>Check the selected machine and its accessories against the order.</p>
-        </div>
-        <div>
-          <h3>03 · Trial</h3>
-          <p>Agree on the test material, moisture content and run time before comparing results. Ask which measurements will be recorded for your machine.</p>
+    <section class="chapter pale" id="honors" tabindex="-1">
+      <div class="frame">
+        <div class="eyebrow"><b>05</b><span>{"Honors & Credentials"}</span></div>
+        <h2>{"Certifications and Honors"}</h2>
+        <div class="archive">
+          <div class="plaques">
+            <div class="wall"><Still asset="A044" /><Still asset="A042" /></div>
+            <div class="era"><h3>{"1987–1991 / 1994 / 1999"}</h3><p>{"From 1987 to 1991, the Zhengzhou Administration for Industry and Commerce recognised the factory for honouring its contracts for five consecutive years. The factory received local recognition for quality in 1994 and 1999. In December 1999, China’s Ministry of Agriculture recognised the factory for meeting its quality management standards."}</p></div>
+          </div>
+          <div class="records">
+            <div class="credit">
+              <h3>{"AAA · 2025–2028"}</h3>
+              <div class="sheets">
+                <Still asset="A026" /><Still asset="A027" /><Still asset="A028" /><Still asset="A029" />
+                <Still asset="A030" /><Still asset="A031" /><Still asset="A032" /><Still asset="A033" />
+              </div>
+              <p>{"In 2025, the manufacturer received AAA ratings for corporate credit and contract performance."}</p>
+            </div>
+            <div class="patents"><h3>{"50+ Patents"}</h3><Still asset="A041" /></div>
+            <div class="systems">
+              <h3>{"ISO 9001 / 14001 / 45001"}</h3>
+              <div class="sheets"><Still asset="A039" /><Still asset="A035" /><Still asset="A037" /></div>
+              <p>{"The manufacturer’s management systems for the production and sale of ball mills and crushers have been certified to ISO 9001 for quality, ISO 14001 for environmental management and ISO 45001 for occupational health and safety."}</p>
+            </div>
+          </div>
+          <div class="scope"><h3>{"Check which equipment a document covers"}</h3><p>{"These ISO certificates apply to the manufacturing base’s ball mill and crusher management systems, not as product certifications for feed or forage machinery. Compare the scope, model and validity dates on any document with your order."}</p></div>
         </div>
       </div>
-      <div id="honors" class="row" tabindex="-1">
-        <svg width="48" height="56" viewBox="0 0 48 56" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h24l12 12v38H6zM30 3v13h12M14 25h20M14 33h20M14 41h12"/></svg>
-        <div>
-          <h3>Check which equipment a document covers</h3>
-          <p>Compare the name on the document, the model, the stated scope and the validity dates with your order. A management system certificate alone does not establish that a particular machine meets your requirements.</p>
-          <p>Ask for the machine serial number on any inspection sheet or trial record supplied with the order.</p>
+    </section>
+
+    <section class="chapter" id="delivery" tabindex="-1">
+      <div class="frame">
+        <div id="quality" tabindex="-1">
+          <div class="eyebrow"><b>06</b><span>{"R&D & QC"}</span></div>
+          <h2>{"What to check during a machine trial"}</h2>
+          <div class="test">
+            <Still asset="M03" />
+            <div>
+              <div class="checks">
+                <div>
+                  <h3>01 · Drawings</h3>
+                  <p>Check clearances, connections and electrical requirements.</p>
+                </div>
+                <div>
+                  <h3>02 · Inspection</h3>
+                  <p>Check the selected machine and its accessories against the order.</p>
+                </div>
+                <div>
+                  <h3>03 · Trial</h3>
+                  <p>Agree on the test material, moisture content and run time before comparing results. Ask which measurements will be recorded for your machine.</p>
+                </div>
+              </div>
+              <p class="test-note">{"Per-unit no-load and loaded factory running test with recorded inspection report & video."}</p>
+            </div>
+          </div>
         </div>
-        <a href="/about/#downloads" class="btn">Find catalogues and manuals →</a>
+        <div class="dispatch" id="shipments">
+          <div class="spread">
+            <h2>{"Packing, Container Loading & Global Shipping"}</h2>
+            <p>Confirm the commercial invoice, packing list, transport documents and any required certificate of origin with your importer.</p>
+          </div>
+          <div class="outbound matrix">
+            <Gallery name="delivery" items={['D07', 'D11', 'D10', 'D08', 'D13', 'D02', 'D12']} />
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="container split delivery" id="delivery" tabindex="-1">
-    <img src="/images/delivery/del-v2-02-container-crate.webp" alt="Shipping &amp; Delivery" loading="lazy"/>
-    <div>
-      <div class="kick"><b>05</b> Service</div>
-      <h2>Packing, Container Loading &amp; Global Shipping</h2>
-      <p>Confirm the commercial invoice, packing list, transport documents and any required certificate of origin with your importer.</p>
-    </div>
-  </section>
-
+    <section class="chapter pale" id="culture" tabindex="-1">
+      <div class="frame">
+        <div class="eyebrow"><b>07</b><span>{"Team & Values"}</span></div>
+        <h2>{"Fodderax Technical Team"}</h2>
+        <div class="people"><Still asset="F06" /><Still asset="F19" /><Still asset="F18" /></div>
+        <div id="visit" tabindex="-1">
+          <div>
+            <div class="eyebrow">{"Visit Factory"}</div>
+            <h2>{"Visit Zhengzhou in Person — or Audit Live Over Video"}</h2>
+            <p>By appointment · Live video audit available</p>
+          </div>
+          <div class="visit-actions">
+            <a href={waAudit} target="_blank" rel="noopener" class="btn btn-grn">Book WhatsApp Video Audit</a>
+            <button type="button" class="btn btn-pri" data-open-quote data-product="Factory Visit / Inspection">Schedule In-Person Visit</button>
+            <a href="#downloads" class="btn">Downloads &amp; Docs</a>
+          </div>
+        </div>
+      </div>
+    </section>
   <section id="support" class="v-frame" tabindex="-1">
-    <div class="v-index"><b>06</b> Service &amp; Support</div>
+    <div class="v-index"><b>08</b> Service &amp; Support</div>
     <h2>How We Support Every Order — Start to Finish</h2>
       <div class="phase-grid">
         {PHASES.map((p) => (
@@ -285,9 +390,28 @@ const waAudit = whatsappUrl('booking a factory visit or live WhatsApp video audi
   </section>
   <section id="downloads" class="v-block tint" tabindex="-1">
     <div class="v-frame">
-      <div class="v-index"><b>07</b> Downloads &amp; Docs</div>
+      <div class="v-index"><b>08.1</b> Downloads &amp; Docs</div>
       <h2>Catalogues, Manuals &amp; Order Documents</h2>
-      <Books />
+      <div class="v-books">
+        <article>
+          <img src="/images/about/book/catalogue-cover.webp" {...imgSize('/images/about/book/catalogue-cover.webp')} alt="" loading="lazy" decoding="async" />
+          <div>
+            <span class="dl-type">English PDF · 44 pages · 12.1 MB</span>
+            <h3>Cattle and sheep equipment</h3>
+            <p>Compare forage, silage and TMR machines for your farm.</p>
+            <a href={SITE.cataloguePdf} download class="btn btn-pri btn-sm">Download farm catalogue ↓</a>
+          </div>
+        </article>
+        <article>
+          <img src="/images/about/book/feed-mills-cover.webp" {...imgSize('/images/about/book/feed-mills-cover.webp')} alt="" loading="lazy" decoding="async" />
+          <div>
+            <span class="dl-type">English PDF · 36 pages · 7.8 MB</span>
+            <h3>Feed production lines</h3>
+            <p>Compare feed mill layouts and equipment for grinding, mixing and pelleting.</p>
+            <a href={SITE.feedPdf} download class="btn btn-pri btn-sm">Download feed mill catalogue ↓</a>
+          </div>
+        </article>
+      </div>
       <div class="v-docs">
         <div class="dl-card">
           <span class="dl-type">Web Spec Sheets</span>
@@ -306,7 +430,7 @@ const waAudit = whatsappUrl('booking a factory visit or live WhatsApp video audi
   </section>
   <section id="faq" class="v-faq" tabindex="-1">
     <div class="container">
-      <div class="v-index"><b>08</b> Buyer FAQ</div>
+      <div class="v-index"><b>08.2</b> Buyer FAQ</div>
       <h2>Answers Before &amp; After You Order</h2>
       <div class="faq-tabs" role="group" aria-label="FAQ categories">
         {FAQ_TOPICS.map((t, i) => (
@@ -334,234 +458,13 @@ const waAudit = whatsappUrl('booking a factory visit or live WhatsApp video audi
     </div>
   </section>
 
-  <section class="container projects">
-    <div class="kick"><b>09</b> Solutions &amp; Cases</div>
-    <h2>Project Cases &amp; Export Shipments</h2>
-    <div class="pair">
-      <a href="/solutions/#feed-lines">
-        <img src="/images/solutions/sol03-commercial-hero.webp" alt="" loading="lazy"/>
-        <h3>Feed Production Lines ↗</h3>
-        <p>Select a processing route by finished feed form and target species.</p>
-      </a>
-      <a href="/solutions/#sol-ruminant-forage-tmr">
-        <img src="/images/solutions/sol01-ruminant-hero.webp" alt="" loading="lazy"/>
-        <h3>Cattle &amp; Sheep Ranch Feeding Equipment ↗</h3>
-        <p>Dairy Farms · Beef Feedlots · Sheep &amp; Goat Ranches</p>
-      </a>
-    </div>
-    <div class="acts">
-      <a class="btn btn-grn" href="/solutions/#cases">Project Cases</a>
-      <button class="btn" type="button" data-open-quote data-product="Complete Feed / Forage Line">Request Similar Setup</button>
-    </div>
-  </section>
-
-  <section class="container" id="history" tabindex="-1">
-    <h2>Five questions to settle before choosing a machine</h2>
-    <div class="questions">
-      {JOURNEY.map((j,i) => <details open={i===0}>
-        <summary><b>{j.year}</b> {j.title}</summary><p>{j.desc}</p>
-      </details>)}
-    </div>
-  </section>
-
-  <section class="tint" id="visit" tabindex="-1">
-    <div class="container split">
-      <div>
-        <div class="kick">Visit Factory</div>
-        <h2>Visit Zhengzhou in Person — or Audit Live Over Video</h2>
-        <p>By appointment · Live video audit available</p>
-      </div>
-      <div class="book">
-        <a href={waAudit} target="_blank" rel="noopener" class="btn btn-grn">Book WhatsApp Video Audit</a>
-        <button type="button" class="btn btn-pri" data-open-quote data-product="Factory Visit / Inspection">Schedule In-Person Visit</button>
-        <a href="#downloads" class="btn">Downloads &amp; Docs</a>
-      </div>
-    </div>
-  </section>
   <div id="support-form"><CtaBand heading="Need Machinery Pricing, Custom Voltage Specs or Dealership Info?" /></div>
+    <dialog class="photo-dialog" aria-labelledby="gallery-title"><div class="light-inner">
+<div class="light-controls"><span id="gallery-no"></span><button type="button" data-view="close" aria-label="Close"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M5 5l14 14M19 5 5 19"></path></svg></button></div>
+<div class="light-image"></div><div class="light-info"><button type="button" data-view="prev" aria-label="Previous"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<strong id="gallery-title" aria-live="polite"></strong><button type="button" data-view="next" aria-label="Next"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M9 5l7 7-7 7"></path></svg></button></div></div></dialog>
   </div>
 </BaseLayout>
 <script>
-  const showParts = () => {
-    if (location.hash === '#parts') document.querySelector<HTMLDetailsElement>('#parts')!.open = true;
-  };
-  addEventListener('hashchange', showParts);
-  showParts();
-  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-faq-tab]');
-  const panels = document.querySelectorAll<HTMLElement>('[data-faq-panel]');
-  function showTopic(key?: string) {
-    tabs.forEach(tab => {
-      const active = tab.dataset.faqTab === key;
-      tab.classList.toggle('on', active);
-      tab.setAttribute('aria-pressed', String(active));
-    });
-    panels.forEach(panel => { panel.hidden = panel.dataset.faqPanel !== key; });
-  }
-  tabs.forEach(tab => tab.onclick = () => showTopic(tab.dataset.faqTab));
-  showTopic(tabs[0].dataset.faqTab);
-  const mq = matchMedia('(max-width: 950px)');
-  const questions = document.querySelectorAll<HTMLDetailsElement>('#history details');
-  function sync(){
-    questions.forEach((item,i) => {item.open = !mq.matches || !i;});
-  }
-  sync();
-  mq.addEventListener('change',sync);
-  const links = document.querySelectorAll<HTMLAnchorElement>('.anchor-bar a');
-  const sections = Array.from(links,a => document.querySelector(a.hash)!);
-  function mark(){
-    const line = document.querySelector('#siteHeader')!.getBoundingClientRect().bottom + 75;
-    const idx = sections.reduce((n,el,i)=>el.getBoundingClientRect().top<=line?i:n,0);
-    links.forEach((a,i)=>i===idx?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
-  }
-  addEventListener('scroll',mark,{passive:true});
-  mark();
+  import '../../components/about/interactions.js';
 </script>
-<style>
-  section{padding-block:clamp(38px,5vw,74px)}
-  .tint{background:#f2f5f7}
-  .split,.checks,.pair,.values,.questions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-  .split{align-items:center;gap:clamp(28px,4vw,64px)}
-  #profile{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
-  h1,h2,h3,summary{margin:0;color:var(--ink);line-height:1.12;font-weight:800;letter-spacing:-.035em;text-wrap:balance}
-  h1{font-size:clamp(56px,5.7vw,84px);line-height:.99;letter-spacing:-.055em}
-  h2{font-size:clamp(28px,2.55vw,40px)}
-  h3{font-size:21px;letter-spacing:-.02em;line-height:1.25}
-  p{font-size:16px;line-height:1.6;color:var(--g6);margin:16px 0 0}
-  .kick{display:flex;align-items:center;gap:12px;color:var(--green-ink);margin:0 0 16px;font-size:13px;font-weight:800;letter-spacing:.035em;text-transform:none}
-  b{color:var(--green-ink);font-variant-numeric:tabular-nums}
-  .kick a{display:inline-flex;align-items:center;min-height:44px;margin-block:-12px}
-  .kick a:hover{text-decoration:underline}
-  .kick b{border-right:1px solid currentColor;padding-right:12px}
-  .acts,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:24px}
-  .row{justify-content:space-between;margin:0 0 26px;align-items:end;gap:20px}
-  .btn{min-height:46px;white-space:normal;text-align:center}
-  .anchor-bar{position:sticky;z-index:30;background:#fff;border-block:1px solid var(--g2)}
-  .anchor-bar .container{display:flex;justify-content:space-between;gap:12px}
-  .anchor-bar a{display:flex;align-items:center;min-height:56px;font-size:14px;font-weight:750;box-shadow:inset 0 -3px transparent}
-  .anchor-bar a:is(:hover,[aria-current]),.pair a:hover h3,h2 a:hover{color:var(--green-ink);box-shadow:inset 0 -3px currentColor}
-  .anchor-bar a:last-child{color:var(--green-ink)}
-  img{display:block;width:100%;height:auto;object-fit:cover;border-radius:5px;aspect-ratio:16/9}
-  .team{aspect-ratio:4/3}
-  .values{margin-top:26px}
-  .values>div,#honors,.projects>.kick,details{border-top:1px solid var(--g2);padding-top:18px}
-  .values h3,summary{font-size:17px}
-  .values p,.checks p,#honors p,.pair p,.questions p,.hint{font-size:14.5px;margin-top:8px}
-  .checks,.pair,.questions{margin-top:30px}
-  .checks{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .work{padding-top:0}
-  .work .pair img{aspect-ratio:3/2}
-  .checks>div{border-top:2px solid var(--navy);padding:18px 0 0}
-  img+h3{margin-top:18px}
-  #honors{display:grid;grid-template-columns:auto 1fr auto;align-items:center;padding-top:34px;margin:38px 0 0;gap:26px}
-  #honors svg{color:var(--navy)}
-  .projects{padding-block:0}
-  .projects>.kick{padding-top:56px}
-  .pair img{aspect-ratio:2}
-  .questions{grid-template-columns:repeat(5,minmax(0,1fr))}
-  details{border-top:2px solid var(--navy)}
-  summary{display:flex;gap:10px;cursor:pointer;align-items:center;list-style:none}
-  summary::-webkit-details-marker{display:none}
-  summary::after{content:'+';margin-left:auto;color:var(--green-ink)}
-  details[open] summary::after{content:'−'}
-  .book{display:grid;gap:10px}
-  :is(button,a,summary){scroll-margin-block:calc(var(--head) + 65px) 84px}
-  :is(section,div)[tabindex="-1"]:focus{outline:none}
-  @media(max-width:950px){
-    .anchor-bar{position:static}
-    .anchor-bar .container{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;padding-block:10px}
-    .anchor-bar a{min-height:44px}
-    .anchor-bar a[aria-current]{box-shadow:none}
-    .split,#profile,.pair,.checks,#honors,.questions{grid-template-columns:minmax(0,1fr)}
-    h1{font-size:clamp(36px,10vw,60px)}
-    #honors svg{display:none}
-    .work .pair img{aspect-ratio:6/5}
-    .questions{gap:0}
-    details{padding:0;border-top:1px solid var(--g2)}
-    summary{min-height:52px}
-    details p{padding-bottom:18px}
-    .projects>.kick{padding-top:38px}
-  }
-  @media(max-width:560px){
-    p{font-size:15px}
-    .btn{padding-inline:12px}
-    .values{gap:14px}
-    .values p{font-size:14px}
-    .kick{margin-bottom:12px}
-    .acts{margin-top:18px}
-    .row{gap:16px;margin-bottom:18px}
-    .delivery .btn{width:100%}
-  }
-  .parts-split {
-    display: grid;
-    grid-template-columns: 1fr 1.15fr;
-    gap: 36px;
-    align-items: start;
-  }
-  .warranty-box h2 { margin: 0 0 10px; font-size: 26px; font-weight: 800; line-height: 1.2; }
-  .warranty-box > p { margin: 0 0 18px; font-size: 14.5px; color: var(--g6); line-height: 1.6; }
-  .w-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
-  .w-row {
-    padding: 14px 16px;
-    border: 1px solid var(--g2);
-    border-left: 3px solid var(--green);
-    border-radius: var(--radius);
-    background: var(--g0);
-  }
-  .w-row strong { display: block; font-size: 14px; margin-bottom: 3px; }
-  .w-row p { margin: 0; font-size: 13px; color: var(--g6); line-height: 1.5; }
-
-  .wear-panel {
-    border: 1px solid var(--g2);
-    border-radius: 6px;
-    padding: 22px;
-    background: var(--white);
-  }
-  .wear-panel h3 { margin: 0 0 14px; font-size: 18px; font-weight: 800; }
-  .wear-list { display: flex; flex-direction: column; gap: 10px; }
-  .wear-item {
-    padding: 12px 14px;
-    border: 1px solid var(--g2);
-    border-radius: var(--radius);
-    background: var(--g0);
-  }
-  .wear-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 3px; }
-  .wear-top strong { font-size: 14px; }
-  .stock-dot {
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--green-ink);
-    background: var(--green-soft);
-    padding: 2px 8px;
-    border-radius: 999px;
-  }
-  .wear-app { font-size: 12px; font-weight: 600; color: var(--navy); margin-bottom: 3px; }
-  .wear-item p { margin: 0; font-size: 12.5px; color: var(--g6); }
-
-  .faq-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-  .ftab {
-    padding: 9px 15px;
-    border: 1px solid var(--g2);
-    border-radius: var(--radius);
-    background: var(--g0);
-    font-size: 13.5px;
-    font-weight: 700;
-    color: var(--ink);
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-  .ftab:hover { border-color: var(--navy); color: var(--navy); }
-  .ftab.on { background: var(--navy); border-color: var(--navy); color: var(--white); }
-  .faq-panel { display: flex; flex-direction: column; gap: 10px; max-width: 900px; }
-  .faq-panel[hidden] { display: none; }
-
-  .phase-card ul{margin:0;padding-left:18px;display:grid;gap:9px;color:var(--g6)}
-  #faq details{padding-top:0}
-  #faq details p{margin:0 0 18px}
-  #faq .faq-panel{max-width:none}
-  #downloads .v-docs{padding-top:10px}
-  .ftab{font-family:inherit}
-  @media(max-width:760px){
-    .parts-split{grid-template-columns:1fr}
-    .wear-top{flex-wrap:wrap}
-  }
-</style>

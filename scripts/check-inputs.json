@@ -47,6 +47,92 @@
   "downloads/fodderax-catalogue-2026-en.pdf",
   "downloads/fodderax-feed-mills-en.pdf",
   "fonts/Figtree-VF.ttf",
+  "images/about/book/catalogue-cover.webp",
+  "images/about/book/feed-mills-cover.webp",
+  "images/about/campus/f01-s.webp",
+  "images/about/campus/f01.webp",
+  "images/about/campus/f02-m.webp",
+  "images/about/campus/f02-wide.webp",
+  "images/about/campus/f02.webp",
+  "images/about/campus/f03-s.webp",
+  "images/about/campus/f03.webp",
+  "images/about/campus/f07-s.webp",
+  "images/about/campus/f07.webp",
+  "images/about/campus/f09-s.webp",
+  "images/about/campus/f09.webp",
+  "images/about/campus/f17-s.webp",
+  "images/about/campus/f17.webp",
+  "images/about/delivery/d02-s.webp",
+  "images/about/delivery/d02.webp",
+  "images/about/delivery/d07-s.webp",
+  "images/about/delivery/d07.webp",
+  "images/about/delivery/d08-s.webp",
+  "images/about/delivery/d08.webp",
+  "images/about/delivery/d10-s.webp",
+  "images/about/delivery/d10.webp",
+  "images/about/delivery/d11-s.webp",
+  "images/about/delivery/d11.webp",
+  "images/about/delivery/d12-s.webp",
+  "images/about/delivery/d12.webp",
+  "images/about/delivery/d13-s.webp",
+  "images/about/delivery/d13.webp",
+  "images/about/delivery/m03.webp",
+  "images/about/documents/a026.webp",
+  "images/about/documents/a027.webp",
+  "images/about/documents/a028.webp",
+  "images/about/documents/a029.webp",
+  "images/about/documents/a030.webp",
+  "images/about/documents/a031.webp",
+  "images/about/documents/a032.webp",
+  "images/about/documents/a033.webp",
+  "images/about/documents/a035.webp",
+  "images/about/documents/a037.webp",
+  "images/about/documents/a039.webp",
+  "images/about/documents/a041.webp",
+  "images/about/documents/a042.webp",
+  "images/about/documents/a044.webp",
+  "images/about/team/f06.webp",
+  "images/about/team/f18-s.webp",
+  "images/about/team/f19-s.webp",
+  "images/about/tour/thumb-02-showroom.webp",
+  "images/about/tour/thumb-03-assembly.webp",
+  "images/about/tour/thumb-04-fabrication.webp",
+  "images/about/tour/thumb-05-machining.webp",
+  "images/about/tour/thumb-06-headquarters.webp",
+  "images/about/workshop/f12-s.webp",
+  "images/about/workshop/f12.webp",
+  "images/about/workshop/f13-s.webp",
+  "images/about/workshop/f13.webp",
+  "images/about/workshop/m01-s.webp",
+  "images/about/workshop/m01.webp",
+  "images/about/workshop/m02-s.webp",
+  "images/about/workshop/m02.webp",
+  "images/about/workshop/m17-s.webp",
+  "images/about/workshop/m17.webp",
+  "images/about/workshop/m20-s.webp",
+  "images/about/workshop/m20.webp",
+  "images/about/workshop/m37-s.webp",
+  "images/about/workshop/m37.webp",
+  "images/about/workshop/w02-s.webp",
+  "images/about/workshop/w02.webp",
+  "images/about/workshop/w04-s.webp",
+  "images/about/workshop/w04.webp",
+  "images/about/workshop/w06-s.webp",
+  "images/about/workshop/w06.webp",
+  "images/about/workshop/w10-s.webp",
+  "images/about/workshop/w10.webp",
+  "images/about/workshop/w11-s.webp",
+  "images/about/workshop/w11.webp",
+  "images/about/workshop/w13-s.webp",
+  "images/about/workshop/w13.webp",
+  "images/about/workshop/w15-s.webp",
+  "images/about/workshop/w15.webp",
+  "images/about/workshop/w18-s.webp",
+  "images/about/workshop/w18.webp",
+  "images/about/workshop/w26-s.webp",
+  "images/about/workshop/w26.webp",
+  "images/about/workshop/w30-s.webp",
+  "images/about/workshop/w30.webp",
   "images/applications/aisle-r2-abf58446b71b-1080.webp",
   "images/applications/aisle-r2-abf58446b71b-1440.webp",
   "images/applications/aisle-r2-abf58446b71b-1635.webp",
@@ -532,6 +618,10 @@
     35915,
     "e39a5c6a1f5943c72f3e34604e0ed2169e117d9dd4ef2bd69b7481f1b5e41354"
    ],
+   "_assets/index.D-VCes1C.css": [
+    31884,
+    "7666be60eaea78dc307f5f7f95d206409bfeabe660f148a0caf6db5e79a7aa89"
+   ],
    "_assets/index.DpeRTsGA.css": [
     10635,
     "6fe9546fe665e2d61ea882896c70912dcfb55cf79b83daaabdfe5d4d8c2885be"
@@ -544,9 +634,9 @@
     4388,
     "fac78d8946f8439ce57829de528d0c637f8d49058a0ebd4499b09516ca31f380"
    ],
-   "_assets/index._ADoHjZo.css": [
-    18795,
-    "674a9f5f88d8220c53b2f789ebe629847308303b665de196d363f2d2b7fe75c7"
+   "_assets/index.astro_astro_type_script_index_0_lang.BxVy3OKV.js": [
+    6067,
+    "078b8fcfd80cc23a0dedab947a9ab53600297dac6321825c1dd1d7d33dc56f3c"
    ],
    "_assets/inner.Dqye5qEW.css": [
     38696,
@@ -561,8 +651,8 @@
     "ff8f1ab73f1a41acf3195d29b052cd1bb4bcf1ea8049e983a4d627a0a2b3f512"
    ],
    "about/index.html": [
-    120799,
-    "83163653a6eca012932030d46a4d47b63ba85445dbd98ae9bed88924600c3f9a"
+    132529,
+    "6b3e5349e17bf967344f34d7f9a6c6fabd754b07fec0c1f9164627159ff039c2"
    ],
    "ar/feed-pellet-production-line/index.html": [
     79430,
@@ -1034,6 +1124,10 @@
     14029,
     "058a37a9c15e0b58989634a888c5d2f72697c88a6dc427ef92b95d847f0174da"
    ],
+   "_assets/index.D-VCes1C.css": [
+    31884,
+    "7666be60eaea78dc307f5f7f95d206409bfeabe660f148a0caf6db5e79a7aa89"
+   ],
    "_assets/index.DpeRTsGA.css": [
     10635,
     "6fe9546fe665e2d61ea882896c70912dcfb55cf79b83daaabdfe5d4d8c2885be"
@@ -1042,9 +1136,9 @@
     4388,
     "fac78d8946f8439ce57829de528d0c637f8d49058a0ebd4499b09516ca31f380"
    ],
-   "_assets/index._ADoHjZo.css": [
-    18795,
-    "674a9f5f88d8220c53b2f789ebe629847308303b665de196d363f2d2b7fe75c7"
+   "_assets/index.astro_astro_type_script_index_0_lang.BxVy3OKV.js": [
+    6067,
+    "078b8fcfd80cc23a0dedab947a9ab53600297dac6321825c1dd1d7d33dc56f3c"
    ],
    "_assets/index.gurbkH2o.css": [
     14120,
@@ -1063,8 +1157,8 @@
     "ff8f1ab73f1a41acf3195d29b052cd1bb4bcf1ea8049e983a4d627a0a2b3f512"
    ],
    "about/index.html": [
-    123823,
-    "38aaac8a1ed548418493fe34537a93d9f2c319eb5e5780760c4554ed65c12a36"
+    136757,
+    "cadd028c7d2f21ac979e6728c3c2a364f8fec969716bc595132429910d1069be"
    ],
    "ar/feed-pellet-production-line/index.html": [
     80880,

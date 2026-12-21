@@ -1,0 +1,454 @@
+---
+import { imgSize } from '../../utils/img';
+
+export interface PanoScene {
+  id: string;
+  num: string;
+  title: string;
+  shortTitle: string;
+  pano: string;
+  thumb: string;
+  yaw: number;
+  pitch: number;
+  hfov: number;
+  minPitch: number;
+}
+
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const PANO_SCENES: PanoScene[] = [
+  {
+    id: 'showroom',
+    num: '01',
+    title: 'Main Machinery Showroom',
+    shortTitle: 'Showroom Hall',
+    pano: `${BASE}/images/panoramas/pano-02-showroom.webp`,
+    thumb: `${BASE}/images/about/tour/thumb-02-showroom.webp`,
+    yaw: 0,
+    pitch: -2,
+    hfov: 100,
+    minPitch: -20,
+  },
+  {
+    id: 'assembly',
+    num: '02',
+    title: 'Heavy Assembly & Packing Hall',
+    shortTitle: 'Assembly & Packing',
+    pano: `${BASE}/images/panoramas/pano-03-assembly.webp`,
+    thumb: `${BASE}/images/about/tour/thumb-03-assembly.webp`,
+    yaw: -22,
+    pitch: -2,
+    hfov: 100,
+    minPitch: -20,
+  },
+  {
+    id: 'fabrication',
+    num: '03',
+    title: 'Steel Fabrication & Welding Bay',
+    shortTitle: 'Welding Bay',
+    pano: `${BASE}/images/panoramas/pano-04-fabrication.webp`,
+    thumb: `${BASE}/images/about/tour/thumb-04-fabrication.webp`,
+    yaw: 0,
+    pitch: 0,
+    hfov: 100,
+    minPitch: -20,
+  },
+  {
+    id: 'machining',
+    num: '04',
+    title: 'Precision Machining & Lathe Workshop',
+    shortTitle: 'Machining Shop',
+    pano: `${BASE}/images/panoramas/pano-05-machining.webp`,
+    thumb: `${BASE}/images/about/tour/thumb-05-machining.webp`,
+    yaw: -16,
+    pitch: -3,
+    hfov: 98,
+    minPitch: -20,
+  },
+  {
+    id: 'headquarters',
+    num: '05',
+    title: 'Headquarters & Office Plaza',
+    shortTitle: 'Headquarters',
+    pano: `${BASE}/images/panoramas/pano-06-headquarters.webp`,
+    thumb: `${BASE}/images/about/tour/thumb-06-headquarters.webp`,
+    yaw: -6,
+    pitch: 8,
+    hfov: 104,
+    minPitch: -16,
+  },
+];
+---
+
+<div class="tour360" id="fodderaxTour360" data-scenes={JSON.stringify(PANO_SCENES)} data-vendor={BASE + "/vendor/pannellum/"}>
+  <!-- Main 360 Interactive Stage -->
+  <div class="tour-stage-wrap" data-mode="still">
+    <img class="fallback" src={PANO_SCENES[0].thumb} alt="" loading="lazy" decoding="async" {...imgSize(PANO_SCENES[0].thumb.slice(BASE.length))} />
+    <div id="panoViewer" class="pano-canvas" aria-label="Interactive 360-degree factory tour"></div>
+
+    <!-- Subtle top-left indicator -->
+    <div class="tour-top-left">
+      <span class="badge-360">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <ellipse cx="12" cy="12" rx="9" ry="4"></ellipse>
+          <path d="M12 3v18"></path>
+        </svg>
+        360° Interactive View
+      </span>
+      <span class="scene-counter" id="panoCounter">01 / 05</span>
+    </div>
+
+    <!-- Custom Brand Controls (top-right) -->
+    <div class="tour-controls" role="toolbar" aria-label="360 viewer controls">
+      <button type="button" class="tc-btn" id="panoPrev" title="Previous location" aria-label="Previous location">‹</button>
+      <button type="button" class="tc-btn" id="panoNext" title="Next location" aria-label="Next location">›</button>
+      <span class="tc-sep" aria-hidden="true"></span>
+      <button type="button" class="tc-btn" id="panoRotate" title="Toggle auto-rotate" aria-label="Toggle auto-rotate" aria-pressed="false">
+        <span id="panoRotateLabel">Rotate</span>
+      </button>
+      <button type="button" class="tc-btn" id="panoZoomIn" title="Zoom in" aria-label="Zoom in">+</button>
+      <button type="button" class="tc-btn" id="panoZoomOut" title="Zoom out" aria-label="Zoom out">−</button>
+      <button type="button" class="tc-btn" id="panoReset" title="Reset view" aria-label="Reset view">↺</button>
+      <button type="button" class="tc-btn" id="panoFullscreen" title="Fullscreen" aria-label="Fullscreen">⛶</button>
+    </div>
+
+    <!-- Drag Hint (fades out on first interaction) -->
+    <div class="drag-hint" id="panoDragHint" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M5 12h14M9 8l-4 4 4 4M15 8l4 4-4 4"></path>
+      </svg>
+      <span>Drag to look around 360°</span>
+    </div>
+
+    <!-- Scene Info Caption Bar (bottom-left) -->
+    <div id="panoCaption" class="tour-caption" aria-live="polite">
+      <strong id="panoTitle">{PANO_SCENES[0].title}</strong>
+    </div>
+
+    <!-- Loading Indicator -->
+    <div class="tour-loading" id="panoLoading" hidden>
+      <span class="spinner" aria-hidden="true"></span>
+      <span>Loading 360° view…</span>
+    </div>
+    <button type="button" class="tour-start"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0M2 12h20M12 2c-6 4-6 16 0 20M12 2c6 4 6 16 0 20"></path></svg>360° Factory Tour</button>
+  </div>
+
+  <!-- 5 Rectilinear Perspective Scene Switcher Cards -->
+  <div class="tour-strip" role="group" aria-label="Select factory 360° scene">
+    {PANO_SCENES.map((s, idx) => (
+      <button
+        type="button"
+        class:list={['scene-card', idx === 0 && 'on']}
+        aria-pressed={idx === 0 ? 'true' : 'false'}
+        data-scene-id={s.id}
+        data-scene-idx={idx}
+      >
+        <img data-key={'P' + s.thumb.split('thumb-')[1].slice(0, 2)} src={s.thumb} alt={s.title}
+          {...imgSize(s.thumb.slice(BASE.length))} loading="lazy" decoding="async" />
+        <div class="sc-meta">
+          <strong><span class="sc-idx">{s.num}</span> {s.shortTitle}</strong>
+        </div>
+      </button>
+    ))}
+  </div>
+</div>
+
+<style is:global>
+  .tour360 {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .tour-stage-wrap {
+    position: relative;
+    width: 100%;
+    height: 540px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--g2);
+    background: var(--ink);
+    box-shadow: var(--shadow-md);
+  }
+
+  .tour-stage-wrap:fullscreen {
+    height: 100vh;
+    border-radius: 0;
+    border: 0;
+  }
+
+  .pano-canvas {
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+  }
+  .pano-canvas:active {
+    cursor: grabbing;
+  }
+
+  /* Hide Pannellum's built-in black load box in favor of our clean UI */
+  .tour-stage-wrap .pnlm-load-box,
+  .tour-stage-wrap .pnlm-about-msg,
+  .tour-stage-wrap .pnlm-orientation-button {
+    display: none !important;
+  }
+
+  .tour-top-left {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    pointer-events: none;
+  }
+  .badge-360 {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: var(--radius);
+    background: rgba(27, 47, 69, 0.86);
+    backdrop-filter: blur(6px);
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 700;
+    border-left: 3px solid var(--green);
+  }
+  .scene-counter {
+    padding: 6px 10px;
+    border-radius: var(--radius);
+    background: rgba(27, 47, 69, 0.78);
+    backdrop-filter: blur(6px);
+    color: #DCE8F4;
+    font-size: 12px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tour-controls {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 6px;
+    background: rgba(27, 47, 69, 0.84);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .tc-btn {
+    min-width: 30px;
+    height: 30px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: #E7F0F9;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s, color 0.15s;
+  }
+  .tc-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+    color: var(--white);
+  }
+  .tc-btn.on {
+    background: var(--green-btn);
+    color: var(--white);
+  }
+  .tc-sep {
+    width: 1px;
+    height: 16px;
+    background: rgba(255, 255, 255, 0.2);
+    margin: 0 2px;
+  }
+
+  .drag-hint {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgba(27, 47, 69, 0.72);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: var(--white);
+    font-size: 12.5px;
+    font-weight: 600;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+  }
+  .drag-hint.gone {
+    opacity: 0;
+  }
+
+  .tour-caption {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    z-index: 6;
+    max-width: 520px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    background: rgba(27, 47, 69, 0.82);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--white);
+    pointer-events: none;
+  }
+  .tour-caption strong {
+    display: block;
+    font-size: 15.5px;
+    font-weight: 800;
+    line-height: 1.25;
+    margin-bottom: 3px;
+  }
+  .tour-caption p {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: #D5E2F0;
+  }
+
+  .tour-loading {
+    position: absolute;
+    inset: 0;
+    z-index: 7;
+    background: rgba(27, 47, 69, 0.48);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: var(--white);
+    font-size: 13.5px;
+    font-weight: 700;
+    pointer-events: none;
+  }
+  .tour-loading[hidden] {
+    display: none;
+  }
+  .spinner {
+    width: 18px;
+    height: 18px;
+    border: 2.5px solid rgba(255, 255, 255, 0.35);
+    border-top-color: var(--green);
+    border-radius: 50%;
+    animation: panoSpin 0.75s linear infinite;
+  }
+  @keyframes panoSpin {
+    to { transform: rotate(360deg); }
+  }
+
+  /* 5-Scene Switcher Strip */
+  .tour-strip {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+  }
+  .scene-card {
+    position: relative;
+    padding: 0;
+    text-align: left;
+    border: 1.5px solid var(--g2);
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--white);
+    cursor: pointer;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+  }
+  .scene-card:hover {
+    border-color: var(--navy);
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-1px);
+  }
+  .scene-card.on {
+    border-color: var(--navy);
+    box-shadow: 0 0 0 2px rgba(31, 70, 119, 0.14);
+  }
+  .scene-card.on::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--green);
+    z-index: 3;
+  }
+
+  .sc-meta {
+    padding: 9px 10px 10px;
+    background: var(--white);
+  }
+  .sc-meta strong {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sc-idx {
+    color: var(--green-ink);
+    font-weight: 800;
+    margin-right: 3px;
+  }
+  .scene-card.on .sc-meta strong {
+    color: var(--navy);
+  }
+
+
+  .tour360{gap:0}
+  .tour-stage-wrap{height:auto;aspect-ratio:3;border-radius:5px 5px 0 0}
+  .tour-stage-wrap:is(:fullscreen,.expanded){position:fixed;inset:0;z-index:9999;height:100dvh;aspect-ratio:auto;border:0}
+  body:has(.tour-stage-wrap.expanded){overflow:hidden}
+  .fallback,.pano-canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .pano-canvas,.tour-stage-wrap[data-mode='live'] .fallback{visibility:hidden}
+  .tour-stage-wrap:not([data-mode='live']) .fallback,.tour-stage-wrap[data-mode='live'] .pano-canvas{visibility:visible}
+  .tour-stage-wrap:not([data-mode='live']) :is(.drag-hint,.badge-360){display:none}
+  .tc-btn{min-width:44px;height:44px;font-size:18px}
+  #panoRotate{font-size:13px}
+  .tc-btn:disabled{opacity:.4}
+  .tour-strip{gap:0}
+  .scene-card{min-height:54px;border-radius:0;border-width:1px}
+  .scene-card.on,.scene-card:hover{box-shadow:none;border-color:var(--green-btn)}
+  .scene-card.on,.sc-meta{background:var(--green-soft)}
+  .scene-card:not(.on) .sc-meta{background:none}
+  .sc-meta strong{font-size:14px;white-space:normal}
+  .tour-caption{right:auto}
+  .tour-caption strong{margin:0;font-size:14px}
+  @media(max-width:980px){
+    .tour-stage-wrap{aspect-ratio:2}
+    .sc-meta{padding:8px}
+    .sc-meta strong{font-size:13px}
+    .tour-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .scene-card:last-child{grid-column:1/-1}
+  }
+  @media(max-width:700px){
+    .tour-stage-wrap{aspect-ratio:4/3}
+    .tour-controls{top:8px;right:8px;gap:0;padding:0}
+    .tour-top-left{top:12px;left:8px}
+    .tc-sep,.badge-360,#panoRotate{display:none}
+    .tour-caption{left:8px;right:auto;bottom:8px;padding:8px}
+    .drag-hint{white-space:nowrap}
+  }
+  @media(max-width:370px){.tour-top-left{display:none}}
+</style>

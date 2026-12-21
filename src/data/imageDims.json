@@ -1,4 +1,348 @@
 {
+  "/images/about/book/catalogue-cover.webp": [
+    271,
+    384
+  ],
+  "/images/about/book/feed-mills-cover.webp": [
+    271,
+    384
+  ],
+  "/images/about/campus/f01-s.webp": [
+    296,
+    165
+  ],
+  "/images/about/campus/f01.webp": [
+    1200,
+    670
+  ],
+  "/images/about/campus/f02-m.webp": [
+    624,
+    348
+  ],
+  "/images/about/campus/f02-wide.webp": [
+    960,
+    536
+  ],
+  "/images/about/campus/f02.webp": [
+    1440,
+    804
+  ],
+  "/images/about/campus/f03-s.webp": [
+    296,
+    165
+  ],
+  "/images/about/campus/f03.webp": [
+    1200,
+    670
+  ],
+  "/images/about/campus/f07-s.webp": [
+    588,
+    329
+  ],
+  "/images/about/campus/f07.webp": [
+    1376,
+    768
+  ],
+  "/images/about/campus/f09-s.webp": [
+    296,
+    165
+  ],
+  "/images/about/campus/f09.webp": [
+    1200,
+    670
+  ],
+  "/images/about/campus/f17-s.webp": [
+    296,
+    172
+  ],
+  "/images/about/campus/f17.webp": [
+    1200,
+    697
+  ],
+  "/images/about/delivery/d02-s.webp": [
+    680,
+    371
+  ],
+  "/images/about/delivery/d02.webp": [
+    1200,
+    654
+  ],
+  "/images/about/delivery/d07-s.webp": [
+    657,
+    880
+  ],
+  "/images/about/delivery/d07.webp": [
+    896,
+    1200
+  ],
+  "/images/about/delivery/d08-s.webp": [
+    680,
+    456
+  ],
+  "/images/about/delivery/d08.webp": [
+    1200,
+    805
+  ],
+  "/images/about/delivery/d10-s.webp": [
+    880,
+    657
+  ],
+  "/images/about/delivery/d10.webp": [
+    1440,
+    1075
+  ],
+  "/images/about/delivery/d11-s.webp": [
+    680,
+    508
+  ],
+  "/images/about/delivery/d11.webp": [
+    1200,
+    896
+  ],
+  "/images/about/delivery/d12-s.webp": [
+    680,
+    380
+  ],
+  "/images/about/delivery/d12.webp": [
+    1200,
+    670
+  ],
+  "/images/about/delivery/d13-s.webp": [
+    680,
+    380
+  ],
+  "/images/about/delivery/d13.webp": [
+    1440,
+    804
+  ],
+  "/images/about/delivery/m03.webp": [
+    1440,
+    960
+  ],
+  "/images/about/documents/a026.webp": [
+    320,
+    454
+  ],
+  "/images/about/documents/a027.webp": [
+    320,
+    454
+  ],
+  "/images/about/documents/a028.webp": [
+    320,
+    454
+  ],
+  "/images/about/documents/a029.webp": [
+    320,
+    454
+  ],
+  "/images/about/documents/a030.webp": [
+    320,
+    454
+  ],
+  "/images/about/documents/a031.webp": [
+    320,
+    454
+  ],
+  "/images/about/documents/a032.webp": [
+    320,
+    454
+  ],
+  "/images/about/documents/a033.webp": [
+    320,
+    454
+  ],
+  "/images/about/documents/a035.webp": [
+    320,
+    454
+  ],
+  "/images/about/documents/a037.webp": [
+    320,
+    454
+  ],
+  "/images/about/documents/a039.webp": [
+    320,
+    454
+  ],
+  "/images/about/documents/a041.webp": [
+    480,
+    384
+  ],
+  "/images/about/documents/a042.webp": [
+    480,
+    384
+  ],
+  "/images/about/documents/a044.webp": [
+    368,
+    384
+  ],
+  "/images/about/team/f06.webp": [
+    1440,
+    966
+  ],
+  "/images/about/team/f18-s.webp": [
+    680,
+    450
+  ],
+  "/images/about/team/f19-s.webp": [
+    680,
+    453
+  ],
+  "/images/about/tour/thumb-02-showroom.webp": [
+    640,
+    360
+  ],
+  "/images/about/tour/thumb-03-assembly.webp": [
+    640,
+    360
+  ],
+  "/images/about/tour/thumb-04-fabrication.webp": [
+    640,
+    360
+  ],
+  "/images/about/tour/thumb-05-machining.webp": [
+    640,
+    360
+  ],
+  "/images/about/tour/thumb-06-headquarters.webp": [
+    640,
+    360
+  ],
+  "/images/about/workshop/f12-s.webp": [
+    680,
+    380
+  ],
+  "/images/about/workshop/f12.webp": [
+    1440,
+    804
+  ],
+  "/images/about/workshop/f13-s.webp": [
+    680,
+    380
+  ],
+  "/images/about/workshop/f13.webp": [
+    1200,
+    670
+  ],
+  "/images/about/workshop/m01-s.webp": [
+    680,
+    453
+  ],
+  "/images/about/workshop/m01.webp": [
+    1200,
+    800
+  ],
+  "/images/about/workshop/m02-s.webp": [
+    680,
+    453
+  ],
+  "/images/about/workshop/m02.webp": [
+    1200,
+    800
+  ],
+  "/images/about/workshop/m17-s.webp": [
+    880,
+    660
+  ],
+  "/images/about/workshop/m17.webp": [
+    1200,
+    900
+  ],
+  "/images/about/workshop/m20-s.webp": [
+    680,
+    510
+  ],
+  "/images/about/workshop/m20.webp": [
+    1200,
+    900
+  ],
+  "/images/about/workshop/m37-s.webp": [
+    680,
+    510
+  ],
+  "/images/about/workshop/m37.webp": [
+    1200,
+    900
+  ],
+  "/images/about/workshop/w02-s.webp": [
+    680,
+    510
+  ],
+  "/images/about/workshop/w02.webp": [
+    1200,
+    900
+  ],
+  "/images/about/workshop/w04-s.webp": [
+    680,
+    510
+  ],
+  "/images/about/workshop/w04.webp": [
+    1200,
+    900
+  ],
+  "/images/about/workshop/w06-s.webp": [
+    880,
+    660
+  ],
+  "/images/about/workshop/w06.webp": [
+    1440,
+    1080
+  ],
+  "/images/about/workshop/w10-s.webp": [
+    880,
+    660
+  ],
+  "/images/about/workshop/w10.webp": [
+    1200,
+    900
+  ],
+  "/images/about/workshop/w11-s.webp": [
+    680,
+    510
+  ],
+  "/images/about/workshop/w11.webp": [
+    1200,
+    900
+  ],
+  "/images/about/workshop/w13-s.webp": [
+    510,
+    680
+  ],
+  "/images/about/workshop/w13.webp": [
+    900,
+    1200
+  ],
+  "/images/about/workshop/w15-s.webp": [
+    510,
+    680
+  ],
+  "/images/about/workshop/w15.webp": [
+    900,
+    1200
+  ],
+  "/images/about/workshop/w18-s.webp": [
+    880,
+    660
+  ],
+  "/images/about/workshop/w18.webp": [
+    1200,
+    900
+  ],
+  "/images/about/workshop/w26-s.webp": [
+    680,
+    510
+  ],
+  "/images/about/workshop/w26.webp": [
+    1200,
+    900
+  ],
+  "/images/about/workshop/w30-s.webp": [
+    510,
+    680
+  ],
+  "/images/about/workshop/w30.webp": [
+    900,
+    1200
+  ],
   "/images/banners/showroom-banner.webp": [
     1476,
     1142

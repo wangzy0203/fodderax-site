@@ -1,0 +1,14 @@
+---
+import { imgSize } from '../../utils/img';
+import { photos, type PhotoKey } from './photos';
+
+interface Props { asset: PhotoKey }
+const { asset } = Astro.props;
+const item = photos[asset];
+const document = asset.startsWith('A');
+---
+<figure>
+  <img data-key={asset} src={item.src} {...imgSize(item.src)} alt={item.alt} loading="lazy" decoding="async"
+    draggable={document ? 'false' : undefined} />
+  <figcaption>{item.caption}</figcaption>
+</figure>
