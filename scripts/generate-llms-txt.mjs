@@ -104,7 +104,8 @@ const NEWS_ARTICLES = evalLiteral(newsTs, 'NEWS_ARTICLES');
 const PROJECT_CASES = evalLiteral(solutionsTs, 'PROJECT_CASES');
 
 const baseUrl = SITE.url.replace(/\/+$/, '');
-const today = new Date().toISOString().slice(0, 10);
+// Revision date, independent of build time.
+const updated = '2026-12-21';
 
 const categoryMeta = [
   {
@@ -174,11 +175,11 @@ shortLines.push('- FX equipment is grouped by application.');
 if (dual) shortLines.push(`- Feed production lines (English PDF, 36 pages, 7.8 MB): ${baseUrl}${SITE.feedPdf}`);
 shortLines.push('- Parameter Notice: All published capacity, kW, PTO HP, dimension, weight and container load numbers are industry estimates (Industry Reference Value). Confirm the configuration for your material and site.');
 shortLines.push('- Custom Power & Mobility: 220V 1-phase, 380-415V 50Hz 3-phase, 380-440V 60Hz 3-phase (e.g., Saudi Arabia / Philippines), diesel engine and 540/1000 rpm tractor PTO.');
-shortLines.push('- Updated: ' + today);
+shortLines.push('- Updated: ' + updated);
 shortLines.push('');
 shortLines.push('## Turnkey Solutions & Dedicated Export Guides (P1–P5)');
 for (const s of SOLUTIONS) {
-  shortLines.push(`- [Pillar ${s.num}: ${s.name}](${baseUrl}/solutions/${s.slug}/): ${s.summary}`);
+  shortLines.push(`- [${s.name}](${baseUrl}/solutions/${s.slug}/): ${s.summary}`);
 }
 for (const g of DEDICATED_GUIDES) {
   shortLines.push(`- [${g.code}: ${g.name}](${baseUrl}/solutions/${g.slug}/): ${g.summary}`);
@@ -195,14 +196,14 @@ shortLines.push('');
 shortLines.push(`## FX Equipment Directory`);
 for (const cat of categoryMeta) {
   shortLines.push('');
-  shortLines.push(`### Pillar ${cat.num}: ${cat.name}`);
+  shortLines.push(`### ${cat.name}`);
   shortLines.push(`Category overview: ${baseUrl}/products/${cat.slug}/`);
   for (const p of productsByCat.get(cat.slug) || []) {
     shortLines.push(`- [${p.series.replace(/ SERIES$/, "")} ${p.title}](${baseUrl}/products/${p.slug}/): ${p.summarySpec} — ${p.pitch}`);
   }
 }
 shortLines.push('');
-shortLines.push('### Pillar 04: Ranch & Feed Mill Retrofit & Smart Upgrade');
+shortLines.push('### Ranch & Feed Mill Retrofit & Smart Upgrade');
 shortLines.push(`- [L1–L3 Retrofit & FX-PL PLC Upgrade](${baseUrl}/products/retrofit-smart-upgrade/): Phased mechanical linking, dust capture, PLC weighing and smart silo/barn sensors`);
 shortLines.push('');
 shortLines.push(`## Engineering Buying Guides & Articles (${NEWS_ARTICLES.length} Published)`);
@@ -218,7 +219,8 @@ shortLines.push('');
 shortLines.push('## Core Pages & AI Reference');
 shortLines.push(`- [Products Hub](${baseUrl}/products/): Interactive machine selector across all ${extractedProducts.length} equipment pages`);
 shortLines.push(`- [Solutions & Cases Hub](${baseUrl}/solutions/): Turnkey plant engineering & project archive`);
-shortLines.push(`- [Service, Delivery & Spare Parts](${baseUrl}/service/): Pre-shipment testing, 20GP/40HQ loading & remote commissioning`);
+shortLines.push(`- [Service & Support](${baseUrl}/about/#support): Pre-shipment testing, 20GP/40HQ loading & remote commissioning`);
+shortLines.push(`- [Downloads & Docs](${baseUrl}/about/#downloads)`);
 shortLines.push(`- [About Fodderax](${baseUrl}/about/): Product range`);
 shortLines.push(`- [Become a Distributor](${baseUrl}/distributor/): Regional importer & agricultural machinery dealer program`);
 shortLines.push(`- [XML Sitemap](${baseUrl}/sitemap-index.xml)`);
@@ -271,7 +273,7 @@ fullLines.push('');
 fullLines.push(`## FX Equipment Specifications (Industry Reference Values)`);
 for (const cat of categoryMeta) {
   fullLines.push('');
-  fullLines.push(`### Pillar ${cat.num}: ${cat.name} (${baseUrl}/products/${cat.slug}/)`);
+  fullLines.push(`### ${cat.name} (${baseUrl}/products/${cat.slug}/)`);
   for (const p of productsByCat.get(cat.slug) || []) {
     fullLines.push('');
     fullLines.push(`#### ${p.fxCode} — ${p.title}`);
@@ -341,6 +343,9 @@ for (const a of NEWS_ARTICLES) {
     }
   }
 }
+
+fullLines.push(`- [Service & Support](${baseUrl}/about/#support)`);
+fullLines.push(`- [Downloads & Docs](${baseUrl}/about/#downloads)`);
 
 const llmsShort = shortLines.join('\n') + '\n';
 const llmsFull = fullLines.join('\n') + '\n';

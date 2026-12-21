@@ -1,0 +1,20 @@
+---
+import { getProductBySlug } from '../data/products';
+import { imgSize } from '../utils/img';
+import type { ProjectCase } from '../data/solutions';
+interface Props { item:ProjectCase; lead?:boolean }
+const { item,lead=false }=Astro.props;
+const product=getProductBySlug(item.equipment[0].slug)!;
+---
+<div class:list={['machine', {lead}]}>
+  <img src={product.hero} alt={product.title} {...imgSize(product.hero)}
+    loading={lead?'eager':'lazy'} fetchpriority={lead?'high':'auto'} decoding="async"/>
+  <strong>{product.fxCode} · {product.title}</strong>
+</div>
+<style>
+  .machine{width:100%;height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;background:white;padding:36px 15px 10px;gap:8px}
+  .machine.lead{padding:22px}
+  img{width:100%;height:100%;object-fit:contain}
+  strong{text-align:center;font-size:13px;line-height:1.3;color:var(--navy)}
+  .lead strong{font-size:clamp(14px,1.4vw,19px)}
+</style>

@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import innerStyles from '../styles/inner.css?url';
 import HomeHeader from '../components/HomeHeader.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -12,9 +13,10 @@ import { getHreflangAlternates, getOgLocaleAlternates } from '../data/i18n';
 import { imgSize } from '../utils/img';
 
 export interface Props {
+  pageClass?: string;
   title: string;
   description?: string;
-  activeNav?: 'home' | 'products' | 'solutions' | 'service' | 'about' | 'news' | 'contact' | '';
+  activeNav?: 'home' | 'products' | 'solutions' | 'about' | 'news' | 'contact' | '';
   quoteContext?: string;
   ogImage?: string;
   preloadImage?: string;
@@ -37,7 +39,7 @@ const {
   hideFloating = false,
 } = Astro.props;
 
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site || SITE.url).toString();
+const canonicalUrl = new URL(Astro.url.pathname.replace(/\/404\/$/, '/404.html'), Astro.site || SITE.url).toString();
 const ogSize = ogImage.startsWith('/images/mill/') ? imgSize(ogImage) : imgSize();
 const ogImageUrl = new URL(ogImage, Astro.site || SITE.url).toString();
 const hreflangAlternates = !noindex ? getHreflangAlternates(Astro.url.pathname, String(Astro.site || SITE.url)) : [];
@@ -113,9 +115,10 @@ const orgSchema = {
     <meta name="twitter:image" content={ogImageUrl} />
     <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
     <slot name="head" />
+    {activeNav !== 'home' && <link rel="stylesheet" href={innerStyles} />}
     <AnalyticsHead />
   </head>
-  <body>
+  <body class={Astro.props.pageClass ?? (activeNav === 'home' ? undefined : 't6')}>
     <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
     {activeNav === 'home' ? <HomeHeader activeNav={activeNav} quoteContext={quoteContext} /> : <Header activeNav={activeNav} quoteContext={quoteContext} />}
 <script is:inline>

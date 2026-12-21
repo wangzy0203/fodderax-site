@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { machineLabels } from '../data/catalogue';
 import { getProductBySlug } from '../data/products';
 import { SITE, whatsappUrl } from '../data/site';
 import { imgSize } from '../utils/img';
@@ -48,7 +49,7 @@ const waHref = whatsappUrl('follow-up on my recent website inquiry');
             <div class="tp-img"><img src={p.hero} alt={p.title} {...imgSize(p.hero)} loading="lazy" decoding="async" /></div>
             <div class="tp-body">
               <small>{p.categoryShort}</small>
-              <h3>{p.title}</h3>
+              <h3>{machineLabels[p.slug]}</h3>
               <span>{p.summarySpec}</span>
             </div>
           </a>

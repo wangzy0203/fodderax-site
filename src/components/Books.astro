@@ -1,0 +1,23 @@
+---
+import { SITE } from '../data/site';
+---
+<div class="v-books">
+  <article>
+    <img src={SITE.catalogueCover} alt="" loading="lazy" decoding="async" />
+    <div>
+      <span class="dl-type">English PDF · 44 pages · 12.1 MB</span>
+      <h3>Cattle and sheep equipment</h3>
+      <p>Compare forage, silage and TMR machines for your farm.</p>
+      <a href={SITE.cataloguePdf} download class="btn btn-pri btn-sm">Download farm catalogue ↓</a>
+    </div>
+  </article>
+  <article>
+    <img src={SITE.feedCover} alt="" loading="lazy" decoding="async" />
+    <div>
+      <span class="dl-type">English PDF · 36 pages · 7.8 MB</span>
+      <h3>Feed production lines</h3>
+      <p>Compare feed mill layouts and equipment for grinding, mixing and pelleting.</p>
+      <a href={SITE.feedPdf} download class="btn btn-pri btn-sm">Download feed mill catalogue ↓</a>
+    </div>
+  </article>
+</div>

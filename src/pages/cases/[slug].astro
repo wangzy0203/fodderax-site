@@ -1,4 +1,6 @@
 ---
+import CaseEquipment from '../../components/CaseEquipment.astro';
+import Resources from '../../components/Resources.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { PROJECT_CASES } from '../../data/solutions';
@@ -18,6 +20,14 @@ export function getStaticPaths() {
   }));
 }
 
+import content from '../../components/home/content.json';
+import pictures from '../../components/home/images.json';
+const gallery = (['aisle','steel','units','detail'] as const).map((key,i)=>{
+  const pic=pictures[key];
+  const url=(width:number)=>`/images/applications/${pic.stem}-${width}.webp`;
+  return {src:url(pic.widths[pic.widths.length-1]),thumb:url(pic.widths[1]),
+    label:[content.photos.aisle.title,content.photos.steel.title,'Assembled Units','Equipment Detail'][i]};
+});
 const { item, prevCase, nextCase } = Astro.props;
 const products = item.equipment.map((e) => ({
   qty: e.qty,
@@ -31,7 +41,7 @@ const breadcrumbLd = {
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
-    { '@type': 'ListItem', position: 2, name: 'Solutions & Cases', item: `${SITE.url}/solutions/` },
+    { '@type': 'ListItem', position: 2, name: 'Solutions', item: `${SITE.url}/solutions/` },
     { '@type': 'ListItem', position: 3, name: item.title, item: `${SITE.url}/cases/${item.slug}/` },
   ],
 };
@@ -47,58 +57,30 @@ const seoTitle = CASE_TITLES[item.slug] || `${item.country} Case | Fodderax`;
 const seoDesc = clampDesc(item.summary, 154);
 ---
 
-<BaseLayout
+<BaseLayout pageClass="t3 page-K"
   title={seoTitle}
   description={seoDesc}
   activeNav="solutions"
   quoteContext={item.title}
-  ogImage={`/images/og/case-${item.slug}.jpg`}
-  preloadImage={item.heroImage}
+  preloadImage={products[0].prod!.hero}
 >
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
 
-  <!-- Top Breadcrumb Bar -->
-  <div class="crumb-bar">
-    <div class="container">
-      <nav class="crumb" aria-label="Breadcrumb">
-        <a href="/">Home</a>
-        <span>/</span>
-        <a href="/solutions/">Solutions &amp; Cases</a>
-        <span>/</span>
-        <a href="/solutions/#cases">Project Cases</a>
-        <span>/</span>
-        <span aria-current="page">{item.country}</span>
-      </nav>
-    </div>
-  </div>
-
-  <!-- Hero + Project Facts Sidebar -->
-  <section class="case-hero-sec">
-    <div class="container hero-split">
-      <div class="hero-main">
-        <div class="case-badges">
-          <span class="b-navy">{item.country}</span>
-          <span class="b-green">{item.solutionName}</span>
-          <span class="b-muted">Delivered {item.delivered}</span>
-        </div>
-        <h1>{item.title}</h1>
-        <p class="hero-summary">{item.summary}</p>
-
-        <div class="hero-photo">
-          <img src={item.heroImage} alt={item.title} {...imgSize(item.heroImage)} fetchpriority="high" decoding="async" />
-        </div>
-
-        <div class="outcome-strip">
-          {item.outcomes.map((o) => (
-            <div class="oc-box">
-              <strong>{o.metric}</strong>
-              <span>{o.label}</span>
-            </div>
-          ))}
-        </div>
+  <section class="v-frame v-hero">
+    <div>
+      <nav class="v-index" aria-label="Breadcrumb"><b>01</b><a href="/">Home</a> / <a href="/solutions/">Solutions</a> / <a href="/solutions/#cases">Project Cases</a></nav>
+      <h1>{item.title}</h1>
+      <p>{item.summary}</p>
+      <small>Industry Reference Value</small>
+      <div class="v-actions">
+        <a href="#equipment" class="btn btn-grn">Inspect the Equipment Specifications</a>
       </div>
+    </div>
+    <div class="v-plate v-machine"><div class="hero-photo"><CaseEquipment item={item} lead /></div></div>
+  </section>
 
-      <aside class="facts-card">
+  <section class="v-frame v-facts">
+      <aside class="facts-card" id="project-profile">
         <h2>Project Profile</h2>
         <dl class="facts-list">
           <div><dt>Country / Region</dt><dd>{item.country} ({item.regionName})</dd></div>
@@ -124,16 +106,7 @@ const seoDesc = clampDesc(item.summary, 154);
             </dd>
           </div>
         </dl>
-        <div class="facts-acts">
-          <button type="button" class="btn btn-pri btn-block" data-open-quote data-product={item.title}>
-            Get a Similar Solution Quote
-          </button>
-          <a href={waHref} target="_blank" rel="noopener" class="btn btn-grn btn-block">
-            WhatsApp Project Engineer
-          </a>
-        </div>
       </aside>
-    </div>
   </section>
 
   <!-- Challenge vs Solution -->
@@ -164,10 +137,7 @@ const seoDesc = clampDesc(item.summary, 154);
       <div class="tl-grid">
         {item.timeline.map((t, i) => (
           <figure class="tl-card">
-            <div class="tl-img">
-              <img src={t.img} alt={`${t.stage} — ${t.caption}`} {...imgSize(t.img)} loading="lazy" decoding="async" />
-              <span class="tl-num">0{i + 1}</span>
-            </div>
+            <div class="tl-num">0{i+1}</div>
             <figcaption>
               <strong>{t.stage}</strong>
               <span>{t.caption}</span>
@@ -179,7 +149,7 @@ const seoDesc = clampDesc(item.summary, 154);
   </section>
 
   <!-- Machines Used -->
-  <section class="sec cream">
+  <section class="sec cream" id="equipment">
     <div class="container">
       <div class="sec-head">
         <div>
@@ -215,14 +185,14 @@ const seoDesc = clampDesc(item.summary, 154);
     <div class="container">
       <div class="sec-head">
         <div>
-          <div class="kick">Project Photos</div>
-          <h2>Factory Testing, Packing &amp; Delivery Gallery</h2>
+          <h2 id="gallery-heading">{content.workshopFeature.heading}</h2>
         </div>
+        <a href="/about/#factory" class="btn">360° Factory Tour →</a>
       </div>
       <div class="gal-grid">
-        {item.gallery.map((img, i) => (
-          <button type="button" class="gal-btn" data-case-zoom={img} aria-label={`Enlarge project photo ${i + 1}`}>
-            <img src={img} alt={`${item.title} photo ${i + 1}`} {...imgSize(img)} loading="lazy" decoding="async" />
+        {gallery.map(photo => (
+          <button type="button" class="gal-btn" data-case-zoom={photo.src} aria-haspopup="dialog">
+            <img src={photo.thumb} alt={photo.label} loading="lazy" decoding="async" />
           </button>
         ))}
       </div>
@@ -259,7 +229,7 @@ const seoDesc = clampDesc(item.summary, 154);
         {related.map((c) => (
           <a href={`/cases/${c.slug}/`} class="rel-card">
             <div class="rel-img">
-              <img src={c.heroImage} alt={c.title} {...imgSize(c.heroImage)} loading="lazy" decoding="async" />
+              <CaseEquipment item={c} />
               <span>{c.country}</span>
             </div>
             <div class="rel-body">
@@ -273,13 +243,19 @@ const seoDesc = clampDesc(item.summary, 154);
   </section>
 
   <!-- Lightbox Modal -->
-  <div class="lb-backdrop" id="caseLightbox" hidden>
+  <dialog class="lb-backdrop" id="caseLightbox" aria-labelledby="gallery-heading">
     <div class="lb-box">
-      <button type="button" class="lb-close" id="caseLbClose" aria-label="Close photo">✕</button>
-      <img id="caseLbImg" src="" alt="Enlarged project photo" />
+      <button type="button" class="lb-close" id="caseLbClose" autofocus aria-label="Close photo">✕</button>
+      <img id="caseLbImg" src={gallery[0].src} alt="" />
+      <div class="gallery-navigation">
+        <button type="button" aria-label={content.controls.previousImage} data-step="-1">←</button>
+        <span aria-live="polite"></span>
+        <button type="button" aria-label={content.controls.nextImage} data-step="1">→</button>
+      </div>
     </div>
-  </div>
+  </dialog>
 
+  <div class="v-frame v-links"><Resources delivery /></div>
   <CtaBand
     kicker="Plan Your Project"
     heading="Need a Similar Configuration for Your Country?"
@@ -289,24 +265,34 @@ const seoDesc = clampDesc(item.summary, 154);
 </BaseLayout>
 
 <script>
-  (() => {
-    const lb = document.getElementById('caseLightbox');
-    const lbImg = document.getElementById('caseLbImg');
-    const closeBtn = document.getElementById('caseLbClose');
-    document.querySelectorAll('[data-case-zoom]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const src = btn.getAttribute('data-case-zoom');
-        if (lb && lbImg instanceof HTMLImageElement && src) {
-          lbImg.src = src;
-          lb.hidden = false;
-        }
-      });
-    });
-    const close = () => { if (lb) lb.hidden = true; };
-    closeBtn?.addEventListener('click', close);
-    lb?.addEventListener('click', (e) => { if (e.target === lb) close(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
-  })();
+  const lb=document.querySelector<HTMLDialogElement>('#caseLightbox')!;
+  const photo=lb.querySelector('img')!;
+  const thumbs=[...document.querySelectorAll<HTMLButtonElement>('[data-case-zoom]')];
+  let index=0;
+  let trigger: HTMLButtonElement;
+  function show(i:number){
+    index=(i+thumbs.length)%thumbs.length;
+    const thumb=thumbs[index];
+    const image=thumb.querySelector('img')!;
+    photo.onerror=()=>{photo.onerror=null;photo.src=image.src;};
+    photo.alt=image.alt;
+    photo.src=thumb.dataset.caseZoom!;
+    lb.querySelector('span')!.textContent=`${index+1} / ${thumbs.length} · ${image.alt}`;
+  }
+  thumbs.forEach((thumb,i)=>thumb.onclick=()=>{
+    trigger=thumb;
+    show(i);
+    lb.showModal();
+  });
+  lb.querySelectorAll<HTMLButtonElement>('[data-step]').forEach(btn=>btn.onclick=()=>show(index+Number(btn.dataset.step)));
+  lb.onkeydown=e=>{
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+      e.preventDefault();
+      show(index+(e.key==='ArrowLeft'?-1:1));
+    }
+  };
+  lb.onclick=e=>{if(e.target===lb || e.target===lb.querySelector('#caseLbClose'))lb.close()};
+  lb.onclose=()=>{photo.removeAttribute('src');trigger.focus({preventScroll:true})};
 </script>
 
 <style>
@@ -469,19 +455,7 @@ const seoDesc = clampDesc(item.summary, 154);
     overflow: hidden;
     background: var(--white);
   }
-  .tl-img { position: relative; aspect-ratio: 16 / 10; background: var(--g1); overflow: hidden; }
-  .tl-img img { width: 100%; height: 100%; object-fit: cover; }
-  .tl-num {
-    position: absolute;
-    top: 8px;
-    left: 8px;
-    background: var(--navy);
-    color: var(--white);
-    font-size: 11px;
-    font-weight: 800;
-    padding: 3px 8px;
-    border-radius: var(--radius);
-  }
+  .tl-num{display:inline-block;font-weight:800;color:var(--green-ink);margin:16px 14px 0}
   .tl-card figcaption { padding: 12px 14px; }
   .tl-card strong { display: block; font-size: 14.5px; margin-bottom: 2px; }
   .tl-card span { font-size: 12.5px; color: var(--g6); }
@@ -582,34 +556,17 @@ const seoDesc = clampDesc(item.summary, 154);
   .rel-body small { display: block; font-size: 12px; color: var(--green-ink); font-weight: 600; margin-bottom: 4px; }
   .rel-body h3 { margin: 0; font-size: 15px; font-weight: 800; line-height: 1.3; }
 
-  .lb-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 150;
-    background: rgba(17, 30, 46, 0.86);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-  }
-  .lb-backdrop[hidden] { display: none; }
-  .lb-box { position: relative; max-width: 1020px; width: 100%; }
-  .lb-box img { width: 100%; max-height: 82vh; object-fit: contain; border-radius: 6px; }
-  .lb-close {
-    position: absolute;
-    top: -14px;
-    right: -14px;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    border: 0;
-    background: var(--white);
-    color: var(--ink);
-    font-size: 16px;
-    font-weight: 800;
-    cursor: pointer;
-  }
-
+  .lb-backdrop{padding:22px;border:0;margin:auto;background:transparent;color:white;width:min(100%,1080px);max-width:100%;max-height:100dvh}
+  .lb-backdrop::backdrop{background:rgba(10,24,42,.94)}
+  :global(body:has(#caseLightbox[open])){overflow:hidden}
+  .lb-box{position:relative}
+  .lb-box img{width:100%;height:min(68dvh,780px);object-fit:contain}
+  .lb-box button{cursor:pointer;border:0;border-radius:50%;width:46px;height:46px;flex:none;background:white;color:var(--navy);font-size:22px}
+  .lb-close{position:absolute;right:-10px;top:-10px}
+  .gallery-navigation{margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:center;font-weight:700;font-size:14px}
+  .facts-acts .btn,.sec .btn{white-space:normal;text-align:center;min-height:44px}
+  .hero-main,.facts-card{min-width:0}
+  .hero-photo{display:grid;grid-template-rows:minmax(0,1fr)}
   @media (max-width: 1024px) {
     .hero-split, .cs-grid { grid-template-columns: 1fr; }
     .facts-card { position: static; }

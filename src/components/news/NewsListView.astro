@@ -1,9 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageBanner from '../../components/PageBanner.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { NEWS_ARTICLES, NEWS_CATEGORIES, type NewsCategoryKey } from '../../data/news';
-import { getProductBySlug } from '../../data/products';
 import { SITE } from '../../data/site';
 import { imgSize } from '../../utils/img';
 
@@ -17,148 +15,83 @@ const articles = activeCategory
   ? NEWS_ARTICLES.filter((a) => a.category === activeCategory)
   : NEWS_ARTICLES;
 
-const spotlightProd = getProductBySlug('chaff-cutter');
-
-const pageTitle = currentCat
-  ? `${currentCat.label} | Fodderax News & Guides`
-  : 'News & Buying Guides | Fodderax Feed Machinery';
-const pageDesc = currentCat
-  ? currentCat.desc
-  : 'Practical machinery buying guides, overseas shipment logs and livestock feed processing insights from Fodderax engineers.';
-
-const crumbs = currentCat
-  ? [
-      { label: 'Home', href: '/' },
-      { label: 'News', href: '/news/' },
-      { label: currentCat.label },
-    ]
-  : [
-      { label: 'Home', href: '/' },
-      { label: 'News & Buying Guides' },
-    ];
+const pages = {
+  "all": {
+    "title": "Technical & Buying Guides | Fodderax",
+    "description": "Feed mill and ranch machinery buying guides, sizing checklists, voltage notes and equipment dispatch updates from Fodderax.",
+    "h1": "Technical & Buying Guides"
+  },
+  "guides": {
+    "title": "Buying Guides | Fodderax Technical Guides",
+    "description": "Practical feed mill and ranch machinery sizing checklists, model comparisons and local power or voltage guides from Fodderax.",
+    "h1": "Buying Guides"
+  },
+  "company": {
+    "title": "Company News | Fodderax Guides",
+    "description": "Container dispatches, pre-shipment machine trial report guides and factory shipment updates from Fodderax in Zhengzhou, China.",
+    "h1": "Company News"
+  },
+  "industry": {
+    "title": "Industry News | Fodderax Guides",
+    "description": "Livestock feeding economics, anaerobic silage preservation guidelines and practical on-farm feed processing notes from Fodderax.",
+    "h1": "Industry News"
+  }
+};
+const current = pages[activeCategory || 'all'];
+const crumbs = [
+  { name:'Home', item:SITE.url+'/' },
+  { name:'Guides', item:SITE.url+'/news/' },
+  ...(currentCat ? [{ name:current.h1, item:`${SITE.url}/news/${currentCat.key}/` }] : []),
+];
+const breadcrumbLd = {
+  '@context':'https://schema.org', '@type':'BreadcrumbList',
+  itemListElement:crumbs.map((c,i) => ({ '@type':'ListItem', position:i+1, ...c })),
+};
+const cover = (img:string) => img.replace('/images/service/','/images/support/');
 ---
-
-<BaseLayout
-  title={pageTitle}
-  description={pageDesc}
-  activeNav="news"
-  quoteContext="Feed Machinery Inquiry"
-  preloadImage="/images/company/showroom-wide-shredder.webp"
->
-  <PageBanner
-    title={currentCat ? currentCat.label : 'News & Buying Guides'}
-    description={pageDesc}
-    breadcrumbs={crumbs}
-    backgroundImage="/images/company/showroom-wide-shredder.webp"
-  />
-
-  <section class="news-sec">
-    <div class="container">
-      <!-- Category Tabs -->
-      <nav class="cat-tabs" aria-label="News categories">
-        <a href="/news/" class:list={['ctab', !activeCategory && 'on']}>
-          All Articles <span>({NEWS_ARTICLES.length})</span>
-        </a>
-        {NEWS_CATEGORIES.map((c) => (
-          <a href={`/news/${c.key}/`} class:list={['ctab', activeCategory === c.key && 'on']}>
-            {c.label} <span>({NEWS_ARTICLES.filter((a) => a.category === c.key).length})</span>
-          </a>
-        ))}
-      </nav>
-
-      <div class="news-layout">
-        <!-- Main Column -->
-        <div class="news-main">
-          <div class="art-grid" id="newsGrid">
-            {articles.map((a, idx) => (
-              <article class="art-card" data-news-card data-search-text={`${a.title} ${a.excerpt} ${a.tags.join(' ')}`.toLowerCase()}>
-                <a href={`/news/${a.slug}/`} class="art-img">
-                  <img src={a.cover} alt={a.title} {...imgSize(a.cover)} loading={idx < 2 ? 'eager' : 'lazy'} fetchpriority={idx === 0 ? 'high' : undefined} decoding="async" />
-                  <span class="cat-badge">{a.categoryLabel}</span>
-                </a>
-                <div class="art-body">
-                  <div class="art-meta">
-                    <span>{a.date}</span>
-                    <span>·</span>
-                    <span>{a.readTime}</span>
-                  </div>
-                  <h2><a href={`/news/${a.slug}/`}>{a.title}</a></h2>
-                  <p>{a.excerpt}</p>
-                  <a href={`/news/${a.slug}/`} class="read-more">Read Article →</a>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          <div class="empty-msg" id="newsEmpty" hidden>
-            No articles match your keyword. Clear the search box or browse all categories.
-          </div>
-        </div>
-
-        <!-- Sticky Sidebar -->
-        <aside class="news-side">
-          <div class="side-box">
-            <p class="side-title">Search Articles</p>
-            <input
-              type="search"
-              id="newsSearchInput"
-              class="field"
-              placeholder="Search chaff, TMR, pellet, silage..."
-              aria-label="Search articles"
-            />
-          </div>
-
-          <div class="side-box">
-            <p class="side-title">Topics</p>
-            <ul class="topic-list">
-              <li><a href="/news/"><span>All Articles</span><strong>{NEWS_ARTICLES.length}</strong></a></li>
-              {NEWS_CATEGORIES.map((c) => (
-                <li>
-                  <a href={`/news/${c.key}/`}>
-                    <span>{c.label}</span>
-                    <strong>{NEWS_ARTICLES.filter((a) => a.category === c.key).length}</strong>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div class="side-box">
-            <p class="side-title">Popular Guides</p>
-            <ul class="pop-list">
-              {NEWS_ARTICLES.slice(0, 4).map((p) => (
-                <li>
-                  <a href={`/news/${p.slug}/`}>
-                    <small>{p.categoryLabel} · {p.date}</small>
-                    <span>{p.title}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {spotlightProd && (
-            <div class="side-box promo-box">
-              <div class="kick">Best Seller</div>
-              <a href={`/products/${spotlightProd.slug}/`} class="promo-img">
-                <img src={spotlightProd.hero} alt={spotlightProd.title} {...imgSize(spotlightProd.hero)} loading="lazy" decoding="async" />
-              </a>
-              <p class="promo-title"><a href={`/products/${spotlightProd.slug}/`}>{spotlightProd.title}</a></p>
-              <p>{spotlightProd.summarySpec}</p>
-              <div class="promo-acts">
-                <a href={`/products/${spotlightProd.slug}/`} class="btn btn-sm">Specs</a>
-                <button type="button" class="btn btn-pri btn-sm" data-open-quote data-product={spotlightProd.title}>Quote</button>
-              </div>
-            </div>
-          )}
-
-          <div class="side-box pdf-box">
-            <p class="side-title">Product catalogue · 44 pages</p>
-            <p>Compare forage and feed mill equipment by task. English PDF, 12.1 MB.</p>
-            <a href={SITE.cataloguePdf} download class="btn btn-grn btn-sm btn-block">Download PDF ↓</a>
-          </div>
-        </aside>
+<BaseLayout pageClass="t5 page-N" title={current.title} description={current.description} activeNav="news"
+  quoteContext="Feed Machinery Inquiry" preloadImage={cover(articles[0].cover)}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
+  <section class="v-frame v-intro">
+    <div class="v-flex">
+      <div>
+        <nav class="v-index" aria-label="Breadcrumb"><b>01</b><a href="/">Home</a> / <a href="/news/">Guides</a></nav>
+        <h1>{current.h1}</h1>
       </div>
+      <div class="article-search">
+        <label for="newsSearchInput">Search Articles</label>
+        <input type="search" id="newsSearchInput" class="field" placeholder="Search chaff, TMR, pellet, silage..." aria-label="Search articles" />
+      </div>
+    </div>
+    <nav class="cat-tabs" aria-label="Guides">
+      <a class:list={['ctab', !activeCategory && 'on']} href="/news/">All Articles <span>({NEWS_ARTICLES.length})</span></a>
+      {NEWS_CATEGORIES.map(c => (
+        <a class:list={['ctab', activeCategory===c.key && 'on']} href={`/news/${c.key}/`}>
+          {c.label} <span>({NEWS_ARTICLES.filter(a=>a.category===c.key).length})</span>
+        </a>
+      ))}
+    </nav>
+  </section>
+  <section class="v-frame">
+    <div class="v-articles" id="newsGrid">
+      {articles.map((a,i) => (
+        <article data-news-card data-search-text={`${a.title} ${a.excerpt} ${a.tags.join(' ')}`.toLowerCase()}>
+          <a href={`/news/${a.slug}/`}>
+            <figure><img src={cover(a.cover)} alt={a.title} {...imgSize(cover(a.cover))} loading={i<2?'eager':'lazy'} /></figure>
+            <div>
+              <div class="v-small">{a.categoryLabel}</div>
+              <h2>{a.title}</h2>
+              <p>{a.excerpt}</p>
+              <div class="art-meta"><time datetime={a.date}>{a.date}</time> · {a.readTime}</div>
+              <strong>Read Article →</strong>
+            </div>
+          </a>
+        </article>
+      ))}
+    </div>
+    <div id="newsEmpty" hidden>
+      No articles match your keyword. Clear the search box or browse all categories.
+      <button type="button" class="btn">Clear search</button>
     </div>
   </section>
 
@@ -175,6 +108,11 @@ const crumbs = currentCat
     const cards = document.querySelectorAll('[data-news-card]');
     const empty = document.getElementById('newsEmpty');
     if (!(input instanceof HTMLInputElement)) return;
+    empty?.querySelector('button')?.addEventListener('click', () => {
+      input.value = '';
+      input.dispatchEvent(new Event('input'));
+      input.focus();
+    });
     input.addEventListener('input', () => {
       const q = input.value.trim().toLowerCase();
       let shown = 0;
@@ -188,148 +126,3 @@ const crumbs = currentCat
     });
   })();
 </script>
-
-<style>
-  .news-sec { padding: 42px 0 64px; }
-  .cat-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 28px;
-    padding-bottom: 18px;
-    border-bottom: 1px solid var(--g2);
-  }
-  .ctab {
-    padding: 8px 15px;
-    border: 1px solid var(--g2);
-    border-radius: var(--radius);
-    background: var(--g0);
-    font-size: 13.5px;
-    font-weight: 700;
-    color: var(--ink);
-  }
-  .ctab span { font-weight: 600; color: var(--g5); }
-  .ctab:hover { border-color: var(--navy); color: var(--navy); }
-  .ctab.on { background: var(--navy); border-color: var(--navy); color: var(--white); }
-  .ctab.on span { color: #BDD0E5; }
-
-  .news-layout {
-    display: grid;
-    grid-template-columns: 1.75fr 0.78fr;
-    gap: 34px;
-    align-items: start;
-  }
-
-  .lead-card {
-    display: grid;
-    grid-template-columns: 1.08fr 1fr;
-    border: 1px solid var(--g2);
-    border-radius: 6px;
-    overflow: hidden;
-    background: var(--white);
-    margin-bottom: 24px;
-    box-shadow: var(--shadow-sm);
-  }
-  .lead-img { position: relative; min-height: 250px; background: var(--g1); overflow: hidden; }
-  .lead-img img { width: 100%; height: 100%; object-fit: cover; }
-  .cat-badge {
-    position: absolute;
-    top: 12px;
-    left: 12px;
-    background: var(--navy);
-    color: var(--white);
-    font-size: 11px;
-    font-weight: 800;
-    padding: 3px 9px;
-    border-radius: var(--radius);
-  }
-  .lead-body { padding: 22px 24px; display: flex; flex-direction: column; justify-content: center; }
-  .art-meta { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; color: var(--g5); margin-bottom: 8px; }
-  .lead-body h2 { margin: 0 0 10px; font-size: 22px; line-height: 1.25; font-weight: 800; }
-  .lead-body h2 a:hover { color: var(--navy); }
-  .lead-body p { margin: 0 0 16px; font-size: 14px; color: var(--g6); line-height: 1.58; }
-
-  .art-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  .art-card {
-    border: 1px solid var(--g2);
-    border-radius: 6px;
-    overflow: hidden;
-    background: var(--white);
-    display: flex;
-    flex-direction: column;
-    transition: border-color 0.15s, box-shadow 0.15s;
-  }
-  .art-card:hover { border-color: var(--navy); box-shadow: var(--shadow-sm); }
-  .art-img { position: relative; aspect-ratio: 16 / 10; background: var(--g1); overflow: hidden; }
-  .art-img img { width: 100%; height: 100%; object-fit: cover; }
-  .art-body { padding: 16px 18px; display: flex; flex-direction: column; flex: 1; }
-  .art-body h2 { margin: 0 0 8px; font-size: 17px; line-height: 1.3; font-weight: 800; }
-  .art-body h2 a:hover { color: var(--navy); }
-  .art-body p { margin: 0 0 14px; font-size: 13.5px; color: var(--g6); line-height: 1.5; flex: 1; }
-  .read-more { font-size: 13px; font-weight: 700; color: var(--navy); }
-  .read-more:hover { text-decoration: underline; }
-  .empty-msg {
-    padding: 28px;
-    text-align: center;
-    background: var(--g0);
-    border: 1px dashed var(--g3);
-    border-radius: 6px;
-    color: var(--g6);
-  }
-
-  .news-side { display: flex; flex-direction: column; gap: 18px; position: sticky; top: 90px; }
-  .side-box {
-    border: 1px solid var(--g2);
-    border-radius: 6px;
-    padding: 18px;
-    background: var(--white);
-  }
-  .side-box .side-title { margin: 0 0 12px; font-size: 15.5px; font-weight: 800; }
-  .topic-list, .pop-list { list-style: none; margin: 0; padding: 0; }
-  .topic-list li { border-bottom: 1px solid var(--g1); }
-  .topic-list li:last-child { border-bottom: 0; }
-  .topic-list a {
-    display: flex;
-    justify-content: space-between;
-    padding: 8px 0;
-    font-size: 13.5px;
-    color: var(--ink);
-  }
-  .topic-list a:hover { color: var(--navy); }
-  .topic-list strong { color: var(--g5); font-weight: 700; }
-
-  .pop-list li { padding: 9px 0; border-bottom: 1px solid var(--g1); }
-  .pop-list li:last-child { border-bottom: 0; padding-bottom: 0; }
-  .pop-list small { display: block; font-size: 11px; font-weight: 700; color: var(--green-ink); margin-bottom: 2px; }
-  .pop-list span { font-size: 13px; font-weight: 700; color: var(--ink); line-height: 1.35; display: block; }
-  .pop-list a:hover span { color: var(--navy); }
-
-  .promo-box { background: var(--g0); }
-  .promo-img {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 150px;
-    background: var(--white);
-    border: 1px solid var(--g2);
-    border-radius: var(--radius);
-    padding: 10px;
-    margin-bottom: 10px;
-  }
-  .promo-img img { max-height: 130px; object-fit: contain; }
-  .promo-box .promo-title { margin: 0 0 4px; font-size: 15px; font-weight: 800; }
-  .promo-box p { margin: 0 0 12px; font-size: 12.5px; color: var(--g5); }
-  .promo-acts { display: flex; gap: 8px; }
-  .promo-acts .btn { flex: 1; }
-
-  .pdf-box { background: var(--cream); border-color: #E5DAC0; }
-  .pdf-box p { margin: 0 0 12px; font-size: 13px; color: var(--g6); }
-
-  @media (max-width: 1024px) {
-    .news-layout { grid-template-columns: 1fr; }
-    .news-side { position: static; }
-  }
-  @media (max-width: 720px) {
-    .lead-card, .art-grid { grid-template-columns: 1fr; }
-  }
-</style>

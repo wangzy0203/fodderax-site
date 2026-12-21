@@ -31,9 +31,9 @@ import { SITE, PRODUCT_CATEGORIES, ALL_PRODUCTS } from '../data/site'; import co
               <option value={`${p.fxCode} ${p.name}`}>{p.fxCode} · {p.name}</option>
             ))}
           </optgroup>
-          <optgroup label="4 Business Pillars &amp; Complete Lines">
+          <optgroup label="Products">
             {PRODUCT_CATEGORIES.map((c) => (
-              <option value={c.name}>{c.num} · {c.name}</option>
+              <option value={c.name}>{c.name}</option>
             ))}
             <option value="Complete Feed / Forage Line">Complete Feed / Forage Line</option>
             <option value="Distributor Partnership">Distributor Partnership</option>

@@ -72,7 +72,7 @@
 
 ## FX Equipment Specifications (Industry Reference Values)
 
-### Pillar 01: Cattle & Sheep Forage, TMR & Bedding (https://www.fodderax.com/products/cattle-sheep-forage-tmr/)
+### Cattle & Sheep Forage, TMR & Bedding (https://www.fodderax.com/products/cattle-sheep-forage-tmr/)
 
 #### FX-TV — Stationary Vertical TMR Mixer
 - Product URL: https://www.fodderax.com/products/vertical-tmr-mixer/
@@ -338,7 +338,7 @@
   | FX-BC250 | ≤ 260 mm · Dual Hydraulic | 3.5–6.0 t/h | 65–100 HP Diesel |
 - Engineering Features: Hydraulic toothed roller: Draws leafy branches steadily into blades while keeping hands clear.; Tall sweeping chute: High-throw spout loads trailers cleanly without wet-leaf clogging.; Off-grid diesel or electric: Self-contained diesel engine or 3-phase electric motor drive.; Road-ready trailer frame: Pneumatic tires, tow bar and crank jack relocate quickly on site.
 
-### Pillar 02: Commercial Feed Mill & Pellet Lines (1–10 t/h) (https://www.fodderax.com/products/commercial-feed-mills/)
+### Commercial Feed Mill & Pellet Lines (1–10 t/h) (https://www.fodderax.com/products/commercial-feed-mills/)
 
 #### FX-PM — Horizontal Ring-Die Feed Pellet Mill
 - Product URL: https://www.fodderax.com/products/ring-die-pellet-mill/
@@ -723,7 +723,7 @@
   | FX-RD12 | Rotary distributor | 30–40 | 0.75 |
 - Engineering Features: Pneumatic controls: The FX-PT three-way valve diverts the flow. The FX-PG slide gate starts or stops it.; Rotary distribution: The FX-RD serves multiple destinations from one inlet. Mark each bin on your layout.
 
-### Pillar 03: Poultry & On-Farm Self-Mix Workshops (0.3–3 t/h) (https://www.fodderax.com/products/poultry-self-mix-workshops/)
+### Poultry & On-Farm Self-Mix Workshops (0.3–3 t/h) (https://www.fodderax.com/products/poultry-self-mix-workshops/)
 
 #### FX-MR — Horizontal Ribbon Mixer
 - Product URL: https://www.fodderax.com/products/horizontal-ribbon-mixer/
@@ -800,7 +800,7 @@
 - Capacity & Power: 15–18 t/day TMR + 55 bales/h silage | 380 V / 50 Hz 3-Phase
 - Summary: Complete winter silage reserve and daily weighed FX-TV stationary vertical TMR feeding center engineered for sub-zero forage seasons.
 - Challenge: With long winter months and tough dry corn stalks, the ranch experienced high stem waste and inconsistent daily milk yields when mixing rations manually.
-- Engineering Solution: Fodderax supplied a matched Pillar 01 setup: an FX-SR60 Straw Rubbing Shredder for soft fiber, an FX-RB55 Silage Round Baler & Wrapper for sealed winter reserves, and two FX-TV12 Vertical TMR Mixers with load-cell scales.
+- Engineering Solution: Fodderax supplied a matched setup: an FX-SR60 Straw Rubbing Shredder for soft fiber, an FX-RB55 Silage Round Baler & Wrapper for sealed winter reserves, and two FX-TV12 Vertical TMR Mixers with load-cell scales.
 - Supplied Equipment: FX-SR Straw Rubbing Shredder (1 set), FX-RB Silage Round Baler & Wrapper (1 set), FX-TV Vertical TMR Mixer (2 sets)
 - Results: 95%+ — Roughage utilization (minimal stem waste); 2 hrs — Daily ration prep for 500 head; 12+ mo — Wrapped winter silage shelf life
 
@@ -967,3 +967,5 @@
 - Summary: Key fermentation parameters that keep FX-RB wrapped corn and pasture silage fresh for 12–24 months without concrete silage pits.
 - Section 1. Hit the 60–68% Moisture Window — Good lactic fermentation requires rapid oxygen removal and sufficient soluble sugars. Forage above 75% moisture produces effluent loss and poor fermentation; forage below 50% traps oxygen pockets that cause mold.
 - Section 2. Choosing 2, 4 or 6 Stretch-Film Layers — Our FX-RB Silage Round Baler & Wrapper adjusts automatically between 2 and 6 layers of UV-stabilized stretch film depending on planned storage duration and handling distance.
+- [Service & Support](https://www.fodderax.com/about/#support)
+- [Downloads & Docs](https://www.fodderax.com/about/#downloads)

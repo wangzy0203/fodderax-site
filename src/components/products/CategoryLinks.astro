@@ -1,0 +1,11 @@
+---
+import { categories } from '../../data/catalogue';
+const { active } = Astro.props;
+---
+<nav class="v-cats" aria-label="Products">
+  {categories.map(cat => (
+    <a href={`/products/${cat.slug}/`} class:list={[active===cat.slug && 'here']} aria-current={active===cat.slug?'page':undefined}>
+      {cat.short}<span aria-hidden="true">↗</span>
+    </a>
+  ))}
+</nav>

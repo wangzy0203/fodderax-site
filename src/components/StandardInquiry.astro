@@ -45,8 +45,8 @@
           // Local static preview without PHP backend
         }
         if (msgEl) {
-          msgEl.textContent = `Form validated (${name} · ${contact}). Static preview mode cannot send PHP emails — please message WhatsApp +86 175 0399 6333 or email sales@fodderax.com for direct reply.`;
-          msgEl.className = 'full form-msg ok';
+          msgEl.textContent = "Your message was not sent. Please contact us on WhatsApp at +86 175 0399 6333 or email sales@fodderax.com.";
+          msgEl.className = 'full form-msg err';
         }
       });
     });

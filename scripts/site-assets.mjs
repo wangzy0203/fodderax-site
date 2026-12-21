@@ -40,6 +40,12 @@ export async function stageAssets(publicDir, output) {
     const bytes = await readFile(path.join(publicDir, name));
     if (createHash('sha256').update(bytes).digest('hex') !== digest) throw Error('Unexpected public file: ' + name);
   }
+  // Preserve old image URLs for bookmarks while migrating English references.
+  const support = path.join(output, 'images', 'support');
+  await mkdir(support, { recursive:true });
+  for (const file of ['service-01-presales.webp','service-02-production.webp','service-03-aftersales.webp']) {
+    await writeFile(path.join(support, file), await readFile(path.join(publicDir, 'images', 'service', file)));
+  }
   const root = process.env.SITE_ASSETS;
   if (!root) throw new Error('SITE_ASSETS must point to the reviewed asset directory');
   const hashes = JSON.parse(await readFile(new URL('./mill-images.json', import.meta.url), 'utf8'));

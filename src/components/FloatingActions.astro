@@ -22,7 +22,6 @@ const waHref = whatsappUrl(quoteContext);
 <!-- Mobile Sticky Bottom Bar (< 768px) -->
 <nav class="mobile-bar" aria-label="Mobile quick contact">
   <a href={waHref} target="_blank" rel="noopener" class="mbar-btn wa">WhatsApp</a>
-  <a href={SITE.phoneHref} class="mbar-btn call">Call</a>
   <button type="button" class="mbar-btn quote" data-open-quote data-product={quoteContext}>Quote</button>
 </nav>
 
@@ -80,7 +79,7 @@ const waHref = whatsappUrl(quoteContext);
       bottom: 0;
       z-index: 55;
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-columns: 1fr 1fr;
       border-top: 1px solid var(--g2);
       background: var(--white);
       box-shadow: 0 -4px 14px rgba(27, 47, 69, 0.08);
@@ -108,4 +107,5 @@ const waHref = whatsappUrl(quoteContext);
       color: var(--white);
     }
   }
+  :global(body:has(input:focus, textarea:focus, select:focus, #pdZoomModal:not([hidden]), dialog[open])) .mobile-bar { display:none; }
 </style>

@@ -13,13 +13,13 @@
 - Feed production lines (English PDF, 36 pages, 7.8 MB): https://www.fodderax.com/downloads/fodderax-feed-mills-en.pdf
 - Parameter Notice: All published capacity, kW, PTO HP, dimension, weight and container load numbers are industry estimates (Industry Reference Value). Confirm the configuration for your material and site.
 - Custom Power & Mobility: 220V 1-phase, 380-415V 50Hz 3-phase, 380-440V 60Hz 3-phase (e.g., Saudi Arabia / Philippines), diesel engine and 540/1000 rpm tractor PTO.
-- Updated: 2026-12-18
+- Updated: 2026-12-21
 
 ## Turnkey Solutions & Dedicated Export Guides (P1–P5)
-- [Pillar 01: Cattle & Sheep Forage, TMR & Bedding](https://www.fodderax.com/solutions/ruminant-forage-tmr/): Closed-loop forage cutting, straw rubbing, anaerobic silage baling, pit unloading, weighed TMR mixing, bunk dispensing and sawdust bedding.
-- [Pillar 02: Commercial Feed Mill & Pellet Lines](https://www.fodderax.com/solutions/commercial-feed-aqua/): Industrial 1–10 t/h turnkey lines combining FX-WD teardrop grinding, FX-MP twin-shaft mixing, FX-PM/PV pelleting or FX-EX extrusion, cooling and automated bagging.
-- [Pillar 03: Poultry & Self-Mix Feed Workshops](https://www.fodderax.com/solutions/on-farm-poultry-feed/): Turn local maize, soybean meal and premix into fresh uniform mash or boiler-free pellets right inside a compact farm shed.
-- [Pillar 04: Ranch & Mill Retrofit & Smart Upgrade](https://www.fodderax.com/solutions/retrofit-smart-upgrade/): Upgrade working equipment in 3 budget-friendly phases: L1 enclosed conveying & dust capture, L2 FX-PL PLC weighing & batch logs, L3 smart ranch & silo monitoring.
+- [Cattle & Sheep Forage, TMR & Bedding](https://www.fodderax.com/solutions/ruminant-forage-tmr/): Closed-loop forage cutting, straw rubbing, anaerobic silage baling, pit unloading, weighed TMR mixing, bunk dispensing and sawdust bedding.
+- [Commercial Feed Mill & Pellet Lines](https://www.fodderax.com/solutions/commercial-feed-aqua/): Industrial 1–10 t/h turnkey lines combining FX-WD teardrop grinding, FX-MP twin-shaft mixing, FX-PM/PV pelleting or FX-EX extrusion, cooling and automated bagging.
+- [Poultry & Self-Mix Feed Workshops](https://www.fodderax.com/solutions/on-farm-poultry-feed/): Turn local maize, soybean meal and premix into fresh uniform mash or boiler-free pellets right inside a compact farm shed.
+- [Ranch & Mill Retrofit & Smart Upgrade](https://www.fodderax.com/solutions/retrofit-smart-upgrade/): Upgrade working equipment in 3 budget-friendly phases: L1 enclosed conveying & dust capture, L2 FX-PL PLC weighing & batch logs, L3 smart ranch & silo monitoring.
 - [P1: 1–5 t/h Feed Pellet Production Line](https://www.fodderax.com/solutions/1-5-tph-feed-pellet-production-line/): Starter & commercial poultry, cattle, sheep pellet lines (50/60 Hz, 1–2× 40HQ)
 - [P2: Saudi Arabia Cattle TMR & Feed Plants](https://www.fodderax.com/solutions/cattle-tmr-feed-plant-saudi-arabia/): 380V/60Hz cattle & sheep TMR mixers, silage balers & SABER support (Jeddah / Dammam)
 - [P3: Indonesia Poultry & Aquafeed Plants](https://www.fodderax.com/solutions/poultry-aquafeed-mill-indonesia/): Halal poultry pellet lines & floating fish feed extruders (380V/50Hz, Jakarta / Surabaya)
@@ -39,7 +39,7 @@
 
 ## FX Equipment Directory
 
-### Pillar 01: Cattle & Sheep Forage, TMR & Bedding
+### Cattle & Sheep Forage, TMR & Bedding
 Category overview: https://www.fodderax.com/products/cattle-sheep-forage-tmr/
 - [FX-TV Stationary Vertical TMR Mixer](https://www.fodderax.com/products/vertical-tmr-mixer/): 5–20 m³ · Single or twin auger — Stationary vertical conical TMR mixer with load-cell weighing that preserves effective forage fiber.
 - [FX-TT Trailed TMR Mixer Wagon](https://www.fodderax.com/products/trailed-tmr-mixer-wagon/): 5–20 m³ · 45–180 HP PTO · Hydraulic Belt — Tractor PTO trailed TMR wagon that cuts, blends, hauls and side-discharges weighed rations in one pass.
@@ -58,7 +58,7 @@ Category overview: https://www.fodderax.com/products/cattle-sheep-forage-tmr/
 - [FX-WC HEAVY Heavy-Duty Timber Crusher](https://www.fodderax.com/products/heavy-duty-timber-crusher/): 5.0–10.0+ t/h · ≤ 320 mm Timber · 75–132 kW — Industrial-scale disc-and-hammer timber crusher turning thick logs and bulky wood waste into bulk sawdust.
 - [FX-BC Mobile Branch Shredder](https://www.fodderax.com/products/mobile-branch-shredder/): 0.8–6.0 t/h · ≤ 260 mm Branches · Diesel / Elec — Towable self-feeding mobile branch chipper converting orchard limbs and brushwood into mulch or ranch bedding on site.
 
-### Pillar 02: Commercial Feed Mill & Pellet Lines (1–10 t/h)
+### Commercial Feed Mill & Pellet Lines (1–10 t/h)
 Category overview: https://www.fodderax.com/products/commercial-feed-mills/
 - [FX-PM Horizontal Ring-Die Feed Pellet Mill](https://www.fodderax.com/products/ring-die-pellet-mill/): 1–33 t/h · 22–315 kW — The horizontal ring die presses conditioned mash into pellets.
 - [FX-PV Vertical Ring-Die Pellet Mill](https://www.fodderax.com/products/vertical-ring-die-pellet-mill/): 0.8–5.0 t/h · Vertical Gravity Drop · 55–250 kW — Vertical gravity-fed ring-die pelletizer engineered for high-fiber alfalfa, straw, grass meal and wood biomass without bridging.
@@ -83,14 +83,14 @@ Category overview: https://www.fodderax.com/products/commercial-feed-mills/
 - [FX-LA Liquid Adding System](https://www.fodderax.com/products/liquid-adding-system/): 50–200 L/min · Oil or molasses — The FX-LA meters liquids such as oil or molasses into feed.
 - [FX-PT / FX-PG / FX-RD Feed Valves & Rotary Distributors](https://www.fodderax.com/products/feed-valves-rotary-distributors/): FX-PT / FX-PG / FX-RD — Direct feed to another line, close a chute or fill several bins from one inlet.
 
-### Pillar 03: Poultry & On-Farm Self-Mix Workshops (0.3–3 t/h)
+### Poultry & On-Farm Self-Mix Workshops (0.3–3 t/h)
 Category overview: https://www.fodderax.com/products/poultry-self-mix-workshops/
 - [FX-MR Horizontal Ribbon Mixer](https://www.fodderax.com/products/horizontal-ribbon-mixer/): 250–2,000 kg/batch · 3–8 min — Inner and outer ribbons move ingredients in opposite directions along the horizontal trough.
 - [FX-HM Cyclone Hammer Mill Grinder](https://www.fodderax.com/products/hammer-mill-grinder/): 0.4–3.5 t/h · Integrated Cyclone · 1.5–8 mm — High-speed grain and dry-forage hammer mill with integrated cyclone dust collector for clean poultry mash and farm milling.
 - [FX-PF Flat-Die Feed Pellet Mill](https://www.fodderax.com/products/flat-die-pellet-mill/): 90–1,100 kg/h · No Boiler Needed · Ø 2.5–10 mm — Boiler-free compact flat-die pellet mill turning farm-blended mash into dense poultry, sheep and rabbit pellets on site.
 - [FX-MS Maize Husker & Sheller](https://www.fodderax.com/products/maize-husker-sheller/): 1.0–6.0 t/h · ≥ 98% Clean Kernel · Elec / Diesel — Peels dry corn husks and shells intact yellow maize kernels cleanly with built-in winnowing screen for grinding and storage.
 
-### Pillar 04: Ranch & Feed Mill Retrofit & Smart Upgrade
+### Ranch & Feed Mill Retrofit & Smart Upgrade
 - [L1–L3 Retrofit & FX-PL PLC Upgrade](https://www.fodderax.com/products/retrofit-smart-upgrade/): Phased mechanical linking, dust capture, PLC weighing and smart silo/barn sensors
 
 ## Engineering Buying Guides & Articles (12 Published)
@@ -118,7 +118,8 @@ Category overview: https://www.fodderax.com/products/poultry-self-mix-workshops/
 ## Core Pages & AI Reference
 - [Products Hub](https://www.fodderax.com/products/): Interactive machine selector across all 42 equipment pages
 - [Solutions & Cases Hub](https://www.fodderax.com/solutions/): Turnkey plant engineering & project archive
-- [Service, Delivery & Spare Parts](https://www.fodderax.com/service/): Pre-shipment testing, 20GP/40HQ loading & remote commissioning
+- [Service & Support](https://www.fodderax.com/about/#support): Pre-shipment testing, 20GP/40HQ loading & remote commissioning
+- [Downloads & Docs](https://www.fodderax.com/about/#downloads)
 - [About Fodderax](https://www.fodderax.com/about/): Product range
 - [Become a Distributor](https://www.fodderax.com/distributor/): Regional importer & agricultural machinery dealer program
 - [XML Sitemap](https://www.fodderax.com/sitemap-index.xml)

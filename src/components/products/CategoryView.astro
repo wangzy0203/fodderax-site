@@ -1,15 +1,14 @@
 ---
 import Catalogues from '../Catalogues.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageBanner from '../PageBanner.astro';
+import CategoryLinks from './CategoryLinks.astro';
+import { categories, machineLabels } from '../../data/catalogue';
 import CtaBand from '../CtaBand.astro';
 import { SITE, whatsappUrl } from '../../data/site';
 import { imgSize } from '../../utils/img';
 import {
-  CATEGORIES,
   RETROFIT_STAGES,
   RETROFIT_MODULAR_CARDS,
-  getProductsByCategory,
   getSolutionBySlug,
   type CategoryMeta,
   type RichProduct,
@@ -70,13 +69,12 @@ const seoMeta = CATEGORY_SEO[category.slug] || {
   title: `${category.name} | Fodderax`,
   desc: category.description,
 };
-const bannerBg = category.isEngineeringPillar
-  ? '/images/solutions/sol04-smart-hero.webp'
-  : '/images/company/showroom-arch-v2.webp';
+const current = categories.find(c => c.slug===category.slug)!;
+const bannerBg = current.image;
 const waHref = whatsappUrl(category.name);
 ---
 
-<BaseLayout
+<BaseLayout pageClass={category.isEngineeringPillar?"t1 page-R":"t1 page-C"}
   title={seoMeta.title}
   description={seoMeta.desc}
   activeNav="products"
@@ -86,44 +84,28 @@ const waHref = whatsappUrl(category.name);
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(crumbSchema)} />
 
-  <PageBanner
-    title={`Pillar ${category.num} · ${category.name}`}
-    description={category.description}
-    breadcrumbs={[
-      { label: 'Home', href: '/' },
-      { label: 'Products', href: '/products/' },
-      { label: category.shortName },
-    ]}
-    backgroundImage={bannerBg}
-  />
-  <div class="container" style="padding-top:18px"><Catalogues /><small>Industry Reference Value · Confirm capacity and power for your feed and site.</small></div>
-
-  <!-- ① Sidebar + Pillar Content -->
-  <section class="cat-main">
-    <div class="container cat-layout">
-      <aside class="cat-side">
-        <div class="side-box">
-          <p class="side-title">4 Business Pillars</p>
-          <ul class="cat-tree">
-            {CATEGORIES.map((c) => {
-              const cnt = getProductsByCategory(c.slug).length;
-              const isCur = c.slug === category.slug;
-              return (
-                <li>
-                  <a href={`/products/${c.slug}/`} class:list={[isCur && 'on']}>
-                    <span>{isCur ? `▸ ${c.num} · ${c.shortName}` : `${c.num} · ${c.shortName}`}</span>
-                    <b>{c.isEngineeringPillar ? 'L1–L3' : cnt}</b>
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-
+  <section class="v-frame v-hero">
+    <div>
+      <div class="v-index"><b>01</b><a href="/">Home</a> / <a href="/products/">Products</a></div>
+      <h1>{current.name}</h1>
+      <p>{category.description}</p>
+      {!category.isEngineeringPillar && <small>Industry Reference Value</small>}
+      <div class="v-actions">
+        {category.isEngineeringPillar ? RETROFIT_STAGES.map((stage,i) =>
+          <a class="btn" href={`#l${i+1}`}>{stage.stage}</a>) : <>
+          <a href="#comparison" class="btn btn-grn">Quick Comparison</a>
+          <a href="#equipment" class="btn">All Equipment</a>
+        </>}
+      </div>
+    </div>
+    <div class="v-plate"><img src={bannerBg} alt="" {...imgSize(bannerBg)} fetchpriority="high" /></div>
+  </section>
+  <div class="v-frame"><CategoryLinks active={category.slug} /></div>
+  <section class="v-frame v-block" id="equipment">
         {showFilters && (
-          <div class="side-box">
+          <details class="side-box fold" open>
+            <summary>Filter equipment <span id="chosen"></span></summary>
             <div class="filter-head">
-              <p class="side-title">Filter equipment</p>
               <button type="button" class="reset-btn" id="resetCatFilters">Reset</button>
             </div>
 
@@ -140,33 +122,17 @@ const waHref = whatsappUrl(category.name);
               <label><input type="checkbox" name="scale" value="medium" /> Medium (1–5 t/h)</label>
               <label><input type="checkbox" name="scale" value="large" /> Large / Commercial (5+ t/h)</label>
             </div>
-          </div>
+          </details>
         )}
 
-        <div class="side-help">
-          <p class="side-help-title">Need Help Choosing?</p>
-          <p>Tell us about your livestock, feedstock and local voltage so we can recommend a model.</p>
-          <div class="sh-acts">
-            <a href={waHref} target="_blank" rel="noopener" class="btn btn-grn btn-sm btn-block">WhatsApp Us</a>
-            <button type="button" class="btn btn-ghost btn-sm btn-block" data-open-quote data-product={category.name}>
-              Request Quote
-            </button>
-          </div>
-        </div>
-      </aside>
-
       <div class="cat-content">
-        <!-- Expandable SEO Buying Intro -->
-        <div class="seo-intro">
-          <p>{category.seoIntroLead}</p>
-          <details class="seo-more">
-            <summary>Read more buying details</summary>
-            <p>{category.seoIntroMore}</p>
-          </details>
-        </div>
-
         {!category.isEngineeringPillar ? (
           <>
+            {category.slug==='cattle-sheep-forage-tmr' && <div class="groups" role="group" aria-label="Filter equipment">
+              <button class="btn" data-group="all" aria-pressed="true">All Equipment</button>
+              <button class="btn" data-group="ranch" aria-pressed="false">Ranch Feeding (13)</button>
+              <button class="btn" data-group="wood" aria-pressed="false">Wood &amp; Bedding (3)</button>
+            </div>}
             <div class="list-toolbar">
               <span class="list-count" id="catListCount" aria-live="polite">
                 {`${products.length} equipment ${products.length === 1 ? 'page' : 'pages'}`}
@@ -201,7 +167,7 @@ const waHref = whatsappUrl(category.name);
                         </a>
                         <div class="pcard-body">
                           <span class="pcard-series">{p.series}</span>
-                          <h3><a href={`/products/${p.slug}/`}>{p.title}</a></h3>
+                          <h3><a href={`/products/${p.slug}/`}>{machineLabels[p.slug]}</a></h3>
                           <p class="pcard-stand">{p.stand}</p>
                           <div class="pcard-specs">
                             {p.specs.slice(0, 3).map((s) => (
@@ -253,7 +219,7 @@ const waHref = whatsappUrl(category.name);
                         </a>
                         <div class="pcard-body">
                           <span class="pcard-series">Line Auxiliary · {p.series}</span>
-                          <h3><a href={`/products/${p.slug}/`}>{p.title}</a></h3>
+                          <h3><a href={`/products/${p.slug}/`}>{machineLabels[p.slug]}</a></h3>
                           <p class="pcard-stand">{p.stand}</p>
                           <div class="pcard-specs">
                             {p.specs.slice(0, 3).map((s) => (
@@ -291,7 +257,7 @@ const waHref = whatsappUrl(category.name);
                     </a>
                     <div class="pcard-body">
                       <span class="pcard-series">{p.series}</span>
-                      <h2><a href={`/products/${p.slug}/`}>{p.title}</a></h2>
+                      <h2><a href={`/products/${p.slug}/`}>{machineLabels[p.slug]}</a></h2>
                       <p class="pcard-stand">{p.stand}</p>
                       <div class="pcard-specs">
                         {p.specs.slice(0, 3).map((s) => (
@@ -362,12 +328,11 @@ const waHref = whatsappUrl(category.name);
           </div>
         )}
       </div>
-    </div>
   </section>
 
   <!-- ② Quick Comparison Table -->
   {!category.isEngineeringPillar && (
-    <section class="cat-sec alt">
+    <section class="cat-sec alt" id="comparison">
       <div class="container">
         <div class="sec-head">
           <div>
@@ -377,7 +342,9 @@ const waHref = whatsappUrl(category.name);
           <Catalogues legacy />
         </div>
 
-        <div class="tbl-wrap">
+        <details class="fold compare" open>
+          <summary>Quick Comparison <span id="compared">{products.length}</span></summary>
+          <div class="tbl-wrap" tabindex="0" role="region" aria-label="Quick Comparison">
           <table class="cmp-tbl">
             <thead>
               <tr>
@@ -391,7 +358,7 @@ const waHref = whatsappUrl(category.name);
               {(hasAuxSplit ? coreProducts : products).map((p) => (
                 <tr>
                   <td><strong class="fx-cell">{p.series.replace(/ SERIES$/, '')}</strong></td>
-                  <td><a href={`/products/${p.slug}/`} class="tbl-prod">{p.title}</a></td>
+                  <td><a href={`/products/${p.slug}/`} class="tbl-prod">{machineLabels[p.slug]}</a></td>
                   <td colspan="4">{p.specs.map(s => s.label + ' · ' + s.value).join(' / ')}</td>
                   <td class="tbl-acts">
                     <a href={`/products/${p.slug}/`} class="more-link">Specs →</a>
@@ -407,7 +374,7 @@ const waHref = whatsappUrl(category.name);
               {hasAuxSplit && auxProducts.map((p) => (
                 <tr>
                   <td><strong class="fx-cell aux">{p.series.replace(/ SERIES$/, '')}</strong></td>
-                  <td><a href={`/products/${p.slug}/`} class="tbl-prod">{p.title}</a></td>
+                  <td><a href={`/products/${p.slug}/`} class="tbl-prod">{machineLabels[p.slug]}</a></td>
                   <td colspan="4">{p.specs.map(s => s.label + ' · ' + s.value).join(' / ')}</td>
                   <td class="tbl-acts">
                     <a href={`/products/${p.slug}/`} class="more-link">Specs →</a>
@@ -417,7 +384,9 @@ const waHref = whatsappUrl(category.name);
               ))}
             </tbody>
           </table>
-        </div>
+          </div>
+          <p id="compareEmpty" hidden>No results match these filters.</p>
+        </details>
       </div>
     </section>
   )}
@@ -457,6 +426,16 @@ const waHref = whatsappUrl(category.name);
 
 <script>
   (() => {
+    const small = matchMedia('(max-width: 1100px)');
+    const sync = () => document.querySelectorAll<HTMLDetailsElement>('.fold').forEach(d => d.open=!small.matches);
+    small.addEventListener('change',sync);
+    sync();
+    let group = 'all';
+    const groups = document.querySelectorAll<HTMLButtonElement>('[data-group]');
+    groups.forEach(btn=>btn.addEventListener('click',()=>{
+      group=btn.dataset.group!;
+      filterCards();
+    }));
     const grids = document.querySelectorAll('[data-cat-grid]');
     const subGroups = document.querySelectorAll('[data-sub-group]');
     const countEl = document.getElementById('catListCount');
@@ -464,7 +443,9 @@ const waHref = whatsappUrl(category.name);
     const viewBtns = document.querySelectorAll('[data-view-mode]');
 
     viewBtns.forEach((btn) => {
+      btn.setAttribute('aria-pressed',String(btn.classList.contains('on')));
       btn.addEventListener('click', () => {
+        viewBtns.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
         const mode = btn.getAttribute('data-view-mode');
         viewBtns.forEach((b) => b.classList.remove('on'));
         btn.classList.add('on');
@@ -484,6 +465,8 @@ const waHref = whatsappUrl(category.name);
         .filter((i) => i instanceof HTMLInputElement && i.checked)
         .map((i) => i.value);
 
+      groups.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.group===group)));
+      const shown = new Set<string>();
       let visible = 0;
       grids.forEach((grid) => {
         grid.querySelectorAll('.pcard').forEach((card) => {
@@ -491,7 +474,10 @@ const waHref = whatsappUrl(category.name);
           const s = (card.getAttribute('data-scales') || '').split(',');
           const okD = !selDrives.length || selDrives.some((x) => d.includes(x));
           const okS = !selScales.length || selScales.some((x) => s.includes(x));
-          const show = okD && okS;
+          const href = card.querySelector<HTMLAnchorElement>('a')!.href;
+          const isWood = /\/(wood-sawdust-crusher|heavy-duty-timber-crusher|mobile-branch-shredder)\/$/.test(href);
+          const show = okD && okS && (group==='all'||isWood===(group==='wood'));
+          if(show) shown.add(href);
           if (card instanceof HTMLElement) {
             card.style.display = show ? '' : 'none';
             if (show) {
@@ -512,11 +498,20 @@ const waHref = whatsappUrl(category.name);
         if (grp instanceof HTMLElement) grp.style.display = anyVis ? '' : 'none';
       });
 
+      const rows=document.querySelectorAll<HTMLTableRowElement>('.cmp-tbl tbody tr:not(.tbl-grp-row)');
+      rows.forEach(row=>row.hidden=!shown.has(row.querySelector<HTMLAnchorElement>('a')!.href));
+      const label=document.querySelector<HTMLElement>('.tbl-grp-row');
+      if(label) label.hidden=![...rows].some(r=>!r.hidden && r.querySelector('.aux'));
+      const chosen=selScales.length+selDrives.length;
+      document.getElementById('chosen')!.textContent=chosen?'('+chosen+')':'';
+      document.getElementById('compared')!.textContent=String(visible);
+      document.getElementById('compareEmpty')!.hidden=visible!==0;
       if (countEl) countEl.textContent = `${visible} equipment ${visible === 1 ? 'page' : 'pages'}`;
       if (emptyEl) emptyEl.hidden = visible > 0;
     }
 
     function resetAll() {
+      group="all";
       [...driveChecks, ...scaleChecks].forEach((i) => {
         if (i instanceof HTMLInputElement) i.checked = false;
       });
@@ -1161,5 +1156,26 @@ const waHref = whatsappUrl(category.name);
   @media (max-width: 680px) {
     .cat-grid, .aux-card-grid, .rf-mod-grid, .rf-stage-card { grid-template-columns: 1fr; }
     .cat-grid.list-mode .pcard { grid-template-columns: 1fr; }
+  }
+
+  .groups{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+  .groups button[aria-pressed=true]{background:var(--navy);color:white}
+  .fold summary{cursor:pointer;color:var(--navy);font-size:16px;font-weight:800;line-height:44px}
+  .fold summary span{float:right;font-variant-numeric:tabular-nums}
+  .fold summary span:not(:empty){color:var(--green-ink)}
+  .compare{border-block:1px solid var(--g2);padding:6px 0}
+  .filter-head{justify-content:flex-end}
+  .cmp-tbl tr[hidden]{display:none}
+  .cat-content,.cat-side,.fold{min-width:0}
+  .cat-layout{grid-template-columns:264px minmax(0,1fr)}
+  .cmp-tbl{min-width:780px}
+  @media(max-width:1100px){
+    .cat-layout{grid-template-columns:minmax(0,1fr)}
+    .cat-side:has(.fold){display:contents}
+    .cat-side:has(.fold) .side-help{order:1}
+    .cat-layout:has(.fold){gap:14px}
+    .side-box.fold{padding-block:4px}
+    .fgrp label,.vbtn,.reset-btn,.groups button,.tbl-acts .btn{min-height:44px}
+    .cmp-tbl tr:not(.tbl-grp-row)>:first-child{position:sticky;left:0;z-index:1;width:100px;max-width:100px;overflow-wrap:anywhere;background:#eef3f8;color:var(--ink)}
   }
 </style>

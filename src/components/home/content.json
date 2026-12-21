@@ -16,7 +16,7 @@
       },
       {
         "key": "solutions",
-        "label": "Solutions & Cases",
+        "label": "Solutions",
         "href": "/solutions/",
         "menuAriaLabel": "Solutions and project cases menu"
       },
@@ -28,17 +28,12 @@
       },
       {
         "key": "about",
-        "label": "About Us",
+        "label": "About & Factory",
         "href": "/about/"
       },
       {
-        "key": "service",
-        "label": "Service",
-        "href": "/service/"
-      },
-      {
         "key": "news",
-        "label": "News",
+        "label": "Guides",
         "href": "/news/"
       },
       {
@@ -50,7 +45,7 @@
     ],
     "dropdownOverrides": {
       "productsCatalogueAlt": "Fodderax product catalogue cover",
-      "productsViewAll": "View All Equipment",
+      "productsViewAll": "View All Equipment →",
       "solutionsHeading": "Solutions",
       "solutionsGuidesHeading": "Line & Country Guides",
       "solutionsCasesLabel": "Project Cases",
@@ -58,25 +53,27 @@
       "contactUsLabel": "Contact Us",
       "contactUsSub": "Direct inquiry, WhatsApp, and visits by appointment",
       "distributorLabel": "Become a Distributor",
-      "distributorSub": "Regional dealer and importer partnership"
+      "distributorSub": "Regional dealer and importer partnership",
+      "downloads": "Find catalogues and manuals →"
     },
     "actions": {
       "searchLabel": "Search",
-      "searchAriaLabel": "Search products and solutions",
+      "searchAriaLabel": "Search Equipment",
       "languageLabel": "Language",
       "languageButtonAriaLabel": "Select language",
       "languageMenuAriaLabel": "Available languages",
       "quoteLabel": "Get a Quote",
-      "openMenuAriaLabel": "Open navigation menu",
+      "openMenuAriaLabel": "Open menu",
       "closeMenuAriaLabel": "Close navigation menu"
     },
     "search": {
       "dialogAriaLabel": "Site search",
-      "inputAriaLabel": "Search FX machines or solutions",
-      "placeholder": "Search by equipment, FX code or solution",
+      "inputAriaLabel": "Search Equipment",
+      "placeholder": "Search Equipment",
       "closeAriaLabel": "Close search",
       "emptyMessage": "No matching machines or solutions found for \"{query}\".",
-      "emptyCta": "Request a Quote"
+      "emptyCta": "Request a Quote",
+      "clear": "Clear search"
     },
     "mobileDrawer": {
       "dialogAriaLabel": "Mobile navigation menu",
@@ -826,19 +823,19 @@
     "links": [
       {
         "label": "Service & Support",
-        "href": "/service/"
+        "href": "/about/#support"
       },
       {
         "label": "Shipping & Delivery",
-        "href": "/service/#delivery"
+        "href": "/about/#support"
       },
       {
         "label": "Spare Parts",
-        "href": "/service/#parts"
+        "href": "/about/#support"
       },
       {
         "label": "Service FAQ",
-        "href": "/service/#faq"
+        "href": "/about/#support"
       }
     ]
   },
@@ -970,7 +967,7 @@
       },
       {
         "label": "Service & Support",
-        "href": "/service/"
+        "href": "/about/#support"
       },
       {
         "label": "News & Guides",

@@ -1,7 +1,5 @@
 ---
-import '../../styles/global.css';
-import SocialLinks from '../../components/SocialLinks.astro';
-import AnalyticsHead from '../../components/AnalyticsHead.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SITE, whatsappUrl } from '../../data/site';
 import { imgSize } from '../../utils/img';
 
@@ -22,73 +20,23 @@ const FAQS = [
 const waHref = whatsappUrl('FX-CC Chaff Cutter factory price and running video');
 ---
 
-<!doctype html>
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>FX-CC Chaff Cutter — Factory Direct Price | Fodderax</title>
-    <meta name="description" content="Factory-direct 0.4–6.0 t/h chaff cutters for cattle, dairy and sheep farms. Electric, diesel or PTO drive. Request FOB or CIF pricing for your configuration." />
-    <meta name="robots" content="noindex, nofollow" />
-    <meta property="og:title" content="FX-CC Chaff Cutter — Factory Direct Price | Fodderax" />
-    <meta property="og:description" content="Factory-direct 0.4–6.0 t/h chaff cutters for cattle, dairy and sheep farms. Electric, diesel or PTO drive. Request FOB or CIF pricing for your configuration." />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content={`${SITE.url}/images/og/prod-chaff-cutter.jpg`} />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content={`${SITE.url}/images/og/prod-chaff-cutter.jpg`} />
-    <link rel="icon" type="image/png" href="/images/brand/favicon.png" />
-    <AnalyticsHead />
-  </head>
-  <body>
-    <!-- Simplified Conversion Header (No Main Nav Leaks) -->
-    <header class="lp-header">
-      <div class="container lp-head-in">
-        <a href="/" class="lp-logo" aria-label="Fodderax Home">
-          <img src="/images/brand/logo-light.png" alt="fodderax" width="136" height="38" />
-        </a>
-        <div class="lp-head-right">
-          <span class="lp-badge">FX chaff cutters</span>
-          <a href={SITE.phoneHref} class="lp-phone">{SITE.phoneDisplay}</a>
-          <a href={waHref} target="_blank" rel="noopener" class="btn btn-grn btn-sm">WhatsApp Now</a>
-        </div>
-      </div>
-    </header>
-
-    <!-- Split Hero with Above-the-Fold Quote Form -->
-    <section class="lp-hero" id="quote-top">
-      <div class="container lp-hero-grid">
-        <div class="lp-hero-left">
-          <div class="kick lp-kick">Factory-Direct Forage Machinery · MOQ 1 Unit</div>
-          <h1>FX-CC Series Chaff Cutter — 0.4 to 6.0 t/h Direct From Our Factory</h1>
+<BaseLayout pageClass="t6 page-L" title="FX-CC Chaff Cutter — Factory Direct Price | Fodderax" description="Factory-direct 0.4–6.0 t/h chaff cutters for cattle, dairy and sheep farms. Electric, diesel or PTO drive. Request FOB or CIF pricing for your configuration." noindex activeNav="products"
+  ogImage="/images/og/prod-chaff-cutter.jpg" preloadImage="/images/products/p01-chaff-hero.webp">
+    <section class="v-frame v-hero">
+      <div>
+        <div class="v-index"><b>01</b>Factory-Direct Forage Machinery · MOQ 1 Unit</div>
+        <h1>FX-CC Series Chaff Cutter — 0.4 to 6.0 t/h Direct From Our Factory</h1>
           <p class="lp-sub">
             Heavy-gauge welded steel body, heat-treated alloy cutting blades and multi-gear length control (10–50 mm) for green Napier grass, whole corn stalks and dry straw.
           </p>
-          <ul class="lp-bullets">
-            <li>Electric (220–415 V, 50/60 Hz), Diesel Engine or Tractor PTO</li>
-            <li>No-load &amp; loaded factory test video sent before shipment</li>
-            <li>Warranty terms depend on the model, configuration and written agreement. Spare alloy blades are stocked year-round.</li>
-            <li>Ships worldwide: LCL plywood crate or 20GP / 40HQ container (FOB / CIF / DDP)</li>
-          </ul>
-          <div class="lp-hero-visual">
-            <div class="lp-vis-main">
-              <img src="/images/products/p01-chaff-hero.webp" alt="Fodderax FX-CC Series Chaff Cutter" {...imgSize('/images/products/p01-chaff-hero.webp')} fetchpriority="high" decoding="async" />
-            </div>
-            <div class="lp-vis-meta">
-              <img src="/images/materials/mat-01-shred.webp" alt="Chopped 10-50mm green forage output" {...imgSize('/images/materials/mat-01-shred.webp')} loading="lazy" decoding="async" />
-              <div class="lp-vis-specs">
-                <div><strong>0.4–6.0 t/h</strong><span>Output Range</span></div>
-                <div><strong>10–50 mm</strong><span>Multi-Gear Cut</span></div>
-                <div><strong>7–15 Days</strong><span>Factory Dispatch</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="lp-form-card">
-          <div class="lp-form-head">
-            <h2>Request a Factory Quote</h2>
-            <p>Confirm the model, drive and quantity. For FOB, name the loading port. For CIF, name the destination port.</p>
-          </div>
+        <small>Industry Reference Value</small>
+        <div class="v-actions"><a href="#quote-top" class="btn btn-grn">Get Factory Quote &amp; Video →</a></div>
+      </div>
+      <div class="v-plate"><img src="/images/products/p01-chaff-hero.webp" alt="" fetchpriority="high" /></div>
+    </section>
+    <section class="v-inline" id="quote-top">
+      <div class="v-frame">
+        <h2>Request a Factory Quote</h2>
           <form action={SITE.inquiryAction} method="POST" data-lp-form class="lp-form">
             <input type="hidden" name="source" value="lp-chaff-cutter" />
             <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
@@ -117,21 +65,9 @@ const waHref = whatsappUrl('FX-CC Chaff Cutter factory price and running video')
               </div>
             </div>
           </form>
-        </div>
       </div>
     </section>
 
-    <!-- Trust Metrics Strip -->
-    <section class="lp-trust">
-      <div class="container trust-grid">
-        <div><strong>Crop</strong><span>Fresh or dry forage</span></div>
-        <div><strong>Length</strong><span>Required cut size</span></div>
-        <div><strong>Volume</strong><span>Daily forage weight</span></div>
-        <div><strong>Power</strong><span>Available supply</span></div>
-      </div>
-    </section>
-
-    <!-- Material Proof & Benefits -->
     <section class="lp-sec">
       <div class="container proof-grid">
         <div class="proof-photos">
@@ -235,19 +171,7 @@ const waHref = whatsappUrl('FX-CC Chaff Cutter factory price and running video')
       </div>
     </section>
 
-    <!-- Minimal Footer -->
-    <footer class="lp-footer">
-      <div class="container lp-foot-in">
-        <SocialLinks />
-        <span>© 2026 {SITE.brand} · {SITE.address} · {SITE.email}</span>
-        <div>
-          <a href="/products/chaff-cutter/">Full Spec Page</a> ·
-          <a href="/privacy/">Privacy Policy</a> ·
-          <a href="/terms/">Terms</a>
-        </div>
-      </div>
-    </footer>
-
+</BaseLayout>
     <script>
       (() => {
         const modelSel = document.getElementById('lpModelSelect');
@@ -304,8 +228,8 @@ const waHref = whatsappUrl('FX-CC Chaff Cutter factory price and running video')
             }
           } catch {}
           if (msgEl) {
-            msgEl.textContent = `Form validated (${name} · ${contact}). Static preview mode cannot send PHP emails — please WhatsApp +86 175 0399 6333 or email sales@fodderax.com directly.`;
-            msgEl.className = 'form-msg ok';
+            msgEl.textContent = "Your message was not sent. Please contact us on WhatsApp at +86 175 0399 6333 or email sales@fodderax.com.";
+            msgEl.className = 'form-msg err';
           }
         });
       })();
@@ -460,5 +384,3 @@ const waHref = whatsappUrl('FX-CC Chaff Cutter factory price and running video')
         .trust-grid, .fac4 { grid-template-columns: 1fr; }
       }
     </style>
-  </body>
-</html>

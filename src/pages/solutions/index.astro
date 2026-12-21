@@ -1,6 +1,7 @@
 ---
+import CaseEquipment from '../../components/CaseEquipment.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageBanner from '../../components/PageBanner.astro';
+import Resources from '../../components/Resources.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { RICH_SOLUTIONS, PROJECT_CASES, DOMESTIC_BENCHMARK_CASES } from '../../data/solutions';
 import { DEDICATED_GUIDES, whatsappUrl } from '../../data/site';
@@ -32,22 +33,26 @@ const benchGroups = [
 const waCustom = whatsappUrl('a custom feed or forage processing solution');
 ---
 
-<BaseLayout
+<BaseLayout pageClass="t3 page-S"
   title="Solutions & Project Cases | Fodderax Machinery"
   description="Turnkey fodder, TMR, poultry feed, commercial pelleting and smart retrofit solutions backed by real farm deliveries across 50+ countries."
   activeNav="solutions"
   quoteContext="Complete Feed / Forage Line"
-  preloadImage="/images/solutions/sol01-ruminant-hero.webp"
+  preloadImage="/images/solutions/aux-line-panorama-v2.webp"
 >
-  <PageBanner
-    title="Solutions & Project Cases"
-    description="Matched forage cutting, silage baling, on-farm poultry feed, commercial pelleting and phased workshop upgrades — engineered around your livestock and local power."
-    breadcrumbs={[
-      { label: 'Home', href: '/' },
-      { label: 'Solutions & Cases' },
-    ]}
-    backgroundImage="/images/solutions/sol01-ruminant-hero.webp"
-  />
+  <section class="v-frame v-hero">
+    <div>
+      <nav class="v-index" aria-label="Breadcrumb"><b>01</b><a href="/">Home</a> / Solutions</nav>
+      <h1>Solutions &amp; Project Cases</h1>
+      <p>Matched forage cutting, silage baling, on-farm poultry feed, commercial pelleting and phased workshop upgrades — engineered around your livestock and local power.</p>
+
+      <div class="v-actions">
+        <a href="#feed-lines" class="btn btn-grn">Feed Production Lines</a>
+        <a href="#sol-ruminant-forage-tmr" class="btn">Ranch Feeding</a>
+      </div>
+    </div>
+    <div class="v-plate"><img src={'/images/solutions/aux-line-panorama-v2.webp'} alt="" fetchpriority="high" {...imgSize('/images/solutions/aux-line-panorama-v2.webp')} /></div>
+  </section>
 
   <!-- Sticky Jump Bar -->
   <nav class="jump-bar" aria-label="Solution sections">
@@ -171,12 +176,12 @@ const waCustom = whatsappUrl('a custom feed or forage processing solution');
         {PROJECT_CASES.map((c) => (
           <article class="case-card" data-region={c.regionKey}>
             <a href={`/cases/${c.slug}/`} class="case-img">
-              <img src={c.heroImage} alt={c.title} {...imgSize(c.heroImage)} loading="lazy" decoding="async" />
+              <CaseEquipment item={c} />
               <span class="case-country">{c.country}</span>
-              <span class="case-sol">{c.solutionName}</span>
+
             </a>
             <div class="case-body">
-              <div class="case-meta">{c.customerType} · {c.delivered}</div>
+              <div class="case-meta">{c.solutionName} · {c.customerType} · {c.delivered}</div>
               <h3><a href={`/cases/${c.slug}/`}>{c.title}</a></h3>
               <p>{c.summary}</p>
               <div class="case-specs">
@@ -243,6 +248,7 @@ const waCustom = whatsappUrl('a custom feed or forage processing solution');
     </div>
   </section>
 
+  <div class="v-frame v-links"><Resources delivery cases={false} /></div>
   <CtaBand
     kicker="Custom Turnkey Proposal"
     heading="Not Sure Which Equipment Combination Fits Your Farm?"

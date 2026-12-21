@@ -9,6 +9,19 @@ import xml.etree.ElementTree as ET
 repo=Path(__file__).resolve().parents[1]
 bases={'main':('https://www.fodderax.com',''),'pages':('https://wangzy0203.github.io','/fodderax-site')}
 video='https://media.fodderax.com/explainers'
+legacy_pages={
+    'ar/index.html',
+    'ar/feed-pellet-production-line/index.html',
+    'ar/silage-baler-wrapper/index.html',
+    'ar/thank-you/index.html',
+    'ar/tmr-feed-mixer/index.html',
+    'ru/index.html',
+    'ru/linii-granulirovaniya-kombikorma/index.html',
+    'ru/press-podborshchiki-silosa/index.html',
+    'ru/smesiteli-kormorazdatchiki-tmr/index.html',
+    'ru/thank-you/index.html',
+}
+
 def need(ok,msg):
     if not ok:raise ValueError(msg)
 def sha(b):return hashlib.sha256(b).hexdigest()
@@ -45,7 +58,7 @@ def scan(root,site,c):
     known=set(observed)|set(c['media'])
     normalized=observed.copy()
     need(normalized.keys()==texts.keys(),'text routes or unexpected output '+str(sorted(observed.keys()^texts.keys())[:12]))
-    seen=[];movies=set();html=0
+    seen=[];movies=set();html=0;legacy=[]
     for name in observed:
         url=domain+base+'/'+name
         def link(ref,form=False):
@@ -54,9 +67,14 @@ def scan(root,site,c):
             p=unquote(q.path)
             need(p.startswith(base+'/'),'base path '+name)
             rel=p[len(base)+1:]+('index.html' if p.endswith('/') else '')
+            if rel=='service/index.html' and name in legacy_pages and p==base+'/service/':
+                legacy.append(name)
+                return
             need(rel in known or (form and rel=='api/inquiry.php'),'unknown reference '+name+' '+rel)
             seen.append(rel)
         s=(root/name).read_text('utf8')
+        if name not in legacy_pages:
+            need('/service/' not in s,'retired URL in '+name)
         if name.endswith('.html'):
             html+=1;parser=Links(link);parser.feed(s);parser.close()
             normalized[name]=stamp(s.encode())
@@ -69,11 +87,12 @@ def scan(root,site,c):
                 ref=domain+base+'/'+k
                 need(s.count(ref)==1,'book links');link(ref)
     want={f'{video}/{i:02d}-{v}p.mp4' for i in range(1,7) for v in (720,1080)} if site=='main' else set()
-    need(html==100 and movies==want and set(c['books']+c['mill'])<=set(seen),'coverage')
+    need(len(legacy)==19 and set(legacy)==legacy_pages,'legacy locale coverage')
+    need(html==99 and movies==want and set(c['books']+c['mill'])<=set(seen),'coverage')
     mismatch=[k for k in texts if texts[k]!=normalized[k]]
     need(not mismatch,'text drift '+str(mismatch[:3]))
     print(json.dumps(dict(site=site,html=html,text=len(texts),references=len(seen),unique=len(set(seen)),form_actions=seen.count('api/inquiry.php'),
-        matching_media_paths=len(set(seen)&set(c['media'])),media_bytes_checked=0,mp4_urls=len(movies),deployable=False)))
+        redirects=len(legacy),matching_media_paths=len(set(seen)&set(c['media'])),media_bytes_checked=0,mp4_urls=len(movies),deployable=False)))
 
 def check_text(parent,c):
     # No production build flag can enable this check. Only the throwaway copy omits staging.

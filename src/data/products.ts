@@ -259,7 +259,7 @@ const CATEGORY_DETAILS: Record<
         a: 'FX-HM pairs high-speed grinding (1.5–8.0 mm quick-swap screens) with an integrated pneumatic cyclone collector that discharges clean meal directly into sacks or straight into an FX-MR mixer.',
       },
       {
-        q: 'When should a large poultry farm move from FX-PF Flat-Die to Pillar 02 FX-PM Ring-Die pelleting?',
+        q: 'When should a large poultry farm move from FX-PF Flat-Die to FX-PM Ring-Die pelleting?',
         a: 'For farms up to ~30,000–60,000 birds needing 0.3–1.0 t/h pellets without steam, FX-PF is fast and economical. Above 1–2 t/h continuous broiler pellet production, pairing FX-WD + FX-MP + FX-PM steam ring-die pelleting lowers per-ton wear cost.',
       },
     ],

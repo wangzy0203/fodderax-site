@@ -1,4 +1,5 @@
 ---
+import Resources from '../Resources.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CtaBand from '../CtaBand.astro';
 import { SITE, whatsappUrl } from '../../data/site';
@@ -159,6 +160,27 @@ export interface Props {
 }
 
 const p = Astro.props;
+// Shared images illustrate equipment only. Their filenames do not establish an order or a destination.
+const equipmentLabel: Record<string,string> = {
+  '/images/cases/case-01-henan-plant.webp': 'Feed Production Lines',
+  '/images/cases/case-02-shandong-elevators.webp': 'Feed Mill Machinery',
+  '/images/cases/case-05-jiangsu-stainless.webp': 'Equipment Detail',
+  '/images/cases/case-06-sichuan-cooler.webp': 'Equipment Detail',
+  '/images/cases/case-07-gansu-mezzanine.webp': 'Feed Mill Machinery',
+  '/images/cases/case-08-im-dual-tmr.webp': 'Dairy, Beef & Sheep TMR Lines',
+  '/images/cases/case-09-xinjiang-towed.webp': 'Ranch Feeding',
+  '/images/cases/case-indonesia-compact.webp': 'Feed Production Lines',
+  '/images/delivery/del-v2-02-container-crate.webp': 'Shipping & Delivery',
+  '/images/delivery/del-v2-03-tmr-trailer.webp': 'Shipping & Delivery',
+};
+const heroImages: Record<string,string> = {
+  "/solutions/1-5-tph-feed-pellet-production-line/": "/images/applications/poultry-1080.webp",
+  "/solutions/alfalfa-grass-pellet-line/": "/images/applications/ruminant-1080.webp",
+  "/solutions/cattle-tmr-feed-plant-saudi-arabia/": "/images/solutions/sol01-ruminant-hero.webp",
+  "/solutions/poultry-aquafeed-mill-indonesia/": "/images/applications/aqua-1080.webp",
+  "/solutions/tmr-feed-mixer-manufacturer/": "/images/solutions/home-hero-ranch.webp"
+};
+const heroImage = heroImages[p.canonicalPath] || p.heroBgImage;
 const pageUrl = `${SITE.url}${p.canonicalPath}`;
 const waHref = whatsappUrl(p.waContext);
 
@@ -172,7 +194,7 @@ const breadcrumbLd = {
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
-    { '@type': 'ListItem', position: 2, name: 'Solutions & Cases', item: `${SITE.url}/solutions/` },
+    { '@type': 'ListItem', position: 2, name: 'Solutions', item: `${SITE.url}/solutions/` },
     { '@type': 'ListItem', position: 3, name: p.crumbLabel, item: pageUrl },
   ],
 };
@@ -188,163 +210,31 @@ const faqLd = {
 };
 ---
 
-<BaseLayout
+<BaseLayout pageClass="t3 page-D"
   title={p.title}
   description={p.description}
   activeNav="solutions"
   quoteContext={p.form.defaultProduct}
   ogImage={p.ogImage}
-  preloadImage={p.heroVisual ? p.heroVisual.machineImg : p.heroBgImage}
+  preloadImage={heroImage}
 >
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
   <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
 
-  <!-- 1. Hero + Above-the-Fold Inquiry Form -->
-  <section class="dl-hero" id="quote-top" style={`--dl-hero-bg: url('${p.heroBgImage}')`}>
-    <div class="container dl-hero-grid">
-      <div class="dl-hero-left">
-        <nav class="crumb" aria-label="Breadcrumb">
-          <a href="/">Home</a>
-          <span>/</span>
-          <a href="/solutions/">Solutions &amp; Cases</a>
-          <span>/</span>
-          <span aria-current="page">{p.crumbLabel}</span>
-        </nav>
-
-        <div class="dl-badges">
-          {p.badges.map((b) => (
-            <span class:list={['dl-badge', b.isGreen && 'grn']}>{b.label}</span>
-          ))}
-        </div>
-
-        <h1>{p.h1}</h1>
-        <p class="dl-aud">{p.audience}</p>
-
-        {p.offerHook && (
-          <div class="dl-offer">
-            <span class="dl-offer-dot" aria-hidden="true"></span>
-            <span>{p.offerHook}</span>
-          </div>
-        )}
-
-        {p.scanChips && p.scanChips.length > 0 && (
-          <ul class="dl-chips">
-            {p.scanChips.map((chip) => (
-              <li>{chip}</li>
-            ))}
-          </ul>
-        )}
-
-        {p.heroVisual ? (
-          <div class="dl-visual-card">
-            <div class="dl-vis-machine">
-              <img
-                src={p.heroVisual.machineImg}
-                alt={p.heroVisual.machineAlt}
-                {...imgSize(p.heroVisual.machineImg)}
-                fetchpriority="high"
-                decoding="async"
-              />
-              <span class="dl-vis-tag">{p.heroVisual.machineTag}</span>
-            </div>
-            <div class="dl-vis-side">
-              <div class="dl-vis-scene">
-                <img
-                  src={p.heroVisual.sceneImg}
-                  alt={p.heroVisual.sceneAlt}
-                  {...imgSize(p.heroVisual.sceneImg)}
-                  decoding="async"
-                />
-                <span class="dl-vis-stag">{p.heroVisual.sceneTag}</span>
-              </div>
-              <div class="dl-kpis dl-kpis-card">
-                {p.kpis.map((k) => (
-                  <div>
-                    <strong>{k.strong}</strong>
-                    <span>{k.span}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        ) : (
-          <div class="dl-kpis">
-            {p.kpis.map((k) => (
-              <div>
-                <strong>{k.strong}</strong>
-                <span>{k.span}</span>
-              </div>
-            ))}
-          </div>
-        )}
-
-        <div class="dl-hero-acts">
-          <a href={waHref} target="_blank" rel="noopener" class="btn btn-grn">
-            WhatsApp an Engineer
-          </a>
-          <a href="#tiers" class="btn btn-ghost">{p.compareAnchorLabel} ↓</a>
-        </div>
-      </div>
-
-      <div class="dl-form-card">
-        {p.formBadge && <div class="dl-form-badge">{p.formBadge}</div>}
-        <div class="dl-form-head">
-          <h2>{p.form.headTitle}</h2>
-          <p>{p.form.headSub}</p>
-        </div>
-        <form action={SITE.inquiryAction} method="POST" data-dl-form class="dl-form">
-          <input type="hidden" name="source" value={p.form.source} />
-          <input type="hidden" name="product" value={p.form.defaultProduct} />
-          <input type="hidden" data-dl-default-prod value={p.form.defaultProduct} />
-          <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
-
-          <div class="dl-fields">
-            <input type="text" name="name" class="field" placeholder="Your Name *" aria-label="Your name" required />
-            <input type="text" name="contact" class="field" placeholder="WhatsApp Number or Email *" aria-label="WhatsApp number or email" required />
-            <input type="text" name="country" class="field" placeholder="Country &amp; Nearest Port *" aria-label="Country and nearest port" required />
-            <select name="capacity" id="dlTierSelect" class="field" aria-label="Target equipment or capacity">
-              <option value={p.form.defaultProduct}>{p.form.capacityPlaceholder}</option>
-              {p.form.capacityOptions.map((opt) => (
-                <option value={opt}>{opt}</option>
-              ))}
-            </select>
-            <select name="power" class="field" aria-label="Local power voltage and frequency">
-              {p.form.powerOptions.map((opt, idx) => (
-                <option value={opt} selected={idx === 0}>{opt}</option>
-              ))}
-            </select>
-            <textarea
-              name="message"
-              class="field"
-              placeholder={p.form.messagePlaceholder}
-              aria-label="Optional herd scale, raw materials or workshop requirements"
-            ></textarea>
-            <button type="submit" class="btn btn-grn btn-block dl-submit">Send Free Quote Request →</button>
-            <div class="form-msg" data-form-msg aria-live="polite"></div>
-            <div class="dl-or">
-              Prefer direct chat? <a href={waHref} target="_blank" rel="noopener">WhatsApp {SITE.whatsappDisplay}</a>
-            </div>
-            <p class="dl-form-trust">No minimum order · Factory quote based on your configuration</p>
-          </div>
-        </form>
+  <section class="v-frame v-hero">
+    <div>
+      <nav class="v-index" aria-label="Breadcrumb"><b>01</b><a href="/">Home</a> / <a href="/solutions/">Solutions</a></nav>
+      <h1>{p.h1}</h1>
+      <p>{p.audience}</p>
+      <small>Industry Reference Value</small>
+      <div class="v-actions">
+        <a href="#quote-top" class="btn btn-grn">{p.form.headTitle}</a>
+        <a href="#tiers" class="btn btn-ghost">{p.compareAnchorLabel} ↓</a>
       </div>
     </div>
+    <div class="v-plate"><img src={heroImage} alt="" fetchpriority="high" {...imgSize(heroImage)} /></div>
   </section>
 
-  {p.trustBar && p.trustBar.length > 0 && (
-    <section class="dl-trust-bar" aria-label="Key factory assurances">
-      <div class="container dl-trust-grid">
-        {p.trustBar.map((item) => (
-          <div class="dl-trust-item">
-            <strong>{item.strong}</strong>
-            <span>{item.span}</span>
-          </div>
-        ))}
-      </div>
-    </section>
-  )}
-
-  <!-- 2. Capacity Tiers Comparison Table -->
   <section class="sec" id="tiers">
     <div class="container">
       <div class="sec-head">
@@ -355,8 +245,9 @@ const faqLd = {
         </div>
       </div>
 
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0" role="region" aria-label={p.tiersSection.heading}>
         <table class="tier-table">
+          <caption>Industry Reference Value</caption>
           <thead>
             <tr>
               <th>Scale / Line Tier</th>
@@ -409,6 +300,53 @@ const faqLd = {
         <button type="button" class="btn btn-grn btn-sm" data-pick-tier={p.tiersSection.calloutPickVal}>
           {p.tiersSection.calloutBtnLabel}
         </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="v-inline" id="quote-top">
+    <div class="v-frame">
+      <div class="dl-form-card">
+        {p.formBadge && <div class="dl-form-badge">{p.formBadge}</div>}
+        <div class="dl-form-head">
+          <h2>{p.form.headTitle}</h2>
+          <p>{p.form.headSub}</p>
+        </div>
+        <form action={SITE.inquiryAction} method="POST" data-dl-form class="dl-form">
+          <input type="hidden" name="source" value={p.form.source} />
+          <input type="hidden" name="product" value={p.form.defaultProduct} />
+          <input type="hidden" data-dl-default-prod value={p.form.defaultProduct} />
+          <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
+
+          <div class="dl-fields">
+            <input type="text" name="name" class="field" placeholder="Your Name *" aria-label="Your name" required />
+            <input type="text" name="contact" class="field" placeholder="WhatsApp Number or Email *" aria-label="WhatsApp number or email" required />
+            <input type="text" name="country" class="field" placeholder="Country &amp; Nearest Port *" aria-label="Country and nearest port" required />
+            <select name="capacity" id="dlTierSelect" class="field" aria-label="Target equipment or capacity">
+              <option value={p.form.defaultProduct}>{p.form.capacityPlaceholder}</option>
+              {p.form.capacityOptions.map((opt) => (
+                <option value={opt}>{opt}</option>
+              ))}
+            </select>
+            <select name="power" class="field" aria-label="Local power voltage and frequency">
+              {p.form.powerOptions.map((opt, idx) => (
+                <option value={opt} selected={idx === 0}>{opt}</option>
+              ))}
+            </select>
+            <textarea
+              name="message"
+              class="field"
+              placeholder={p.form.messagePlaceholder}
+              aria-label="Optional herd scale, raw materials or workshop requirements"
+            ></textarea>
+            <button type="submit" class="btn btn-grn btn-block dl-submit">Send Free Quote Request →</button>
+            <div class="form-msg" data-form-msg aria-live="polite"></div>
+            <div class="dl-or">
+              Prefer direct chat? <a href={waHref} target="_blank" rel="noopener">WhatsApp {SITE.whatsappDisplay}</a>
+            </div>
+            <p class="dl-form-trust">No minimum order · Factory quote based on your configuration</p>
+          </div>
+        </form>
       </div>
     </div>
   </section>
@@ -534,18 +472,18 @@ const faqLd = {
         <figure class="exp-fig-wide">
           <img
             src={p.exportSection.widePhoto.src}
-            alt={p.exportSection.widePhoto.alt}
+            alt={equipmentLabel[p.exportSection.widePhoto.src] ?? p.exportSection.widePhoto.alt}
             {...imgSize(p.exportSection.widePhoto.src)}
             loading="lazy"
             decoding="async"
           />
-          <figcaption>{p.exportSection.widePhoto.caption}</figcaption>
+          <figcaption>{equipmentLabel[p.exportSection.widePhoto.src] ?? p.exportSection.widePhoto.caption}</figcaption>
         </figure>
         <div class="exp-fig-row">
           {p.exportSection.rowPhotos.map((ph) => (
             <figure>
-              <img src={ph.src} alt={ph.alt} {...imgSize(ph.src)} loading="lazy" decoding="async" />
-              <figcaption>{ph.caption}</figcaption>
+              <img src={ph.src} alt={equipmentLabel[ph.src] ?? ph.alt} {...imgSize(ph.src)} loading="lazy" decoding="async" />
+              <figcaption>{equipmentLabel[ph.src] ?? ph.caption}</figcaption>
             </figure>
           ))}
         </div>
@@ -553,7 +491,6 @@ const faqLd = {
     </div>
   </section>
 
-  <!-- 6. FAQ Accordion -->
   <section class="sec" id="faq">
     <div class="container faq-wrap">
       <div class="sec-head">
@@ -577,6 +514,7 @@ const faqLd = {
     </div>
   </section>
 
+  <div class="v-frame v-links"><Resources delivery /></div>
   <CtaBand
     kicker={p.ctaBand.kicker}
     heading={p.ctaBand.heading}
@@ -592,6 +530,7 @@ const faqLd = {
       btn.addEventListener('click', () => {
         const val = btn.getAttribute('data-pick-tier') || '';
         if (tierSel instanceof HTMLSelectElement && val) {
+          if (![...tierSel.options].some(opt => opt.value===val)) tierSel.add(new Option(val,val));
           tierSel.value = val;
         }
         document.getElementById('quote-top')?.scrollIntoView({ behavior: 'smooth' });
@@ -653,8 +592,8 @@ const faqLd = {
       } catch {}
 
       if (msgEl) {
-        msgEl.textContent = `Request prepared (${name} · ${contact}). Please email sales@fodderax.com or WhatsApp +86 175 0399 6333 directly if offline.`;
-        msgEl.className = 'form-msg ok';
+        msgEl.textContent = "Your message was not sent. Please contact us on WhatsApp at +86 175 0399 6333 or email sales@fodderax.com.";
+        msgEl.className = 'form-msg err';
       }
     });
   })();
@@ -1432,4 +1371,9 @@ const faqLd = {
       font-size: 24px;
     }
   }
+
+  .tier-table caption{padding:10px;text-align:left;font-weight:700;color:var(--green-ink);font-size:14px}
+  .wf-card,.exp-gallery,.sp-grid>*,.export-grid>*{min-width:0}
+  .table-wrap:focus-visible{outline:3px solid var(--navy)}
+  @media(max-width:700px){.sec .btn{white-space:normal;min-height:44px;text-align:center}}
 </style>

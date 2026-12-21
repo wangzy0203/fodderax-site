@@ -1,4 +1,6 @@
 ---
+import CaseEquipment from '../../components/CaseEquipment.astro';
+import Resources from '../../components/Resources.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { RICH_SOLUTIONS, getProjectCase } from '../../data/solutions';
@@ -26,7 +28,7 @@ const breadcrumbLd = {
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
-    { '@type': 'ListItem', position: 2, name: 'Solutions & Cases', item: `${SITE.url}/solutions/` },
+    { '@type': 'ListItem', position: 2, name: 'Solutions', item: `${SITE.url}/solutions/` },
     { '@type': 'ListItem', position: 3, name: sol.name, item: `${SITE.url}/solutions/${sol.slug}/` },
   ],
 };
@@ -50,7 +52,7 @@ const seoTitle = SOL_TITLES[sol.slug] || `${sol.shortName} Solution | Fodderax`;
 const seoDesc = clampDesc(sol.summary, 154);
 ---
 
-<BaseLayout
+<BaseLayout pageClass="t3 page-F"
   title={seoTitle}
   description={seoDesc}
   activeNav="solutions"
@@ -61,23 +63,13 @@ const seoDesc = clampDesc(sol.summary, 154);
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
   <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
 
-  <!-- Dark Solution Hero -->
-  <section class="sol-hero" style={`--hero-bg: url('${sol.heroImage}')`}>
-    <div class="container hero-inner">
-      <nav class="crumb" aria-label="Breadcrumb">
-        <a href="/">Home</a>
-        <span>/</span>
-        <a href="/solutions/">Solutions &amp; Cases</a>
-        <span>/</span>
-        <span aria-current="page">{sol.name}</span>
-      </nav>
-      <div class="hero-badges">
-        <span class="badge-num">Solution {sol.num}</span>
-        {sol.tags.map((t) => <span class="badge-tag">{t}</span>)}
-      </div>
+  <section class="v-frame v-hero">
+    <div>
+      <nav class="v-index" aria-label="Breadcrumb"><b>01</b><a href="/">Home</a> / <a href="/solutions/">Solutions</a></nav>
       <h1>{sol.name}</h1>
-      <p class="hero-aud">{sol.audience}</p>
-      <p class="hero-lead">{sol.detailIntro}</p>
+      <p>{sol.detailIntro}</p>
+      <small>Industry Reference Value</small>
+      <div class="v-actions">
       <div class="hero-acts">
         <button type="button" class="btn btn-grn" data-open-quote data-product={sol.name}>
           Get Solution Proposal
@@ -92,7 +84,10 @@ const seoDesc = clampDesc(sol.summary, 154);
           </a>
         )}
       </div>
+
+      </div>
     </div>
+    <div class="v-plate"><img src={sol.heroImage} alt="" fetchpriority="high" {...imgSize(sol.heroImage)} /></div>
   </section>
 
   <!-- Challenges & Approach -->
@@ -165,8 +160,9 @@ const seoDesc = clampDesc(sol.summary, 154);
         </div>
       </div>
 
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Recommended Configurations by Farm Scale">
         <table class="scale-table">
+          <caption>Industry Reference Value</caption>
           <thead>
             <tr>
               <th>Scale Tier</th>
@@ -211,7 +207,7 @@ const seoDesc = clampDesc(sol.summary, 154);
           <div class="kick">Key Machines</div>
           <h2>Core Equipment in This Solution</h2>
         </div>
-        <a href={`/products/${sol.pillarSlug}/`} class="btn btn-sm">Browse Pillar {sol.num} Machines →</a>
+        <a href={`/products/${sol.pillarSlug}/`} class="btn btn-sm">All Equipment</a>
       </div>
 
       <div class="eq-grid">
@@ -241,22 +237,22 @@ const seoDesc = clampDesc(sol.summary, 154);
       <div>
         <div class="kick">Turnkey Delivery Support</div>
         <h2>From Workshop Sketch to Loaded Trial Run</h2>
-        <p class="sec-sub">Every Fodderax solution ships directly from our Henan manufacturing campuses with documented pre-shipment testing and clear export logistics.</p>
+        <p class="sec-sub">For equipment support, send your model and serial number. For a pre-shipment check, tell us your voltage and layout requirements.</p>
         <div class="tk-steps">
-          <div class="tk-item"><span>01</span><div><strong>Layout &amp; Power Matching</strong><p>We align hopper heights, conveyor runs and 220–415 V / diesel specs to your existing barn or plant hall.</p></div></div>
-          <div class="tk-item"><span>02</span><div><strong>Factory Production &amp; Load Test</strong><p>Each unit runs at our test base and ships with a signed inspection sheet and test-run video.</p></div></div>
-          <div class="tk-item"><span>03</span><div><strong>Export Packing &amp; 20GP/40HQ Loading</strong><p>Anti-rust film, fumigated plywood crates and braced container plans with Invoice, Packing List, B/L and CO.</p></div></div>
-          <div class="tk-item"><span>04</span><div><strong>Commissioning &amp; Spare Parts</strong><p>English manuals, live video startup guidance and year-round wear parts stock. We respond to reports of standard faults within 48 hours.</p></div></div>
+          <div class="tk-item"><span>01</span><div><strong>Layout &amp; Power Matching</strong><p>Check clearances, connections and electrical requirements.</p></div></div>
+          <div class="tk-item"><span>02</span><div><strong>Factory Production &amp; Load Test</strong><p>Agree on the checks to record and the format of the test report before ordering.</p></div></div>
+          <div class="tk-item"><span>03</span><div><strong><a href="/about/#support">Shipping &amp; Delivery</a></strong><p>Confirm the commercial invoice, packing list, transport documents and any required certificate of origin with your importer.</p></div></div>
+          <div class="tk-item"><span>04</span><div><strong><a href="/about/#support">Warranty &amp; Spare Parts</a></strong><p>Check the written agreement for your model and configuration. It specifies when coverage starts, how long it lasts and which parts are covered or excluded.</p></div></div>
         </div>
       </div>
       <div class="tk-photos">
         <figure>
-          <img src="/images/company/workshop-assembly-hall.webp" alt="Fodderax assembly and test hall" {...imgSize('/images/company/workshop-assembly-hall.webp')} loading="lazy" decoding="async" />
-          <figcaption>Pre-shipment mechanical assembly &amp; running test at our Zhengzhou campus</figcaption>
+          <img src="/images/company/workshop-assembly-hall.webp" alt="Assembled Units" {...imgSize('/images/company/workshop-assembly-hall.webp')} loading="lazy" decoding="async" />
+          <figcaption>Assembled Units</figcaption>
         </figure>
         <figure>
-          <img src="/images/delivery/del-v2-02-container-crate.webp" alt="Fodderax branded plywood export crate loaded into 40HQ container" {...imgSize('/images/delivery/del-v2-02-container-crate.webp')} loading="lazy" decoding="async" />
-          <figcaption>Fodderax-marked plywood export crating and 40HQ loading for sea and rail freight</figcaption>
+          <img src="/images/delivery/del-v2-02-container-crate.webp" alt="Shipping &amp; Delivery" {...imgSize('/images/delivery/del-v2-02-container-crate.webp')} loading="lazy" decoding="async" />
+          <figcaption>Shipping &amp; Delivery</figcaption>
         </figure>
       </div>
     </div>
@@ -277,7 +273,7 @@ const seoDesc = clampDesc(sol.summary, 154);
           {relatedCases.map((c) => c && (
             <a href={`/cases/${c.slug}/`} class="rc-card">
               <div class="rc-img">
-                <img src={c.heroImage} alt={c.title} {...imgSize(c.heroImage)} loading="lazy" decoding="async" />
+                <CaseEquipment item={c} />
                 <span class="rc-country">{c.country}</span>
               </div>
               <div class="rc-body">
@@ -293,7 +289,6 @@ const seoDesc = clampDesc(sol.summary, 154);
     </section>
   )}
 
-  <!-- Solution FAQ + Other Solutions -->
   <section class="sec">
     <div class="container faq-split">
       <div>
@@ -308,33 +303,17 @@ const seoDesc = clampDesc(sol.summary, 154);
           ))}
         </div>
       </div>
-      <aside class="other-sols">
-        <h3>Explore Other Solutions</h3>
-        {matchedGuides.map((g) => (
-          <a href={`/solutions/${g.slug}/`} class="os-item">
-            <span class="os-num">{g.code}</span>
-            <div>
-              <strong>{g.name}</strong>
-              <span>{g.summary}</span>
-            </div>
-          </a>
-        ))}
-        {otherSolutions.map((o) => (
-          <a href={`/solutions/${o.slug}/`} class="os-item">
-            <span class="os-num">{o.num}</span>
-            <div>
-              <strong>{o.name}</strong>
-              <span>{o.audience}</span>
-            </div>
-          </a>
-        ))}
-        <a href={SITE.cataloguePdf} download class="btn btn-pri btn-block os-pdf">
-          Download PDF catalogue
-        </a>
-      </aside>
     </div>
   </section>
 
+  <details class="v-frame v-others">
+    <summary>Explore Other Solutions</summary>
+    <div>
+      {matchedGuides.map(g => <a href={`/solutions/${g.slug}/`}>{g.name} ↗</a>)}
+      {otherSolutions.map(o => <a href={`/solutions/${o.slug}/`}>{o.name} ↗</a>)}
+    </div>
+  </details>
+  <div class="v-frame v-links"><Resources delivery cases={!relatedCases.length} /></div>
   <CtaBand
     kicker={`Request ${sol.shortName} Proposal`}
     heading={`Configure Your ${sol.name} Setup`}
@@ -815,4 +794,8 @@ const seoDesc = clampDesc(sol.summary, 154);
     .sol-hero h1 { font-size: 28px; }
     .flow-grid, .eq-grid { grid-template-columns: 1fr; }
   }
+
+  .scale-table caption{padding:10px;text-align:left;font-weight:700;color:var(--green-ink);font-size:14px}
+  .table-wrap:focus-visible{outline:3px solid var(--navy)}
+  @media(max-width:700px){.sec .btn{white-space:normal;min-height:44px;text-align:center}}
 </style>

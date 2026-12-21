@@ -1,4 +1,5 @@
 ---
+import { imgSize } from '../../utils/img';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SITE, whatsappUrl } from '../../data/site';
 
@@ -39,32 +40,31 @@ const faqLd = {
 const waPartner = whatsappUrl('becoming a regional Fodderax distributor');
 ---
 
-<BaseLayout
+<BaseLayout pageClass="t6 page-G"
   title="Become a Distributor | Partner With Fodderax Machinery"
   description="Discuss distribution of Fodderax feed and forage equipment, machine selection, packing and spare parts for your market."
   activeNav="contact"
   quoteContext="Distributor Partnership"
-  preloadImage="/images/company/showroom-arch-v2.webp"
+  preloadImage="/images/delivery/del-v2-02-container-crate.webp"
 >
   <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
 
-  <!-- Dark Hero -->
-  <section class="dist-hero">
-    <div class="container hero-inner">
-      <nav class="crumb" aria-label="Breadcrumb">
-        <a href="/">Home</a><span>/</span><a href="/contact/">Contact</a><span>/</span><span aria-current="page">Become a Distributor</span>
-      </nav>
-      <div class="kick hero-kick">Global Dealer &amp; Importer Program</div>
+  <section class="v-frame v-hero">
+    <div>
+      <nav class="v-index" aria-label="Breadcrumb"><b>01</b><a href="/">Home</a> / <a href="/contact/">Contact</a></nav>
       <h1>Become a Fodderax Distributor</h1>
-      <p class="hero-lead">
-        Supply dairy ranches, poultry farms and commercial feed processors in your country with consistent, factory-tested Fodderax equipment backed by stocked wear parts and mixed-container flexibility.
-      </p>
+      <p>Supply dairy ranches, poultry farms and commercial feed processors in your country with consistent, factory-tested Fodderax equipment backed by stocked wear parts and mixed-container flexibility.</p>
+
+      <div class="v-actions">
       <div class="hero-acts">
         <a href="#apply" class="btn btn-grn">Apply as a Distributor ↓</a>
         <a href={SITE.cataloguePdf} download class="btn btn-ghost">Download PDF catalogue</a>
         <a href={waPartner} target="_blank" rel="noopener" class="btn btn-ghost">WhatsApp Partnership Desk</a>
       </div>
+
+      </div>
     </div>
+    <div class="v-plate"><img src={'/images/delivery/del-v2-02-container-crate.webp'} alt="" fetchpriority="high" {...imgSize('/images/delivery/del-v2-02-container-crate.webp')} /></div>
   </section>
 
   <!-- 6 Partner Advantages -->
@@ -206,7 +206,7 @@ const waPartner = whatsappUrl('becoming a regional Fodderax distributor');
     background-color: var(--ink);
     background-image:
       linear-gradient(96deg, rgba(17, 36, 58, 0.94) 0%, rgba(27, 47, 69, 0.84) 55%, rgba(27, 47, 69, 0.55) 100%),
-      url('/images/company/showroom-arch-v2.webp');
+      url('/images/delivery/del-v2-02-container-crate.webp');
     background-size: cover;
     background-position: center;
     color: var(--white);

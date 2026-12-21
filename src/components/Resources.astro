@@ -1,0 +1,21 @@
+---
+import Books from './Books.astro';
+interface Props { delivery?:boolean; cases?:boolean }
+const { delivery=false,cases=true }=Astro.props;
+---
+<div class="resources">
+  <div class="paths">
+    {cases && <a href="/solutions/#cases">Project Cases →</a>}
+    {delivery && <a href="/about/#support">Shipping &amp; Delivery →</a>}
+    <a href="/about/#downloads">Find catalogues and manuals →</a>
+  </div>
+  <Books />
+</div>
+<style>
+  .resources{padding:20px clamp(16px,2vw,30px);background:#f0f5fa;border-left:3px solid var(--green-btn);margin-block:26px}
+  .paths{display:flex;align-items:center;gap:0 28px;flex-wrap:wrap}
+  .paths a{color:var(--ink);font-size:17px;font-weight:800;padding:10px 0;line-height:1.45}
+  .paths a:hover{text-decoration:underline;text-underline-offset:4px}
+  .resources :global(.catalogues){margin-top:8px;padding-top:8px;border-top:1px solid #c8d5df}
+  @media(max-width:680px){.paths a,.resources :global(.catalogues a){min-height:44px;display:flex;align-items:center}}
+</style>

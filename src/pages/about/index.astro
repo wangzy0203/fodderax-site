@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageBanner from '../../components/PageBanner.astro';
+import Books from '../../components/Books.astro';
+import CampusMedia from '../../components/CampusMedia.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import FactoryTour360 from '../../components/FactoryTour360.astro';
 import { SITE, whatsappUrl } from '../../data/site';
@@ -16,532 +17,551 @@ const JOURNEY = [
 
 const VALUES = [
   { title: 'Feed preparation', desc: 'We work with forage, silage and grain processing equipment for farms and feed mills.' },
-  { title: 'Steel Over Shortcuts', desc: 'Thickened steel decks, 304 stainless contact zones where needed, and heat-treated wear blades built for dusty farm reality.' },
   { title: 'Inspection records', desc: 'Agree on the checks to record and the format of the test report before ordering.' },
-  { title: 'Long-Term Parts Accountability', desc: 'A machine is only as dependable as its blades, screens and engineering support two harvests after purchase.' },
 ];
+
+const PHASES = [
+  {
+    num: '01',
+    title: 'Before Order — Selection & Layout',
+    items: [
+      'Free FX-model matching based on livestock species, raw crop moisture and hourly target.',
+      'Voltage & frequency confirmation (220–440 V, 50/60 Hz) or diesel / tractor PTO specification.',
+      'Barn or feed-mill CAD layout guidance and 20GP / 40HQ container load optimization.',
+      'Live WhatsApp video walkthrough of our Henan showroom and assembly floor before deposit.',
+    ],
+  },
+  {
+    num: '02',
+    title: 'During Production — Testing & Packing',
+    items: [
+      'Engineering blueprint sign-off and progress photos across cutting, welding and baked paint.',
+      'Per-unit no-load and loaded factory running test with recorded inspection report & video.',
+      'Anti-rust wrapping, Fodderax-marked fumigated plywood crates and braced 20GP / 40HQ loading.',
+      'Confirm the commercial invoice, packing list, transport documents and any required certificate of origin with your importer.',
+    ],
+  },
+  {
+    num: '03',
+    title: 'After Delivery — Commissioning & Parts',
+    items: [
+      'English operation manuals, wiring diagrams and maintenance schedules packed with every unit.',
+      'Contact us to schedule remote video commissioning and operator training.',
+      'Year-round factory warehouse stock for cutting blades, hammers, screens, flat/ring dies and belts.',
+      'On-site engineer dispatch available for commercial feed mills and multi-machine turnkey lines.',
+    ],
+  },
+];
+
+const WEAR_PARTS = [
+  { name: 'Alloy Cutting Blades', applies: 'FX-CC Chaff Cutters, FX-CD Drum Cutters, FX-SC / TC', note: 'Heat-treated wear edges; recommended 1 spare set in initial crate.' },
+  { name: 'Hammers & Perforated Screens', applies: 'FX-HM / FX-WD Hammer Mills, FX-SR Shredders, FX-WC Crushers', note: 'Reversible 4-corner hammers; 1.5–20 mm screen apertures.' },
+  { name: 'Ring Dies, Flat Dies & Rollers', applies: 'FX-PM / FX-PV Ring-Die Mills, FX-PF Flat-Die, FX-EX Extruders', note: 'Precision alloy Ø 0.8–15 mm dies, sleeves and press rollers.' },
+  { name: 'TMR Knives & Weighing Load Cells', applies: 'FX-TV / FX-TT / FX-TH TMR Mixers & FX-PL Desks', note: 'Hardened serrated auger blades and calibrated scale sensors.' },
+  { name: 'Drive Belts, Bearings & Silage Film', applies: 'All FX Series & FX-RB / FX-SB Balers', note: 'Standard industrial V-belts, sealed bearings, twine & UV stretch film.' },
+];
+
+const FAQ_TOPICS = [
+  {
+    key: 'ordering',
+    label: 'Ordering & Payment',
+    items: [
+      { q: 'What is the minimum order quantity (MOQ)?', a: 'MOQ is 1 unit for any standalone machine. Dealers and large farms can combine multiple models and spare-part kits into a single 20GP or 40HQ container.' },
+      { q: 'What payment terms does Fodderax accept?', a: 'Standard terms are T/T bank transfer (deposit before production, balance after factory test video and before shipment). Letter of Credit (L/C) is available for larger turnkey or container orders.' },
+      { q: 'Can I verify the factory before placing an order?', a: 'Yes. Book a live WhatsApp video factory audit with our sales engineers, or visit our Zhengzhou, Henan campuses in person (complimentary airport pickup from CGO).' },
+    ],
+  },
+  {
+    key: 'shipping',
+    label: 'Shipping & Delivery',
+    items: [
+      { q: 'What trade terms and loading ports do you support?', a: 'We ship under FOB, CIF and DDP terms primarily from Qingdao, Shanghai and Tianjin ports, plus overland rail freight into Central Asia and Russia.' },
+      { q: 'What is the typical production lead time?', a: 'Standard single machines in showroom stock or routine production ship in 7–15 days. Custom voltage builds, TMR mixers and complete pellet lines typically take 15–30 days.' },
+      { q: 'Which documents should I check before shipping?', a: 'Ask your importer which transport documents and proof of origin apply. Confirm the invoice, packing list and any inspection report with the supplier.' },
+    ],
+  },
+  {
+    key: 'install',
+    label: 'Installation & Training',
+    items: [
+      { q: 'Do standalone machines arrive assembled?', a: 'Compact machines arrive mostly assembled inside plywood crates — simply bolt on the discharge chute or feed hopper, connect power and verify rotation direction. Larger lines ship in clearly numbered modules.' },
+      { q: 'How do overseas operators learn to run and maintain the machine?', a: 'Each machine includes an English operation manual, lubrication chart and wiring diagram. Our technical team also conducts live WhatsApp video startup sessions at no extra charge.' },
+      { q: 'Can Fodderax send engineers for turnkey plant commissioning?', a: 'Yes. For commercial pellet lines and multi-unit farm installations, on-site engineer dispatch can be scheduled alongside your project contract.' },
+    ],
+  },
+  {
+    key: 'warranty',
+    label: 'Warranty & Spare Parts',
+    items: [
+      { q: 'What does the warranty cover?', a: 'Check the written agreement for your model and configuration. It sets out the start date, duration, covered parts and exclusions. Ask about motors, electrical components and wear parts before ordering.' },
+      { q: 'How fast can I get technical support if a machine stops during harvest?', a: 'Send your serial number and a short video via WhatsApp (+86 175 0399 6333) or email (sales@fodderax.com). For standard faults, our engineers respond within 48 hours.' },
+      { q: 'How are replacement wear parts shipped?', a: 'Urgent blades, screens, sensors and belts dispatch via DHL / FedEx / air cargo directly from our Henan warehouse; bulk dealer restocks travel via LCL or container sea freight.' },
+    ],
+  },
+];
+
+const allFaqs = FAQ_TOPICS.flatMap((t) => t.items);
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: allFaqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
 
 const waAudit = whatsappUrl('booking a factory visit or live WhatsApp video audit');
 ---
 
-<BaseLayout
-  title="About Fodderax | Feed and Forage Equipment"
-  description="Explore Fodderax equipment for farm feeding and feed mills, view workshops and learn what to check before selecting a machine."
+<BaseLayout pageClass="t4 page-A"
+  title={"About Fodderax | Factory, Support & Downloads"}
+  description={"Tour Fodderax workshops in Zhengzhou, check pre-shipment testing, export packing and warranty terms, and download our English equipment catalogues."}
   activeNav="about"
   quoteContext="Factory Audit / Company Inquiry"
   preloadImage="/images/company/aerial-campus-west.webp"
 >
-  <PageBanner
-    title="About Fodderax"
-    description="Feed and forage machinery for farms and feed mills. Explore the equipment and the practical checks behind a purchase."
-    breadcrumbs={[
-      { label: 'Home', href: '/' },
-      { label: 'About Us' },
-    ]}
-    backgroundImage="/images/company/aerial-campus-west.webp"
-  />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  <div class="about">
+  <section class="container split" id="profile" tabindex="-1">
+    <div>
+      <div class="kick"><b>01</b> <a href="/">Home</a> / Company Profile</div>
+      <h1>About Fodderax</h1>
+      <p>Fodderax supplies machines for chopping forage, wrapping bales, mixing rations and distributing feed. Feed mill equipment covers grinding, mixing, pelleting and extrusion.</p>
+      <div class="acts">
+        <a class="btn btn-grn" href="#factory">360° Factory Tour</a>
+        <a class="btn" href="#visit">Visit Factory</a>
+      </div>
+    </div>
+    <CampusMedia />
+  </section>
 
-  <!-- Sticky Section Anchors -->
   <nav class="anchor-bar" aria-label="About sections">
-    <div class="container anchor-inner">
+    <div class="container">
       <a href="#profile">Profile</a>
-      <a href="#history">Selection steps</a>
       <a href="#factory">360° Factory Tour</a>
+      <a href="#culture">Team &amp; Values</a>
       <a href="#quality">R&amp;D &amp; QC</a>
       <a href="#honors">Document checks</a>
-      <a href="#culture">Team &amp; Values</a>
+      <a href="#support">Service &amp; Support</a>
+      <a href="#downloads">Downloads &amp; Docs</a>
+      <a href="#history">Selection steps</a>
       <a href="#visit">Visit Factory</a>
     </div>
   </nav>
 
-  <!-- Profile + KPIs -->
-  <section class="sec" id="profile">
+  <section class="tint" id="factory" tabindex="-1">
     <div class="container">
-      <div class="profile-grid">
-        <div class="profile-copy">
-          <div class="kick">Company Profile</div>
-          <h2>Equipment for farm feeding and feed production</h2>
-          <p class="lead">
-            Fodderax supplies machines for chopping forage, wrapping bales, mixing rations and distributing feed. Feed mill equipment covers grinding, mixing, pelleting and extrusion.
-          </p>
-          <p class="body-p">
-            Tell us what you process and how you handle it today. For a retrofit, include the existing machines and the part of the line you want to change.
-          </p>
+      <div class="row">
+        <div>
+          <div class="kick"><b>02</b> 360° Factory Tour</div>
+          <h2>Explore the showroom and workshops</h2>
         </div>
-        <div class="profile-media">
-          <div class="profile-img-wrap">
-            <img src="/images/company/aerial-campus-west.webp" alt="Aerial view of workshop buildings" {...imgSize('/images/company/aerial-campus-west.webp')} fetchpriority="high" decoding="async" />
-          </div>
-          <div class="media-cap">Workshop buildings in Zhengzhou, Henan.</div>
-        </div>
+        <a href={waAudit} target="_blank" rel="noopener" class="btn">Book Live Video Walkthrough</a>
       </div>
-
+      <FactoryTour360 />
+      <p class="hint">Drag the panorama to look around or choose one of the five views below.</p>
     </div>
   </section>
 
-  <!-- 5-Stage History -->
-  <section class="sec cream" id="history">
+  <section class="container split" id="culture" tabindex="-1">
+    <img class="team" src="/images/support/service-02-production.webp" alt="Drawings" loading="lazy" />
+    <div>
+      <div class="kick"><b>03</b> Team &amp; Values</div>
+      <h2>Our Engineering &amp; Service Principles</h2>
+      <p>Tell us what you process and how you handle it today. For a retrofit, include the existing machines and the part of the line you want to change.</p>
+      <div class="values">
+        {VALUES.map(v => <div><h3>{v.title}</h3><p>{v.desc}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="container work">
+    <h2>Workshop &amp; Equipment</h2>
+    <div class="pair">
+      <img src="/images/company/mfg-01-cutting.webp" alt="" loading="lazy"/>
+      <img src="/images/company/workshop-assembly-hall.webp" alt="Assembled Units" loading="lazy"/>
+    </div>
+  </section>
+  <section class="tint" id="quality" tabindex="-1">
     <div class="container">
-      <div class="sec-head">
+      <div class="kick"><b>04</b> R&amp;D &amp; QC</div>
+      <h2>What to check during a machine trial</h2>
+      <div class="checks">
         <div>
-          <div class="kick">Equipment selection</div>
-          <h2>Five questions to settle before choosing a machine</h2>
+          <h3>01 · Drawings</h3>
+          <p>Check clearances, connections and electrical requirements.</p>
+        </div>
+        <div>
+          <h3>02 · Inspection</h3>
+          <p>Check the selected machine and its accessories against the order.</p>
+        </div>
+        <div>
+          <h3>03 · Trial</h3>
+          <p>Agree on the test material, moisture content and run time before comparing results. Ask which measurements will be recorded for your machine.</p>
         </div>
       </div>
-      <div class="hist-grid">
-        {JOURNEY.map((j) => (
-          <div class="hist-card">
-            <span class="hist-year">{j.year}</span>
-            <h3>{j.title}</h3>
-            <p>{j.desc}</p>
+      <div id="honors" class="row" tabindex="-1">
+        <svg width="48" height="56" viewBox="0 0 48 56" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h24l12 12v38H6zM30 3v13h12M14 25h20M14 33h20M14 41h12"/></svg>
+        <div>
+          <h3>Check which equipment a document covers</h3>
+          <p>Compare the name on the document, the model, the stated scope and the validity dates with your order. A management system certificate alone does not establish that a particular machine meets your requirements.</p>
+          <p>Ask for the machine serial number on any inspection sheet or trial record supplied with the order.</p>
+        </div>
+        <a href="/about/#downloads" class="btn">Find catalogues and manuals →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="container split delivery" id="delivery" tabindex="-1">
+    <img src="/images/delivery/del-v2-02-container-crate.webp" alt="Shipping &amp; Delivery" loading="lazy"/>
+    <div>
+      <div class="kick"><b>05</b> Service</div>
+      <h2>Packing, Container Loading &amp; Global Shipping</h2>
+      <p>Confirm the commercial invoice, packing list, transport documents and any required certificate of origin with your importer.</p>
+    </div>
+  </section>
+
+  <section id="support" class="v-frame" tabindex="-1">
+    <div class="v-index"><b>06</b> Service &amp; Support</div>
+    <h2>How We Support Every Order — Start to Finish</h2>
+      <div class="phase-grid">
+        {PHASES.map((p) => (
+          <div class="phase-card">
+            <div class="phase-photo">
+              <span class="phase-num">{p.num}</span>
+            </div>
+            <div class="phase-body">
+              <h3>{p.title}</h3>
+              <ul>
+                {p.items.map((it) => <li>{it}</li>)}
+              </ul>
+            </div>
           </div>
         ))}
       </div>
-    </div>
-  </section>
-
-  <!-- 360° Virtual Factory Tour (6 Interactive Panoramas) -->
-  <section class="sec" id="factory">
-    <div class="container">
-      <div class="sec-head">
-        <div>
-          <div class="kick">360° Virtual Factory Tour</div>
-          <h2>Explore the showroom and workshops</h2>
-          <p class="sec-sub">Drag the panorama to look around or choose one of the five views below.</p>
+    <details id="parts">
+      <summary>Warranty Terms &amp; Unit Inspection Record</summary>
+    <div class="parts-split">
+      <div class="warranty-box">
+        <div class="kick">Warranty &amp; Traceability</div>
+        <p>Every Fodderax machine carries a unique factory serial plate and ships with its pre-dispatch inspection sheet recording rotor balance, electrical load checks and mechanical tolerances.</p>
+        <div class="w-list">
+          <div class="w-row">
+            <strong>Coverage for Your Machine</strong>
+            <p>Check the written agreement for your model and configuration. It specifies when coverage starts, how long it lasts and which parts are covered or excluded.</p>
+          </div>
+          <div class="w-row">
+            <strong>Normal Wear Items (Stocked)</strong>
+            <p>Cutting blades, hammer tips, perforated screens, ring dies, press rollers, belts and stretch film are consumable items stocked year-round for rapid replacement.</p>
+          </div>
+          <div class="w-row">
+            <strong>Response to Standard Faults</strong>
+            <p>Send your serial number and a short video via WhatsApp. We respond to reports of standard faults within 48 hours.</p>
+          </div>
         </div>
-        <a href={waAudit} target="_blank" rel="noopener" class="btn btn-grn btn-sm">Book Live Video Walkthrough</a>
+        <button type="button" class="btn btn-pri" data-open-quote data-product="Spare Parts Order">
+          Order Replacement Spare Parts
+        </button>
       </div>
 
-      <FactoryTour360 />
-    </div>
-  </section>
-
-  <!-- R&D & Quality Control -->
-  <section class="sec gray" id="quality">
-    <div class="container">
-      <div class="qc-head">
-        <div>
-          <div class="kick">R&amp;D &amp; Quality System</div>
-          <h2>What to check during a machine trial</h2>
-        </div>
-        <p class="qc-intro">
-          Agree on the test material, moisture content and run time before comparing results. Ask which measurements will be recorded for your machine.
-        </p>
-      </div>
-
-      <div class="qc-photos-row">
-        <figure>
-          <div class="qc-img-wrap">
-            <img src="/images/service/service-02-production.webp" alt="Fodderax engineers reviewing mechanical drawings and production quality tolerances" {...imgSize('/images/service/service-02-production.webp')} loading="lazy" decoding="async" style="object-position: center 22%;" />
-          </div>
-          <figcaption><strong>01 · Drawings</strong> — Check clearances, connections and electrical requirements.</figcaption>
-        </figure>
-        <figure>
-          <div class="qc-img-wrap">
-            <img src="/images/company/showroom-arch-v2.webp" alt="Completed Fodderax FX-series machinery aligned inside the factory showroom" {...imgSize('/images/company/showroom-arch-v2.webp')} loading="lazy" decoding="async" />
-          </div>
-          <figcaption><strong>02 · Inspection</strong> — Check the selected machine and its accessories against the order.</figcaption>
-        </figure>
-      </div>
-
-      <div class="qc-points-grid">
-        <div class="qp">
-          <span>01</span>
-          <div>
-            <strong>CNC Laser Cutting &amp; Jig Welding</strong>
-            <p>Thickened carbon steel and 304 stainless steel chambers are blanked cleanly to repeatable jig tolerances before industrial baked powder coating.</p>
-          </div>
-        </div>
-        <div class="qp">
-          <span>02</span>
-          <div>
-            <strong>Rotor Balance &amp; Load Verification</strong>
-            <p>Cutting rotors, hammer drums and ring-die assemblies undergo dynamic balancing and live running trials to verify vibration, bearing heat and motor current.</p>
-          </div>
-        </div>
-        <div class="qp">
-          <span>03</span>
-          <div>
-            <strong>Traceable Unit Test Sheet</strong>
-            <p>Ask for the machine serial number on any inspection sheet or trial record supplied with the order.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="honors">
-    <div class="container">
-      <div class="kick">Order documents</div>
-      <h2>Check which equipment a document covers</h2>
-      <p class="sec-sub">Compare the name on the document, the model, the stated scope and the validity dates with your order. A management system certificate alone does not establish that a particular machine meets your requirements.</p>
-      <a href="/service/#downloads" class="btn btn-sm">Find catalogues and manuals →</a>
-    </div>
-  </section>
-
-  <!-- Culture & Team -->
-  <section class="sec cream" id="culture">
-    <div class="container team-grid">
-      <div>
-        <div class="kick">How We Work</div>
-        <h2>Our Engineering &amp; Service Principles</h2>
-        <div class="val-grid">
-          {VALUES.map((v, i) => (
-            <div class="val-card">
-              <span>0{i + 1}</span>
-              <h3>{v.title}</h3>
-              <p>{v.desc}</p>
+      <div class="wear-panel">
+        <h3>Stocked Core Wear Parts</h3>
+        <div class="wear-list">
+          {WEAR_PARTS.map((wp) => (
+            <div class="wear-item">
+              <div class="wear-top">
+                <strong>{wp.name}</strong>
+                <span class="stock-dot">In Stock</span>
+              </div>
+              <div class="wear-app">{wp.applies}</div>
+              <p>{wp.note}</p>
             </div>
           ))}
         </div>
       </div>
-      <div class="team-photo">
-        <div class="team-img-wrap">
-          <img src="/images/service/service-03-aftersales.webp" alt="Fodderax sheet-metal, assembly and after-sales technical team outside workshop bay" {...imgSize('/images/service/service-03-aftersales.webp')} loading="lazy" decoding="async" />
+    </div>
+    </details>
+  </section>
+  <section id="downloads" class="v-block tint" tabindex="-1">
+    <div class="v-frame">
+      <div class="v-index"><b>07</b> Downloads &amp; Docs</div>
+      <h2>Catalogues, Manuals &amp; Order Documents</h2>
+      <Books />
+      <div class="v-docs">
+        <div class="dl-card">
+          <span class="dl-type">Web Spec Sheets</span>
+          <h3>FX-Series Specifications</h3>
+          <p>Compare FX models and specifications.</p>
+          <a href="/products/" class="btn btn-sm">Browse FX equipment →</a>
         </div>
-        <div class="media-cap">Workshop team in Zhengzhou, Henan.</div>
+        <div class="dl-card">
+          <span class="dl-type">By Serial / Model</span>
+          <h3>Operation Manuals &amp; Wiring</h3>
+          <p>Need an English manual, belt chart or wiring diagram for your Fodderax unit? Request by model number.</p>
+          <button type="button" class="btn btn-sm" data-open-quote data-product="Operation Manual Request">Request Manual</button>
+        </div>
       </div>
     </div>
   </section>
+  <section id="faq" class="v-faq" tabindex="-1">
+    <div class="container">
+      <div class="v-index"><b>08</b> Buyer FAQ</div>
+      <h2>Answers Before &amp; After You Order</h2>
+      <div class="faq-tabs" role="group" aria-label="FAQ categories">
+        {FAQ_TOPICS.map((t, i) => (
+          <button
+            type="button"
+            class:list={['ftab', i === 0 && 'on']}
+            aria-pressed={i === 0 ? 'true' : 'false'}
+            data-faq-tab={t.key}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
 
-  <!-- Visit Factory / Video Audit -->
-  <section class="sec" id="visit">
-    <div class="container visit-box">
-      <div class="visit-copy">
-        <div class="kick">Factory Inspection</div>
+      {FAQ_TOPICS.map((t, i) => (
+        <div class="faq-panel" data-faq-panel={t.key}>
+          {t.items.map((f, idx) => (
+            <details class="faq-item" open={idx === 0}>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="container projects">
+    <div class="kick"><b>09</b> Solutions &amp; Cases</div>
+    <h2>Project Cases &amp; Export Shipments</h2>
+    <div class="pair">
+      <a href="/solutions/#feed-lines">
+        <img src="/images/solutions/sol03-commercial-hero.webp" alt="" loading="lazy"/>
+        <h3>Feed Production Lines ↗</h3>
+        <p>Select a processing route by finished feed form and target species.</p>
+      </a>
+      <a href="/solutions/#sol-ruminant-forage-tmr">
+        <img src="/images/solutions/sol01-ruminant-hero.webp" alt="" loading="lazy"/>
+        <h3>Cattle &amp; Sheep Ranch Feeding Equipment ↗</h3>
+        <p>Dairy Farms · Beef Feedlots · Sheep &amp; Goat Ranches</p>
+      </a>
+    </div>
+    <div class="acts">
+      <a class="btn btn-grn" href="/solutions/#cases">Project Cases</a>
+      <button class="btn" type="button" data-open-quote data-product="Complete Feed / Forage Line">Request Similar Setup</button>
+    </div>
+  </section>
+
+  <section class="container" id="history" tabindex="-1">
+    <h2>Five questions to settle before choosing a machine</h2>
+    <div class="questions">
+      {JOURNEY.map((j,i) => <details open={i===0}>
+        <summary><b>{j.year}</b> {j.title}</summary><p>{j.desc}</p>
+      </details>)}
+    </div>
+  </section>
+
+  <section class="tint" id="visit" tabindex="-1">
+    <div class="container split">
+      <div>
+        <div class="kick">Visit Factory</div>
         <h2>Visit Zhengzhou in Person — or Audit Live Over Video</h2>
-        <p>
-          Buyers and regional distributors are welcome to inspect raw materials, observe live feed trials and verify stock at our campuses in <strong>Zhengzhou, Henan, China</strong>.
-        </p>
-        <ul class="visit-list">
-          <li><strong>Airport Pickup:</strong> Complimentary transfer from Zhengzhou Xinzheng International Airport (<strong>CGO</strong>) and Zhengzhou East High-Speed Rail Station.</li>
-          <li><strong>Live Material Trials:</strong> Test specific crop feedstocks or inspect machines built for your local voltage.</li>
-          <li><strong>Remote Video Audit:</strong> Cannot travel right now? Schedule a 20-minute live WhatsApp walkthrough of our workshops and showroom.</li>
-        </ul>
+        <p>By appointment · Live video audit available</p>
       </div>
-      <div class="visit-acts">
-        <a href={waAudit} target="_blank" rel="noopener" class="btn btn-grn btn-block">Book WhatsApp Video Audit</a>
-        <button type="button" class="btn btn-pri btn-block" data-open-quote data-product="Factory Visit / Inspection">Schedule In-Person Visit</button>
-        <a href={SITE.cataloguePdf} download class="btn btn-block">Download PDF catalogue</a>
-        <div class="visit-note">Address: {SITE.address} · Hours: {SITE.hours}</div>
+      <div class="book">
+        <a href={waAudit} target="_blank" rel="noopener" class="btn btn-grn">Book WhatsApp Video Audit</a>
+        <button type="button" class="btn btn-pri" data-open-quote data-product="Factory Visit / Inspection">Schedule In-Person Visit</button>
+        <a href="#downloads" class="btn">Downloads &amp; Docs</a>
       </div>
     </div>
   </section>
-
-  <CtaBand
-    kicker="Work Directly With the Factory"
-    heading="Need Machinery Pricing, Custom Voltage Specs or Dealership Info?"
-    subheading="Talk directly to our Henan factory team — no trading-company intermediaries."
-  />
+  <div id="support-form"><CtaBand heading="Need Machinery Pricing, Custom Voltage Specs or Dealership Info?" /></div>
+  </div>
 </BaseLayout>
-
+<script>
+  const showParts = () => {
+    if (location.hash === '#parts') document.querySelector<HTMLDetailsElement>('#parts')!.open = true;
+  };
+  addEventListener('hashchange', showParts);
+  showParts();
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-faq-tab]');
+  const panels = document.querySelectorAll<HTMLElement>('[data-faq-panel]');
+  function showTopic(key?: string) {
+    tabs.forEach(tab => {
+      const active = tab.dataset.faqTab === key;
+      tab.classList.toggle('on', active);
+      tab.setAttribute('aria-pressed', String(active));
+    });
+    panels.forEach(panel => { panel.hidden = panel.dataset.faqPanel !== key; });
+  }
+  tabs.forEach(tab => tab.onclick = () => showTopic(tab.dataset.faqTab));
+  showTopic(tabs[0].dataset.faqTab);
+  const mq = matchMedia('(max-width: 950px)');
+  const questions = document.querySelectorAll<HTMLDetailsElement>('#history details');
+  function sync(){
+    questions.forEach((item,i) => {item.open = !mq.matches || !i;});
+  }
+  sync();
+  mq.addEventListener('change',sync);
+  const links = document.querySelectorAll<HTMLAnchorElement>('.anchor-bar a');
+  const sections = Array.from(links,a => document.querySelector(a.hash)!);
+  function mark(){
+    const line = document.querySelector('#siteHeader')!.getBoundingClientRect().bottom + 75;
+    const idx = sections.reduce((n,el,i)=>el.getBoundingClientRect().top<=line?i:n,0);
+    links.forEach((a,i)=>i===idx?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
+  }
+  addEventListener('scroll',mark,{passive:true});
+  mark();
+</script>
 <style>
-  .anchor-bar {
-    position: sticky;
-    top: 72px;
-    z-index: 30;
-    background: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--g2);
+  section{padding-block:clamp(38px,5vw,74px)}
+  .tint{background:#f2f5f7}
+  .split,.checks,.pair,.values,.questions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+  .split{align-items:center;gap:clamp(28px,4vw,64px)}
+  #profile{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+  h1,h2,h3,summary{margin:0;color:var(--ink);line-height:1.12;font-weight:800;letter-spacing:-.035em;text-wrap:balance}
+  h1{font-size:clamp(56px,5.7vw,84px);line-height:.99;letter-spacing:-.055em}
+  h2{font-size:clamp(28px,2.55vw,40px)}
+  h3{font-size:21px;letter-spacing:-.02em;line-height:1.25}
+  p{font-size:16px;line-height:1.6;color:var(--g6);margin:16px 0 0}
+  .kick{display:flex;align-items:center;gap:12px;color:var(--green-ink);margin:0 0 16px;font-size:13px;font-weight:800;letter-spacing:.035em;text-transform:none}
+  b{color:var(--green-ink);font-variant-numeric:tabular-nums}
+  .kick a{display:inline-flex;align-items:center;min-height:44px;margin-block:-12px}
+  .kick a:hover{text-decoration:underline}
+  .kick b{border-right:1px solid currentColor;padding-right:12px}
+  .acts,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:24px}
+  .row{justify-content:space-between;margin:0 0 26px;align-items:end;gap:20px}
+  .btn{min-height:46px;white-space:normal;text-align:center}
+  .anchor-bar{position:sticky;z-index:30;background:#fff;border-block:1px solid var(--g2)}
+  .anchor-bar .container{display:flex;justify-content:space-between;gap:12px}
+  .anchor-bar a{display:flex;align-items:center;min-height:56px;font-size:14px;font-weight:750;box-shadow:inset 0 -3px transparent}
+  .anchor-bar a:is(:hover,[aria-current]),.pair a:hover h3,h2 a:hover{color:var(--green-ink);box-shadow:inset 0 -3px currentColor}
+  .anchor-bar a:last-child{color:var(--green-ink)}
+  img{display:block;width:100%;height:auto;object-fit:cover;border-radius:5px;aspect-ratio:16/9}
+  .team{aspect-ratio:4/3}
+  .values{margin-top:26px}
+  .values>div,#honors,.projects>.kick,details{border-top:1px solid var(--g2);padding-top:18px}
+  .values h3,summary{font-size:17px}
+  .values p,.checks p,#honors p,.pair p,.questions p,.hint{font-size:14.5px;margin-top:8px}
+  .checks,.pair,.questions{margin-top:30px}
+  .checks{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .work{padding-top:0}
+  .work .pair img{aspect-ratio:3/2}
+  .checks>div{border-top:2px solid var(--navy);padding:18px 0 0}
+  img+h3{margin-top:18px}
+  #honors{display:grid;grid-template-columns:auto 1fr auto;align-items:center;padding-top:34px;margin:38px 0 0;gap:26px}
+  #honors svg{color:var(--navy)}
+  .projects{padding-block:0}
+  .projects>.kick{padding-top:56px}
+  .pair img{aspect-ratio:2}
+  .questions{grid-template-columns:repeat(5,minmax(0,1fr))}
+  details{border-top:2px solid var(--navy)}
+  summary{display:flex;gap:10px;cursor:pointer;align-items:center;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:'+';margin-left:auto;color:var(--green-ink)}
+  details[open] summary::after{content:'−'}
+  .book{display:grid;gap:10px}
+  :is(button,a,summary){scroll-margin-block:calc(var(--head) + 65px) 84px}
+  :is(section,div)[tabindex="-1"]:focus{outline:none}
+  @media(max-width:950px){
+    .anchor-bar{position:static}
+    .anchor-bar .container{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;padding-block:10px}
+    .anchor-bar a{min-height:44px}
+    .anchor-bar a[aria-current]{box-shadow:none}
+    .split,#profile,.pair,.checks,#honors,.questions{grid-template-columns:minmax(0,1fr)}
+    h1{font-size:clamp(36px,10vw,60px)}
+    #honors svg{display:none}
+    .work .pair img{aspect-ratio:6/5}
+    .questions{gap:0}
+    details{padding:0;border-top:1px solid var(--g2)}
+    summary{min-height:52px}
+    details p{padding-bottom:18px}
+    .projects>.kick{padding-top:38px}
   }
-  .anchor-inner {
-    display: flex;
-    gap: 8px;
-    padding-top: 10px;
-    padding-bottom: 10px;
-    overflow-x: auto;
-    scrollbar-width: none;
+  @media(max-width:560px){
+    p{font-size:15px}
+    .btn{padding-inline:12px}
+    .values{gap:14px}
+    .values p{font-size:14px}
+    .kick{margin-bottom:12px}
+    .acts{margin-top:18px}
+    .row{gap:16px;margin-bottom:18px}
+    .delivery .btn{width:100%}
   }
-  .anchor-inner::-webkit-scrollbar { display: none; }
-  .anchor-inner a {
-    padding: 6px 12px;
-    border: 1px solid var(--g2);
-    border-radius: var(--radius);
-    background: var(--g0);
-    font-size: 12.5px;
-    font-weight: 700;
-    color: var(--ink);
-    white-space: nowrap;
-  }
-  .anchor-inner a:hover { border-color: var(--navy); color: var(--navy); background: var(--white); }
-
-  .sec { padding: 58px 0; scroll-margin-top: 120px; }
-  .sec.gray { background: var(--g0); border-top: 1px solid var(--g2); border-bottom: 1px solid var(--g2); }
-  .sec.cream { background: var(--cream); border-top: 1px solid #EAE0C8; border-bottom: 1px solid #EAE0C8; }
-  .sec-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 20px;
-    flex-wrap: wrap;
-    margin-bottom: 26px;
-  }
-  .sec-head h2 { margin: 0 0 6px; font-size: 28px; font-weight: 800; line-height: 1.2; }
-  .sec-sub { margin: 0; font-size: 14.5px; color: var(--g6); max-width: 720px; }
-
-  .profile-grid {
-    display: grid;
-    grid-template-columns: 0.92fr 1.28fr;
-    gap: 36px;
-    align-items: stretch;
-  }
-  .profile-copy {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-  .profile-grid h2 { margin: 0 0 14px; font-size: 30px; font-weight: 800; line-height: 1.18; }
-  .lead { margin: 0 0 14px; font-size: 15.5px; font-weight: 600; color: var(--ink); line-height: 1.58; }
-  .body-p { margin: 0; font-size: 14.5px; color: var(--g6); line-height: 1.65; }
-  .profile-media {
-    border: 1px solid var(--g2);
-    border-radius: 6px;
-    overflow: hidden;
-    background: var(--white);
-    box-shadow: var(--shadow-sm);
-    display: flex;
-    flex-direction: column;
-  }
-  .profile-img-wrap {
-    position: relative;
-    flex: 1;
-    min-height: 350px;
-    background: var(--g1);
-  }
-  .profile-img-wrap img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-  .media-cap { padding: 11px 14px; font-size: 12.5px; color: var(--g6); background: var(--g0); border-top: 1px solid var(--g2); }
-  .kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 14px;
-    margin-top: 26px;
-  }
-  .kpi-box {
-    border: 1px solid var(--g2);
-    border-left: 3px solid var(--navy);
-    border-radius: var(--radius);
-    padding: 15px 16px;
-    background: var(--g0);
-  }
-  .kpi-box strong { display: block; font-size: 24px; font-weight: 800; color: var(--navy); margin-bottom: 3px; }
-  .kpi-box span { font-size: 12.5px; color: var(--g6); line-height: 1.4; }
-
-  .hist-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
-  .hist-card {
-    background: var(--white);
-    border: 1px solid #E5DAC0;
-    border-top: 3px solid var(--navy);
-    border-radius: 6px;
-    padding: 18px 16px;
-  }
-  .hist-year {
-    display: inline-block;
-    font-size: 13px;
-    font-weight: 800;
-    color: var(--green-ink);
-    background: var(--green-soft);
-    padding: 3px 9px;
-    border-radius: var(--radius);
-    margin-bottom: 10px;
-  }
-  .hist-card h3 { margin: 0 0 8px; font-size: 15.5px; font-weight: 800; line-height: 1.25; }
-  .hist-card p { margin: 0; font-size: 13px; color: var(--g6); line-height: 1.5; }
-
-  .fac-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .fac-card {
-    padding: 0;
-    text-align: left;
-    border: 1px solid var(--g2);
-    border-radius: 6px;
-    overflow: hidden;
-    background: var(--white);
-    cursor: zoom-in;
-    transition: border-color 0.15s, box-shadow 0.15s;
-  }
-  .fac-card:hover { border-color: var(--navy); box-shadow: var(--shadow-sm); }
-  .fac-img { aspect-ratio: 16 / 10; overflow: hidden; background: var(--g1); }
-  .fac-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.22s; }
-  .fac-card:hover .fac-img img { transform: scale(1.03); }
-  .fac-cap { padding: 13px 15px; }
-  .fac-cap strong { display: block; font-size: 14.5px; font-weight: 800; margin-bottom: 3px; color: var(--ink); }
-  .fac-cap span { font-size: 12.5px; color: var(--g6); line-height: 1.45; }
-
-  .qc-head {
+  .parts-split {
     display: grid;
     grid-template-columns: 1fr 1.15fr;
-    gap: 32px;
-    align-items: end;
-    margin-bottom: 24px;
+    gap: 36px;
+    align-items: start;
   }
-  .qc-head h2 { margin: 0; font-size: 28px; font-weight: 800; line-height: 1.2; }
-  .qc-intro { margin: 0; font-size: 14.5px; color: var(--g6); line-height: 1.6; }
-  .qc-photos-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-    margin-bottom: 20px;
-  }
-  .qc-photos-row figure {
-    margin: 0;
+  .warranty-box h2 { margin: 0 0 10px; font-size: 26px; font-weight: 800; line-height: 1.2; }
+  .warranty-box > p { margin: 0 0 18px; font-size: 14.5px; color: var(--g6); line-height: 1.6; }
+  .w-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+  .w-row {
+    padding: 14px 16px;
     border: 1px solid var(--g2);
-    border-radius: 6px;
-    overflow: hidden;
-    background: var(--white);
-    display: flex;
-    flex-direction: column;
-  }
-  .qc-img-wrap {
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    background: var(--g1);
-  }
-  .qc-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .qc-photos-row figcaption {
-    padding: 12px 15px;
-    font-size: 12.5px;
-    color: var(--g6);
-    line-height: 1.48;
-    border-top: 1px solid var(--g2);
-    flex: 1;
-  }
-  .qc-photos-row figcaption strong { color: var(--ink); }
-  .qc-points-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-  }
-  .qp {
-    display: flex;
-    gap: 13px;
-    padding: 16px 18px;
-    background: var(--white);
-    border: 1px solid var(--g2);
-    border-top: 3px solid var(--navy);
-    border-radius: 6px;
-    align-items: flex-start;
-  }
-  .qp span {
-    flex: none;
-    width: 30px;
-    height: 30px;
+    border-left: 3px solid var(--green);
     border-radius: var(--radius);
-    background: var(--navy);
-    color: var(--white);
-    font-size: 12px;
-    font-weight: 800;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .qp strong { display: block; font-size: 14.5px; margin-bottom: 4px; color: var(--ink); }
-  .qp p { margin: 0; font-size: 13px; color: var(--g6); line-height: 1.52; }
-
-  .honors-boards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .honor-board {
-    border: 1px solid var(--g2);
-    border-radius: 6px;
-    overflow: hidden;
-    background: var(--white);
-    display: flex;
-    flex-direction: column;
-  }
-  .honor-board-img {
-    aspect-ratio: 5 / 4;
-    background: #EAEFF5;
-    border-bottom: 1px solid var(--g2);
-    overflow: hidden;
-  }
-  .honor-board-img img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    user-select: none;
-    pointer-events: none;
-  }
-  .honor-board-meta { padding: 14px 16px 16px; flex: 1; }
-  .hb-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
-  .hb-num { font-size: 11px; font-weight: 800; color: var(--white); background: var(--navy); padding: 2px 7px; border-radius: 3px; }
-  .hb-cnt { font-size: 11px; font-weight: 700; color: var(--green-ink); background: var(--green-soft); padding: 2px 9px; border-radius: 999px; }
-  .honor-board-meta h3 { margin: 0 0 6px; font-size: 15.5px; font-weight: 800; color: var(--ink); line-height: 1.3; }
-  .honor-board-meta p { margin: 0; font-size: 12.5px; color: var(--g6); line-height: 1.5; }
-
-  .team-grid { display: grid; grid-template-columns: 1.02fr 1.08fr; gap: 32px; align-items: stretch; }
-  .team-grid > div:first-child { display: flex; flex-direction: column; }
-  .team-grid h2 { margin: 0 0 18px; font-size: 28px; font-weight: 800; }
-  .val-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; flex: 1; }
-  .val-card {
-    background: var(--white);
-    border: 1px solid #E5DAC0;
-    border-radius: 6px;
-    padding: 16px;
-  }
-  .val-card span { font-size: 11.5px; font-weight: 800; color: var(--green-ink); }
-  .val-card h3 { margin: 4px 0 6px; font-size: 15.5px; font-weight: 800; }
-  .val-card p { margin: 0; font-size: 13px; color: var(--g6); line-height: 1.5; }
-  .team-photo {
-    border: 1px solid #E5DAC0;
-    border-radius: 6px;
-    overflow: hidden;
-    background: var(--white);
-    display: flex;
-    flex-direction: column;
-  }
-  .team-img-wrap {
-    position: relative;
-    flex: 1;
-    min-height: 300px;
-    background: var(--g1);
-  }
-  .team-img-wrap img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 22%;
-    display: block;
-  }
-
-  .visit-box {
-    border: 1px solid var(--g2);
-    border-left: 4px solid var(--green);
-    border-radius: 6px;
     background: var(--g0);
-    padding: 32px;
-    display: grid;
-    grid-template-columns: 1.35fr 0.75fr;
-    gap: 32px;
-    align-items: center;
   }
-  .visit-copy h2 { margin: 0 0 10px; font-size: 26px; font-weight: 800; }
-  .visit-copy p { margin: 0 0 14px; font-size: 14.5px; color: var(--g6); line-height: 1.6; }
-  .visit-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; color: var(--g6); }
-  .visit-list strong { color: var(--ink); }
-  .visit-acts { display: flex; flex-direction: column; gap: 10px; }
-  .visit-note { font-size: 12px; color: var(--g5); text-align: center; margin-top: 2px; }
+  .w-row strong { display: block; font-size: 14px; margin-bottom: 3px; }
+  .w-row p { margin: 0; font-size: 13px; color: var(--g6); line-height: 1.5; }
 
-  @media (max-width: 1024px) {
-    .profile-grid, .qc-head, .qc-photos-row, .qc-points-grid, .team-grid, .visit-box { grid-template-columns: 1fr; }
-    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-    .hist-grid { grid-template-columns: repeat(2, 1fr); }
-    .fac-grid { grid-template-columns: repeat(2, 1fr); }
-    .honors-boards { grid-template-columns: 1fr; }
-    .profile-img-wrap { min-height: 280px; }
-    .team-img-wrap { min-height: 260px; }
+  .wear-panel {
+    border: 1px solid var(--g2);
+    border-radius: 6px;
+    padding: 22px;
+    background: var(--white);
   }
-  @media (max-width: 640px) {
-    .anchor-bar { top: 64px; }
-    .kpi-grid, .hist-grid, .fac-grid, .honors-boards, .val-grid { grid-template-columns: 1fr; }
-    .visit-box { padding: 22px; }
-    .profile-img-wrap { min-height: 220px; }
-    .team-img-wrap { min-height: 220px; }
+  .wear-panel h3 { margin: 0 0 14px; font-size: 18px; font-weight: 800; }
+  .wear-list { display: flex; flex-direction: column; gap: 10px; }
+  .wear-item {
+    padding: 12px 14px;
+    border: 1px solid var(--g2);
+    border-radius: var(--radius);
+    background: var(--g0);
+  }
+  .wear-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 3px; }
+  .wear-top strong { font-size: 14px; }
+  .stock-dot {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--green-ink);
+    background: var(--green-soft);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .wear-app { font-size: 12px; font-weight: 600; color: var(--navy); margin-bottom: 3px; }
+  .wear-item p { margin: 0; font-size: 12.5px; color: var(--g6); }
+
+  .faq-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .ftab {
+    padding: 9px 15px;
+    border: 1px solid var(--g2);
+    border-radius: var(--radius);
+    background: var(--g0);
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .ftab:hover { border-color: var(--navy); color: var(--navy); }
+  .ftab.on { background: var(--navy); border-color: var(--navy); color: var(--white); }
+  .faq-panel { display: flex; flex-direction: column; gap: 10px; max-width: 900px; }
+  .faq-panel[hidden] { display: none; }
+
+  .phase-card ul{margin:0;padding-left:18px;display:grid;gap:9px;color:var(--g6)}
+  #faq details{padding-top:0}
+  #faq details p{margin:0 0 18px}
+  #faq .faq-panel{max-width:none}
+  #downloads .v-docs{padding-top:10px}
+  .ftab{font-family:inherit}
+  @media(max-width:760px){
+    .parts-split{grid-template-columns:1fr}
+    .wear-top{flex-wrap:wrap}
   }
 </style>

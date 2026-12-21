@@ -1,4 +1,6 @@
 ---
+import MachineLink from '../products/MachineLink.astro';
+import Resources from '../Resources.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { NEWS_ARTICLES, type NewsArticle } from '../../data/news';
@@ -12,6 +14,7 @@ export interface Props {
 }
 
 const { article } = Astro.props;
+const cover = (img:string) => img.replace('/images/service/','/images/support/');
 const idx = NEWS_ARTICLES.findIndex((a) => a.slug === article.slug);
 const prevArt = idx > 0 ? NEWS_ARTICLES[idx - 1] : null;
 const nextArt = idx < NEWS_ARTICLES.length - 1 ? NEWS_ARTICLES[idx + 1] : null;
@@ -40,7 +43,7 @@ const breadcrumbLd = {
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
-    { '@type': 'ListItem', position: 2, name: 'News', item: `${SITE.url}/news/` },
+    { '@type': 'ListItem', position: 2, name: 'Guides', item: `${SITE.url}/news/` },
     { '@type': 'ListItem', position: 3, name: article.categoryLabel, item: `${SITE.url}/news/${article.category}/` },
     { '@type': 'ListItem', position: 4, name: article.title, item: `${SITE.url}/news/${article.slug}/` },
   ],
@@ -58,39 +61,24 @@ const seoTitle = article.seoTitle || ARTICLE_TITLES[article.slug] || `${article.
 const seoDesc = clampDesc(article.excerpt, 154);
 ---
 
-<BaseLayout
+<BaseLayout pageClass="t5 page-J"
   title={seoTitle}
   description={seoDesc}
   activeNav="news"
   quoteContext={recProd?.title || article.title}
   ogImage={`/images/og/news-${article.slug}.jpg`}
-  preloadImage={article.cover}
+  preloadImage={cover(article.cover)}
 >
   <script type="application/ld+json" set:html={JSON.stringify(articleLd)} />
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
 
-  <div class="crumb-bar">
-    <div class="container">
-      <nav class="crumb" aria-label="Breadcrumb">
-        <a href="/">Home</a>
-        <span>/</span>
-        <a href="/news/">News</a>
-        <span>/</span>
-        <a href={`/news/${article.category}/`}>{article.categoryLabel}</a>
-        <span>/</span>
-        <span aria-current="page">{article.title}</span>
+  <section class="v-frame v-hero">
+    <div>
+      <nav class="v-index" aria-label="Breadcrumb">
+        <b>01</b><a href="/">Home</a> / <a href="/news/">Guides</a> /
+        <a class="cat-pill" href={`/news/${article.category}/`}>{article.categoryLabel}</a>
       </nav>
-    </div>
-  </div>
-
-  <article class="art-wrap">
-    <div class="container art-layout">
-      <!-- Main Reading Column -->
-      <div class="art-main">
-        <div class="art-head">
-          <a href={`/news/${article.category}/`} class="cat-pill">{article.categoryLabel}</a>
-          <h1>{article.title}</h1>
-          <p class="art-excerpt">{article.excerpt}</p>
+      <h1>{article.title}</h1>
           <div class="art-meta">
             <span>By <strong>{article.author}</strong></span>
             <span>·</span>
@@ -98,16 +86,21 @@ const seoDesc = clampDesc(article.excerpt, 154);
             <span>·</span>
             <span>{article.readTime}</span>
           </div>
-        </div>
-
-        <figure class="art-cover">
-          <img src={article.cover} alt={article.title} {...imgSize(article.cover)} fetchpriority="high" decoding="async" />
-        </figure>
-
-        <!-- Structured Body Sections -->
+    </div>
+    <div class="v-plate"><img src={cover(article.cover)} alt={article.title} {...imgSize(cover(article.cover))} fetchpriority="high" /></div>
+  </section>
+  <article class="v-reading">
+    <p class="art-excerpt">{article.excerpt}</p>
+    <div class="art-main">
+        <details class="mobile-toc">
+          <summary>On This Page</summary>
+          <ul class="toc-list">
+            {article.sections.map(s => <li><a href={`#${s.id}`}>{s.heading}</a></li>)}
+          </ul>
+        </details>
         <div class="prose">
           {article.sections.map((sec) => (
-            <section id={sec.id} class="prose-sec">
+            <section id={sec.id} class="prose-sec" tabindex="-1">
               <h2>{sec.heading}</h2>
               {sec.paragraphs.map((p) => <p>{p}</p>)}
 
@@ -118,7 +111,7 @@ const seoDesc = clampDesc(article.excerpt, 154);
               )}
 
               {sec.table && (
-                <div class="tbl-wrap">
+                <div class="tbl-wrap v-scroll" tabindex="0" role="region" aria-label={sec.heading}>
                   <table>
                     <thead>
                       <tr>
@@ -173,6 +166,8 @@ const seoDesc = clampDesc(article.excerpt, 154);
           </div>
         )}
 
+        <Resources />
+
         <!-- Tags -->
         <div class="tag-row">
           <strong>Tags:</strong>
@@ -196,50 +191,14 @@ const seoDesc = clampDesc(article.excerpt, 154);
         </nav>
       </div>
 
-      <!-- Sticky Sidebar -->
-      <aside class="art-side">
-        <div class="side-card">
-          <h3>On This Page</h3>
-          <ul class="toc-list">
-            {article.sections.map((s) => (
-              <li><a href={`#${s.id}`}>{s.heading}</a></li>
-            ))}
-          </ul>
-        </div>
-
-        {relProds.length > 0 && (
-          <div class="side-card">
-            <h3>Mentioned Machines</h3>
-            <div class="mini-prods">
-              {relProds.map((p) => p && (
-                <a href={`/products/${p.slug}/`} class="mp-row">
-                  <img src={p.hero} alt={p.title} {...imgSize(p.hero)} loading="lazy" decoding="async" />
-                  <div>
-                    <strong>{p.title}</strong>
-                    <span>{p.summarySpec}</span>
-                  </div>
-                </a>
-              ))}
-            </div>
-          </div>
-        )}
-
-        <div class="side-card ask-box">
-          <h3>Ask Our Engineer</h3>
-          <p>Tell us your herd size, raw crop and power supply for a direct factory recommendation.</p>
-          <form action={SITE.inquiryAction} method="POST" data-inquiry-form class="mini-form">
-            <input type="hidden" name="source" value={`article-${article.slug}`} />
-            <input type="hidden" name="product" value={recProd?.title || article.title} />
-            <input type="text" name="name" class="field" placeholder="Your Name *" aria-label="Your name" required />
-            <input type="text" name="contact" class="field" placeholder="Email / WhatsApp *" aria-label="Email or WhatsApp" required />
-            <textarea name="message" class="field" placeholder="Your raw material & target capacity..." aria-label="Raw material and target capacity"></textarea>
-            <button type="submit" class="btn btn-pri btn-block">Send Question</button>
-            <div class="form-msg" data-form-msg aria-live="polite"></div>
-          </form>
-        </div>
-      </aside>
-    </div>
   </article>
+  {relProds.length>0 && (
+    <section class="v-frame v-mentions">
+      <div class="v-index">Products</div>
+      <h2>Mentioned Machines</h2>
+      <div class="v-parts">{relProds.map(p => p && <MachineLink slug={p.slug} />)}</div>
+    </section>
+  )}
 
   <!-- Related Articles -->
   <section class="rel-sec">
@@ -255,7 +214,7 @@ const seoDesc = clampDesc(article.excerpt, 154);
         {relArticles.map((a) => (
           <a href={`/news/${a.slug}/`} class="rel-card">
             <div class="rel-img">
-              <img src={a.cover} alt={a.title} {...imgSize(a.cover)} loading="lazy" decoding="async" />
+              <img src={cover(a.cover)} alt={a.title} {...imgSize(cover(a.cover))} loading="lazy" decoding="async" />
               <span>{a.categoryLabel}</span>
             </div>
             <div class="rel-body">
@@ -495,5 +454,16 @@ const seoDesc = clampDesc(article.excerpt, 154);
     .art-head h1 { font-size: 26px; }
     .rec-card, .pn-nav { grid-template-columns: 1fr; }
     .pn-link.next { text-align: left; }
+  }
+
+  .art-main,.art-side{min-width:0}
+  .mobile-toc{display:none}
+  @media(max-width:1024px){
+    .art-side>.side-card:first-child{display:none}
+    .mobile-toc{display:block;margin:16px 0 28px;border:1px solid var(--g2);border-radius:5px;background:var(--g0);padding:0 16px}
+    .mobile-toc summary{cursor:pointer;line-height:52px;color:var(--navy);font-weight:800}
+    .mobile-toc ul{gap:0}
+    .mobile-toc a{display:flex;align-items:center;padding:11px 0;min-height:46px;border-top:1px solid var(--g2);font-size:15px}
+    .rec-acts{flex-wrap:wrap}
   }
 </style>

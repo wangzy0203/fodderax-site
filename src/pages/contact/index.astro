@@ -6,63 +6,26 @@ import { SITE, PRODUCT_CATEGORIES, ALL_PRODUCTS, whatsappUrl } from '../../data/
 const waDirect = whatsappUrl('machinery specifications and quotation');
 ---
 
-<BaseLayout
+<BaseLayout pageClass="t6 page-O"
   title="Contact Us | Direct Factory Quote — Fodderax"
   description="Contact Fodderax in Zhengzhou, China via WhatsApp +86 175 0399 6333 or sales@fodderax.com for machine specs, test videos and FOB quotes."
   activeNav="contact"
   quoteContext="Direct Factory Inquiry"
   preloadImage="/images/company/aerial-campus-east.webp"
 >
-  <PageBanner
-    title="Contact Fodderax Directly"
-    description="Speak straight to our Henan factory engineers for equipment sizing, voltage customization, container pricing or factory visit arrangements."
-    breadcrumbs={[
-      { label: 'Home', href: '/' },
-      { label: 'Contact Us' },
-    ]}
-    backgroundImage="/images/company/aerial-campus-east.webp"
-  />
-
-  <!-- 4 Direct Contact Cards -->
-  <section class="cards-band">
-    <div class="container contact-cards">
-      <a href={waDirect} target="_blank" rel="noopener" class="c-card green">
-        <span class="c-lbl">Fastest Response · WhatsApp</span>
-        <strong>{SITE.whatsappDisplay}</strong>
-        <p>Chat directly with our export engineers for photos, running videos and quick pricing.</p>
-        <span class="c-act">Open WhatsApp Chat →</span>
-      </a>
-      <a href={`mailto:${SITE.email}`} class="c-card">
-        <span class="c-lbl">Sales &amp; Quotations Email</span>
-        <strong>{SITE.email}</strong>
-        <p>Send drawings, tender lists or container SKU breakdowns for formal FOB / CIF quotes.</p>
-        <span class="c-act">Send an Email →</span>
-      </a>
-      <div class="c-card">
-        <span class="c-lbl">Factory Headquarters</span>
-        <strong>{SITE.address}</strong>
-        <p>Three owned production campuses (100,000 m²). Complimentary pickup from CGO airport.</p>
-        <span class="c-muted">By appointment · Live video audit available</span>
+  <section class="v-frame v-contact">
+    <div>
+      <nav class="v-index" aria-label="Breadcrumb"><b>01</b><a href="/">Home</a> / Contact</nav>
+      <h1>Contact Fodderax Directly</h1>
+      <div class="v-direct">
+        <div><span>Fastest Response · WhatsApp</span><a href={waDirect} target="_blank" rel="noopener">{SITE.whatsappDisplay}</a></div>
+        <div><span>Sales &amp; Quotations Email</span><a href={`mailto:${SITE.email}`}>{SITE.email}</a></div>
+        <div><span>Factory Headquarters</span><strong>{SITE.address}</strong></div>
       </div>
-      <div class="c-card">
-        <span class="c-lbl">Working Hours</span>
-        <strong>{SITE.hours}</strong>
-        <p>Send inquiries by email or through this form. For standard equipment faults, we respond within 48 hours.</p>
-        <span class="c-muted">English export desk · 50+ countries</span>
-      </div>
+      <img src="/images/company/aerial-campus-east.webp" alt="Factory Headquarters" fetchpriority="high" />
     </div>
-  </section>
-
-  <!-- Main Inquiry Form + Sidebar -->
-  <section class="sec">
-    <div class="container contact-split">
-      <div class="form-panel">
-        <div class="kick">Request a Factory Quote</div>
-        <h2>Send Your Machinery Requirements</h2>
-        <p class="form-intro">
-          Fill in the key details below. The more clearly you share your raw crop/grain, hourly target and local power, the faster we return an exact machine recommendation and quotation.
-        </p>
-
+    <div class="v-contactform">
+      <h2>Send Your Machinery Requirements</h2>
         <form action={SITE.inquiryAction} method="POST" data-inquiry-form class="full-form">
           <input type="hidden" name="source" value="contact-page" />
           <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
@@ -92,8 +55,8 @@ const waDirect = whatsappUrl('machinery specifications and quotation');
               <span>Machine or Solution of Interest</span>
               <select name="product" class="field">
                 <option value="">Select an option</option>
-                <optgroup label="4 Business Pillars">
-                  {PRODUCT_CATEGORIES.map((c) => <option value={`Pillar ${c.num} — ${c.name}`}>{c.num} · {c.name}</option>)}
+                <optgroup label="Products">
+                  {PRODUCT_CATEGORIES.map((c) => <option value={c.name}>{c.name}</option>)}
                 </optgroup>
                 <optgroup label="Core FX Machines">
                   {ALL_PRODUCTS.filter((p) => !p.isAuxiliary).map((p) => <option value={`${p.fxCode} ${p.name}`}>{p.fxCode} · {p.name}</option>)}
@@ -132,49 +95,8 @@ const waDirect = whatsappUrl('machinery specifications and quotation');
         </form>
       </div>
 
-      <aside class="side-col">
-        <div class="side-card">
-          <h3>What Happens Next</h3>
-          <ol class="next-steps">
-            <li>
-              <strong>01 · Technical Review</strong>
-              <p>An export engineer reviews your raw material, capacity and local voltage to match the exact model or line.</p>
-            </li>
-            <li>
-              <strong>02 · Specs, Videos &amp; Formal Quote</strong>
-              <p>We prepare itemized pricing once we confirm your configuration, quantity and delivery terms. For FOB, specify the loading port. For CIF, specify the destination port.</p>
-            </li>
-            <li>
-              <strong>03 · Optional Video Audit or Sample Trial</strong>
-              <p>Walk through our showroom and workshops live over WhatsApp before confirming your order.</p>
-            </li>
-          </ol>
-        </div>
-
-        <div class="side-card visit-card">
-          <h3>Visit Our Zhengzhou Campuses</h3>
-          <p>Inspect production lines and test machinery in person. We provide complimentary airport pickup from <strong>Zhengzhou Xinzheng International Airport (CGO)</strong> and Zhengzhou East Rail Station.</p>
-          <a href={waDirect} target="_blank" rel="noopener" class="btn btn-grn btn-sm btn-block">
-            Book Video Audit or Visit on WhatsApp
-          </a>
-        </div>
-
-        <div class="side-card">
-          <h3>Official Channels</h3>
-          <div class="soc-links">
-            {SITE.socials.map((s) => (
-              <a href={s.href} aria-label={s.aria} target="_blank" rel="noopener noreferrer" class="soc-pill">{s.label} ↗</a>
-            ))}
-          </div>
-          <a href={SITE.cataloguePdf} download class="btn btn-sm btn-block cat-dl">
-            Download PDF catalogue ↓
-          </a>
-        </div>
-      </aside>
-    </div>
   </section>
 
-  <!-- Distributor Recruitment Callout -->
   <section class="dist-band">
     <div class="container dist-inner">
       <div>

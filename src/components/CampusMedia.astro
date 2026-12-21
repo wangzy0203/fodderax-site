@@ -1,0 +1,77 @@
+---
+import { imgSize } from '../utils/img';
+interface Props {
+  approved?: { poster: string; src: string; captions: string };
+}
+const { approved } = Astro.props;
+const still = '/images/company/aerial-campus-west.webp';
+---
+<div class="campus" data-campus data-src={approved?.src} data-cc={approved?.captions}>
+  <img src={still} alt="Aerial view of workshop buildings" {...imgSize(still)} fetchpriority="high" />
+  {approved && <button hidden type="button" aria-label="Play video" class="play">
+    <img src={approved.poster} alt="" /><span>▶</span>
+  </button>}
+</div>
+<script>
+  const box = document.querySelector<HTMLElement>('[data-campus]')!;
+  const play = box.querySelector<HTMLButtonElement>('button');
+  const poster = play?.querySelector('img');
+  if (poster && play) {
+    const reveal = () => { if (poster.naturalWidth > 0) play.hidden = false; };
+    if (poster.complete) reveal();
+    else poster.addEventListener('load', reveal, {once:true});
+  }
+  play?.addEventListener('click', () => {
+    if (!box.dataset.src || !box.dataset.cc || play.hidden) return;
+    const video = document.createElement('video');
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.textContent = '×';
+    close.setAttribute('aria-label', 'Close');
+    video.crossOrigin = 'anonymous';
+    video.controls = video.playsInline = true;
+    const track = document.createElement('track');
+    track.kind = 'captions';
+    track.srclang = 'en';
+    track.src = box.dataset.cc;
+    video.append(track);
+    play.hidden = true;
+    box.append(video, close);
+    close.focus({preventScroll:true});
+    const timer = setTimeout(() => end(true), 20000);
+    function end(failed = false) {
+      if (!video.isConnected || !play) return;
+      clearTimeout(timer);
+      box.removeEventListener('keydown', escape);
+      const focus = box.contains(document.activeElement);
+      video.pause();
+      video.remove();
+      video.removeAttribute('src');
+      video.load();
+      close.remove();
+      play.hidden = failed;
+      if (focus) {
+        if (failed) box.tabIndex = -1;
+        (failed ? box : play).focus({preventScroll:true});
+      }
+    }
+    function escape(e: KeyboardEvent) {
+      if (e.key === 'Escape' && !document.fullscreenElement) end();
+    }
+    box.addEventListener('keydown', escape);
+    close.onclick = () => end();
+    video.onerror = () => end(true);
+    video.onloadeddata = () => clearTimeout(timer);
+    video.src = box.dataset.src;
+    video.play().catch(err => { if (err.name === 'NotSupportedError') end(true); });
+  });
+</script>
+<style>
+  .campus{position:relative;overflow:hidden;aspect-ratio:16/9;border-radius:6px;background:var(--ink)}
+  img,.play,.campus :global(video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .campus :global(video){object-fit:contain;background:black}
+  .campus :global(button){position:absolute;top:10px;right:10px;color:white;border:0;cursor:pointer;width:46px;height:46px;border-radius:50%;background:var(--ink);font-size:24px}
+  .campus .play{inset:0;width:100%;height:100%;border-radius:0}
+  .play span{position:relative;display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--green-btn)}
+  .campus :global(button:focus-visible){outline:3px solid white;outline-offset:-5px}
+</style>

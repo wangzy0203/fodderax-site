@@ -22,7 +22,7 @@ import { PRODUCT_CATEGORIES } from '../data/site';
       <div class="nf-cats">
         {PRODUCT_CATEGORIES.map((c) => (
           <a href={`/products/${c.slug}/`} class="nf-pill">
-            {c.num} · {c.shortName} {c.isEngineeringPillar ? '(L1–L3)' : `(${c.products.length})`}
+            {c.shortName} {c.isEngineeringPillar ? '(L1–L3)' : `(${c.products.length})`}
           </a>
         ))}
       </div>

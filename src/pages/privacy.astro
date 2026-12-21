@@ -4,21 +4,15 @@ import PageBanner from '../components/PageBanner.astro';
 import { SITE } from '../data/site';
 ---
 
-<BaseLayout
+<BaseLayout pageClass="t6"
   title="Privacy Policy | Fodderax Machinery"
   description="How Fodderax collects, uses and protects business contact and inquiry data submitted on fodderax.com."
 >
-  <PageBanner
-    title="Privacy Policy"
-    description="Last updated: November 2026 · Applies to www.fodderax.com and direct inquiry forms."
-    breadcrumbs={[
-      { label: 'Home', href: '/' },
-      { label: 'Privacy Policy' },
-    ]}
-  />
-
-  <section class="legal-sec">
-    <div class="container legal-prose">
+  <section class="v-frame v-reading v-legal">
+    <div class="v-index"><b>01</b><a href="/">Home</a> / Privacy Policy</div>
+    <h1>Privacy Policy</h1>
+    <p>Last updated: November 2026 · Applies to www.fodderax.com and direct inquiry forms.</p>
+    <div class="legal-prose">
       <h2>1. Information We Collect</h2>
       <p>
         When you submit a quotation request, distributor application, manual request or technical support form on <strong>{SITE.url}</strong>, we collect only the contact and project details you provide — such as your name, business email, phone/WhatsApp number, country, farm or company name, target equipment and power specifications.

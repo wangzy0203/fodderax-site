@@ -1,592 +1,181 @@
 ---
-import Catalogues from '../../components/Catalogues.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageBanner from '../../components/PageBanner.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { SITE, whatsappUrl } from '../../data/site';
-import { RICH_PRODUCTS, getProductBySlug } from '../../data/products';
+import Books from '../../components/Books.astro';
+import CategoryLinks from '../../components/products/CategoryLinks.astro';
+import MachineLink from '../../components/products/MachineLink.astro';
+import { categories, featured } from '../../data/catalogue';
 import { imgSize } from '../../utils/img';
+import { SITE } from '../../data/site';
 
-import { lookup } from '../../data/productLookup';
-
-const totalCount = RICH_PRODUCTS.length;
-const filters = ["All Equipment (42)", "Feed Mill Machinery (26)", "Ranch Feeding (13)", "Wood & Bedding (3)"];
-const categories = [
-  { label: "Commercial Feed Mills", href: "/products/commercial-feed-mills/" },
-  { label: "On-Farm Self-Mix", href: "/products/poultry-self-mix-workshops/" },
-  { label: "Cattle & Sheep Equipment", href: "/products/cattle-sheep-forage-tmr/" },
-];
 const sections = [
   {
-    id: "cat-commercial-feed-mills",
-    eyebrow: "Primary Line · 26 Machines",
-    title: "Feed Mill & Processing Machinery",
-    subtitle: "Grouped by processing stage from intake to packing, for poultry, ruminant, aquafeed, and pet food plants.",
-    groups: [
-      { title: "01 · Cleaning & Feeding",
-        slugs: ["maize-husker-sheller", "drum-pre-cleaner-magnetic-separator", "uniform-impeller-screw-feeder"] },
-      { title: "02 · Grinding & Pulverizing",
-        slugs: ["water-drop-hammer-mill", "hammer-mill-grinder", "vertical-ultra-fine-pulverizer", "forage-grinder"] },
-      { title: "03 · Mixing & Conditioning",
-        slugs: ["twin-shaft-paddle-mixer", "single-shaft-paddle-mixer", "horizontal-ribbon-mixer", "retention-conditioner", "liquid-adding-system"] },
-      { title: "04 · Pelleting & Extrusion",
-        slugs: ["ring-die-pellet-mill", "vertical-ring-die-pellet-mill", "feed-aquafeed-extruder", "flat-die-pellet-mill", "horizontal-forage-pellet-mill"] },
-      { title: "05 · Drying, Cooling, Screening & Packing",
-        slugs: ["feed-belt-rotary-dryer", "counterflow-pellet-cooler", "pellet-crumbler-grading-sieve", "automatic-bagging-scale"] },
-      { title: "06 · Conveying, Storage & Dust Control",
-        slugs: ["screw-drag-feed-conveyor", "feed-bucket-elevator", "galvanized-feed-silo", "pulse-jet-dust-collector", "feed-valves-rotary-distributors"] },
+    "id": "cat-commercial-feed-mills",
+    "kicker": "Feed Production Lines",
+    "heading": "Feed Mill & Processing Machinery",
+    "slugs": [
+      "ring-die-pellet-mill",
+      "vertical-ring-die-pellet-mill",
+      "feed-aquafeed-extruder",
+      "water-drop-hammer-mill",
+      "twin-shaft-paddle-mixer",
+      "horizontal-ribbon-mixer",
+      "hammer-mill-grinder",
+      "flat-die-pellet-mill",
+      "maize-husker-sheller",
+      "horizontal-forage-pellet-mill",
+      "vertical-ultra-fine-pulverizer",
+      "single-shaft-paddle-mixer",
+      "forage-grinder"
     ],
+    "image": "/images/solutions/sol03-commercial-hero.webp",
+    "links": [
+      0,
+      1
+    ],
+    "lead": "Core pelleting, extrusion, grinding and mixing machines for poultry, ruminant, aquafeed and pet food plants."
   },
   {
-    id: "cat-cattle-sheep-forage-tmr",
-    eyebrow: "Ranch Line · 13 Machines",
-    title: "Cattle & Sheep Ranch Feeding",
-    subtitle: "Standalone equipment for forage chopping, silage baling, unloading, TMR mixing, and bunk feeding.",
-    groups: [
-      { title: "01 · Chopping & Shredding",
-        slugs: ["chaff-cutter", "drum-chaff-cutter", "straw-rubbing-shredder", "chaff-grain-combo", "trailed-silage-chopper", "disc-chaff-cutter"] },
-      { title: "02 · Baling & Unloading",
-        slugs: ["silage-round-baler-wrapper", "automatic-square-baler", "silage-pit-unloader"] },
-      { title: "03 · TMR Mixing & Feeding",
-        slugs: ["vertical-tmr-mixer", "trailed-tmr-mixer-wagon", "horizontal-tmr-mixer", "feed-delivery-dispenser"] },
+    "id": "cat-cattle-sheep-forage-tmr",
+    "kicker": "Ranch Feeding",
+    "heading": "Cattle & Sheep Ranch Feeding",
+    "slugs": [
+      "vertical-tmr-mixer",
+      "trailed-tmr-mixer-wagon",
+      "silage-round-baler-wrapper",
+      "horizontal-tmr-mixer",
+      "trailed-silage-chopper",
+      "disc-chaff-cutter",
+      "straw-rubbing-shredder",
+      "chaff-cutter",
+      "drum-chaff-cutter",
+      "chaff-grain-combo",
+      "automatic-square-baler",
+      "feed-delivery-dispenser",
+      "silage-pit-unloader"
     ],
+    "image": "/images/solutions/sol01-ruminant-hero.webp",
+    "links": [
+      2
+    ],
+    "lead": "Standalone equipment for forage chopping, silage baling, unloading, TMR mixing, and bunk feeding."
   },
   {
-    id: "wood-bedding",
-    eyebrow: "Auxiliary · 3 Machines",
-    title: "Wood & Bedding Shredders",
-    subtitle: "Standalone crushers and shredders for sawdust bedding, timber, and branches.",
-    groups: [
-      { title: "",
-        slugs: ["wood-sawdust-crusher", "heavy-duty-timber-crusher", "mobile-branch-shredder"] },
+    "id": "auxiliaries",
+    "kicker": "Line Auxiliaries",
+    "heading": "Auxiliary Equipment",
+    "slugs": [
+      "drum-pre-cleaner-magnetic-separator",
+      "uniform-impeller-screw-feeder",
+      "screw-drag-feed-conveyor",
+      "feed-bucket-elevator",
+      "galvanized-feed-silo",
+      "pulse-jet-dust-collector",
+      "feed-belt-rotary-dryer",
+      "counterflow-pellet-cooler",
+      "pellet-crumbler-grading-sieve",
+      "automatic-bagging-scale",
+      "retention-conditioner",
+      "liquid-adding-system",
+      "feed-valves-rotary-distributors"
     ],
+    "lead": "Intake cleaners, feeders, conveyors, bucket elevators, silos, dryers, coolers, screeners, baggers and dust control."
   },
+  {
+    "id": "wood-bedding",
+    "kicker": "Wood & Bedding",
+    "heading": "Wood & Bedding Shredders",
+    "slugs": [
+      "wood-sawdust-crusher",
+      "heavy-duty-timber-crusher",
+      "mobile-branch-shredder"
+    ]
+  }
 ];
-const slugs = sections.flatMap(section => section.groups.flatMap(group => group.slugs));
-if (slugs.length !== totalCount || new Set(slugs).size !== totalCount || slugs.some(slug => !getProductBySlug(slug))) {
-  throw new Error('Invalid equipment grouping');
-}
+const crumbs = {
+  '@context':'https://schema.org', '@type':'BreadcrumbList',
+  itemListElement:[
+    { '@type':'ListItem', position:1, name:'Home', item:SITE.url+'/' },
+    { '@type':'ListItem', position:2, name:'Products', item:SITE.url+'/products/' },
+  ],
+};
 ---
-
-<BaseLayout
-  title={`Feed & Forage Machinery — ${totalCount} Equipment Pages | Fodderax`}
-  description="Browse feed mill equipment, cattle and sheep machinery, on-farm mixers and retrofit options. Compare FX models and specifications."
-  activeNav="products"
-  preloadImage="/images/company/showroom-arch-v2.webp"
->
-  <PageBanner
-    title="Products &amp; 4 Business Pillars"
-    description="Browse equipment by application or search by FX code. Explore retrofit options for an existing line."
-    breadcrumbs={[
-      { label: 'Home', href: '/' },
-      { label: 'Products' },
-    ]}
-    backgroundImage="/images/company/showroom-arch-v2.webp"
-  />
-  <div class="container" style="padding-top:18px"><Catalogues /><small>Industry Reference Value · Confirm capacity and power for your feed and site.</small></div>
-
-  <div class="cat-bar-wrap">
-    <div class="container cat-bar">
-      <div class="cat-chips" role="group" aria-label="Filter products">
-        {filters.map((label, index) => (
-          <button type="button" class="cchip" aria-pressed={index === 0 ? 'true' : 'false'} aria-controls="top-list">{label}</button>
-        ))}
+<BaseLayout pageClass="t1" activeNav="products"
+  title={"Feed Mill & Ranch Machinery (42 FX Models) | Fodderax"}
+  description={"Browse 42 FX feed mill and ranch machines: ring-die pellet mills, extruders, hammer mills, mixers, TMR wagons, silage balers and line auxiliaries."}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(crumbs)} />
+  <section class="v-frame v-intro">
+    <div class="v-flex">
+      <div>
+        <div class="v-index"><b>01</b><a href="/">Home</a> / Products</div>
+        <h1>Feed &amp; Forage Machinery</h1>
       </div>
-      <div class="cat-filter-input">
-        <input type="search" id="prodQuickFilter" placeholder="Filter by FX code or keyword (e.g. FX-TT, FX-FE, conveyor, cooler, bagger)..." aria-label="Filter products" />
-      </div>
+      <div class="v-search"><input type="search" id="prodQuickFilter" placeholder="Search Equipment" aria-label="Search Equipment" /></div>
     </div>
-  </div>
-
+    <CategoryLinks />
+  </section>
   <div id="top-list">
-    <div class="container category-links" id="cat-poultry-self-mix-workshops">
-      {categories.map(cat => <a href={cat.href}>{cat.label}</a>)}
-    </div>
-    {sections.map((section, index) => (
-      <section class:list={['prod-sec', index === 1 && 'alt']} id={section.id} data-cat-section>
-        <div class="container">
-          <div class="cat-sec-head">
-            <div class="kick">{section.eyebrow}</div>
-            <h2>{section.title}</h2>
-            <p>{section.subtitle}</p>
-          </div>
-          {section.groups.map((group, i) => (
-            <div class="sub-group" data-sub-group id={index === 0 && i === 5 ? 'auxiliaries' : undefined}>
-              {group.title && <div class="sub-head"><h3>{group.title}</h3></div>}
-              <div class="pgrid" style={`--columns:${group.slugs.length === 6 ? 3 : group.slugs.length}`}>
-                {group.slugs.map(slug => {
-                  const p = getProductBySlug(slug)!;
-                  return (
-                    <article
-                      class="pcard"
-                      data-filter-text={`${p.isAuxiliary ? 'auxiliary feed-line ' : ''}${p.fxCode} ${p.title} ${p.series} ${p.categoryName} ${p.materials} ${p.summarySpec} ${p.pills.join(' ')} ${lookup(p.slug).join(' ')}`.toLowerCase()}
-                      data-lookup={p.slug}
-                    >
-                      <a href={`/products/${p.slug}/`} class:list={['pcard-stage', p.heroIsPhoto && 'is-photo']}>
-                        <span class:list={['fx-tag', p.isAuxiliary && 'aux']}>{p.fxCode}</span>
-                        <img class="img-main" src={p.hero} alt={`${p.fxCode} ${p.title}`} {...imgSize(p.hero)} loading="lazy" decoding="async" />
-                        {p.insets[0] && (
-                          <img class="img-detail" src={p.insets[0].image} alt={`${p.title} — ${p.insets[0].caption}`} {...imgSize(p.insets[0].image)} loading="lazy" decoding="async" />
-                        )}
-                        {p.insets[0] && <span class="detail-pill">Detail: {p.insets[0].caption}</span>}
-                      </a>
-                      <div class="pcard-body">
-                        <span class="pcard-series">{p.isAuxiliary && 'Line Auxiliary · '}{p.series}</span>
-                        <h4><a href={`/products/${p.slug}/`}>{p.title}</a></h4>
-                        <p class="pcard-spec">{p.summarySpec}</p>
-                        <div class="pcard-pills">
-                          {p.pills.slice(0, 2).map((pill) => <span>{pill}</span>)}
-                        </div>
-                        <div class="pcard-acts">
-                          <a href={`/products/${p.slug}/`} class="btn btn-sm">Specs &amp; Models</a>
-                          <button type="button" class="btn btn-pri btn-sm" data-open-quote data-product={`${p.fxCode} ${p.title}`}>Quote</button>
-                        </div>
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
+    <span id="cat-poultry-self-mix-workshops"></span>
+    <section class="v-frame v-picks" data-cat-section>
+      <div class="v-key"><h2>Core FX Machines</h2><span>01 — 08</span></div>
+      <div class="v-eight">{featured.map(slug => <MachineLink slug={slug} featured />)}</div>
+    </section>
+    {sections.map((group, index) => (
+      <section id={group.id} class="v-block v-resgroup" data-cat-section>
+        <div class="v-frame">
+          <div class:list={[group.image && 'v-business']}>
+            <div>
+              <div class="v-index"><b>0{index+2}</b>{group.kicker}</div>
+              <h2>{group.heading}</h2>
+              {group.lead && <p>{group.lead}</p>}
+              {group.links && <div class="v-actions">
+                {group.links.map(i => <a class="btn" href={`/products/${categories[i].slug}/`}>{categories[i].short}</a>)}
+              </div>}
             </div>
-          ))}
+            {group.image && <img src={group.image} alt="" {...imgSize(group.image)} loading="lazy" />}
+          </div>
+          <div class="v-parts">{group.slugs.map(slug => <MachineLink slug={slug} />)}</div>
         </div>
       </section>
     ))}
   </div>
-
-  <div class="container filter-empty" id="filterEmpty" hidden>
-    No results for this search. <button type="button" class="btn btn-sm" id="clearQuickFilter">Clear search</button>
-  </div>
-
-  <section class="container retrofit" data-retrofit="fx-pl l1 l2 l3 retrofit smart upgrade plc weighing conveying dust control dashboard app" id="cat-retrofit-smart-upgrade">
-    <div>
-      <h2>Mill & Ranch Retrofit & Smart Upgrade</h2>
-      <p>Add enclosed conveying, PLC weighing, or silo monitoring to existing standalone machines in three stages (L1–L3).</p>
-    </div>
-    <a class="btn btn-pri" href="/products/retrofit-smart-upgrade/">View Retrofit Options</a>
-  </section>
-
-  <!-- ③ Selection Help Band -->
-  <section class="help-band">
-    <div class="container help-grid">
+  <div class="container" id="filterEmpty" hidden><button type="button" class="btn" id="clearQuickFilter">Clear search</button></div>
+  <section class="v-frame v-block" id="cat-retrofit-smart-upgrade">
+    <div class="v-flex">
       <div>
-        <div class="kick">Not Sure Which FX Model Fits?</div>
-        <h2>Tell Us Your Livestock, Raw Crop and Local Power</h2>
-        <p>Tell us which FX model, power option and quantity you need. For a quote, specify the FOB loading port or CIF destination port. You can also message us on WhatsApp.</p>
-        <div class="help-links">
-          <Catalogues legacy />
-          <a href={whatsappUrl('FX Machine Selection Advice')} target="_blank" rel="noopener" class="btn btn-grn btn-sm">WhatsApp an Engineer</a>
-        </div>
+        <div class="v-index"><b>06</b>Retrofit &amp; Smart</div>
+        <h2>Mill &amp; Ranch Retrofit &amp; Smart Upgrade</h2>
       </div>
-
-      <form class="help-form" action={SITE.inquiryAction} method="POST" data-inquiry-form>
-        <input type="hidden" name="source" value="products-selection-help" />
-        <div class="form-grid">
-          <select name="animal" class="field" aria-label="Business pillar or livestock">
-            <option value="">Pillar: Cattle &amp; Sheep / Commercial / Poultry / Retrofit</option>
-            <option>01 · Cattle, Dairy &amp; Sheep Ranch</option>
-            <option>02 · Commercial Feed Mill / Aquafeed (1–10 t/h)</option>
-            <option>03 · Poultry &amp; On-Farm Self-Mix (0.3–3 t/h)</option>
-            <option>04 · Existing Ranch / Mill Retrofit &amp; PLC Upgrade</option>
-          </select>
-          <select name="material" class="field" aria-label="Raw material">
-            <option value="">Material: Silage / Dry Straw / Grain / Wood</option>
-            <option>Fresh Green Grass / Corn Silage</option>
-            <option>Dry Corn Stalks / Straw / Hay Bales</option>
-            <option>Maize / Soybean Meal / Aquafeed</option>
-            <option>Logs / Branches / Bedding Sawdust</option>
-          </select>
-          <input type="text" name="capacity" class="field" placeholder="Target Capacity (e.g. 2 t/h or 300 cattle)" aria-label="Target capacity" />
-          <input type="text" name="voltage" class="field" placeholder="Local Voltage / Diesel / Tractor PTO" aria-label="Local power or drive type" />
-          <input type="text" name="name" class="field" placeholder="Your Name *" aria-label="Your name" required />
-          <input type="text" name="contact" class="field" placeholder="Email / WhatsApp *" aria-label="Email or WhatsApp" required />
-          <div class="full">
-            <button type="submit" class="btn btn-pri">Get Model Recommendation</button>
-          </div>
-          <div class="full form-msg" data-form-msg aria-live="polite"></div>
-        </div>
-      </form>
+      <a class="btn btn-grn" href="/products/retrofit-smart-upgrade/">View Retrofit Options</a>
     </div>
+    <Books />
   </section>
-
   <CtaBand />
 </BaseLayout>
-
 <script>
   import { formerQueries, formerNotice } from '../../data/formerQueries';
-  (() => {
-    const input = document.getElementById('prodQuickFilter');
-    const emptyEl = document.getElementById('filterEmpty');
-    const clearBtn = document.getElementById('clearQuickFilter');
-    const sections = document.querySelectorAll('[data-cat-section]');
-
-    const tabs = document.querySelectorAll<HTMLButtonElement>('.cat-chips button');
-    let active = 0;
-    tabs.forEach((tab, i) => tab.addEventListener('click', () => {
-      active = i;
-      tabs.forEach(t => t.setAttribute('aria-pressed', String(t === tab)));
-      applyFilter();
-    }));
-
-    let restoreCard: (() => void) | undefined;
-    function applyFilter() {
-      if (!(input instanceof HTMLInputElement)) return;
-      const q = input.value.trim().toLowerCase().replace(/[‐‑–—]/g, '-').replace(/\s+/g, ' ').replace(/^fx[ -]?([a-z])/, 'fx-$1');
-      const all = Array.from(document.querySelectorAll<HTMLElement>('[data-lookup]'));
-      const exact = q.startsWith('fx-') && all.some(card => card.dataset.filterText?.split(' ').includes(q));
-      const former = exact ? undefined : all.find(card => formerQueries[card.dataset.lookup!]?.includes(q.toUpperCase()));
-      // Some tags also contain capacities. Keep both original nodes for the next query.
-      restoreCard?.();
-      restoreCard = undefined;
-      if (former) {
-        const spec = former.querySelector('.pcard-spec')!;
-        const tags = former.querySelector('.pcard-pills')!;
-        const note = spec.cloneNode(false) as HTMLElement;
-        note.textContent = formerNotice;
-        spec.replaceWith(note);
-        const marker = document.createComment('');
-        tags.replaceWith(marker);
-        restoreCard = () => {
-          note.replaceWith(spec);
-          marker.replaceWith(tags);
-        };
+  const field = document.querySelector<HTMLInputElement>('#prodQuickFilter')!;
+  const sections = document.querySelectorAll<HTMLElement>('[data-cat-section]');
+  const empty = document.getElementById('filterEmpty')!;
+  const notice = document.createElement('p');
+  notice.textContent = formerNotice;
+  notice.className = 'v-frame';
+  field.closest('section')!.after(notice);
+  function filter() {
+    const term = field.value.trim().toLowerCase().replace(/[‐‑–—]/g,'-').replace(/^fx[ -]?([a-z])/,'fx-$1');
+    const prior = Object.keys(formerQueries).find(s => formerQueries[s].includes(term.toUpperCase()));
+    notice.hidden = !prior;
+    for (const section of sections) {
+      for (const card of section.querySelectorAll<HTMLElement>('[data-lookup]')) {
+        const text = card.dataset.filterText!;
+        card.hidden = prior ? card.dataset.lookup!==prior :
+          !text.includes(term) && !text.replaceAll('-',' ').includes(term.replaceAll('-',' '));
       }
-      let totalVisible = 0;
-
-      sections.forEach((sec, i) => {
-        let secVisible = 0;
-        sec.querySelectorAll('[data-filter-text]').forEach((card) => {
-          const hay = card.getAttribute('data-filter-text') || '';
-          const match = (!active || active === i + 1) && (exact ? hay.split(' ').includes(q) : former ? card === former :
-            !q || hay.includes(q) || hay.replace(/-/g, ' ').includes(q.replace(/-/g, ' ')));
-          if (card instanceof HTMLElement) {
-            card.style.display = match ? '' : 'none';
-            if (match) card.classList.add('fx-in');
-          }
-          if (match) secVisible++;
-        });
-        sec.querySelectorAll('[data-sub-group]').forEach((grp) => {
-          const grpVisible = Array.from(grp.querySelectorAll('[data-filter-text]')).some(
-            (c) => c instanceof HTMLElement && c.style.display !== 'none'
-          );
-          if (grp instanceof HTMLElement) grp.style.display = grpVisible ? '' : 'none';
-        });
-        if (sec instanceof HTMLElement) sec.style.display = secVisible > 0 ? '' : 'none';
-        totalVisible += secVisible;
-      });
-
-      const retrofit = document.querySelector<HTMLElement>('[data-retrofit]')!;
-      const showUpgrade = !q || (!active && !exact && !former && retrofit.dataset.retrofit!.includes(q));
-      retrofit.style.display = showUpgrade ? '' : 'none';
-      if (emptyEl) emptyEl.hidden = totalVisible > 0 || showUpgrade;
-      const list = document.getElementById('top-list')!;
-      const bar = document.querySelector('.cat-bar-wrap')!;
-      if (list.getBoundingClientRect().top < bar.getBoundingClientRect().bottom - 1) {
-        list.scrollIntoView({ behavior: 'instant' });
-      }
+      section.hidden = !section.querySelector('[data-lookup]:not([hidden])');
     }
-
-    input?.addEventListener('input', applyFilter);
-    clearBtn?.addEventListener('click', () => {
-      if (input instanceof HTMLInputElement) {
-        input.value = '';
-        applyFilter();
-      }
-    });
-  })();
+    empty.hidden = !!document.querySelector('[data-cat-section]:not([hidden])');
+  }
+  field.addEventListener('input', filter);
+  document.getElementById('clearQuickFilter')!.onclick = () => { field.value=''; filter(); field.focus(); };
+  filter();
 </script>
-
-<style>
-  .cat-bar-wrap {
-    position: sticky;
-    top: 72px;
-    z-index: 40;
-    background: var(--white);
-    border-bottom: 1px solid var(--g2);
-    box-shadow: 0 2px 8px rgba(27, 47, 69, 0.04);
-  }
-  .cat-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding-top: 10px;
-    padding-bottom: 10px;
-    flex-wrap: wrap;
-  }
-  .cat-chips {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
-  .cchip {
-    padding: 8px 12px;
-    cursor: pointer;
-    border: 1px solid var(--g3);
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--g6);
-    background: var(--white);
-    transition: all 0.14s;
-  }
-  .cchip:hover { border-color: var(--navy); color: var(--navy); }
-  .cchip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: var(--white); }
-
-  .cat-filter-input {
-    min-width: 240px;
-    flex: 0 1 280px;
-  }
-  .cat-filter-input input {
-    width: 100%;
-    height: 36px;
-    padding: 0 12px;
-    border: 1px solid var(--g3);
-    border-radius: var(--radius);
-    font-size: 13px;
-    outline: none;
-  }
-  .cat-filter-input input:focus {
-    border-color: var(--navy);
-    box-shadow: 0 0 0 3px rgba(31, 70, 119, 0.1);
-  }
-
-  .prod-sec {
-    padding: 48px 0;
-    border-bottom: 1px solid var(--g2);
-    scroll-margin-top: 130px;
-  }
-  .prod-sec.alt { background: var(--g0); }
-  .cat-sec-head { margin-bottom: 24px; }
-  .cat-sec-head h2 {
-    margin: 0 0 4px;
-    font-size: 25px;
-    font-weight: 800;
-    color: var(--ink);
-  }
-  .cat-sec-head p {
-    margin: 0;
-    font-size: 14px;
-    color: var(--g5);
-    max-width: 680px;
-  }
-
-  .pgrid {
-    display: grid;
-    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
-    gap: 18px;
-  }
-  .pcard {
-    border: 1px solid var(--g2);
-    border-radius: 5px;
-    background: var(--white);
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    transition: border-color 0.16s, box-shadow 0.16s, transform 0.16s;
-  }
-  .pcard:hover {
-    border-color: var(--navy);
-    box-shadow: var(--shadow-sm);
-    transform: translateY(-2px);
-  }
-  .pcard-stage {
-    position: relative;
-    height: 188px;
-    background: var(--white);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 14px;
-    overflow: hidden;
-  }
-  .fx-tag {
-    position: absolute;
-    left: 8px;
-    top: 8px;
-    z-index: 2;
-    background: var(--navy);
-    color: #fff;
-    font-size: 10.5px;
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    padding: 2px 7px;
-    border-radius: 3px;
-  }
-  .fx-tag.aux {
-    background: rgba(27, 47, 69, 0.92);
-    border-left: 3px solid var(--green);
-  }
-  .pcard-stage.is-photo {
-    padding: 0;
-  }
-  .pcard-stage.is-photo .img-main {
-    width: 100%;
-    height: 100%;
-    max-height: none;
-    max-width: none;
-    object-fit: cover;
-    filter: none;
-  }
-  .pcard-stage .img-main {
-    max-height: 162px;
-    max-width: 90%;
-    object-fit: contain;
-    transition: opacity 0.24s;
-  }
-  .pcard-stage .img-detail {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0;
-    transition: opacity 0.24s;
-  }
-  .pcard:hover .img-detail { opacity: 1; }
-  .pcard:has(.img-detail):hover .img-main { opacity: 0; }
-  .detail-pill {
-    position: absolute;
-    right: 8px;
-    bottom: 8px;
-    background: rgba(27, 47, 69, 0.84);
-    color: #fff;
-    font-size: 10.5px;
-    font-weight: 600;
-    padding: 2px 7px;
-    border-radius: 3px;
-    z-index: 2;
-  }
-  .pcard-body {
-    padding: 14px 15px 15px;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-  }
-  .pcard-series {
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--green-ink);
-    margin-bottom: 3px;
-  }
-  .pcard-body h4 {
-    margin: 0 0 4px;
-    font-size: 15.5px;
-    font-weight: 800;
-    line-height: 1.25;
-  }
-  .pcard-body h4 a:hover { color: var(--navy); }
-  .pcard-spec {
-    margin: 0 0 10px;
-    font-size: 12.5px;
-    color: var(--g5);
-    flex: 1;
-  }
-  .pcard-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-    margin-bottom: 12px;
-  }
-  .pcard-pills span {
-    background: var(--g1);
-    color: var(--g6);
-    font-size: 11px;
-    padding: 2px 7px;
-    border-radius: 3px;
-  }
-  .pcard-acts { display: flex; gap: 8px; }
-  .pcard-acts .btn { flex: 1; padding-inline: 8px; }
-
-  .sub-group + .sub-group {
-    margin-top: 34px;
-  }
-  .sub-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-    padding-bottom: 10px;
-    margin-bottom: 16px;
-    border-bottom: 1px solid var(--g2);
-  }
-  .sub-head h3 {
-    margin: 0;
-    font-size: 18px;
-    font-weight: 800;
-    color: var(--ink);
-  }
-  .category-links, .retrofit {
-    display:flex;
-    align-items:center;
-    flex-wrap:wrap;
-    gap:10px 22px;
-    padding-top:22px;
-  }
-  .category-links a { color:var(--navy); font-size:13px; font-weight:700; text-decoration:underline; text-underline-offset:4px; }
-  .retrofit { justify-content:space-between; padding-block:36px; }
-  .retrofit h2 { margin:0; font-size:22px; }
-  .retrofit p { font-size:14px; margin:5px 0 0; }
-
-  .filter-empty {
-    padding: 48px 28px;
-    text-align: center;
-    color: var(--g5);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 14px;
-  }
-  .filter-empty[hidden] { display: none; }
-
-  .help-band {
-    background: var(--cream);
-    padding: 52px 0;
-    border-bottom: 1px solid var(--g2);
-  }
-  .help-grid {
-    display: grid;
-    grid-template-columns: 0.95fr 1.15fr;
-    gap: 40px;
-    align-items: center;
-  }
-  .help-band h2 {
-    margin: 0 0 10px;
-    font-size: 26px;
-    font-weight: 800;
-    line-height: 1.2;
-  }
-  .help-band p {
-    margin: 0 0 18px;
-    font-size: 14px;
-    color: var(--g6);
-  }
-  .help-links { display: flex; gap: 10px; flex-wrap: wrap; }
-  .help-form {
-    background: var(--white);
-    border: 1px solid var(--g2);
-    border-radius: 6px;
-    padding: 20px;
-  }
-  @media (max-width: 1320px) {
-    .pgrid { grid-template-columns:repeat(3, minmax(0, 1fr)); }
-  }
-  @media (max-width: 1000px) {
-    .pgrid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
-    .help-grid { grid-template-columns: minmax(0, 1fr); }
-    .cat-filter-input { flex: 1 1 100%; }
-  }
-  @media (max-width: 767px) {
-    .cat-chips { display:grid; width:100%; grid-template-columns:1fr 1fr; }
-    .cchip { padding:7px 3px; font-size:clamp(10px, 3vw, 12px); }
-    .cat-bar { gap:8px; padding-block:8px; }
-    .pgrid { grid-template-columns:minmax(0, 1fr); }
-    .prod-sec { padding:32px 0; }
-    .cat-filter-input input { font-size:16px; }
-    .category-links { gap:8px 14px; }
-    .category-links a { font-size:12px; }
-  }
-  @media (max-height: 540px) {
-    .cat-bar-wrap { position:static; }
-  }
-</style>

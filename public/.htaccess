@@ -8,6 +8,8 @@
   RewriteCond %{HTTP_HOST} ^fodderax\.com$ [NC]
   RewriteRule ^(.*)$ https://www.fodderax.com/$1 [R=301,L]
 
+  RewriteRule ^service/?$ /about/ [R=301,L]
+
   # 301 Redirects from legacy V1 category & merged model URLs to V2 4-Pillar structure
   RewriteRule ^products/forage-cutting/?$ /products/cattle-sheep-forage-tmr/ [R=301,L]
   RewriteRule ^products/baling-silage/?$ /products/cattle-sheep-forage-tmr/ [R=301,L]

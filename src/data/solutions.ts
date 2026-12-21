@@ -231,7 +231,7 @@ export const RICH_SOLUTIONS: RichSolution[] = [
     ],
     caseSlugs: ['indonesia-poultry-feed-mill', 'vietnam-commercial-pellet-line'],
     faqs: [
-      { q: 'Do layer farms need pellets or is mash feed sufficient?', a: 'Most layer farms run efficiently on uniform 3–4 mm mash using FX-HM + FX-MR. Broiler and duck farms add FX-PF (boiler-free up to 1.1 t/h) or Pillar 02 FX-PM (steam ring-die 1–12 t/h) to improve feed conversion ratio.' },
+      { q: 'Do layer farms need pellets or is mash feed sufficient?', a: 'Most layer farms run efficiently on uniform 3–4 mm mash using FX-HM + FX-MR. Broiler and duck farms add FX-PF (boiler-free up to 1.1 t/h) or FX-PM (steam ring-die 1–12 t/h) to improve feed conversion ratio.' },
       { q: 'How much floor space does a 0.5–2 t/h self-mix workshop require?', a: 'A compact U-shaped or straight workshop fits inside a clean 40–80 m² shed with 4–5 m ceiling height. We tailor the layout to your barn.' },
       { q: 'Can the FX-PF Flat-Die Mill also make sheep or rabbit pellets?', a: 'Yes. By swapping the reversible alloy flat die (Ø 2.5–10 mm), one FX-PF unit handles poultry pellets, rabbit pellets and smallholder sheep concentrate.' },
     ],
@@ -309,7 +309,7 @@ export const PROJECT_CASES: ProjectCase[] = [
     challenge:
       'With long winter months and tough dry corn stalks, the ranch experienced high stem waste and inconsistent daily milk yields when mixing rations manually.',
     solution:
-      'Fodderax supplied a matched Pillar 01 setup: an FX-SR60 Straw Rubbing Shredder for soft fiber, an FX-RB55 Silage Round Baler & Wrapper for sealed winter reserves, and two FX-TV12 Vertical TMR Mixers with load-cell scales.',
+      'Fodderax supplied a matched setup: an FX-SR60 Straw Rubbing Shredder for soft fiber, an FX-RB55 Silage Round Baler & Wrapper for sealed winter reserves, and two FX-TV12 Vertical TMR Mixers with load-cell scales.',
     equipment: [
       { name: 'FX-SR Straw Rubbing Shredder', slug: 'straw-rubbing-shredder', qty: '1 set' },
       { name: 'FX-RB Silage Round Baler & Wrapper', slug: 'silage-round-baler-wrapper', qty: '1 set' },
@@ -321,7 +321,7 @@ export const PROJECT_CASES: ProjectCase[] = [
       { metric: '12+ mo', label: 'Wrapped winter silage shelf life' },
     ],
     timeline: [
-      { stage: 'Selection', caption: 'Herd sizing & winter stalk review', img: '/images/service/service-01-presales.webp' },
+      { stage: 'Selection', caption: 'Herd sizing & winter stalk review', img: '/images/support/service-01-presales.webp' },
       { stage: 'Production', caption: 'Heavy frame welding & baked blue paint', img: '/images/company/mfg-01-cutting.webp' },
       { stage: 'Test Run', caption: 'Loaded trial & signed inspection log', img: '/images/company/workshop-assembly-hall.webp' },
       { stage: 'Packing', caption: 'Fodderax export crates & 40HQ loading', img: '/images/delivery/del-v2-02-container-crate.webp' },
@@ -364,8 +364,8 @@ export const PROJECT_CASES: ProjectCase[] = [
       { metric: '70 m²', label: 'Compact existing barn footprint' },
     ],
     timeline: [
-      { stage: 'Layout', caption: 'Barn footprint & voltage matching', img: '/images/service/service-01-presales.webp' },
-      { stage: 'Engineering', caption: '304 stainless trough & blueprint sign-off', img: '/images/service/service-02-production.webp' },
+      { stage: 'Layout', caption: 'Barn footprint & voltage matching', img: '/images/support/service-01-presales.webp' },
+      { stage: 'Engineering', caption: '304 stainless trough & blueprint sign-off', img: '/images/support/service-02-production.webp' },
       { stage: 'Test Run', caption: 'Pelleting test video approved by client', img: '/images/company/workshop-assembly-hall.webp' },
       { stage: 'Loading', caption: 'Overhead crane loading at Zhengzhou bay', img: '/images/delivery/del-v2-01-crane-loading.webp' },
       { stage: 'Container', caption: 'CIF Surabaya 40HQ branded plywood crate', img: '/images/delivery/del-v2-02-container-crate.webp' },
@@ -409,10 +409,10 @@ export const PROJECT_CASES: ProjectCase[] = [
     timeline: [
       { stage: 'Order Plan', caption: 'Mixed FX-CC/CD SKU & spare-blade ratio', img: '/images/company/showroom-arch-v2.webp' },
       { stage: 'Production', caption: 'Parallel line build across FX-CC models', img: '/images/company/workshop-chaff-line.webp' },
-      { stage: 'QC Audit', caption: 'Video factory audit & running test', img: '/images/service/service-02-production.webp' },
+      { stage: 'QC Audit', caption: 'Video factory audit & running test', img: '/images/support/service-02-production.webp' },
       { stage: 'Staging', caption: 'Finished batch fleet staged for loading', img: '/images/delivery/del-v2-04-crusher-fleet.webp' },
       { stage: 'Container', caption: '40HQ braced dispatch via Qingdao', img: '/images/delivery/del-v2-02-container-crate.webp' },
-      { stage: 'After-Sales', caption: 'Factory spares & dealer support desk', img: '/images/service/service-03-aftersales.webp' },
+      { stage: 'After-Sales', caption: 'Factory spares & dealer support desk', img: '/images/support/service-03-aftersales.webp' },
     ],
   },
   {
@@ -450,7 +450,7 @@ export const PROJECT_CASES: ProjectCase[] = [
       { metric: 'FOB/CIF', label: 'Direct Durban sea-freight delivery' },
     ],
     timeline: [
-      { stage: 'Sizing', caption: 'Diesel HP & moisture range confirmed', img: '/images/service/service-01-presales.webp' },
+      { stage: 'Sizing', caption: 'Diesel HP & moisture range confirmed', img: '/images/support/service-01-presales.webp' },
       { stage: 'Fabrication', caption: 'Heavy wear liners & hydraulic ram build', img: '/images/company/mfg-01-cutting.webp' },
       { stage: 'Test Run', caption: 'Full hydraulic & wrapping test video', img: '/images/company/showroom-wide-shredder.webp' },
       { stage: 'Loading', caption: 'Factory crane loading wrapped machines', img: '/images/delivery/del-v2-01-crane-loading.webp' },
@@ -493,7 +493,7 @@ export const PROJECT_CASES: ProjectCase[] = [
       { metric: '48 h', label: 'Response to standard fault reports' },
     ],
     timeline: [
-      { stage: 'Consult', caption: 'Bale size & tractor PTO HP reviewed', img: '/images/service/service-01-presales.webp' },
+      { stage: 'Consult', caption: 'Bale size & tractor PTO HP reviewed', img: '/images/support/service-01-presales.webp' },
       { stage: 'Build', caption: 'Heavy tub cutter & auger fabrication', img: '/images/company/mfg-01-cutting.webp' },
       { stage: 'Testing', caption: 'Load-cell calibration & running trial', img: '/images/company/workshop-assembly-hall.webp' },
       { stage: 'Dispatch', caption: 'Heavy flatbed TMR fleet loading', img: '/images/delivery/del-v2-03-tmr-trailer.webp' },
@@ -536,7 +536,7 @@ export const PROJECT_CASES: ProjectCase[] = [
       { metric: '2–10 mm', label: 'Multi-species quick-swap ring dies' },
     ],
     timeline: [
-      { stage: 'Design', caption: '3D hall layout & elevator blueprint sign-off', img: '/images/service/service-02-production.webp' },
+      { stage: 'Design', caption: '3D hall layout & elevator blueprint sign-off', img: '/images/support/service-02-production.webp' },
       { stage: 'Build', caption: 'Silos, conditioner & gearbox build', img: '/images/cases/case-02-shandong-elevators.webp' },
       { stage: 'Test Run', caption: 'Gearbox & die trial with video proof', img: '/images/company/workshop-assembly-hall.webp' },
       { stage: 'Dispatch', caption: 'Batch silo & auger fleet shipment', img: '/images/delivery/del-v2-05-silos-truck.webp' },

@@ -1,6 +1,6 @@
 ---
 import MachineFilm from './MachineFilm.astro';
-import Catalogues from '../Catalogues.astro';
+import Books from '../Books.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SITE, whatsappUrl } from '../../data/site';
 import { imgSize } from '../../utils/img';
@@ -94,7 +94,7 @@ const seoTitle = PRODUCT_TITLE_OVERRIDES[product.slug] || `${product.title} (${s
 const seoDesc = (descriptions as Record<string, string>)[product.slug] || product.stand;
 ---
 
-<BaseLayout
+<BaseLayout pageClass="t2"
   title={seoTitle}
   description={seoDesc}
   activeNav="products"
@@ -105,16 +105,11 @@ const seoDesc = (descriptions as Record<string, string>)[product.slug] || produc
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(crumbSchema)} />
 
-  <!-- ① Breadcrumb Strip -->
-  <div class="crumb-bar">
-    <div class="container">
-      <nav aria-label="Breadcrumb" class="crumb-nav">
-        <a href="/">Home</a><span>/</span>
-        <a href="/products/">Products</a><span>/</span>
-        <a href={`/products/${product.categorySlug}/`}>{product.categoryName}</a><span>/</span>
-        <strong aria-current="page">{product.title}</strong>
-      </nav>
-    </div>
+  <div class="v-frame v-pcrumb">
+    <nav aria-label="Breadcrumb" class="v-index">
+      <b>01</b><a href="/">Home</a> / <a href="/products/">Products</a> /
+      <a href={`/products/${product.categorySlug}/`}>{product.categoryName}</a>
+    </nav>
   </div>
 
   <!-- ② Product Hero: Interactive Gallery + Core Specs & 3 CTAs -->
@@ -174,7 +169,7 @@ const seoDesc = (descriptions as Record<string, string>)[product.slug] || produc
         <div class="pd-actions">
           <button type="button" class="btn btn-pri" data-open-quote data-product={product.title}>Get a Quote</button>
           <a href={waHref} target="_blank" rel="noopener" class="btn btn-grn">WhatsApp</a>
-          <Catalogues legacy />
+          <a href="#specifications" class="btn">Compare models</a>
         </div>
 
         {!product.heroCaption && <div class="pd-trust">
@@ -287,10 +282,10 @@ const seoDesc = (descriptions as Record<string, string>)[product.slug] || produc
           <div class="kick">Representative Models · {product.series}</div>
           <h2>Compare models</h2>
         </div>
-        <Catalogues legacy />
+
       </div>
 
-      <div class="tbl-wrap">
+      <div class="tbl-wrap" tabindex="0" role="region" aria-label="Compare models">
         <table class="spec-tbl">
           <thead>
             <tr>
@@ -322,6 +317,15 @@ const seoDesc = (descriptions as Record<string, string>)[product.slug] || produc
       <p class="spec-footnote">
         Industry Reference Value. The figures apply to individual machines. Ask us to confirm performance for your material and site.
       </p>
+      <div class="choose">
+        <div>
+          <div class="kick">Selection guide</div>
+          <h3>{product.fxCode} · {product.title}</h3>
+          <p>Tell us about your material, the amount you need to process and the power supply at your site.</p>
+        </div>
+        <a class="btn" href="/about/#history">Selection steps</a>
+        <button type="button" class="btn btn-pri" data-open-quote data-product={`${product.fxCode} ${product.title}`}>Get a Quote</button>
+      </div>
     </div>
   </section>
 
@@ -367,9 +371,10 @@ const seoDesc = (descriptions as Record<string, string>)[product.slug] || produc
   {confirmPacking ? (
     <section class="pd-sec alt" id="packing">
       <div class="container">
+        <div class="v-index">Service &amp; Support</div>
         <h2>Packing &amp; Delivery</h2>
         <p class="sec-lead">Confirm the packing method for your machine configuration before shipment.</p>
-        <a href="/service/" class="more-link">View packing and shipping options →</a>
+        <a href="/about/#support" class="more-link">View packing and shipping options →</a>
       </div>
     </section>
   ) : !product.heroCaption && <>
@@ -381,7 +386,7 @@ const seoDesc = (descriptions as Record<string, string>)[product.slug] || produc
           <div class="kick">Export Delivery</div>
           <h2>Packing, Loading &amp; Shipping Documents</h2>
         </div>
-        <a href="/service/" class="more-link">Full Delivery &amp; Service Guide →</a>
+        <a href="/about/#support" class="more-link">Full Delivery &amp; Service Guide →</a>
       </div>
 
       <div class="pack-grid">
@@ -441,6 +446,19 @@ const seoDesc = (descriptions as Record<string, string>)[product.slug] || produc
     </div>
   </section>
 
+  <div class="container">
+    <div class="choose routes">
+      <div>
+        <div class="kick">Solutions &amp; Cases</div>
+        {relatedSolution && <a class="route-name" href={`/solutions/${relatedSolution.slug}/`}>{relatedSolution.name} →</a>}
+      </div>
+      {!confirmPacking && product.heroCaption && <a class="btn" href="/about/#support">Service &amp; Support</a>}
+      <a class="btn" href="/about/#downloads">Find catalogues and manuals →</a>
+      <a class="btn btn-grn" href="/solutions/#cases">Project Cases →</a>
+    </div>
+    <Books />
+  </div>
+
   <!-- ⑩ Related & Complementary Machines -->
   <section class="pd-sec alt" id="related">
     <div class="container">
@@ -480,7 +498,7 @@ const seoDesc = (descriptions as Record<string, string>)[product.slug] || produc
         <strong id="pdZoomCap"></strong>
         <button type="button" class="zoom-close" id="pdZoomClose" aria-label="Close">✕</button>
       </div>
-      <img id="pdZoomImg" src="" alt="" />
+      <img id="pdZoomImg" src={gallery[0].src} alt="" />
     </div>
   </div>
 </BaseLayout>
@@ -523,10 +541,19 @@ const seoDesc = (descriptions as Record<string, string>)[product.slug] || produc
       zImg.setAttribute('alt', mainImg.getAttribute('alt') || '');
       zCap.textContent = mainCap?.textContent || '';
       zm.hidden = false;
+      document.getElementById('pdZoomClose')?.focus({preventScroll:true});
     });
-    document.getElementById('pdZoomClose')?.addEventListener('click', () => { if (zm) zm.hidden = true; });
-    zm?.addEventListener('click', (e) => { if (e.target === zm) zm.hidden = true; });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && zm) zm.hidden = true; });
+    function closeZoom() {
+      if (!zm || zm.hidden) return;
+      zm.hidden = true;
+      mainStage?.focus({preventScroll:true});
+    }
+    zm?.addEventListener('keydown', event => {
+      if (event.key === 'Tab') event.preventDefault();
+      if (event.key === 'Escape') closeZoom();
+    });
+    document.getElementById('pdZoomClose')?.addEventListener('click', closeZoom);
+    zm?.addEventListener('click', e => { if (e.target === zm) closeZoom(); });
 
     // Before/After Material Slider
     const range = document.getElementById('pdBaRange');
@@ -1193,18 +1220,24 @@ const seoDesc = (descriptions as Record<string, string>)[product.slug] || produc
     .app-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 680px) {
-    .spec-tbl, .spec-tbl tbody { display:block; border:0 }
-    .spec-tbl thead { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
-    .spec-tbl tr { display:block; margin-bottom:14px; border:1px solid var(--g2); border-radius:6px; overflow:hidden }
-    .spec-tbl td { display:flex; gap:10px; justify-content:space-between; text-align:right; padding:9px 12px; font-size:14px; overflow-wrap:anywhere }
-    .spec-tbl td[data-label]::before { content:attr(data-label); text-align:left; flex:0 0 45%; color:inherit }
-    .spec-tbl tr td:first-child { background:var(--navy); color:white }
-    .spec-tbl td:first-child strong { color:inherit }
-    .spec-tbl td:last-child { border-bottom:0 }
+    .spec-tbl {min-width:100%;width:max-content;border-collapse:separate;border-spacing:0}
+    .spec-tbl td {max-width:190px;overflow-wrap:anywhere}
+    .spec-tbl tr>:last-child {width:128px;min-width:128px}
+    .spec-tbl tr:nth-child(n)>:first-child {position:sticky;left:0;z-index:1;background:var(--navy);color:white;width:112px;min-width:112px;max-width:112px;white-space:normal;overflow-wrap:anywhere}
+    .spec-tbl tr td:first-child strong {color:white}
     .spec-tbl td button { min-height:44px; width:100% }
     .pd-main-stage { height: 290px; }
     .pd-summary h1 { font-size: 26px; }
     .pd-spec-grid, .feat-4, .pack-grid, .rel-4 { grid-template-columns: 1fr; }
     .pd-tabs-wrap { position: static; }
   }
+
+  .choose{background:#eff4f8;margin-top:24px;padding:26px;display:flex;flex-wrap:wrap;align-items:center;gap:14px;border-left:3px solid var(--green-btn)}
+  .choose>div{flex:1 1 420px}
+  .choose h3,.route-name{font-size:21px;font-weight:800;line-height:1.25;margin:0;color:var(--ink)}
+  .route-name:hover{text-decoration:underline}
+  .choose p{font-size:15px;margin:8px 0 0;color:var(--g6)}
+  .choose .btn,.zoom-close{min-height:44px;min-width:44px}
+  .routes{margin:0 0 44px}
+  @media(max-width:640px){.choose{padding:18px;gap:10px}.choose .btn{flex:1 1 auto;white-space:normal;text-align:center}}
 </style>

@@ -4,21 +4,15 @@ import PageBanner from '../components/PageBanner.astro';
 import { SITE } from '../data/site';
 ---
 
-<BaseLayout
+<BaseLayout pageClass="t6"
   title="Terms of Use | Fodderax Machinery"
   description="Website terms of use, technical specification notices and quotation policies for fodderax.com."
 >
-  <PageBanner
-    title="Terms of Use"
-    description="Last updated: November 2026 · General terms governing use of www.fodderax.com."
-    breadcrumbs={[
-      { label: 'Home', href: '/' },
-      { label: 'Terms of Use' },
-    ]}
-  />
-
-  <section class="legal-sec">
-    <div class="container legal-prose">
+  <section class="v-frame v-reading v-legal">
+    <div class="v-index"><b>01</b><a href="/">Home</a> / Terms of Use</div>
+    <h1>Terms of Use</h1>
+    <p>Last updated: November 2026 · General terms governing use of www.fodderax.com.</p>
+    <div class="legal-prose">
       <h2>1. Technical Information &amp; Specifications</h2>
       <p>
         Machine output ranges, dimensions, motor ratings and process flows published on <strong>{SITE.url}</strong> are provided for preliminary engineering reference. Actual throughput varies with crop moisture, fiber toughness, screen aperture and power supply. Final binding specifications are confirmed in your written proforma invoice and sales contract.

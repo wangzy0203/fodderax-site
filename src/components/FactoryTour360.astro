@@ -6,7 +6,6 @@ export interface PanoScene {
   num: string;
   title: string;
   shortTitle: string;
-  caption: string;
   pano: string;
   thumb: string;
   yaw: number;
@@ -23,7 +22,6 @@ const PANO_SCENES: PanoScene[] = [
     num: '01',
     title: 'Main Machinery Showroom',
     shortTitle: 'Showroom Hall',
-    caption: 'Completed chaff cutters, straw shredders, TMR mixers and ring-die pellet mills staged for buyer inspection and dispatch.',
     pano: `${BASE}/images/panoramas/pano-02-showroom.webp`,
     thumb: `${BASE}/images/panoramas/thumb-02-showroom.webp`,
     yaw: 0,
@@ -36,7 +34,6 @@ const PANO_SCENES: PanoScene[] = [
     num: '02',
     title: 'Heavy Assembly & Packing Hall',
     shortTitle: 'Assembly & Packing',
-    caption: 'High-bay assembly lines under 25-ton overhead cranes alongside export plywood crating and container prep stations.',
     pano: `${BASE}/images/panoramas/pano-03-assembly.webp`,
     thumb: `${BASE}/images/panoramas/thumb-03-assembly.webp`,
     yaw: -22,
@@ -49,7 +46,6 @@ const PANO_SCENES: PanoScene[] = [
     num: '03',
     title: 'Steel Fabrication & Welding Bay',
     shortTitle: 'Welding Bay',
-    caption: 'Structural frame welding, thickened steel deck assembly and twin overhead bridge cranes serving heavy feed machinery builds.',
     pano: `${BASE}/images/panoramas/pano-04-fabrication.webp`,
     thumb: `${BASE}/images/panoramas/thumb-04-fabrication.webp`,
     yaw: 0,
@@ -62,7 +58,6 @@ const PANO_SCENES: PanoScene[] = [
     num: '04',
     title: 'Precision Machining & Lathe Workshop',
     shortTitle: 'Machining Shop',
-    caption: 'In-house turning, boring and dynamic balancing of drive pulleys, heavy shafts, bearing housings and cutting rotors.',
     pano: `${BASE}/images/panoramas/pano-05-machining.webp`,
     thumb: `${BASE}/images/panoramas/thumb-05-machining.webp`,
     yaw: -16,
@@ -75,7 +70,6 @@ const PANO_SCENES: PanoScene[] = [
     num: '05',
     title: 'Headquarters & Office Plaza',
     shortTitle: 'Headquarters',
-    caption: 'Engineering, quality archive and international export team offices at our Zhengzhou, Henan manufacturing campus.',
     pano: `${BASE}/images/panoramas/pano-06-headquarters.webp`,
     thumb: `${BASE}/images/panoramas/thumb-06-headquarters.webp`,
     yaw: -6,
@@ -91,6 +85,7 @@ const PANO_SCENES: PanoScene[] = [
 <div class="tour360" id="fodderaxTour360" data-scenes={JSON.stringify(PANO_SCENES)}>
   <!-- Main 360 Interactive Stage -->
   <div class="tour-stage-wrap">
+    <img class="fallback" src={PANO_SCENES[0].thumb} alt="" />
     <div id="panoViewer" class="pano-canvas" aria-label="Interactive 360-degree factory tour"></div>
 
     <!-- Subtle top-left indicator -->
@@ -129,9 +124,8 @@ const PANO_SCENES: PanoScene[] = [
     </div>
 
     <!-- Scene Info Caption Bar (bottom-left) -->
-    <div class="tour-caption">
+    <div id="panoCaption" class="tour-caption" aria-live="polite">
       <strong id="panoTitle">{PANO_SCENES[0].title}</strong>
-      <p id="panoCaption">{PANO_SCENES[0].caption}</p>
     </div>
 
     <!-- Loading Indicator -->
@@ -141,7 +135,7 @@ const PANO_SCENES: PanoScene[] = [
     </div>
   </div>
 
-  <!-- 6 Rectilinear Perspective Scene Switcher Cards -->
+  <!-- 5 Rectilinear Perspective Scene Switcher Cards -->
   <div class="tour-strip" role="group" aria-label="Select factory 360° scene">
     {PANO_SCENES.map((s, idx) => (
       <button
@@ -151,10 +145,6 @@ const PANO_SCENES: PanoScene[] = [
         data-scene-id={s.id}
         data-scene-idx={idx}
       >
-        <div class="sc-thumb">
-          <img src={s.thumb} alt={`${s.title} — 360° preview`} {...imgSize(s.thumb)} loading={idx < 3 ? 'eager' : 'lazy'} decoding="async" />
-          <span class="sc-tag">360°</span>
-        </div>
         <div class="sc-meta">
           <strong><span class="sc-idx">{s.num}</span> {s.shortTitle}</strong>
         </div>
@@ -172,12 +162,10 @@ const PANO_SCENES: PanoScene[] = [
 
     const raw = root.getAttribute('data-scenes');
     if (!raw) return;
-    /** @type {Array<{id:string,num:string,title:string,shortTitle:string,caption:string,pano:string,thumb:string,yaw:number,pitch:number,hfov:number,minPitch:number}>} */
     const scenes = JSON.parse(raw);
 
     const counterEl = document.getElementById('panoCounter');
     const titleEl = document.getElementById('panoTitle');
-    const captionEl = document.getElementById('panoCaption');
     const loadingEl = document.getElementById('panoLoading');
     const hintEl = document.getElementById('panoDragHint');
     const rotateBtn = document.getElementById('panoRotate');
@@ -186,7 +174,19 @@ const PANO_SCENES: PanoScene[] = [
 
     let currentIdx = 0;
     let isRotating = true;
-    let viewer = null;
+    let viewer: any;
+    const still = root.querySelector<HTMLImageElement>('.fallback')!;
+    const stage = root.querySelector<HTMLElement>('.tour-stage-wrap')!;
+    let generation = 0;
+    let timeout = 0;
+    function state(mode: string) {
+      stage.dataset.mode = mode;
+      if (loadingEl) loadingEl.hidden = mode !== 'loading';
+      if (mode !== 'loading') clearTimeout(timeout);
+      for (const btn of root!.querySelectorAll<HTMLButtonElement>('#panoZoomIn,#panoZoomOut,#panoRotate,#panoReset')) {
+        btn.disabled = mode !== 'live';
+      }
+    }
 
     function updateMeta(idx) {
       const s = scenes[idx];
@@ -194,7 +194,6 @@ const PANO_SCENES: PanoScene[] = [
       currentIdx = idx;
       if (counterEl) counterEl.textContent = `${s.num} / 0${scenes.length}`;
       if (titleEl) titleEl.textContent = s.title;
-      if (captionEl) captionEl.textContent = s.caption;
       tabs.forEach((t, i) => {
         const active = i === idx;
         t.classList.toggle('on', active);
@@ -213,100 +212,68 @@ const PANO_SCENES: PanoScene[] = [
       if (hintEl) hintEl.classList.add('gone');
     }
 
-    function initViewer() {
-      const pannellumApi = (window as unknown as { pannellum?: { viewer: (el: HTMLElement, cfg: Record<string, unknown>) => any } }).pannellum;
-      if (!pannellumApi) return;
-
-      const sceneMap: Record<string, unknown> = {};
-      scenes.forEach((s) => {
-        sceneMap[s.id] = {
-          type: 'equirectangular',
-          panorama: s.pano,
-          preview: s.thumb,
-          yaw: s.yaw,
-          pitch: s.pitch,
-          hfov: s.hfov,
-          minPitch: s.minPitch,
-          maxPitch: 65,
-          minHfov: 52,
-          maxHfov: 112,
-          autoRotate: -2.0,
-          autoRotateInactivityDelay: 0,
-        };
-      });
-
-      if (loadingEl) loadingEl.hidden = false;
-
-      viewer = pannellumApi.viewer(viewerEl, {
-        default: {
-          firstScene: scenes[0].id,
-          sceneFadeDuration: 450,
-          autoLoad: true,
-          showControls: false,
-          compass: false,
-          mouseZoom: false,
-          keyboardZoom: true,
-          draggable: true,
-          friction: 0.14,
-          backgroundColor: [27, 47, 69],
-        },
-        scenes: sceneMap,
-      });
-
-      viewer.on('load', () => {
-        if (loadingEl) loadingEl.hidden = true;
-      });
-
-      viewer.on('error', () => {
-        if (loadingEl) loadingEl.hidden = true;
-      });
-
-      viewer.on('mousedown', () => {
-        dismissHint();
-        if (isRotating) {
-          viewer.stopAutoRotate();
-          setRotateUI(false);
-        }
-      });
-
-      viewer.on('touchstart', () => {
-        dismissHint();
-        if (isRotating) {
-          viewer.stopAutoRotate();
-          setRotateUI(false);
-        }
-      });
-
-      // Enable wheel zoom only when fullscreen so normal page scroll stays smooth
-      document.addEventListener('fullscreenchange', () => {
-        const fs = Boolean(document.fullscreenElement);
-        if (viewer && typeof viewer.setMouseZoom === 'function') {
-          viewer.setMouseZoom(fs);
-        }
-      });
+    let request: AbortController | undefined;
+    let source = '';
+    function release() {
+      request?.abort();
+      if (source) URL.revokeObjectURL(source);
+      source = '';
     }
-
-    function switchScene(idx) {
-      const nextIdx = (idx + scenes.length) % scenes.length;
-      const target = scenes[nextIdx];
-      if (!target) return;
-      updateMeta(nextIdx);
-      dismissHint();
-      if (viewer) {
-        if (loadingEl) loadingEl.hidden = false;
-        viewer.loadScene(target.id, target.pitch, target.yaw, target.hfov);
-        if (isRotating) {
-          viewer.startAutoRotate(-2.0);
-        } else {
-          viewer.stopAutoRotate();
-        }
-      }
+    async function switchScene(idx: number) {
+      release();
+      const s = scenes[(idx + scenes.length) % scenes.length];
+      const rev = ++generation;
+      clearTimeout(timeout);
+      updateMeta(scenes.indexOf(s));
+      still.src = s.thumb;
+      viewer?.destroy();
+      viewer = null;
+      const api = (window as any).pannellum;
+      if (!api) return state('still');
+      state('loading');
+      const fail = () => {
+        if (rev !== generation) return;
+        generation++;
+        release();
+        state('still');
+        viewer?.destroy();
+        viewer = null;
+      };
+      timeout = window.setTimeout(fail, 16000);
+      try {
+        request = new AbortController();
+        const response = await fetch(s.pano, {signal:request.signal});
+        if (!response.ok) return fail();
+        const blob = await response.blob();
+        if (rev !== generation) return;
+        source = URL.createObjectURL(blob);
+        viewer = api.viewer(viewerEl, {
+          type:'equirectangular', panorama:source, yaw:s.yaw, pitch:s.pitch,
+          hfov:s.hfov, minPitch:s.minPitch, maxPitch:65, minHfov:52, maxHfov:112,
+          autoLoad:true, showControls:false, mouseZoom:'fullscreenonly',
+          keyboardZoom:true, draggable:true, friction:0.14,
+        });
+        viewer.on('error',fail);
+        viewer.on('load',() => {
+          if (rev !== generation) return;
+          release();
+          state('live');
+          if (isRotating) viewer.startAutoRotate(-2);
+        });
+        const interact = () => {
+          dismissHint();
+          if (isRotating) viewer.stopAutoRotate();
+          setRotateUI(false);
+        };
+        viewer.on('mousedown', interact);
+        viewer.on('touchstart', interact);
+      } catch { fail(); }
     }
 
     tabs.forEach((btn) => {
       btn.addEventListener('click', () => {
         const idx = Number(btn.getAttribute('data-scene-idx') || 0);
-        if (idx !== currentIdx) switchScene(idx);
+        if (idx !== currentIdx || !viewer) switchScene(idx);
       });
     });
 
@@ -344,13 +311,20 @@ const PANO_SCENES: PanoScene[] = [
       const stage = root.querySelector('.tour-stage-wrap');
       if (!stage) return;
       if (!document.fullscreenElement) {
-        stage.requestFullscreen?.().catch(() => viewer?.toggleFullscreen());
+        const expand = () => stage.classList.toggle('expanded');
+        if (document.fullscreenEnabled && stage.requestFullscreen) stage.requestFullscreen().catch(expand);
+        else expand();
       } else {
         document.exitFullscreen?.();
       }
     });
 
-    initViewer();
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') stage.classList.remove('expanded');
+    });
+    new ResizeObserver(() => viewer?.resize()).observe(stage);
+    setRotateUI(false);
+    switchScene(0);
   })();
 </script>
 
@@ -592,44 +566,6 @@ const PANO_SCENES: PanoScene[] = [
     z-index: 3;
   }
 
-  .sc-thumb {
-    position: relative;
-    aspect-ratio: 16 / 9;
-    background: var(--g1);
-    overflow: hidden;
-  }
-  .sc-thumb img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.24s ease;
-  }
-  .scene-card:hover .sc-thumb img {
-    transform: scale(1.04);
-  }
-  .sc-tag {
-    position: absolute;
-    top: 6px;
-    right: 6px;
-    background: rgba(27, 47, 69, 0.84);
-    color: #96E6A6;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    padding: 2px 6px;
-    border-radius: 3px;
-  }
-  .sc-num {
-    position: absolute;
-    bottom: 6px;
-    left: 6px;
-    background: rgba(27, 47, 69, 0.82);
-    color: var(--white);
-    font-size: 10.5px;
-    font-weight: 800;
-    padding: 1px 6px;
-    border-radius: 3px;
-  }
   .sc-meta {
     padding: 9px 10px 10px;
     background: var(--white);
@@ -653,63 +589,40 @@ const PANO_SCENES: PanoScene[] = [
     color: var(--navy);
   }
 
-  @media (max-width: 1080px) {
-    .tour-strip {
-      grid-template-columns: repeat(3, 1fr);
-    }
-    .tour-stage-wrap {
-      height: 460px;
-    }
+
+  .tour360{gap:0}
+  .tour-stage-wrap{height:auto;aspect-ratio:3;border-radius:5px 5px 0 0}
+  .tour-stage-wrap:is(:fullscreen,.expanded){position:fixed;inset:0;z-index:9999;height:100dvh;aspect-ratio:auto;border:0}
+  :global(body:has(.tour-stage-wrap.expanded)){overflow:hidden}
+  .fallback,.pano-canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .pano-canvas,.tour-stage-wrap[data-mode='live'] .fallback{visibility:hidden}
+  .tour-stage-wrap:not([data-mode='live']) .fallback,.tour-stage-wrap[data-mode='live'] .pano-canvas{visibility:visible}
+  .tour-stage-wrap:not([data-mode='live']) :is(.drag-hint,.badge-360){display:none}
+  .tc-btn{min-width:44px;height:44px;font-size:18px}
+  #panoRotate{font-size:13px}
+  .tc-btn:disabled{opacity:.4}
+  .tour-strip{gap:0}
+  .scene-card{min-height:54px;border-radius:0;border-width:1px}
+  .scene-card.on,.scene-card:hover{box-shadow:none;border-color:var(--green-btn)}
+  .scene-card.on,.sc-meta{background:var(--green-soft)}
+  .scene-card:not(.on) .sc-meta{background:none}
+  .sc-meta strong{font-size:14px;white-space:normal}
+  .tour-caption{right:auto}
+  .tour-caption strong{margin:0;font-size:14px}
+  @media(max-width:980px){
+    .tour-stage-wrap{aspect-ratio:2}
+    .sc-meta{padding:8px}
+    .sc-meta strong{font-size:13px}
+    .tour-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .scene-card:last-child{grid-column:1/-1}
   }
-  @media (max-width: 640px) {
-    .tour-stage-wrap {
-      height: 350px;
-    }
-    .tour-controls {
-      top: 10px;
-      right: 10px;
-      gap: 2px;
-      padding: 3px;
-    }
-    .tc-btn {
-      min-width: 26px;
-      height: 26px;
-      padding: 0 6px;
-      font-size: 12px;
-    }
-    .tour-top-left {
-      top: 10px;
-      left: 10px;
-    }
-    .badge-360 {
-      font-size: 11px;
-      padding: 4px 8px;
-    }
-    .scene-counter {
-      display: none;
-    }
-    .tour-caption {
-      left: 10px;
-      right: 10px;
-      bottom: 10px;
-      padding: 10px 12px;
-    }
-    .tour-caption strong {
-      font-size: 14px;
-    }
-    .tour-caption p {
-      font-size: 11.5px;
-    }
-    .tour-strip {
-      display: flex;
-      overflow-x: auto;
-      gap: 10px;
-      padding-bottom: 4px;
-      scroll-snap-type: x mandatory;
-    }
-    .scene-card {
-      flex: 0 0 156px;
-      scroll-snap-align: start;
-    }
+  @media(max-width:700px){
+    .tour-stage-wrap{aspect-ratio:4/3}
+    .tour-controls{top:8px;right:8px;gap:0;padding:0}
+    .tour-top-left{top:12px;left:8px}
+    .tc-sep,.badge-360,#panoRotate{display:none}
+    .tour-caption{left:8px;right:auto;bottom:8px;padding:8px}
+    .drag-hint{white-space:nowrap}
   }
+  @media(max-width:370px){.tour-top-left{display:none}}
 </style>
