@@ -3,21 +3,22 @@ import { SITE, whatsappUrl } from '../data/site';
 
 export interface Props {
   quoteContext?: string;
+  mobileOnly?: boolean;
 }
 
-const { quoteContext = '' } = Astro.props;
+const { quoteContext = '', mobileOnly = false } = Astro.props;
 const waHref = whatsappUrl(quoteContext);
 ---
 
 <!-- Desktop Right Floating Buttons -->
-<aside class="float-rail" aria-label="Quick contact actions">
+{!mobileOnly && <aside class="float-rail" aria-label="Quick contact actions">
   <a href={waHref} target="_blank" rel="noopener" class="float-btn wa" title={`WhatsApp ${SITE.whatsappDisplay}`}>
     <span>WhatsApp</span>
   </a>
   <button type="button" class="float-btn quote" data-open-quote data-product={quoteContext} title="Request a Quote">
     <span>Quote</span>
   </button>
-</aside>
+</aside>}
 
 <!-- Mobile Sticky Bottom Bar (< 768px) -->
 <nav class="mobile-bar" aria-label="Mobile quick contact">
@@ -64,28 +65,18 @@ const waHref = whatsappUrl(quoteContext);
     :global(body:has(.float-rail) main .container) { padding-right: 58px; }
   }
 
-  .mobile-bar {
-    display: none;
-  }
-
-  @media (max-width: 767px) {
+  @media (width < 768px) {
     .float-rail {
       display: none;
     }
     .mobile-bar {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 55;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
       border-top: 1px solid var(--g2);
       background: var(--white);
       box-shadow: 0 -4px 14px rgba(27, 47, 69, 0.08);
     }
     .mbar-btn {
-      height: 50px;
+      min-height: calc(var(--contact-height) - 1px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
       border: 0;
       font-size: 13.5px;
       font-weight: 700;
@@ -107,5 +98,5 @@ const waHref = whatsappUrl(quoteContext);
       color: var(--white);
     }
   }
-  :global(body:has(input:focus, textarea:focus, select:focus, #pdZoomModal:not([hidden]), dialog[open])) .mobile-bar { display:none; }
+  :global(body:has(#pdZoomModal:not([hidden]), #quoteModal:not([hidden]), #searchOverlay:not([hidden]), #mobileDrawer:not([hidden]), dialog[open])) .mobile-bar { visibility: hidden; }
 </style>

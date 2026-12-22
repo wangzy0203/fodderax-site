@@ -28,7 +28,7 @@ const first = films[0];
       <dialog class="film-stage" aria-labelledby="process-explainers-heading">
         <button class="dismiss" type="button" autofocus aria-label={closeLabel}>×</button>
         <div class="screen" tabindex="-1">
-          <video playsinline preload="none" width="1280" height="720" crossorigin="anonymous"
+          <video playsinline webkit-playsinline preload="none" width="1280" height="720" crossorigin="anonymous"
             aria-label={first.videoLabel} aria-keyshortcuts="Space K M C F">
             <track kind="captions" srclang="en" label={copy.controls.captions} />
             {copy.controls.fallback}
@@ -93,10 +93,13 @@ const first = films[0];
 
 <script>
   import {preview} from './home/preview';
+  import {dialogPlayback} from './dialogPlayback';
   class ExplainerPlayer extends HTMLElement {
     connectedCallback() {
       if (this.classList.contains('enhanced')) return;
       const video = this.querySelector('video')!;
+      const modal = this.querySelector<HTMLDialogElement>('dialog')!;
+      const playback = dialogPlayback(modal, video);
       const screen = this.querySelector<HTMLElement>('.screen')!;
       let track = video.querySelector('track')!;
       const start = this.querySelector<HTMLButtonElement>('.start')!;
@@ -111,7 +114,7 @@ const first = films[0];
       let current = items[0];
       let pendingTime = 0;
 
-      // Use one decoder. A fresh selection has no media request until the viewer plays it.
+      // Determine the automatic resolution after the dialog has a layout.
       function url() {
         const network = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
         const autoHD = video.clientWidth >= 700 && !network?.saveData;
@@ -136,9 +139,7 @@ const first = films[0];
           focusTarget.focus({ preventScroll: true });
         }
         start.hidden = true;
-        video.play().catch(error => {
-          if (error.name !== 'AbortError') start.hidden = false;
-        });
+        playback.play(() => { start.hidden = false; });
       }
 
       function togglePlay() {
@@ -173,7 +174,7 @@ const first = films[0];
 
       function select(item: HTMLAnchorElement) {
         if (current === item) return;
-        video.pause();
+        playback.reset();
         player.classList.remove('playing');
         pendingTime = 0;
         // Some browsers retain old cues when only the src of a disabled track changes.
@@ -231,12 +232,12 @@ const first = films[0];
       start.addEventListener('click', play);
       quality.addEventListener('change', changeQuality);
 
-      const modal=this.querySelector<HTMLDialogElement>('dialog')!;
       const closer=this.querySelector<HTMLButtonElement>('.dismiss')!;
       preview(this.closest('section')!,items);
       let restore=0;
       let prior='';
       function openFilm(item:HTMLAnchorElement, direct=false){
+        if (modal.open && current === item) return;
         if(!modal.open){
           prior=direct?'#process-explainers':location.hash;
           restore=scrollY;
@@ -244,12 +245,15 @@ const first = films[0];
         select(item);
         video.poster=current.dataset.poster!;
         if(!modal.open)modal.showModal();
+        video.muted = false;
+        play();
         if(!direct)history.replaceState(history.state,'',item.hash);
       }
-      closer.addEventListener('click',()=>modal.close());
-      modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
+      closer.addEventListener('click', playback.dismiss);
+      modal.addEventListener('click',e=>{if(e.target===modal)playback.dismiss()});
       modal.addEventListener('close',()=>{
-        video.pause();
+        if (modal.open) return;
+        playback.reset();
         video.controls=false;
         video.removeAttribute('src');
         video.load();
@@ -264,7 +268,7 @@ const first = films[0];
         const match = location.hash.match(/^#(?:process-explainers[-/]|film-|video-)(0?[1-6])$/);
         const id=match?.[1]??(location.hash==='#process-explainers'?new URLSearchParams(location.search).get('video'):null);
         const item=items.find(row=>row.dataset.id===id?.padStart(2,'0'));
-        if(!item){if(modal.open)modal.close();return}
+        if(!item){if(modal.open)playback.dismiss();return}
         item.scrollIntoView({behavior:'instant',block:'center'});
         openFilm(item,true);
       }

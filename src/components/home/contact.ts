@@ -106,7 +106,9 @@ const obstacles = document.querySelectorAll<HTMLElement>(
   'main :is(a,button:not(.rail),h2,h3,p,summary,figure,figcaption,.media,.jumpbar,.stage-head,dt,dd,select,video,.item,.plans,.splitter)',
 );
 const small = matchMedia('(max-width: 900px)');
+const mobile = matchMedia('(width < 768px)');
 function positionRail() {
+  if (mobile.matches) return;
   const bottom = contact.getBoundingClientRect().top;
   let hide = bottom <= innerHeight + 8;
   if (small.matches && !hide) {

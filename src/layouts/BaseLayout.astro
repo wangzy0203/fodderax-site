@@ -202,7 +202,7 @@ const orgSchema = {
       <slot />
     </main>
     <Footer home={activeNav==='home'} />
-    {!hideFloating && <FloatingActions quoteContext={quoteContext} />}
+    {!hideFloating && <FloatingActions quoteContext={quoteContext} mobileOnly={activeNav === 'home'} />}
     <QuoteModal home={activeNav==='home'} />
 
     <script>

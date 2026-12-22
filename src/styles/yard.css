@@ -1,5 +1,5 @@
 #mill {
-  --pane: calc(100svh - var(--head));
+  --pane: calc(100svh - var(--head) - var(--contact-height, 0px));
   height: calc(var(--pane) + 91svh);
   position: relative;
 }
@@ -345,7 +345,7 @@
   position: relative;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
-  height: calc(100svh - var(--head));
+  height: calc(100svh - var(--head) - var(--contact-height, 0px));
   min-height: 515px;
   padding: clamp(24px, 4svh, 56px) 0;
   background: linear-gradient(#f9fbfd, #edf3f8 70%, #f8fafc);

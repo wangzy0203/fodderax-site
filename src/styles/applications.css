@@ -361,6 +361,10 @@ body:has(#quoteModal:not([hidden]), #mobileDrawer:not([hidden]), .nav-item:is(:h
  .direct .chat-direct {font-size:15px;padding-inline:10px}
 }
 .rail button {background:var(--deep);border:0}
+@media (width < 768px) {
+  .rail {display:none}
+  .jumpbar {padding-bottom:0}
+}
 
 #mill .jump-ranch {
  display:flex; align-items:center; width:fit-content; padding:10px 18px;

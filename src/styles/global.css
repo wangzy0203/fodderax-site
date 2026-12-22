@@ -457,7 +457,24 @@ a.c-card:hover,
   .form-grid {
     grid-template-columns: 1fr;
   }
+}
+
+.mobile-bar { display: none; }
+@media (width < 768px) {
+  html {
+    --contact-height: calc(51px + env(safe-area-inset-bottom, 0px));
+    scroll-padding-bottom: var(--contact-height);
+  }
   body {
-    padding-bottom: 54px; /* space for mobile bottom contact bar */
+    padding-bottom: var(--contact-height);
+  }
+  body > .mobile-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 55;
   }
 }

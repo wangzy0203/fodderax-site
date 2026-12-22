@@ -9,7 +9,7 @@ const t = film.ui;
   <button type="button" autofocus aria-label={t.close}>×</button>
   <h2 id={id+'-title'}>{film.title}</h2>
   <p>{t.caption}</p>
-  <video controls playsinline preload="none" crossorigin="anonymous" aria-labelledby={id+'-title'}></video>
+  <video controls playsinline webkit-playsinline preload="none" crossorigin="anonymous" aria-labelledby={id+'-title'}></video>
   <div class="choices-film">
     <label>{t.quality}
       <select><option value="720">720p</option><option value="1080">1080p</option></select>
@@ -20,25 +20,25 @@ const t = film.ui;
   <details><summary>{t.transcript}</summary><p>{film.text}</p></details>
 </dialog>
 <script>
+ import {dialogPlayback} from '../dialogPlayback';
  for (const modal of document.querySelectorAll<HTMLDialogElement>('dialog[data-machine]')) {
   const trigger = document.querySelector<HTMLButtonElement>('[data-film-trigger="'+modal.dataset.machine+'"]');
   if (!trigger) continue;
   const base = modal.dataset.base;
   if (!base) continue;
   const video = modal.querySelector('video')!;
+  const playback = dialogPlayback(modal, video);
   const tools = modal.querySelector<HTMLElement>('.choices-film')!;
   const cc = modal.querySelector<HTMLButtonElement>('[data-cc]')!;
   const quality = modal.querySelector('select')!;
   const status = modal.querySelector<HTMLElement>('[role=status]')!;
   const details = modal.querySelector('details')!;
   let track:HTMLTrackElement|undefined;
-  let generation = 0;
   let timer = 0;
   function stop(){
-    generation++;
     clearTimeout(timer);
     video.onerror = video.onloadedmetadata = video.onloadeddata = null;
-    video.pause();
+    playback.reset();
     if (track) {
       track.onerror = track.onload = null;
       track.track.mode='disabled';
@@ -59,7 +59,6 @@ const t = film.ui;
   }
   function load(time:number, resume:boolean, captions:boolean) {
     stop();
-    const active=generation;
     video.hidden = tools.hidden = cc.hidden = false;
     status.textContent = '';
     video.preload='auto';
@@ -81,9 +80,7 @@ const t = film.ui;
     track.track.mode=captions?'showing':'hidden';
     cc.setAttribute('aria-pressed',String(captions));
     video.src=base+'-'+quality.value+'p.mp4';
-    if (resume) video.play().catch(err=>{
-      if (generation===active && err.name!=='NotAllowedError' && err.name!=='AbortError') fail();
-    });
+    if (resume) playback.play(fail);
   }
   cc.addEventListener('click',()=>{
     if(track)track.track.mode=track.track.mode==='showing'?'hidden':'showing';
@@ -101,14 +98,13 @@ const t = film.ui;
     details.open=false;
     modal.showModal();
     modal.scrollTop=0;
+    video.muted=false;
     load(0,true,true);
   });
-  const close=()=>{stop();modal.close()};
-  modal.querySelector('button')!.onclick=close;
-  modal.addEventListener('cancel',e=>{e.preventDefault();close()});
+  modal.querySelector('button')!.onclick=playback.dismiss;
   modal.addEventListener('click',e=>{if(e.target===modal) {
     const r=modal.getBoundingClientRect();
-    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)playback.dismiss();
   }});
   modal.addEventListener('close',()=>{
     if(!modal.open) {
@@ -116,7 +112,6 @@ const t = film.ui;
       if(trigger.getClientRects().length)trigger.focus({preventScroll:true});
     }
   });
-  window.addEventListener('pagehide',()=>{if(modal.open)close()});
  }
 </script>
 <style>

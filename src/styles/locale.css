@@ -91,7 +91,6 @@ h3{font-size:clamp(21px,1.56vw,25px)}
 .float-rail .wa,.mobile-bar .wa{background:#087847}
 .float-rail .quote,.mobile-bar .quote{background:#042653}
 .float-rail>*:hover,.mobile-bar>*:hover{background:var(--navy)}
-.mobile-bar{display:none}
 body:has(dialog[open]){overflow:hidden}
 body:has(dialog[open],.main-nav .popover:not([hidden])) :is(.float-rail,.mobile-bar){visibility:hidden}
 dialog{padding:0;color:inherit;background:white;max-block-size:94dvh;border:0;border-radius:8px;position:fixed;inset:0;margin:auto;overscroll-behavior:contain}
@@ -367,9 +366,10 @@ textarea.field{resize:vertical;min-block-size:115px}
  .end-acts{justify-content:flex-start}
  .request .form-grid{grid-template-columns:1fr}
 }
-@media(max-width:767px){
+@media(width < 768px){
  :root{--pad:clamp(22px,4vw,32px);--head:62px;--gap:43px}
- body{padding-block-end:calc(55px + env(safe-area-inset-bottom));font-size:15px}
+ html{--contact-height:calc(55px + env(safe-area-inset-bottom, 0px))}
+ body{padding-block-end:var(--contact-height);font-size:15px}
  [dir=rtl] body{font-size:16px}
  h2,[dir=rtl] h2{font-size:clamp(26px,5.5vw,33px)}
  h3{font-size:22px}
@@ -382,9 +382,8 @@ textarea.field{resize:vertical;min-block-size:115px}
  .lang-btn svg{inline-size:14px}
  .lang-menu{inset-inline-start:-24px;inset-inline-end:auto;min-inline-size:164px}
  .float-rail{display:none}
- .mobile-bar{display:grid;grid-template-columns:1fr 1fr;z-index:50;position:fixed;inset-inline:0;inset-block-end:0;background:var(--deep)}
- .mobile-bar>*{min-block-size:calc(55px + env(safe-area-inset-bottom));padding-block-end:env(safe-area-inset-bottom);font-size:16px}
- body:has(:is(input,textarea,select):focus) .mobile-bar{visibility:hidden}
+ .mobile-bar{background:var(--deep)}
+ .mobile-bar>*{min-block-size:var(--contact-height);padding-block-end:env(safe-area-inset-bottom, 0px);font-size:16px}
  .hero-grid,.receipt-grid,.sec-head,.starter-callout,.lines-grid,.sp-grid,.ty-steps,.log-grid,.export-grid,.faq-wrap,.request,.extra-grid{grid-template-columns:minmax(0,1fr)}
  .hero-grid,.receipt-grid{gap:27px;padding-block:33px 21px}
  .hero-grid h1:lang(ru),.receipt-grid h1:lang(ru),[data-kind] .lead h1:lang(ru){font-size:clamp(29px,7.3vw,41px);letter-spacing:-.036em;line-height:1.15}
