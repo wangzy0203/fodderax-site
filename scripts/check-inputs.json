@@ -562,6 +562,10 @@
     16166,
     "054a20a6dd10268af3efe9fa6de3d0e8a987963a6afa5fed374046d8b678edce"
    ],
+   "_assets/ArLayout.astro_astro_type_script_index_0_lang.DODOQu-g.js": [
+    6044,
+    "7073559de8dfd34decc65c26256b699b003ae4ad51991b6cfbea614be44b6814"
+   ],
    "_assets/ExplainerVideoShowcase.astro_astro_type_script_index_0_lang.B3PMFe3l.js": [
     6888,
     "3fca3ebdb9d5455256bcb94052235e144b4b16a3942287c2dfd14ebc80b25a68"
@@ -569,6 +573,10 @@
    "_assets/Mill.astro_astro_type_script_index_0_lang.DEVEG0ET.js": [
     7315,
     "b6294be871da5ae4f46ddb3f3cd16bde64bf9b91eb4d7f2105e3fc4299dcfb2c"
+   ],
+   "_assets/RuLayout.astro_astro_type_script_index_0_lang.DlwKwfDY.js": [
+    69,
+    "7e137187bcaaeea4c05aaa71e4642161aa3766686e9756fcff3d3a6c460aed46"
    ],
    "_assets/_slug_.CDZyhp4f.css": [
     10823,
@@ -598,17 +606,17 @@
     16568,
     "b60fec7f8c274e9e380d93ae84aa282ef0b1163fc8add5b9b5bc574c9d54d890"
    ],
+   "_assets/feed-pellet-production-line.CVHWS98F.css": [
+    225892,
+    "c0bd4bcc3778012a2a62444f0d0527f97928f3ea0ceae17eff46f7e4e5a33138"
+   ],
    "_assets/feed-pellet-production-line.CnYWeXNA.css": [
     7008,
     "a5dc0c43f437d6f5efef990597ef9adade6360bd648baab4b2012a2f69d8dba0"
    ],
-   "_assets/feed-pellet-production-line.CrJnRdsX.css": [
-    10474,
-    "aaae0a303cde0cbb6291dc5fa32d3ac746e8cb43a31cd2f421a43e806070b231"
-   ],
-   "_assets/index.AEeFq3aY.css": [
-    14015,
-    "170c1ea8f526c74aae8a4847b1c39332fb6ad8dc79f18a4eaf79287ae76e3f4f"
+   "_assets/feed-pellet-production-line.DIsjjUFE.css": [
+    35942,
+    "e68cd9ce3000427c38e4ea7a415bc77cb714966710294751d6a7aea10fd35c1b"
    ],
    "_assets/index.BJiUQ93y.css": [
     5734,
@@ -626,10 +634,6 @@
     10635,
     "6fe9546fe665e2d61ea882896c70912dcfb55cf79b83daaabdfe5d4d8c2885be"
    ],
-   "_assets/index.DtmLhUDX.css": [
-    14106,
-    "5508324a976eacf07e99a82aa3945e7c518affce94b0d564e16afab57dc581cf"
-   ],
    "_assets/index.RgW7b8FD.css": [
     4388,
     "fac78d8946f8439ce57829de528d0c637f8d49058a0ebd4499b09516ca31f380"
@@ -642,9 +646,9 @@
     38696,
     "ab2803e0aebfa36ebf08d560093b76a86846edd35be0301735b8a6245346a2ff"
    ],
-   "_assets/linii-granulirovaniya-kombikorma.8rvHDTFr.css": [
-    10553,
-    "21763e8779c884fbde916d984ce98e9fc09a765f3b77ec9425195eea1b4f8f47"
+   "_assets/linii-granulirovaniya-kombikorma.C4LXPL56.css": [
+    31454,
+    "58868a5e65625087c1984181fcf072eac2b10ff02f396ed32bd78cc93f194723"
    ],
    "_assets/linii-granulirovaniya-kombikorma.Uuo0b8_h.css": [
     16718,
@@ -655,24 +659,24 @@
     "6b3e5349e17bf967344f34d7f9a6c6fabd754b07fec0c1f9164627159ff039c2"
    ],
    "ar/feed-pellet-production-line/index.html": [
-    79430,
-    "8cbfa8ef7775827fe0d57e3b78848a923e12a67516c5513982e4d39f93296c83"
+    84805,
+    "3a0ec8052cf7b1ed9c29c0115729b3b69f5684891ca73e6a6ec902f0a9459711"
    ],
    "ar/index.html": [
-    72240,
-    "50a64dc1dba23dc41e2e891b8f937b174d344b237541b03e3a6a836dd5f28bfd"
+    77504,
+    "39f16bc6dd7467aabe62249b3a86e341d51627215c340a6fcaa2bafd34ee4892"
    ],
    "ar/silage-baler-wrapper/index.html": [
-    79399,
-    "7f1f25792a9a91515b35e81d43b61ef72f44a93cb62ba93dd0a292edbe5d1f73"
+    85690,
+    "4f65597a0a3ec1a012d1f1dc73e880661f1bd4a93cc5c4c8b99b9c37b7a1aa1a"
    ],
    "ar/thank-you/index.html": [
-    34089,
-    "310df73ac602b2da7fad781f2e454219a0ecd5676e51c417f1b5354e33464d13"
+    38710,
+    "8031ff3fedcc25b5a1f37caa7e8c501d6e3c2a0b169b75373864a23ec74d5588"
    ],
    "ar/tmr-feed-mixer/index.html": [
-    78262,
-    "0225e6f8475b75c41a41267f065d122cbfadfb3605c3076580908fdc3881cb51"
+    83890,
+    "c46068ee0d344cb750b0e382b4506797eb49c9c531054580e4898586b1e6e176"
    ],
    "cases/india-chaff-dealer-batch/index.html": [
     99936,
@@ -983,24 +987,24 @@
     "0df2a81b4016fe3fefe5a6759a1dd899c135692dc7ea8cbded0cd40551233380"
    ],
    "ru/index.html": [
-    73996,
-    "d5b9284f6eeb85213f3ca37b4ca1ecd906b3b445b122489eeba02dac1499967a"
+    73589,
+    "55959bdb5a8784887e20c3abbbaec02db86fd2e654271e7fe4d29a6112ee6472"
    ],
    "ru/linii-granulirovaniya-kombikorma/index.html": [
-    82031,
-    "5c47fc663cc90081a3947d7a2b2d29341ec776641f3751ff6cd098229d50f06e"
+    78963,
+    "012d76008a0d6e2738a3b598415ca1408a5754fe4223e1bf6cb90ac9af2b8075"
    ],
    "ru/press-podborshchiki-silosa/index.html": [
-    81379,
-    "2a8d9d5d3cdbb1f97870de5351edcd5ce593e31751229ac3910f5c87624c5357"
+    78783,
+    "8b2b69c75d060a20274acdbb8b27e2c14d464ef96058807aaa064da0ea48a14d"
    ],
    "ru/smesiteli-kormorazdatchiki-tmr/index.html": [
-    81396,
-    "66d0450b905aa4a3725596235516ed582af9706dc2be9fe284e6353bf3090f25"
+    78605,
+    "275a2861c30f0e03a47526f548b6f9d19c3ce7a28e3a15851e3da0a21a09e9b0"
    ],
    "ru/thank-you/index.html": [
-    34141,
-    "abf821b2de19a357aa6584a09d931a9870942888d6c96c1b0ebd4b2e385a21b0"
+    36864,
+    "69352e713ca1a69043407c7ebd506907930dafe0b44fd73b737f4e2e6d48c696"
    ],
    "sitemap-0.xml": [
     7598,
@@ -1072,9 +1076,17 @@
     16166,
     "054a20a6dd10268af3efe9fa6de3d0e8a987963a6afa5fed374046d8b678edce"
    ],
+   "_assets/ArLayout.astro_astro_type_script_index_0_lang.DODOQu-g.js": [
+    6044,
+    "7073559de8dfd34decc65c26256b699b003ae4ad51991b6cfbea614be44b6814"
+   ],
    "_assets/Mill.astro_astro_type_script_index_0_lang.DEVEG0ET.js": [
     7315,
     "b6294be871da5ae4f46ddb3f3cd16bde64bf9b91eb4d7f2105e3fc4299dcfb2c"
+   ],
+   "_assets/RuLayout.astro_astro_type_script_index_0_lang.DlwKwfDY.js": [
+    69,
+    "7e137187bcaaeea4c05aaa71e4642161aa3766686e9756fcff3d3a6c460aed46"
    ],
    "_assets/_slug_.CDZyhp4f.css": [
     10823,
@@ -1104,13 +1116,17 @@
     16568,
     "b60fec7f8c274e9e380d93ae84aa282ef0b1163fc8add5b9b5bc574c9d54d890"
    ],
+   "_assets/feed-pellet-production-line.CVHWS98F.css": [
+    225892,
+    "c0bd4bcc3778012a2a62444f0d0527f97928f3ea0ceae17eff46f7e4e5a33138"
+   ],
    "_assets/feed-pellet-production-line.CnYWeXNA.css": [
     7022,
     "2f934c38222bc5b0da02e4ad2774686b368b4b60c683c9a94eb2cc33c4fc5592"
    ],
-   "_assets/feed-pellet-production-line.CrJnRdsX.css": [
-    10474,
-    "aaae0a303cde0cbb6291dc5fa32d3ac746e8cb43a31cd2f421a43e806070b231"
+   "_assets/feed-pellet-production-line.DIsjjUFE.css": [
+    35942,
+    "e68cd9ce3000427c38e4ea7a415bc77cb714966710294751d6a7aea10fd35c1b"
    ],
    "_assets/index.BECGx6Pp.css": [
     26866,
@@ -1119,10 +1135,6 @@
    "_assets/index.C0NBamM2.css": [
     5748,
     "76552a3dc7c3486e482ff8af448ebc28b26c67cca25665d54236cfddae1085d4"
-   ],
-   "_assets/index.C0i8-b_V.css": [
-    14029,
-    "058a37a9c15e0b58989634a888c5d2f72697c88a6dc427ef92b95d847f0174da"
    ],
    "_assets/index.D-VCes1C.css": [
     31884,
@@ -1140,17 +1152,13 @@
     6067,
     "078b8fcfd80cc23a0dedab947a9ab53600297dac6321825c1dd1d7d33dc56f3c"
    ],
-   "_assets/index.gurbkH2o.css": [
-    14120,
-    "19361f824aa742b1ea5e31dc08a42402bf80a85573064ba48f2920045f89938e"
-   ],
    "_assets/inner.Dqye5qEW.css": [
     38696,
     "ab2803e0aebfa36ebf08d560093b76a86846edd35be0301735b8a6245346a2ff"
    ],
-   "_assets/linii-granulirovaniya-kombikorma.8rvHDTFr.css": [
-    10553,
-    "21763e8779c884fbde916d984ce98e9fc09a765f3b77ec9425195eea1b4f8f47"
+   "_assets/linii-granulirovaniya-kombikorma.C4LXPL56.css": [
+    31454,
+    "58868a5e65625087c1984181fcf072eac2b10ff02f396ed32bd78cc93f194723"
    ],
    "_assets/linii-granulirovaniya-kombikorma.Uuo0b8_h.css": [
     16718,
@@ -1161,24 +1169,24 @@
     "cadd028c7d2f21ac979e6728c3c2a364f8fec969716bc595132429910d1069be"
    ],
    "ar/feed-pellet-production-line/index.html": [
-    80880,
-    "5ca6fe0be810ea7c9ad24dd87ec13506f684ba1f1d16b10fec1445de7d22dcb0"
+    86801,
+    "9862cab59b40bb08ff44fe225099114cb8f789ec66c40395fc8276647490db45"
    ],
    "ar/index.html": [
-    73542,
-    "b061ab6f065ab04b4cc3906fa42b9807b1d2ce207adbfc8783f31cb6a4fb4f56"
+    79520,
+    "56f50951d00b0ec6de5ae44f5aa5aad2b5fee4db30aac5ef8ee744203b958fff"
    ],
    "ar/silage-baler-wrapper/index.html": [
-    80835,
-    "8b9d151f66ae702286668e93b510ee9bb85be173acbb726692d668d35c3a9af3"
+    87672,
+    "49fba987313ed3dcfc3942bbbf4c85a463d88453c94dcad080f35453a00969bf"
    ],
    "ar/thank-you/index.html": [
-    34855,
-    "ba3488d4ba8590eae256ab418638d371db80918955ab469207da311cc0007b35"
+    40064,
+    "eb653ce7387929742603cacc3660874d80cdf59755035cb7e7c4b104c80c5798"
    ],
    "ar/tmr-feed-mixer/index.html": [
-    79698,
-    "72495f53eebc811218fe5427d210680472522cbe1ffb8813a7b19c28f67a1ad6"
+    85872,
+    "d18f2d20e3c4ebec632ffaf071113e89b0148bf65b37cc3a7d963a1208236122"
    ],
    "cases/india-chaff-dealer-batch/index.html": [
     103252,
@@ -1489,24 +1497,24 @@
     "1f1bbb04da46126bdb209d50509c40b87d4c6721e2c6036002c2804732eb2248"
    ],
    "ru/index.html": [
-    75298,
-    "eca6caf438d6ab8c347ea1d1ae6d27984461218d790ae5b7712614a4625b76d2"
+    75605,
+    "4a9e3161265bc88be194b6c1a8341ad8cf637da9c73cd35002cd5c9d8755d60b"
    ],
    "ru/linii-granulirovaniya-kombikorma/index.html": [
-    83481,
-    "5d1486fa4d351bacc7051b7d341ee696803147bfb703a30966ea0649cf253daa"
+    80959,
+    "7df07dbca4e4f051fdb34292b2ed35fd2fb52cd5f23cf8e795d8a261f9a9d927"
    ],
    "ru/press-podborshchiki-silosa/index.html": [
-    82815,
-    "b558bd820fb3c08f4b7bca3ceda001b0fb6bc3f2c03c4013037aa3c541c1314b"
+    80765,
+    "ee9f9c11dc3c76e492c91fea32b545b01631a8d29bc40d739aed09767f645b12"
    ],
    "ru/smesiteli-kormorazdatchiki-tmr/index.html": [
-    82832,
-    "81449abe4322f2a1f352a23346a38ad7c4d15eb6f659e80b1ee632fdb1379710"
+    80587,
+    "846a3d9fc68ce976e8108bc35aafa14ca2c42ef7ab72f228ee137bad9ce071b8"
    ],
    "ru/thank-you/index.html": [
-    34907,
-    "e4c58d69d06bd1271844bea39d2c9be8809ed7baec3d5574c15e3fa452b9934d"
+    38218,
+    "8823ec61ba1ac1863c402fea099466bd19b7269adc5b5188ad9eb5aef2dd02bc"
    ],
    "sitemap-0.xml": [
     9272,
