@@ -309,6 +309,7 @@ textarea.field{resize:vertical;min-block-size:115px}
 .site-footer{background:var(--ink);padding-block:52px 28px;color:#e2ebf1;font-size:13.5px;line-height:1.6}
 [dir=rtl] .site-footer{font-size:15px;line-height:1.8}
 .footer-grid{display:grid;grid-template-columns:1.22fr 1fr 1fr 1fr;gap:clamp(24px,3vw,54px)}
+.footer-logo img{inline-size:136px}
 .footer-desc{margin-block:16px;color:#cad6e0}
 .footer-socials{display:block;color:#dae4ee}
 .footer-socials a[download]{display:block;margin-block-start:9px;font-size:13px}

@@ -1,4 +1,5 @@
 ---
+import { imgSize } from '../../utils/img';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageBanner from '../../components/PageBanner.astro';
 import { SITE, PRODUCT_CATEGORIES, ALL_PRODUCTS, whatsappUrl } from '../../data/site';
@@ -22,7 +23,7 @@ const waDirect = whatsappUrl('machinery specifications and quotation');
         <div><span>Sales &amp; Quotations Email</span><a href={`mailto:${SITE.email}`}>{SITE.email}</a></div>
         <div><span>Factory Headquarters</span><strong>{SITE.address}</strong></div>
       </div>
-      <img src="/images/company/aerial-campus-east.webp" alt="Factory Headquarters" fetchpriority="high" />
+      <img src="/images/company/aerial-campus-east.webp" {...imgSize('/images/company/aerial-campus-east.webp')} alt="Factory Headquarters" fetchpriority="high" />
     </div>
     <div class="v-contactform">
       <h2>Send Your Machinery Requirements</h2>

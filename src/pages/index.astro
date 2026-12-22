@@ -26,6 +26,7 @@ const unsent=form.unsentNotice;
   activeNav="home"
   hideFloating
 >
+  <link slot="preload" rel="preload" as="image" href="/images/cutaway/land.webp" media="(aspect-ratio > 7/10)" fetchpriority="high" />
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
   <Mill />
   <Applications />

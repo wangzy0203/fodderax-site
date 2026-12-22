@@ -191,8 +191,8 @@ const seoDesc = clampDesc(item.summary, 154);
       </div>
       <div class="gal-grid">
         {gallery.map(photo => (
-          <button type="button" class="gal-btn" data-case-zoom={photo.src} aria-haspopup="dialog">
-            <img src={photo.thumb} alt={photo.label} loading="lazy" decoding="async" />
+          <button type="button" class="gal-btn" data-case-zoom={photo.src} data-width={imgSize(photo.src).width} data-height={imgSize(photo.src).height} aria-haspopup="dialog">
+            <img src={photo.thumb} {...imgSize(photo.thumb)} alt={photo.label} loading="lazy" decoding="async" />
           </button>
         ))}
       </div>
@@ -246,7 +246,7 @@ const seoDesc = clampDesc(item.summary, 154);
   <dialog class="lb-backdrop" id="caseLightbox" aria-labelledby="gallery-heading">
     <div class="lb-box">
       <button type="button" class="lb-close" id="caseLbClose" autofocus aria-label="Close photo">✕</button>
-      <img id="caseLbImg" src={gallery[0].src} alt="" />
+      <img id="caseLbImg" src={gallery[0].src} {...imgSize(gallery[0].src)} alt="" loading="lazy" decoding="async" />
       <div class="gallery-navigation">
         <button type="button" aria-label={content.controls.previousImage} data-step="-1">←</button>
         <span aria-live="polite"></span>
@@ -274,7 +274,14 @@ const seoDesc = clampDesc(item.summary, 154);
     index=(i+thumbs.length)%thumbs.length;
     const thumb=thumbs[index];
     const image=thumb.querySelector('img')!;
-    photo.onerror=()=>{photo.onerror=null;photo.src=image.src;};
+    photo.onerror=()=>{
+      photo.onerror=null;
+      photo.width=Number(image.getAttribute('width'));
+      photo.height=Number(image.getAttribute('height'));
+      photo.src=image.src;
+    };
+    photo.width=Number(thumb.dataset.width);
+    photo.height=Number(thumb.dataset.height);
     photo.alt=image.alt;
     photo.src=thumb.dataset.caseZoom!;
     lb.querySelector('span')!.textContent=`${index+1} / ${thumbs.length} · ${image.alt}`;

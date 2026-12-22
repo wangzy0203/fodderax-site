@@ -145,8 +145,6 @@ const filters = ["All", "Workshop Floor Overview", "Ring-Die Pellet Mill", "Show
 <BaseLayout pageClass="t4 page-A" title={title} description={description}
   activeNav="about" quoteContext="Factory Audit / Company Inquiry">
   <Fragment slot="head">
-    <link rel="preload" as="image" type="image/webp" href={hero.src} imagesrcset={heroSet}
-      imagesizes={heroSizes} fetchpriority="high" />
     <script type="application/ld+json" set:html={JSON.stringify(about)} />
     <script type="application/ld+json" set:html={JSON.stringify(breadcrumb)} />
     <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />

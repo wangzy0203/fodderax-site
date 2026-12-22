@@ -32,6 +32,9 @@ class Links(HTMLParser):
         super().__init__();self.visit=check
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
+        if tag=='img':
+            need(all(re.fullmatch(r'[1-9][0-9]*',a.get(k) or '') for k in ('width','height')),
+                 'image dimensions '+str(a.get('src')))
         for k,v in attrs:
             if not v:continue
             if k in ('href','src','action','poster'):self.visit(v,tag=='form' and k=='action')
@@ -68,11 +71,13 @@ def scan(root,site,c):
             for loc in ET.fromstring(s).iterfind('.//{*}loc'):
                 need(loc.text.startswith(domain+base+'/'),'sitemap origin');link(loc.text)
         if name in ('llms.txt','llms-full.txt'):
+            prefix=domain+base+'/'
             for k in c['books']:
-                ref=domain+base+'/'+k
-                need(s.count(ref)==1,'book links');link(ref)
+                need(s.count(prefix+k)==1,'book links')
+            for ref in re.findall(re.escape(prefix)+r'[^\s)\]]*',s):
+                link(ref.rstrip('.,'))
     want={f'{video}/{i:02d}-{v}p.mp4' for i in range(1,7) for v in (720,1080)} if site=='main' else set()
-    need(html==99 and movies==want and set(c['books']+c['mill'])<=set(seen),'coverage')
+    need(html==100 and movies==want and set(c['books']+c['mill'])<=set(seen),'coverage')
     mismatch=[k for k in texts if texts[k]!=normalized[k]]
     need(not mismatch,'text drift '+str(mismatch[:3]))
     print(json.dumps(dict(site=site,html=html,text=len(texts),references=len(seen),unique=len(set(seen)),form_actions=seen.count('api/inquiry.php'),

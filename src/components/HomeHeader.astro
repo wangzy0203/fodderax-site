@@ -45,7 +45,7 @@ const top = featured.map(machine);
 <header class="site-header" id="siteHeader" data-inner={activeNav !== 'home' || undefined}>
   <div class="container header-inner">
     <a href="/" class="brand-logo" aria-label="Fodderax Home">
-      <img src="/images/brand/logo-light.png" alt={nav.brandLogoAlt} width="142" height="40" />
+      <img src="/images/brand/logo-light.png" alt={nav.brandLogoAlt} width="360" height="101" />
     </a>
 
     <nav class="main-nav" aria-label="Primary navigation">
@@ -89,7 +89,7 @@ const top = featured.map(machine);
           <div class="mega-grid">
             {top.map(({item,label,code,name}) => (
               <a href={`/products/${item.slug}/`} aria-label={label}>
-                <img src={item.hero} alt="" {...imgSize(item.hero)} loading="lazy" />
+                <img src={item.hero} alt="" {...imgSize(item.hero)} loading="lazy" decoding="async" />
                 <span><b>{code}</b> {name}</span>
               </a>
             ))}
@@ -177,7 +177,7 @@ const top = featured.map(machine);
   <div class="drawer-panel" role="dialog" aria-modal="true" aria-label={mobile.dialogAriaLabel}>
     <div class="drawer-head">
       <a href="/" class="brand-logo">
-        <img src="/images/brand/logo-light.png" alt={nav.brandLogoAlt} width="116" height="33" />
+        <img src="/images/brand/logo-light.png" alt={nav.brandLogoAlt} width="360" height="101" loading="lazy" decoding="async" />
       </a>
       <button type="button" class="icon-btn" aria-label={actions.closeMenuAriaLabel} data-close-drawer>✕</button>
     </div>
@@ -239,7 +239,7 @@ const top = featured.map(machine);
   </div>
 </div>
 
-<script define:vars={{ formerNotice, searchItems, search }}>
+<script type="module" define:vars={{ formerNotice, searchItems, search }}>
   (() => {
     const langBtn = document.querySelector('[data-lang-toggle]');
     const langWrap = langBtn?.closest('.lang-wrap');

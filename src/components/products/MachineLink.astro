@@ -1,15 +1,19 @@
 ---
 import { machine } from '../../data/catalogue';
 import { lookup } from '../../data/productLookup';
-import { imgSize } from '../../utils/img';
+import { cardSource, imgSize } from '../../utils/img';
 interface Props { slug:string; featured?:boolean }
 const { slug, featured=false } = Astro.props;
 const { item, label, code, name } = machine(slug);
+const small = cardSource(item.hero);
 const keys = [label, item.title, item.summarySpec, ...lookup(slug), ...item.pills].join(' ').toLowerCase();
 ---
 <article class:list={[!featured && 'v-compact']} data-lookup={slug} data-filter-text={keys}>
   <a href={`/products/${slug}/`} aria-label={label}>
-    <div><img src={item.hero} alt="" {...imgSize(item.hero)} loading={featured?'eager':'lazy'} decoding="async" /></div>
+    <picture>
+      {small && <source {...small} />}
+      <img src={item.hero} alt="" {...imgSize(item.hero)} loading="lazy" decoding="async" />
+    </picture>
     <section><b>{code}</b> <span>{name}</span></section>
     <i aria-hidden="true">↗</i>
   </a>

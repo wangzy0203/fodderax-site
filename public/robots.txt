@@ -1,74 +1,92 @@
 User-agent: *
-Allow: /
 Disallow: /api/
+Disallow: /404.html
 Disallow: /thank-you/
 Disallow: /ru/thank-you/
 Disallow: /ar/thank-you/
 Disallow: /t00-global/
 Disallow: /lp/
+Allow: /
 
 # Welcome AI search and generative engine crawlers to read public product & guide pages
 User-agent: GPTBot
-Allow: /
 Disallow: /api/
+Disallow: /404.html
 Disallow: /thank-you/
 Disallow: /ru/thank-you/
 Disallow: /ar/thank-you/
 Disallow: /t00-global/
 Disallow: /lp/
+Allow: /
 
 User-agent: OAI-SearchBot
-Allow: /
 Disallow: /api/
+Disallow: /404.html
 Disallow: /thank-you/
 Disallow: /ru/thank-you/
 Disallow: /ar/thank-you/
 Disallow: /t00-global/
 Disallow: /lp/
+Allow: /
 
 User-agent: ChatGPT-User
-Allow: /
 Disallow: /api/
+Disallow: /404.html
 Disallow: /thank-you/
 Disallow: /ru/thank-you/
 Disallow: /ar/thank-you/
 Disallow: /t00-global/
 Disallow: /lp/
+Allow: /
 
 User-agent: PerplexityBot
-Allow: /
 Disallow: /api/
+Disallow: /404.html
 Disallow: /thank-you/
 Disallow: /ru/thank-you/
 Disallow: /ar/thank-you/
 Disallow: /t00-global/
 Disallow: /lp/
+Allow: /
 
 User-agent: ClaudeBot
-Allow: /
 Disallow: /api/
+Disallow: /404.html
 Disallow: /thank-you/
 Disallow: /ru/thank-you/
 Disallow: /ar/thank-you/
 Disallow: /t00-global/
 Disallow: /lp/
+Allow: /
 
 User-agent: Google-Extended
-Allow: /
 Disallow: /api/
+Disallow: /404.html
 Disallow: /thank-you/
 Disallow: /ru/thank-you/
 Disallow: /ar/thank-you/
 Disallow: /t00-global/
 Disallow: /lp/
+Allow: /
 
 User-agent: Bingbot
-Allow: /
 Disallow: /api/
+Disallow: /404.html
 Disallow: /thank-you/
 Disallow: /ru/thank-you/
 Disallow: /ar/thank-you/
 Disallow: /t00-global/
 Disallow: /lp/
+Allow: /
+
+User-agent: Yandex
+Disallow: /api/
+Disallow: /404.html
+Disallow: /thank-you/
+Disallow: /ru/thank-you/
+Disallow: /ar/thank-you/
+Disallow: /t00-global/
+Disallow: /lp/
+Allow: /
 
 Sitemap: https://www.fodderax.com/sitemap-index.xml

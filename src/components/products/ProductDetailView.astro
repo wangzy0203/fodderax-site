@@ -135,7 +135,7 @@ const seoDesc = (descriptions as Record<string, string>)[product.slug] || produc
               <img src={g.src} alt={g.label} {...imgSize(g.src)} loading="lazy" decoding="async" />
             </button>
             {idx === 0 && film && <button type="button" hidden data-film-trigger={film.key} aria-controls={"machine-"+film.key} aria-label={film.ui.watch+" · "+film.title} aria-haspopup="dialog">
-              <img src={g.src} alt="" width="160" height="90" loading="lazy" />
+              <img src={g.src} alt="" {...imgSize(g.src)} loading="lazy" decoding="async" />
               <span aria-hidden="true">▶ 3D</span>
             </button>}
           </>))}
@@ -498,7 +498,7 @@ const seoDesc = (descriptions as Record<string, string>)[product.slug] || produc
         <strong id="pdZoomCap"></strong>
         <button type="button" class="zoom-close" id="pdZoomClose" aria-label="Close">✕</button>
       </div>
-      <img id="pdZoomImg" src={gallery[0].src} alt="" />
+      <img id="pdZoomImg" src={gallery[0].src} {...imgSize(gallery[0].src)} alt="" loading="lazy" decoding="async" />
     </div>
   </div>
 </BaseLayout>
@@ -523,6 +523,8 @@ const seoDesc = (descriptions as Record<string, string>)[product.slug] || produc
         const cap = btn.getAttribute('data-gal-cap') || '';
         const isCutout = btn.getAttribute('data-gal-cutout') === '1';
         if (mainImg) {
+          const thumb = btn.querySelector('img')!;
+          for (const attr of ['width', 'height']) mainImg.setAttribute(attr, thumb.getAttribute(attr)!);
           mainImg.setAttribute('src', src);
           mainImg.setAttribute('alt', cap);
         }
@@ -537,6 +539,7 @@ const seoDesc = (descriptions as Record<string, string>)[product.slug] || produc
     const zCap = document.getElementById('pdZoomCap');
     mainStage?.addEventListener('click', () => {
       if (!zm || !zImg || !zCap || !mainImg) return;
+      for (const attr of ['width', 'height']) zImg.setAttribute(attr, mainImg.getAttribute(attr)!);
       zImg.setAttribute('src', mainImg.getAttribute('src') || '');
       zImg.setAttribute('alt', mainImg.getAttribute('alt') || '');
       zCap.textContent = mainCap?.textContent || '';

@@ -45,8 +45,12 @@
   clip-path: none;
   filter: drop-shadow(1px 1.5px 1px #06193342);
 }
+/* Initial 27% cut in cameras.json coordinates, before cut.ts starts. */
 .seam {
   position: absolute;
+  left: 50.37705%;
+  top: 13.45464%;
+  height: 76.36391%;
   width: 2px;
   background: white;
   box-shadow: 0 0 10px #12395e66;
@@ -253,6 +257,11 @@
     width: 49.31%;
     top: 38.69%;
     height: 51.08%;
+  }
+  .seam {
+    left: 39.88098%;
+    top: 40.61722%;
+    height: 48.91627%;
   }
   .die-target {
     width: 12%;

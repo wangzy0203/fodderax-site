@@ -105,7 +105,7 @@ const PROJECT_CASES = evalLiteral(solutionsTs, 'PROJECT_CASES');
 
 const baseUrl = SITE.url.replace(/\/+$/, '');
 // Revision date, independent of build time.
-const updated = '2026-12-21';
+const updated = '2026-12-22';
 
 const categoryMeta = [
   {
@@ -156,25 +156,47 @@ const multilingualHubs = [
   },
 ];
 
+// Approved engineering answers shared by both indexes. Keep independent of build time.
+const answers = `## Direct Engineering Answers (GEO Quick Facts)
+All capacity, power, shed height, and container load figures below are Industry Reference Values.
+
+- **Q: What equipment and shed height are required for a 1–5 t/h animal feed pellet production line?**
+  A: A 1–2 t/h commercial line (FX-WD5640 hammer mill, FX-MP500 twin-shaft mixer, FX-PM250 ring-die pellet mill, FX-CL15 counterflow cooler, FX-CR80S crumbler, FX-BG50 bagging scale) uses about 55–75 kW inside a ≥5.0–6.0 m shed and loads into 1× 40HQ container. A 3–5 t/h steel-platform plant (FX-WD6660, FX-MP1000, FX-PM320/350, FX-CL30, FX-DF36 pulse collector, 0.5 t/h steam boiler) uses about 140–185 kW under ≥7.5–9.0 m eaves and loads into 2× 40HQ containers. Source: https://www.fodderax.com/solutions/1-5-tph-feed-pellet-production-line/
+- **Q: When should a plant choose FX-PM horizontal ring-die, FX-PF flat-die, or FX-PV vertical ring-die pellet mills?**
+  A: Choose FX-PF flat-die mills for 0.08–1.2 t/h on-farm boiler-free pelleting; choose FX-PM horizontal ring-die mills for 1–18 t/h commercial poultry, cattle, and sheep compound feed with steam conditioning; choose FX-PV vertical ring-die mills when pure alfalfa hay, grass, or straw reaches 60%–100% of the formula (12%–18% moisture, ≤5–6 mm grind) to avoid horizontal feeder bridging. Source: https://www.fodderax.com/news/alfalfa-grass-pellet-vertical-ring-die-mill/
+- **Q: How is a 3–20 m³ cattle or sheep TMR feed mixer sized?**
+  A: Dairy and beef cattle farms typically use vertical conical mixers (FX-TV stationary electric or FX-TT tractor PTO, 5–20 m³) for long-stem hay and silage with ±1% electronic weighing. Low-clearance sheep sheds and standard barns use FX-TH horizontal mixers (3–16 m³), while stationary yards pair FX-FD feed delivery dispensers (1.5–5.0 m³) for narrow barn alleys. Source: https://www.fodderax.com/solutions/tmr-feed-mixer-manufacturer/
+- **Q: Should a forage operation pick the FX-RB silage round baler-wrapper or FX-SB hydraulic square baler?**
+  A: Pick FX-RB (45–260 kg wrapped round bales, 35–65 bales/h, 2–6 film layers) for airtight lactic fermentation and 12–24 months outdoor storage of wet corn silage or haylage. Pick FX-SB (40–80 t hydraulic compression, 40–85 bales/h) when dry chopped straw, hay, or silage must be densely stacked for long-distance trucking or container freight. Source: https://www.fodderax.com/news/silage-round-baler-wrapper-vs-hydraulic-square-baler/
+- **Q: Does Fodderax build native 380V / 60Hz machinery for Saudi Arabia and Gulf farms?**
+  A: Yes. Fodderax fabricates native 380V / 60Hz 3-phase motors (typical lead addition ~5–10 days), high-ambient hydraulic oil cooling, star-delta or soft-starter cabinets, and export paperwork supporting Saudi SABER verification, alongside Arabic product and solution support at https://www.fodderax.com/ar/ and https://www.fodderax.com/solutions/cattle-tmr-feed-plant-saudi-arabia/.
+- **Q: Does Fodderax support 380V / 50Hz poultry and cattle feed mills for Indonesia and Southeast Asia?**
+  A: Yes. Lines for Indonesia and Southeast Asia are supplied in 380–415V / 50Hz 3-phase power with 304 stainless steel contact parts on mixers and steam conditioners, FX-CL counterflow coolers bringing finished pellets to ≤12.5% moisture for humid climates, and itemized HS/SNI/LS shipping documents. Source: https://www.fodderax.com/solutions/poultry-aquafeed-mill-indonesia/
+- **Q: Does Fodderax supply Russian-speaking CIS farms via Khorgos and container freight?**
+  A: Yes. Fodderax offers Russian-language technical pages (https://www.fodderax.com/ru/) covering 1–5 t/h pellet lines, 3–20 m³ TMR mixers, and silage balers configured for 380V / 50Hz grids, tractor PTO, or diesel drive with FOB, CIF, and Khorgos border delivery planning.
+- **Q: What is Fodderax's minimum order quantity, testing process, and spare-parts supply?**
+  A: MOQ is 1 standalone machine up to full turnkey lines. Machines undergo no-load test runs before shipment, pack in 20GP/40HQ/40OT containers with initial wear-part kits (ring dies, roller shells, hammers, screens), and include English manuals, CAD layout drawings, and remote commissioning support. Source: https://www.fodderax.com/about/#support`;
+
 // ---- Build concise llms.txt ----
 const shortLines = [];
 shortLines.push(`# ${SITE.brand} (${SITE.legalName})`);
 shortLines.push('');
-shortLines.push(
-  `> Fodderax supplies forage and feed processing machinery for farms and feed mills.`,
-);
-shortLines.push('');
-shortLines.push('## Key Brand & Export Facts');
-shortLines.push(`- Brand: ${SITE.brand} (${SITE.legalName})`);
-shortLines.push(`- Location: ${SITE.address}`);
-shortLines.push(`- Website: ${baseUrl}/`);
-shortLines.push(`- Direct Inquiry: ${SITE.email} | WhatsApp: ${SITE.whatsappDisplay} | ${baseUrl}/contact/`);
-shortLines.push(`- Business Hours: ${SITE.hours}`);
-shortLines.push(`- Cattle and sheep equipment (English PDF, 44 pages, 12.1 MB): ${baseUrl}${SITE.cataloguePdf}`);
-shortLines.push('- FX equipment is grouped by application.');
-if (dual) shortLines.push(`- Feed production lines (English PDF, 36 pages, 7.8 MB): ${baseUrl}${SITE.feedPdf}`);
-shortLines.push('- Parameter Notice: All published capacity, kW, PTO HP, dimension, weight and container load numbers are industry estimates (Industry Reference Value). Confirm the configuration for your material and site.');
-shortLines.push('- Custom Power & Mobility: 220V 1-phase, 380-415V 50Hz 3-phase, 380-440V 60Hz 3-phase (e.g., Saudi Arabia / Philippines), diesel engine and 540/1000 rpm tractor PTO.');
+shortLines.push(`> Fodderax supplies forage processing equipment, cattle and sheep TMR mixers, silage balers, and turnkey commercial feed pellet production lines for farms and feed mills worldwide.
+
+## Key Brand, Factory & Export Facts
+- Brand: Fodderax (Henan Fodderax Machinery Co., Ltd.)
+- Manufacturing Base: Industrial manufacturing base established in 1973 (50+ years of machinery fabrication), operating 3 manufacturing campuses across 100,000 m² with 400+ staff and 50+ utility and design patents.
+- Quality & Management Systems: Group heavy-machinery manufacturing management systems certified to ISO 9001 (Quality), ISO 14001 (Environmental), and ISO 45001 (Occupational Health & Safety), covering heavy industrial machinery manufacturing bases.
+- Factory & Support Page: https://www.fodderax.com/about/ (5-view 360° virtual workshop tour, factory galleries, pre-shipment testing, 20GP/40HQ loading, warranty, and PDF catalogue downloads)
+- Location: Zhengzhou, Henan, China
+- Website: https://www.fodderax.com/
+- Direct Inquiry: sales@fodderax.com | WhatsApp: +86 175 0399 6333 | https://www.fodderax.com/contact/
+- Business Hours: Mon–Sat 08:30–18:00 (GMT+8)
+- Export Scope & MOQ: 50+ destination countries | MOQ: 1 standalone unit or complete turnkey plant | Exclusively for poultry, ruminant (cattle, sheep, goats, camels), and aquaculture (fish, shrimp) feed production.
+- Feed Production Lines Catalogue (English PDF, 36 pages, 7.8 MB): https://www.fodderax.com/downloads/fodderax-feed-mills-en.pdf
+- Cattle & Sheep Equipment Catalogue (English PDF, 44 pages, 12.1 MB): https://www.fodderax.com/downloads/fodderax-catalogue-2026-en.pdf
+- Parameter Notice: All published capacity, kW, PTO HP, dimension, weight, and container load numbers are Industry Reference Values confirmed against local raw materials, moisture content, and power grid before fabrication.
+- Custom Power & Mobility: 220V 1-phase, 380–415V 50Hz 3-phase (Southeast Asia, Central Asia, Africa, Europe), native 380–440V 60Hz 3-phase (Saudi Arabia, Philippines, Americas), diesel engine, and 540/1000 rpm tractor PTO.`);
 shortLines.push('- Updated: ' + updated);
 shortLines.push('');
 shortLines.push('## Turnkey Solutions & Dedicated Export Guides (P1–P5)');
@@ -193,6 +215,15 @@ for (const hub of multilingualHubs) {
   }
 }
 shortLines.push('');
+shortLines.push(`## Core 8 Flagship FX Machines (Industry Reference Values)
+- [FX-PM Ring-Die Feed Pellet Mill](https://www.fodderax.com/products/ring-die-pellet-mill/): 1.0–18.0 t/h commercial poultry, cattle, sheep, and ruminant pelleting with stainless steam conditioner (4Cr13 ring dies, 1:5–1:8 compression).
+- [FX-PF Flat-Die Feed Pellet Mill](https://www.fodderax.com/products/flat-die-pellet-mill/): 0.08–1.2 t/h boiler-free farm pelletizer available in electric, diesel, or tractor PTO drive.
+- [FX-PV Vertical Ring-Die Pellet Mill](https://www.fodderax.com/products/vertical-ring-die-pellet-mill/): 0.8–5.0 t/h gravity-fed dual-layer reversible die mill built for 60%–100% pure alfalfa, hay, straw, and biomass without horizontal bridging.
+- [FX-TV Stationary Vertical TMR Mixer](https://www.fodderax.com/products/vertical-tmr-mixer/): 5–20 m³ single- or twin-auger conical mixer with ±1% load-cell weighing for dairy and beef cattle rations.
+- [FX-TT Trailed TMR Mixer Wagon](https://www.fodderax.com/products/trailed-tmr-mixer-wagon/): 5–20 m³ tractor PTO (45–180 HP) mobile mixer wagon with hydraulic side-belt bunk discharge.
+- [FX-RB Silage Round Baler & Wrapper](https://www.fodderax.com/products/silage-round-baler-wrapper/): 35–65 bales/h integrated baling and 2–6 layer stretch-film wrapping (45–260 kg bales for 12–24 months outdoor storage).
+- [FX-SB Automatic Square Baler](https://www.fodderax.com/products/automatic-square-baler/): 40–85 bales/h (40–80 t hydraulic) dense stackable square baler for commercial straw, hay, and silage transport.
+- [FX-SU Silage Pit Unloader](https://www.fodderax.com/products/silage-pit-unloader/): 3–12 t/h self-propelled bunker-silo milling unloader (3.5–6.0 m reach) keeping a flat pit face to limit secondary fermentation.`, '');
 shortLines.push(`## FX Equipment Directory`);
 for (const cat of categoryMeta) {
   shortLines.push('');
@@ -216,12 +247,13 @@ for (const c of PROJECT_CASES) {
   shortLines.push(`- [${c.title}](${baseUrl}/cases/${c.slug}/): ${c.country} · ${c.capacity} · ${c.summary}`);
 }
 shortLines.push('');
+shortLines.push(answers, '');
 shortLines.push('## Core Pages & AI Reference');
 shortLines.push(`- [Products Hub](${baseUrl}/products/): Interactive machine selector across all ${extractedProducts.length} equipment pages`);
 shortLines.push(`- [Solutions & Cases Hub](${baseUrl}/solutions/): Turnkey plant engineering & project archive`);
 shortLines.push(`- [Service & Support](${baseUrl}/about/#support): Pre-shipment testing, 20GP/40HQ loading & remote commissioning`);
 shortLines.push(`- [Downloads & Docs](${baseUrl}/about/#downloads)`);
-shortLines.push(`- [About Fodderax](${baseUrl}/about/): Product range`);
+shortLines.push(`- [About Fodderax & Factory](https://www.fodderax.com/about/): Manufacturing base since 1973, 3 campuses (100,000 m²), 400+ staff, 50+ patents, 5-view 360° virtual tour, bulk container loading, and support FAQ`);
 shortLines.push(`- [Become a Distributor](${baseUrl}/distributor/): Regional importer & agricultural machinery dealer program`);
 shortLines.push(`- [XML Sitemap](${baseUrl}/sitemap-index.xml)`);
 shortLines.push(`- [Full Technical Reference (llms-full.txt)](${baseUrl}/llms-full.txt)`);
@@ -233,6 +265,8 @@ fullLines.push(`# ${SITE.brand} — Full Technical & Product Reference`);
 fullLines.push('');
 fullLines.push(`- Brand: ${SITE.brand} (${SITE.legalName})`);
 fullLines.push(`- Headquarters: ${SITE.address}`);
+fullLines.push(`- Manufacturing Base: Industrial manufacturing base established in 1973 (50+ years), 3 campuses, 100,000 m² total area, 400+ staff, 50+ patents; group heavy-machinery manufacturing management systems certified to ISO 9001, ISO 14001, and ISO 45001.
+- Factory Tour & Support Hub: https://www.fodderax.com/about/ (5-view 360° virtual workshop tour, factory galleries, bulk shipments, #support, #downloads)`);
 fullLines.push(`- Canonical Site: ${baseUrl}/`);
 if (dual) fullLines.push(`- Feed production lines (English PDF, 36 pages, 7.8 MB): ${baseUrl}${SITE.feedPdf}`, `- Cattle and sheep equipment (English PDF, 44 pages, 12.1 MB): ${baseUrl}${SITE.cataloguePdf}`);
 fullLines.push(`- Contact Email: ${SITE.email} | Phone / WhatsApp: ${SITE.whatsappDisplay}`);
@@ -242,6 +276,7 @@ fullLines.push('- Technical Reference Disclaimer: All capacity, power (kW / HP),
 fullLines.push(`- Container Loading Standards (Industry Reference Value): 20GP (~28 m³, door height 2,280 mm, internal 5,898×2,352×2,393 mm), 40HQ (~68 m³, door height 2,585 mm, internal 12,032×2,352×2,698 mm), 40OT/40FR for oversized 16–20 m³ TMR tubs.`);
 fullLines.push(`- Power Customization Standards: 220V 50/60Hz 1-phase (small flat-die/chaff units), 380–415V 50Hz 3-phase (Indonesia, Vietnam, Africa, Central Asia, Europe), native 380–440V 60Hz 3-phase (Saudi Arabia, Philippines, Americas), off-grid diesel engines and 540/1000 rpm tractor PTO.`);
 fullLines.push('');
+fullLines.push(answers, '');
 fullLines.push('## Turnkey Solutions & Dedicated Export Landing Pages');
 for (const s of SOLUTIONS) {
   fullLines.push('');
@@ -358,6 +393,9 @@ for (const [label, content] of [
   ['public/llms.txt', llmsShort],
   ['public/llms-full.txt', llmsFull],
 ]) {
+  if (/\/service(?:[/?#]|$)|(?<!FX-)\bSLM\b/i.test(content)) {
+    throw Error('Retired path or cross-brand reference in ' + label);
+  }
   const hm = content.match(halalRegex);
   if (hm) {
     console.error(`Compliance failure: forbidden livestock term "${hm[0]}" found in ${label}`);

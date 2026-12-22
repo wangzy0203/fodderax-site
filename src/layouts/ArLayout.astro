@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import '../styles/locale.css';
-import '../styles/locale-ar.css';
+import arabicFace from '../styles/locale-ar.css?url';
 import { profiles } from '../components/home/socials';
 import { navigation, renderLocale, localText } from '../scripts/locale-page';
 import {native} from '../scripts/locale-text';
@@ -162,6 +162,13 @@ const content = renderLocale(await Astro.slots.render('default'), {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href="/fonts/Figtree-VF.ttf" as="font" type="font/ttf" crossorigin fetchpriority="high" />
+    <link rel="preload" href={arabicFace} as="style" fetchpriority="high" />
+    <link rel="stylesheet" href={arabicFace} fetchpriority="high" />
+    <script is:inline>
+      // Start decoding the embedded face before layout, including on pages with a Latin logo.
+      document.fonts?.load('17px "Noto Sans Arabic"', '\u0627').catch(() => {});
+    </script>
     <title>{title}</title>
     <meta name="description" content={description} />
     {!noindex && <link rel="canonical" href={canonicalUrl} />}
@@ -197,7 +204,7 @@ const content = renderLocale(await Astro.slots.render('default'), {
     <header class="site-header" id="siteHeader">
       <div class="container header-inner">
         <a href="/ar/" class="brand-logo" aria-label="Fodderax — النسخة العربية">
-          <img src="/images/brand/logo-light.png" alt="fodderax" width="142" height="40" />
+          <img src="/images/brand/logo-light.png" alt="fodderax" width="360" height="101" />
         </a>
         <nav class="main-nav" aria-label="القائمة الرئيسية" set:html={menu('desk')} />
         <div class="header-actions">
@@ -233,7 +240,7 @@ const content = renderLocale(await Astro.slots.render('default'), {
       <div class="drawer-panel">
         <div class="drawer-head">
           <a href="/ar/" class="brand-logo">
-            <img src="/images/brand/logo-light.png" alt="fodderax" width="116" height="33" />
+            <img src="/images/brand/logo-light.png" alt="fodderax" width="360" height="101" loading="lazy" decoding="async" />
           </a>
           <button type="button" class="icon-btn" aria-label="إغلاق القائمة" data-close-drawer>✕</button>
         </div>
@@ -264,7 +271,7 @@ const content = renderLocale(await Astro.slots.render('default'), {
         <div class="footer-grid">
           <div class="footer-brand">
             <a href="/ar/" class="footer-logo" aria-label="Fodderax — الرئيسية">
-              <img src="/images/brand/logo-dark.png" alt="fodderax" width="136" height="38" />
+              <img src="/images/brand/logo-dark.png" alt="fodderax" width="360" height="101" loading="lazy" decoding="async" />
             </a>
             <p class="footer-desc">
               معدات <span dir="ltr">Fodderax</span> لتجهيز الأعلاف وخلط الحصص وتغذية الأبقار والأغنام. تواصل معنا لاختيار الماكينة المناسبة لمزرعتك.

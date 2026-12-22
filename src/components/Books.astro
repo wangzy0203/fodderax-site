@@ -1,9 +1,10 @@
 ---
+import { imgSize } from '../utils/img';
 import { SITE } from '../data/site';
 ---
 <div class="v-books">
   <article>
-    <img src={SITE.catalogueCover} alt="" loading="lazy" decoding="async" />
+    <img src={SITE.catalogueCover} {...imgSize(SITE.catalogueCover)} alt="" loading="lazy" decoding="async" />
     <div>
       <span class="dl-type">English PDF · 44 pages · 12.1 MB</span>
       <h3>Cattle and sheep equipment</h3>
@@ -12,7 +13,7 @@ import { SITE } from '../data/site';
     </div>
   </article>
   <article>
-    <img src={SITE.feedCover} alt="" loading="lazy" decoding="async" />
+    <img src={SITE.feedCover} {...imgSize(SITE.feedCover)} alt="" loading="lazy" decoding="async" />
     <div>
       <span class="dl-type">English PDF · 36 pages · 7.8 MB</span>
       <h3>Feed production lines</h3>

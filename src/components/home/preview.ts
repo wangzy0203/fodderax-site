@@ -30,7 +30,9 @@ export function preview(gallery:HTMLElement, items:HTMLAnchorElement[]) {
    const item=next;
    waiting=window.setTimeout(async()=>{
      const img=item.querySelector<HTMLImageElement>('[data-still]')!;
-     if(img.src.startsWith('data:'))img.src=img.dataset.still!;
+     // Start the pending lazy request before decoding the first hover frame.
+     img.loading='eager';
+     img.hidden=false;
      try{await img.decode()}catch{return}
      if(current===item)item.classList.add('previewing');
    },touch.matches?260:120);

@@ -86,6 +86,7 @@ const orgSchema = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <slot name="preload" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {!noindex && <link rel="canonical" href={canonicalUrl} />}
@@ -115,13 +116,13 @@ const orgSchema = {
     <meta name="twitter:image" content={ogImageUrl} />
     <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
     <slot name="head" />
-    {activeNav !== 'home' && <link rel="stylesheet" href={innerStyles} />}
     <AnalyticsHead />
+    {activeNav !== 'home' && <link rel="stylesheet" href={innerStyles} />}
   </head>
   <body class={Astro.props.pageClass ?? (activeNav === 'home' ? undefined : 't6')}>
     <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
     {activeNav === 'home' ? <HomeHeader activeNav={activeNav} quoteContext={quoteContext} /> : <Header activeNav={activeNav} quoteContext={quoteContext} />}
-<script is:inline>
+<script is:inline type="module">
   (() => {
     const drawer = document.getElementById('mobileDrawer');
     const trigger = document.querySelector('[data-open-drawer]');

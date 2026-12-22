@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { NEWS_ARTICLES, NEWS_CATEGORIES, type NewsCategoryKey } from '../../data/news';
 import { SITE } from '../../data/site';
-import { imgSize } from '../../utils/img';
+import { cardSource, imgSize } from '../../utils/img';
 
 export interface Props {
   activeCategory?: NewsCategoryKey;
@@ -74,20 +74,34 @@ const cover = (img:string) => img.replace('/images/service/','/images/support/')
   </section>
   <section class="v-frame">
     <div class="v-articles" id="newsGrid">
-      {articles.map((a,i) => (
-        <article data-news-card data-search-text={`${a.title} ${a.excerpt} ${a.tags.join(' ')}`.toLowerCase()}>
-          <a href={`/news/${a.slug}/`}>
-            <figure><img src={cover(a.cover)} alt={a.title} {...imgSize(cover(a.cover))} loading={i<2?'eager':'lazy'} /></figure>
-            <div>
-              <div class="v-small">{a.categoryLabel}</div>
-              <h2>{a.title}</h2>
-              <p>{a.excerpt}</p>
-              <div class="art-meta"><time datetime={a.date}>{a.date}</time> · {a.readTime}</div>
-              <strong>Read Article →</strong>
-            </div>
-          </a>
-        </article>
-      ))}
+      {articles.map((a,i) => {
+        const src = cover(a.cover);
+        const small = i > 0 ? cardSource(src) : undefined;
+        return (
+          <article data-news-card data-search-text={`${a.title} ${a.excerpt} ${a.tags.join(' ')}`.toLowerCase()}>
+            <a href={`/news/${a.slug}/`}>
+              <figure>
+                {small ? (
+                  <picture>
+                    <source {...small} />
+                    <img src={src} alt={a.title} {...imgSize(src)} loading="lazy" decoding="async" />
+                  </picture>
+                ) : (
+                  <img src={src} alt={a.title} {...imgSize(src)} loading={i === 0 ? 'eager' : 'lazy'}
+                    decoding="async" fetchpriority={i === 0 ? 'high' : undefined} />
+                )}
+              </figure>
+              <div>
+                <div class="v-small">{a.categoryLabel}</div>
+                <h2>{a.title}</h2>
+                <p>{a.excerpt}</p>
+                <div class="art-meta"><time datetime={a.date}>{a.date}</time> · {a.readTime}</div>
+                <strong>Read Article →</strong>
+              </div>
+            </a>
+          </article>
+        );
+      })}
     </div>
     <div id="newsEmpty" hidden>
       No articles match your keyword. Clear the search box or browse all categories.

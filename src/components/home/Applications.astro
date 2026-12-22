@@ -56,7 +56,7 @@ const half='(max-width:980px) 91vw, (max-width:1600px) 55vw, 880px';
     {ranch.steps.filter(s=>import.meta.env.FARM_CUTS && s.cutaway).map(step=>
       <dialog class="line-detail farm-cut" id={'cut-'+step.key} aria-labelledby={'cut-title-'+step.key}>
         <button type="button" class="dismiss-line" autofocus aria-label="Close cutaway">×</button>
-        <img data-still={'/images/mill/fx-'+step.codes[0].toLowerCase()+'-cutaway.webp'} width="1280" height="720" alt={step.cutaway}/>
+        <img loading="lazy" decoding="async" src={'/images/mill/fx-'+step.codes[0].toLowerCase()+'-cutaway.webp'} width="1280" height="720" alt={step.cutaway}/>
         <div class="spec">
          <h3 id={'cut-title-'+step.key}>{machine(step.codes[0]).name}</h3>
          <p>{step.cutaway}</p>

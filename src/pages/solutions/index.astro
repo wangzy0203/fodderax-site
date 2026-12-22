@@ -77,14 +77,14 @@ const waCustom = whatsappUrl('a custom feed or forage processing solution');
     </div>
     <div class="line-grid">
       {feedLines.map((line, i) => {
-        const { width, height, widths } = images[line.scene];
+        const { widths } = images[line.scene];
         const url = (w: number) => `${base}/images/applications/${line.scene}-${w}.webp`;
         const { alt, caption } = media[i].media;
         return (
           <article id={`line-${line.scene}`} class="line-card">
             <img src={url(800)} srcset={widths.map(w => `${url(w)} ${w}w`).join(', ')}
               sizes="(max-width: 620px) 94vw, (max-width: 1120px) 46vw, 300px"
-              width={width} height={height} alt={line.scene === 'aqua' ? caption : alt} decoding="async" />
+              {...imgSize('/images/applications/'+line.scene+'-800.webp')} loading="lazy" alt={line.scene === 'aqua' ? caption : alt} decoding="async" />
             <div class="line-body" id={i < 2 ? (i ? 'sol-commercial-feed-aqua' : 'sol-on-farm-poultry-feed') : undefined}>
               <div class="line-target"><b>{line.num}</b>{line.target}</div>
               <h3>{line.name}</h3>

@@ -1,11 +1,13 @@
 ---
+import { imgSize } from '../../utils/img';
 import images from './images.json';
 interface Props { name: keyof typeof images; alt: string; sizes: string; }
 const {name,alt,sizes} = Astro.props;
 const source=images[name];
-const {width,height,widths,position}=source;
+const {widths,position}=source;
 const stem='stem' in source?source.stem:name;
 const url=(w:number)=>import.meta.env.BASE_URL.replace(/\/$/,'')+'/images/applications/'+stem+'-'+w+'.webp';
-const attrs={width,height,alt,sizes,srcset:widths.map(w=>url(w)+' '+w+'w').join(', '),src:url(widths[0]),style:{objectPosition:position}};
+const dimensions=imgSize('/images/applications/'+stem+'-'+widths[0]+'.webp');
+const attrs={...dimensions,alt,sizes,srcset:widths.map(w=>url(w)+' '+w+'w').join(', '),src:url(widths[0]),style:{objectPosition:position}};
 ---
 <img {...attrs} decoding="async" loading="lazy" />

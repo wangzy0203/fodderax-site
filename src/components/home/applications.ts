@@ -80,8 +80,6 @@ for (const picker of document.querySelectorAll('[data-picker]')) {
 for (const button of document.querySelectorAll<HTMLButtonElement>('[data-cut]')) {
   button.addEventListener('click', () => {
     const modal = document.getElementById('cut-' + button.dataset.cut) as HTMLDialogElement;
-    const frame = modal.querySelector('img')!;
-    frame.src = frame.dataset.still!;
     modal.showModal();
     modal.addEventListener('close', () => button.focus({ preventScroll: true }), { once:true });
   });

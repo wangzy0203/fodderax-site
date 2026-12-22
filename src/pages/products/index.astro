@@ -5,7 +5,7 @@ import Books from '../../components/Books.astro';
 import CategoryLinks from '../../components/products/CategoryLinks.astro';
 import MachineLink from '../../components/products/MachineLink.astro';
 import { categories, featured } from '../../data/catalogue';
-import { imgSize } from '../../utils/img';
+import { cardSource, imgSize } from '../../utils/img';
 import { SITE } from '../../data/site';
 
 const sections = [
@@ -132,7 +132,10 @@ const crumbs = {
                 {group.links.map(i => <a class="btn" href={`/products/${categories[i].slug}/`}>{categories[i].short}</a>)}
               </div>}
             </div>
-            {group.image && <img src={group.image} alt="" {...imgSize(group.image)} loading="lazy" />}
+            {group.image && <picture>
+              {cardSource(group.image) && <source {...cardSource(group.image)} />}
+              <img src={group.image} alt="" {...imgSize(group.image)} loading="lazy" decoding="async" />
+            </picture>}
           </div>
           <div class="v-parts">{group.slugs.map(slug => <MachineLink slug={slug} />)}</div>
         </div>

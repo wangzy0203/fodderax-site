@@ -40,6 +40,147 @@ export const NEWS_CATEGORIES: { key: NewsCategoryKey; label: string; desc: strin
 
 export const NEWS_ARTICLES: NewsArticle[] = [
   {
+    slug: 'alfalfa-grass-pellet-vertical-ring-die-mill',
+    category: 'guides',
+    categoryLabel: 'Buying Guides',
+    title: 'Alfalfa & High-Fiber Grass Pellet Production: Why Vertical Ring-Die Mills Avoid Bridging',
+    seoTitle: 'Alfalfa Pellet Machine & Grass Line Guide | Fodderax',
+    excerpt: 'Build an 0.8–5.0 t/h alfalfa & grass pellet line with FX-PV vertical ring-die mills: 12%–18% moisture, ≤5–6 mm grind, reversible dies & 40HQ loads.',
+    date: '2026-12-22',
+    readTime: '7 min read',
+    author: 'Fodderax Engineering Team',
+    cover: '/images/cases/case-07-gansu-mezzanine.webp',
+    tags: [
+      'alfalfa pellet machine',
+      'vertical ring die pellet mill',
+      'grass and straw pellet production line',
+      'alfalfa pellet moisture 12-18%',
+      'forage pellet die compression ratio',
+    ],
+    recommendedProductSlug: 'vertical-ring-die-pellet-mill',
+    relatedProductSlugs: [
+      'vertical-ring-die-pellet-mill',
+      'water-drop-hammer-mill',
+      'feed-belt-rotary-dryer',
+      'straw-rubbing-shredder',
+      'counterflow-pellet-cooler',
+    ],
+    relatedSolution: {
+      href: '/solutions/alfalfa-grass-pellet-line/',
+      kicker: 'Alfalfa & Grass Solution',
+      title: '0.8–5 t/h Alfalfa, Hay & Straw Pellet Production Line',
+      desc: 'Compare FX-PV450 to FX-PV850 vertical ring-die mills, FX-DRR rotary drum drying, and boiler-free 50/60 Hz setups with CAD layout support.',
+      ctaLabel: 'Explore Alfalfa Pellet Line →',
+    },
+    sections: [
+      {
+        id: 'why-vertical-avoids-bridging',
+        heading: '1. Why Pure Alfalfa & High-Fiber Grass Bridges Horizontal Mills',
+        paragraphs: [
+          'Forage exporters and ruminant ranches in Saudi Arabia, the UAE, and Central Asia often run into feeding stalls when they put pure ground alfalfa hay or wheat straw through a conventional horizontal pellet mill. Unlike dense maize-soybean poultry mash, ground roughage is light, springy, and low in bulk density.',
+          'In a horizontal FX-PM ring-die pellet mill, a side-mounted screw feeder pushes meal horizontally into a spinning vertical die. That layout works efficiently for grain-concentrate rations carrying 20%–40% grass meal with 75–85 °C steam conditioning (0.2–0.4 MPa, 1:5–1:7 ruminant compression ratio, Industry Reference Value). Above 60%–100% pure forage fiber, however, fluffy meal compresses backward inside the horizontal chute, forms an air arch (bridging), and slips across the roller path.',
+          'An FX-PV Vertical Ring-Die Pellet Mill reverses the geometry. Its dual-layer ring die sits horizontally and remains stationary while internal rollers revolve and ground grass drops straight downward by gravity. Centrifugal impeller paddles sweep lightweight fiber evenly into the compression zone without side-auger bridging, using natural die-hole friction heat to bind 12%–18% moisture forage without a steam boiler.',
+        ],
+        bullets: [
+          'Reversible dual-layer alloy dies: Because the horizontal die is machined on both faces, operators flip the ring die over once the first side wears—cutting die replacement cost per ton across alfalfa, straw, or biomass shifts.',
+          'Clean separation from compound feed lines: Keep FX-PM horizontal ring-die mills for 1–18 t/h grain-rich poultry and cattle feeds; specify FX-PV vertical ring-die mills whenever grass, alfalfa hay, or straw reaches 60%–100% of the formula.',
+        ],
+      },
+      {
+        id: 'fx-pv-model-matrix',
+        heading: '2. FX-PV Model Specifications & 0.8–5.0 t/h Line Tiers',
+        paragraphs: [
+          'Selecting the right alfalfa pellet machine depends on hourly grass tonnage, raw fiber density, and shed ceiling height. Every throughput, motor power, dimension, weight, and container figure below is an Industry Reference Value subject to final raw-material testing and factory build confirmation.',
+        ],
+        table: {
+          headers: [
+            'Model (Industry Ref.)',
+            'Ring Die & Pellet Ø',
+            'Output: Grass / Sawdust (Ref.)',
+            'Rollers & Main Motor (Ref.)',
+            'Dimensions, Weight & Container (Ref.)',
+          ],
+          rows: [
+            [
+              'FX-PV450',
+              'Ø 450 mm · Ø 6–10 mm',
+              'Grass 0.8–1.4 t/h · Wood 0.6–1.0 t/h',
+              '2–3 rollers · 55 kW (incl. lube/dust aux.)',
+              '2300×1100×2100 mm · 3,800–4,600 kg · 20GP: 2 / 40HQ: 5',
+            ],
+            [
+              'FX-PV560',
+              'Ø 560 mm · Ø 6–10 mm',
+              'Grass 1.5–2.2 t/h · Wood 1.0–1.8 t/h',
+              '2–3 rollers · 90 / 110 / 132 kW',
+              '2600×1300×2300 mm · 5,500–6,500 kg · 20GP: 2 / 40HQ: 4',
+            ],
+            [
+              'FX-PV680',
+              'Ø 680 mm · Ø 6–12 mm',
+              'Grass 2.2–3.2 t/h · Wood 1.8–2.5 t/h',
+              '3 rollers · 132 / 160 kW',
+              '2900×1350×2650 mm · 8,000–9,500 kg · 20GP: 1 / 40HQ: 2–3',
+            ],
+            [
+              'FX-PV850',
+              'Ø 850 mm · Ø 6–12 mm',
+              'Grass 3.5–5.0 t/h · Wood 2.5–4.0 t/h',
+              '3–4 rollers · 220 / 250 kW',
+              '3300×1450×3150 mm · 12,500–14,500 kg · 40OT / 40HQ top-kd: 1',
+            ],
+          ],
+        },
+        bullets: [
+          '0.8–1.4 t/h Starter Alfalfa Line (Industry Ref.): Pairs FX-SR40 + FX-HM50/WD5640 + FX-PV450 (55 kW) + FX-CL15 + FX-BG50 at ~75–95 kW inside a ≥5.5 m shed, loading into 1× 40HQ container.',
+          '1.5–2.2 t/h Commercial Grass Line (Industry Ref.): Pairs FX-SR60 (or FX-TC200) + FX-WD5640 + optional FX-DRR12 dryer + FX-MR1000 (for molasses) + FX-PV560 (90–132 kW) + FX-CL15/30 + FX-BG50 at ~160–210 kW inside a ≥6.0 m shed, loading into 2× 40HQ.',
+          '2.5–5.0 t/h Industrial Forage & Biomass Plant (Industry Ref.): Pairs FX-TC250 + FX-WD6660/6680 + optional FX-DRR18 dryer + FX-PV680/PV850 (132–250 kW) + FX-CL30/60 + FX-DF + FX-BG50D at ~240–360 kW inside a ≥7.5–9.0 m shed (2–3× 40HQ). MOQ is 1 standalone machine across all models.',
+        ],
+      },
+      {
+        id: 'moisture-fiber-and-die-control',
+        heading: '3. Moisture Window (12%–18%), ≤5–6 mm Grinding & Die Selection',
+        paragraphs: [
+          'Even the heaviest vertical ring-die gearbox cannot compensate for oversized stems or out-of-range moisture. Two upstream rules govern smooth extrusion: fiber length must be ground down to ≤5–6 mm, and incoming moisture must sit strictly inside 12%–18% (Industry Reference Values).',
+          'Forage drier than 12% crumbles without binding; forage wetter than 18% flashes steam inside the die holes, causing cracked pellets and bag mold.',
+        ],
+        bullets: [
+          'Two-stage bale breakdown (FX-SR / FX-TC + FX-WD): Break dry bales first with an FX-SR40/60 Straw Rubbing Shredder (1.8–3.5 t/h dry, 7.5–15 kW) or a loader-fed FX-TC200/250 Rotary Tub Hay Cutter (3.0–10.0 t/h dry bales, 30–75 kW main motor), then finish to ≤5–6 mm in an FX-WD5640/6660 Water-Drop Hammer Mill (2.5–10.0 t/h) or FX-HM50 Cyclone Hammer Mill (1.5–2.2 t/h, 5.0–8.0 mm grass screen, Industry Reference Values).',
+          'When an FX-DRR Rotary Drum Dryer is needed: Fresh pasture or wet stalks at 40%–60% moisture require an FX-DRR12 (Ø 1.2 × 12 m, 1.5–3.0 t/h dry output, 15–22 kW) or FX-DRR18 (Ø 1.8 × 15 m, 3.5–6.0 t/h, 30–45 kW) biomass/gas rotary dryer to hit ~15% moisture (Industry Reference Values). Sun-cured desert alfalfa already testing 12%–16% skips drying; ultra-dry brittle hay can receive minor water or molasses misting in an FX-MR1000 mixer.',
+          'Customizing die compression ratio by crop: Soft alfalfa leaves require lower die resistance than fibrous Rhodes grass, corn straw, or dense hardwood sawdust from an FX-WC crusher. Specify your exact crop mix so Fodderax supplies the matched Ø 6–12 mm aperture and compression ratio.',
+          'Post-pellet cooling & bagging (FX-CL + FX-BG): Friction-formed pellets exit warm and must pass through an FX-CL15/30/60 Counterflow Pellet Cooler (8–12 min ambient airflow to ambient +3–5 °C and ≤12.5% moisture) before automated 10–50 kg weighing at ±0.2% accuracy on an FX-BG50 (240–360 bags/h) or FX-BG50D (450–650 bags/h, Industry Reference Values).',
+        ],
+      },
+      {
+        id: 'lubrication-50-60hz-shipping',
+        heading: '4. Gearbox Lubrication, 50/60 Hz Power & 40HQ Export Packing',
+        paragraphs: [
+          'Running 55–250 kW vertical compression continuously in 40–45 °C Middle East summers or cold Central Asian sheds places sustained thermal load on roller bearings and bevel gearboxes. Confirming lubrication hardware, local motor frequency, and container clearances before fabrication prevents costly site delays.',
+        ],
+        bullets: [
+          'Auto-grease & external gearbox oil cooling: Specify automatic timed grease injection for the main shaft and roller bearings alongside an external air- or water-cooled gearbox oil circulation pump to keep oil viscosity stable under full shift loads.',
+          '50 Hz vs. 60 Hz motor customization: Central Asia, the UAE, and Africa generally run 380–415V / 50Hz three-phase power, whereas Saudi Arabia and the Philippines run 380V / 60Hz (custom 60 Hz motors add ~5–10 days fabrication, Industry Reference Value). Always include star-delta or soft-starter cabinets for 55–250 kW vertical drives.',
+          '20GP / 40HQ clearances & spare dies: Standard 40HQ containers measure 12,032 × 2,352 × 2,698 mm internally with a 2,585 mm door height and ≤26 t safe payload (20GP: 5,898 × 2,352 × 2,393 mm, 2,280 mm door, ≤21–24 t, Industry Reference Values). FX-PV450/560/680 ship inside 40HQ containers (4–5, 4, and 2–3 units respectively), while the 3,150 mm tall FX-PV850 ships top-knocked-down or via 40OT. Pack spare reversible ring dies, roller shells, alloy hammers, and screens in the opening shipment.',
+        ],
+      },
+      {
+        id: 'alfalfa-pre-quote-checklist',
+        heading: '5. Six Inputs to Confirm Before Requesting an Alfalfa Line Quote',
+        paragraphs: [
+          'Share these six operating details with Fodderax engineers so we can size your shredder, hammer mill, optional rotary dryer, FX-PV die compression, and 50/60 Hz starter cabinets accurately:',
+        ],
+        bullets: [
+          'Primary forage feedstock and form (baled alfalfa, Rhodes grass, wheat/corn straw, or dual sawdust biomass) and whether bales arrive as large round/square bales or loose cut grass.',
+          'Incoming raw moisture percentage (12%–16% sun-cured hay vs. 40%–60% fresh wet harvest requiring an FX-DRR rotary drum dryer).',
+          'Target hourly output (0.8–5.0 t/h per FX-PV unit, or standalone MOQ 1 machine) and finished pellet diameter (Ø 6–12 mm).',
+          'Upstream/downstream equipment already on site versus turnkey scope needed (including FX-MR molasses misting, FX-CL cooling, FX-DF dust collection, and FX-BG50 bagging).',
+          'Local site electrical supply (380–415V/50Hz or 380V/60Hz) and existing shed footprint and clear roof height (≥5.5–9.0 m).',
+          'Destination port or border crossing (such as Jeddah, Dammam, Jebel Ali, or Almaty via Khorgos) for FOB/CIF container planning and initial spare-die kits.',
+        ],
+      },
+    ],
+  },
+  {
     slug: '1-5-tph-halal-poultry-cattle-feed-plant-indonesia',
     category: 'guides',
     categoryLabel: 'Buying Guides',
