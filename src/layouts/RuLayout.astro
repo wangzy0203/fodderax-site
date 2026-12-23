@@ -313,6 +313,7 @@ const content = renderLocale(await Astro.slots.render('default'), {
             <p class="footer-col-title">Контакты и отгрузка</p>
             <ul class="footer-contact">
               <li><a href={waHref} target="_blank" rel="noopener">WhatsApp: {SITE.whatsappDisplay}</a></li>
+              <li><a href={SITE.phoneHref}>Тел.: {SITE.phoneDisplay}</a></li>
               <li><a href={`mailto:${SITE.email}`}>Email: {SITE.email}</a></li>
               <li>г. Чжэнчжоу, провинция Хэнань, Китай</li>
               <li>Хоргос / Алашанькоу / ж/д и 40HQ</li>
@@ -361,24 +362,24 @@ const content = renderLocale(await Astro.slots.render('default'), {
         <form class="quote-form" action={SITE.inquiryAction} method="POST" data-ru-inquiry-form>
           <input type="hidden" name="lang" value="ru" />
           <input type="hidden" name="source" value="ru-quote-modal" />
-          <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
+          <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" data-clarity-mask="true" />
           <div class="form-grid">
             <div class="control">
               <label for="ru-modal-name">Ваше имя *</label>
-              <input type="text" id="ru-modal-name" name="name" class="field" required />
+              <input type="text" id="ru-modal-name" name="name" class="field" required data-clarity-mask="true" />
             </div>
             <div class="control">
               <label for="ru-modal-contact">WhatsApp или Email *</label>
-              <input dir="auto" type="text" id="ru-modal-contact" name="contact" class="field" required />
+              <input dir="auto" type="text" id="ru-modal-contact" name="contact" class="field" required data-clarity-mask="true" />
             </div>
             <div class="control full">
               <label for="ru-modal-country">Страна и город (напр. Казахстан, Алматы)</label>
-              <input type="text" id="ru-modal-country" name="country" class="field" />
+              <input type="text" id="ru-modal-country" name="country" class="field" data-clarity-mask="true" />
             </div>
             <div class="control full">
               <label for="ru-modal-power">Питание и привод</label>
               <div class="choice">
-                <select id="ru-modal-power" name="power" class="field">
+                <select id="ru-modal-power" name="power" class="field" data-clarity-mask="true">
                   <option value="380V / 50Hz (СНГ / Средняя Азия)">Сеть: 380В / 50Гц (3 фазы)</option>
                   <option value="ВОМ трактора (540 / 1000 об/мин)">ВОМ трактора (540 / 1000 об/мин)</option>
                   <option value="Дизельный двигатель">Дизельный двигатель</option>
@@ -390,7 +391,7 @@ const content = renderLocale(await Astro.slots.render('default'), {
             <div class="control full">
               <label for="ru-modal-product">Интересующее оборудование</label>
               <div class="choice">
-                <select id="ru-modal-product" name="product" class="field full">
+                <select id="ru-modal-product" name="product" class="field full" data-clarity-mask="true">
                   <option value="Оборудование Fodderax (RU)">Выберите линию или серию FX (необязательно)</option>
                   <option value="Линия гранулирования комбикорма 1–5 т/ч (FX-PM / FX-WD / FX-MP)">Линия гранулирования комбикорма 1–5 т/ч (FX-PM)</option>
                   <option value="Линия гранулирования люцерны и сена (FX-PV)">Гранулятор люцерны, сена и соломы (FX-PV)</option>
@@ -410,7 +411,7 @@ const content = renderLocale(await Astro.slots.render('default'), {
               <textarea
                 id="ru-modal-message" name="message"
                 class="field full"
-                placeholder="Опишите задачу: сырьё (зерно, сено, люцерна, кукурузный силос), поголовье КРС/МРС/птицы или нужную производительность (т/ч)..."
+                placeholder="Опишите задачу: сырьё (зерно, сено, люцерна, кукурузный силос), поголовье КРС/МРС/птицы или нужную производительность (т/ч)..." data-clarity-mask="true"
 
               ></textarea>
             </div>

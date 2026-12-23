@@ -20,6 +20,7 @@ const waDirect = whatsappUrl('machinery specifications and quotation');
       <h1>Contact Fodderax Directly</h1>
       <div class="v-direct">
         <div><span>Fastest Response · WhatsApp</span><a href={waDirect} target="_blank" rel="noopener">{SITE.whatsappDisplay}</a></div>
+        <div><span>Direct Phone</span><a href={SITE.phoneHref}>{SITE.phoneDisplay}</a></div>
         <div><span>Sales &amp; Quotations Email</span><a href={`mailto:${SITE.email}`}>{SITE.email}</a></div>
         <div><span>Factory Headquarters</span><strong>{SITE.address}</strong></div>
       </div>
@@ -29,32 +30,32 @@ const waDirect = whatsappUrl('machinery specifications and quotation');
       <h2>Send Your Machinery Requirements</h2>
         <form action={SITE.inquiryAction} method="POST" data-inquiry-form class="full-form">
           <input type="hidden" name="source" value="contact-page" />
-          <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
+          <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" data-clarity-mask="true" />
 
           <div class="form-grid">
             <label class="f-wrap">
               <span>Your Name *</span>
-              <input type="text" name="name" class="field" placeholder="Full name" required />
+              <input type="text" name="name" class="field" placeholder="Full name" required data-clarity-mask="true" />
             </label>
             <label class="f-wrap">
               <span>Email Address *</span>
-              <input type="email" name="email" class="field" placeholder="name@company.com" required />
+              <input type="email" name="email" class="field" placeholder="name@company.com" required data-clarity-mask="true" />
             </label>
             <label class="f-wrap">
               <span>WhatsApp / Phone</span>
-              <input type="text" name="whatsapp" class="field" placeholder="+Country code & number" />
+              <input type="text" name="whatsapp" class="field" placeholder="+Country code & number" data-clarity-mask="true" />
             </label>
             <label class="f-wrap">
               <span>Country &amp; Nearest Port</span>
-              <input type="text" name="country" class="field" placeholder="e.g. Indonesia / Surabaya" />
+              <input type="text" name="country" class="field" placeholder="e.g. Indonesia / Surabaya" data-clarity-mask="true" />
             </label>
             <label class="f-wrap">
               <span>Company / Farm Name</span>
-              <input type="text" name="company" class="field" placeholder="Farm, feed mill or trading company" />
+              <input type="text" name="company" class="field" placeholder="Farm, feed mill or trading company" data-clarity-mask="true" />
             </label>
             <label class="f-wrap">
               <span>Machine or Solution of Interest</span>
-              <select name="product" class="field">
+              <select name="product" class="field" data-clarity-mask="true">
                 <option value="">Select an option</option>
                 <optgroup label="Products">
                   {PRODUCT_CATEGORIES.map((c) => <option value={c.name}>{c.name}</option>)}
@@ -70,11 +71,11 @@ const waDirect = whatsappUrl('machinery specifications and quotation');
             </label>
             <label class="f-wrap">
               <span>Target Capacity / Herd Size</span>
-              <input type="text" name="capacity" class="field" placeholder="e.g. 3 t/h, 300 cattle, 20,000 birds" />
+              <input type="text" name="capacity" class="field" placeholder="e.g. 3 t/h, 300 cattle, 20,000 birds" data-clarity-mask="true" />
             </label>
             <label class="f-wrap">
               <span>Local Power Supply</span>
-              <select name="power" class="field">
+              <select name="power" class="field" data-clarity-mask="true">
                 <option value="">Not sure yet</option>
                 <option value="220V Single-Phase (50/60Hz)">220 V Single-Phase (50/60 Hz)</option>
                 <option value="380-415V 3-Phase 50Hz">380–415 V 3-Phase (50 Hz)</option>
@@ -85,7 +86,7 @@ const waDirect = whatsappUrl('machinery specifications and quotation');
             </label>
             <label class="f-wrap full">
               <span>Raw Materials &amp; Project Notes</span>
-              <textarea name="message" class="field" placeholder="Tell us your raw materials (fresh grass, dry corn stalks, maize, wood logs), preferred trade term (FOB / CIF / DDP) and expected delivery window..."></textarea>
+              <textarea name="message" class="field" placeholder="Tell us your raw materials (fresh grass, dry corn stalks, maize, wood logs), preferred trade term (FOB / CIF / DDP) and expected delivery window..." data-clarity-mask="true"></textarea>
             </label>
             <div class="full submit-row">
               <button type="submit" class="btn btn-pri">Send Factory Inquiry</button>

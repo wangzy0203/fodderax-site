@@ -4,13 +4,13 @@ import { SITE } from '../data/site';
 const { ga4Id, clarityId } = SITE;
 ---
 
-{ga4Id && (
-  <script async src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`}></script>
-)}
 {(ga4Id || clarityId) && (
   <script is:inline define:vars={{ ga4Id, clarityId }}>
     (() => {
-      if (ga4Id) {
+      var host = window.location.hostname;
+      var isProdHost = host === 'www.fodderax.com' || host === 'fodderax.com';
+
+      if (isProdHost && ga4Id) {
         window.dataLayer = window.dataLayer || [];
         function gtag() {
           window.dataLayer.push(arguments);
@@ -18,9 +18,18 @@ const { ga4Id, clarityId } = SITE;
         window.gtag = gtag;
         gtag('js', new Date());
         gtag('config', ga4Id);
+        var gaScript = document.createElement('script');
+        gaScript.async = true;
+        gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ga4Id);
+        var firstScript = document.getElementsByTagName('script')[0];
+        if (firstScript && firstScript.parentNode) {
+          firstScript.parentNode.insertBefore(gaScript, firstScript);
+        } else {
+          document.head.appendChild(gaScript);
+        }
       }
 
-      if (clarityId) {
+      if (isProdHost && clarityId) {
         (function (c, l, a, r, i, t, y) {
           c[a] =
             c[a] ||

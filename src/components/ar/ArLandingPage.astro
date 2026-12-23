@@ -299,19 +299,19 @@ const faqLd = {
           <input type="hidden" name="source" value={p.form.source} />
           <input type="hidden" name="product" value={p.form.defaultProduct} />
           <input type="hidden" data-ar-default-prod value={p.form.defaultProduct} />
-          <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
+          <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" data-clarity-mask="true" />
 
           <div class="dl-fields">
-            <input type="text" name="name" class="field" placeholder="الاسم الكريم *" aria-label="الاسم" required />
-            <input type="text" name="contact" class="field" placeholder="رقم الواتساب أو البريد الإلكتروني *" aria-label="رقم الواتساب أو البريد الإلكتروني" required />
-            <input type="text" name="country" class="field" placeholder="الدولة والميناء (مثال: السعودية، جدة / الدمام) *" aria-label="الدولة والميناء" required />
-            <select name="capacity" id="arTierSelect" class="field" aria-label="اختر السعة أو الموديل">
+            <input type="text" name="name" class="field" placeholder="الاسم الكريم *" aria-label="الاسم" required data-clarity-mask="true" />
+            <input type="text" name="contact" class="field" placeholder="رقم الواتساب أو البريد الإلكتروني *" aria-label="رقم الواتساب أو البريد الإلكتروني" required data-clarity-mask="true" />
+            <input type="text" name="country" class="field" placeholder="الدولة والميناء (مثال: السعودية، جدة / الدمام) *" aria-label="الدولة والميناء" required data-clarity-mask="true" />
+            <select name="capacity" id="arTierSelect" class="field" aria-label="اختر السعة أو الموديل" data-clarity-mask="true">
               <option value={p.form.defaultProduct}>{p.form.capacityPlaceholder}</option>
               {p.form.capacityOptions.map((opt) => (
                 <option value={opt}>{opt}</option>
               ))}
             </select>
-            <select name="power" class="field" aria-label="الجهد الكهربائي ونوع التشغيل">
+            <select name="power" class="field" aria-label="الجهد الكهربائي ونوع التشغيل" data-clarity-mask="true">
               {p.form.powerOptions.map((opt, idx) => (
                 <option value={opt} selected={idx === 0}>{opt}</option>
               ))}
@@ -320,7 +320,7 @@ const faqLd = {
               name="message"
               class="field"
               placeholder={p.form.messagePlaceholder}
-              aria-label="تفاصيل المواد الخام أو عدد المواشي أو أبعاد الهنقر"
+              aria-label="تفاصيل المواد الخام أو عدد المواشي أو أبعاد الهنقر" data-clarity-mask="true"
             ></textarea>
             <button type="submit" class="btn btn-grn btn-block dl-submit">احصل على عرض سعر مجاني ←</button>
             <div class="form-msg" data-form-msg aria-live="polite"></div>

@@ -51,9 +51,9 @@ const PRESETS = [
     <form class="cta-form" action={SITE.inquiryAction} method="POST" data-inquiry-form>
       <input type="hidden" name="source" value="cta-band" />
       <div class="form-grid">
-        <input type="text" name="name" class="field" placeholder="Name *" aria-label="Your name" required />
-        <input type="text" name="contact" class="field" placeholder="Email / WhatsApp *" aria-label="Email or WhatsApp" required />
-        <select name="product" class="field" aria-label="Product of interest" data-cta-product>
+        <input type="text" name="name" class="field" placeholder="Name *" aria-label="Your name" required data-clarity-mask="true" />
+        <input type="text" name="contact" class="field" placeholder="Email / WhatsApp *" aria-label="Email or WhatsApp" required data-clarity-mask="true" />
+        <select name="product" class="field" aria-label="Product of interest" data-cta-product data-clarity-mask="true">
           <option value="">Product of interest</option>
           <optgroup label="4 Business Pillars &amp; Complete Lines">
             {PRODUCT_CATEGORIES.map((c) => (
@@ -77,8 +77,8 @@ const PRESETS = [
             ))}
           </optgroup>
         </select>
-        <input type="text" name="country" class="field" placeholder="Country &amp; Voltage" aria-label="Country and local voltage" />
-        <input type="text" name="message" class="field full" placeholder="Short note (optional): herd size, raw material, or click a quick tag on the left" aria-label="Additional requirements" data-cta-note />
+        <input type="text" name="country" class="field" placeholder="Country &amp; Voltage" aria-label="Country and local voltage" data-clarity-mask="true" />
+        <input type="text" name="message" class="field full" placeholder="Short note (optional): herd size, raw material, or click a quick tag on the left" aria-label="Additional requirements" data-cta-note data-clarity-mask="true" />
         <div class="full cta-submit-row">
           <button type="submit" class="btn btn-grn">Send Inquiry</button>
           <span class="cta-note">Your contact details are never shared with third parties.</span>

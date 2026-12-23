@@ -187,13 +187,13 @@ const faqLd = {
           <input type="hidden" name="source" value="ru-hub-hero" />
           <input type="hidden" name="product" value="RU Hub — Запрос КП (СНГ)" />
           <input type="hidden" data-ru-default-prod value="RU Hub (СНГ)" />
-          <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
+          <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" data-clarity-mask="true" />
 
           <div class="ru-fields">
-            <input type="text" name="name" class="field" placeholder="Ваше имя *" aria-label="Ваше имя" required />
-            <input type="text" name="contact" class="field" placeholder="WhatsApp или Email *" aria-label="WhatsApp или Email" required />
-            <input type="text" name="country" class="field" placeholder="Страна и город (напр. Казахстан, Алматы) *" aria-label="Страна и город" required />
-            <select name="capacity" class="field" aria-label="Выберите направление">
+            <input type="text" name="name" class="field" placeholder="Ваше имя *" aria-label="Ваше имя" required data-clarity-mask="true" />
+            <input type="text" name="contact" class="field" placeholder="WhatsApp или Email *" aria-label="WhatsApp или Email" required data-clarity-mask="true" />
+            <input type="text" name="country" class="field" placeholder="Страна и город (напр. Казахстан, Алматы) *" aria-label="Страна и город" required data-clarity-mask="true" />
+            <select name="capacity" class="field" aria-label="Выберите направление" data-clarity-mask="true">
               <option value="Нужен подбор оборудования">Выберите основное направление</option>
               <option value="Линия гранулирования комбикорма 1–5 т/ч (FX-PM / FX-PV)">Линия гранулирования комбикорма 1–5 т/ч</option>
               <option value="Смеситель-кормораздатчик TMR 3–20 м³ (FX-TT / TV / TH)">Смеситель-кормораздатчик TMR (3–20 м³)</option>
@@ -201,7 +201,7 @@ const faqLd = {
               <option value="Измельчитель рулонов / соломорезка / погрузчик силоса">Измельчитель рулонов / соломорезка / фреза силоса</option>
               <option value="Дилерская / контейнерная закупка 40HQ">Оптовая / дилерская поставка (40HQ)</option>
             </select>
-            <select name="power" class="field" aria-label="Питание или привод">
+            <select name="power" class="field" aria-label="Питание или привод" data-clarity-mask="true">
               <option value="380V / 50Hz (3 фазы)">Сеть: 380В / 50Гц (3 фазы)</option>
               <option value="ВОМ трактора 540 / 1000 об/мин">Привод от ВОМ трактора (540 / 1000 об/мин)</option>
               <option value="Дизельный двигатель">Дизельный двигатель</option>
@@ -211,7 +211,7 @@ const faqLd = {
               name="message"
               class="field"
               placeholder="Поголовье КРС/МРС/птицы, сырьё (зерно, люцерна, кукурузный силос), желаемая производительность..."
-              aria-label="Описание задачи"
+              aria-label="Описание задачи" data-clarity-mask="true"
             ></textarea>
             <button type="submit" class="btn btn-grn btn-block ru-submit">Получить бесплатное КП →</button>
             <div class="form-msg" data-form-msg aria-live="polite"></div>

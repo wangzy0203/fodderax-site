@@ -430,12 +430,12 @@ const seoDesc = (descriptions as Record<string, string>)[product.slug] || produc
         <p class="inq-sub">Tell us about your material, the amount you need to process and the power supply at your site.</p>
         <form class="form-grid" action={SITE.inquiryAction} method="POST" data-inquiry-form>
           <input type="hidden" name="source" value={`product-${product.slug}`} />
-          <input type="text" name="name" class="field" placeholder="Name *" aria-label="Your name" required />
-          <input type="email" name="email" class="field" placeholder="Email *" aria-label="Email address" required />
-          <input type="text" name="whatsapp" class="field" placeholder="WhatsApp / Phone" aria-label="WhatsApp or phone number" />
-          <input type="text" name="country" class="field" placeholder="Country &amp; Voltage" aria-label="Country and local voltage" />
-          <input type="text" name="product" class="field full" value={`${product.title} (${product.series})`} aria-label="Selected machine" readonly />
-          <textarea name="message" class="field full" placeholder="Target capacity (t/h), raw materials, electric / diesel / PTO preference..." aria-label="Target capacity, raw materials and power requirements"></textarea>
+          <input type="text" name="name" class="field" placeholder="Name *" aria-label="Your name" required data-clarity-mask="true" />
+          <input type="email" name="email" class="field" placeholder="Email *" aria-label="Email address" required data-clarity-mask="true" />
+          <input type="text" name="whatsapp" class="field" placeholder="WhatsApp / Phone" aria-label="WhatsApp or phone number" data-clarity-mask="true" />
+          <input type="text" name="country" class="field" placeholder="Country &amp; Voltage" aria-label="Country and local voltage" data-clarity-mask="true" />
+          <input type="text" name="product" class="field full" value={`${product.title} (${product.series})`} aria-label="Selected machine" readonly data-clarity-mask="true" />
+          <textarea name="message" class="field full" placeholder="Target capacity (t/h), raw materials, electric / diesel / PTO preference..." aria-label="Target capacity, raw materials and power requirements" data-clarity-mask="true"></textarea>
           <div class="full inq-acts">
             <button type="submit" class="btn btn-pri">Send Machine Inquiry</button>
             <a href={waHref} target="_blank" rel="noopener" class="btn btn-grn">Chat on WhatsApp</a>

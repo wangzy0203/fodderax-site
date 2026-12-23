@@ -301,19 +301,19 @@ const faqLd = {
           <input type="hidden" name="source" value={p.form.source} />
           <input type="hidden" name="product" value={p.form.defaultProduct} />
           <input type="hidden" data-ru-default-prod value={p.form.defaultProduct} />
-          <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
+          <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" data-clarity-mask="true" />
 
           <div class="dl-fields">
-            <input type="text" name="name" class="field" placeholder="Ваше имя *" aria-label="Ваше имя" required />
-            <input type="text" name="contact" class="field" placeholder="WhatsApp или Email *" aria-label="Номер WhatsApp или Email" required />
-            <input type="text" name="country" class="field" placeholder="Страна и город (напр. Казахстан, Алматы) *" aria-label="Страна и город" required />
-            <select name="capacity" id="ruTierSelect" class="field" aria-label="Выбор конфигурации или производительности">
+            <input type="text" name="name" class="field" placeholder="Ваше имя *" aria-label="Ваше имя" required data-clarity-mask="true" />
+            <input type="text" name="contact" class="field" placeholder="WhatsApp или Email *" aria-label="Номер WhatsApp или Email" required data-clarity-mask="true" />
+            <input type="text" name="country" class="field" placeholder="Страна и город (напр. Казахстан, Алматы) *" aria-label="Страна и город" required data-clarity-mask="true" />
+            <select name="capacity" id="ruTierSelect" class="field" aria-label="Выбор конфигурации или производительности" data-clarity-mask="true">
               <option value={p.form.defaultProduct}>{p.form.capacityPlaceholder}</option>
               {p.form.capacityOptions.map((opt) => (
                 <option value={opt}>{opt}</option>
               ))}
             </select>
-            <select name="power" class="field" aria-label="Питание и привод">
+            <select name="power" class="field" aria-label="Питание и привод" data-clarity-mask="true">
               {p.form.powerOptions.map((opt, idx) => (
                 <option value={opt} selected={idx === 0}>{opt}</option>
               ))}
@@ -322,7 +322,7 @@ const faqLd = {
               name="message"
               class="field"
               placeholder={p.form.messagePlaceholder}
-              aria-label="Дополнительные требования к сырью, поголовью или помещению"
+              aria-label="Дополнительные требования к сырью, поголовью или помещению" data-clarity-mask="true"
             ></textarea>
             <button type="submit" class="btn btn-grn btn-block dl-submit">Получить бесплатное КП →</button>
             <div class="form-msg" data-form-msg aria-live="polite"></div>

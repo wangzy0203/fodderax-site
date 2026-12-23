@@ -55,14 +55,14 @@ const unsent=form.unsentNotice;
       </div>
       <form action={SITE.inquiryAction} method="POST" data-inquiry-form>
         <input type="hidden" name="source" value="cta-band" />
-        <input type="text" name="name" autocomplete="name" class="field" placeholder={form.name.placeholder} aria-label={form.name.ariaLabel} required />
-        <input type="text" name="contact" class="field" placeholder={form.contact.placeholder} aria-label={form.contact.ariaLabel} required />
-        <select class="field" name="product" aria-label={form.product.ariaLabel}>
+        <input type="text" name="name" autocomplete="name" class="field" placeholder={form.name.placeholder} aria-label={form.name.ariaLabel} required data-clarity-mask="true" />
+        <input type="text" name="contact" class="field" placeholder={form.contact.placeholder} aria-label={form.contact.ariaLabel} required data-clarity-mask="true" />
+        <select class="field" name="product" aria-label={form.product.ariaLabel} data-clarity-mask="true">
           <option value="">{form.product.placeholder}</option>
           {inquiry.quickTopics.map(t=><option value={t.productValue}>{t.label}</option>)}
           {content.products.items.map(m=><option value={m.fxCode}>{m.name}</option>)}
         </select>
-        <textarea name="message" rows="3" class="field" placeholder={form.message.placeholder} aria-label={form.message.ariaLabel}></textarea>
+        <textarea name="message" rows="3" class="field" placeholder={form.message.placeholder} aria-label={form.message.ariaLabel} data-clarity-mask="true"></textarea>
         <button type="submit" class="btn btn-pri">{form.submitLabel}</button>
         <div class="form-msg" data-form-msg aria-live="polite"></div>
       </form>

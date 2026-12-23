@@ -39,12 +39,12 @@ const waHref = whatsappUrl('FX-CC Chaff Cutter factory price and running video')
         <h2>Request a Factory Quote</h2>
           <form action={SITE.inquiryAction} method="POST" data-lp-form class="lp-form">
             <input type="hidden" name="source" value="lp-chaff-cutter" />
-            <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
+            <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" data-clarity-mask="true" />
             <div class="lp-fields">
-              <input type="text" name="name" class="field" placeholder="Your Name *" aria-label="Your name" required />
-              <input type="text" name="contact" class="field" placeholder="WhatsApp Number or Email *" aria-label="WhatsApp number or email" required />
-              <input type="text" name="country" class="field" placeholder="Country &amp; Nearest Port *" aria-label="Country and nearest port" required />
-              <select name="product" id="lpModelSelect" class="field" aria-label="Model tier">
+              <input type="text" name="name" class="field" placeholder="Your Name *" aria-label="Your name" required data-clarity-mask="true" />
+              <input type="text" name="contact" class="field" placeholder="WhatsApp Number or Email *" aria-label="WhatsApp number or email" required data-clarity-mask="true" />
+              <input type="text" name="country" class="field" placeholder="Country &amp; Nearest Port *" aria-label="Country and nearest port" required data-clarity-mask="true" />
+              <select name="product" id="lpModelSelect" class="field" aria-label="Model tier" data-clarity-mask="true">
                 <option value="FX-CC Chaff Cutter (Need Sizing Help)">Select Capacity Tier (or Ask Engineer)</option>
                 <option value="FX-CC04 (0.4–0.8 t/h)">FX-CC04 (0.4–0.8 t/h)</option>
                 <option value="FX-CC12 (1.2–1.8 t/h)">FX-CC12 (1.2–1.8 t/h)</option>
@@ -52,12 +52,12 @@ const waHref = whatsappUrl('FX-CC Chaff Cutter factory price and running video')
                 <option value="FX-CC45 (4.5–6.0 t/h)">FX-CC45 (4.5–6.0 t/h)</option>
                 <option value="FX-CC Container Dealer Batch">Container Wholesale / Dealer Batch</option>
               </select>
-              <select name="power" class="field" aria-label="Power option">
+              <select name="power" class="field" aria-label="Power option" data-clarity-mask="true">
                 <option value="Electric Motor (220-415V)">Power: Electric Motor (220–415 V)</option>
                 <option value="Diesel Engine">Power: Diesel Engine</option>
                 <option value="Tractor PTO">Power: Tractor PTO</option>
               </select>
-              <textarea name="message" class="field" placeholder="Optional: herd size, raw crop (Napier grass / corn stalks) or spare blade request..." aria-label="Optional herd size or crop requirements"></textarea>
+              <textarea name="message" class="field" placeholder="Optional: herd size, raw crop (Napier grass / corn stalks) or spare blade request..." aria-label="Optional herd size or crop requirements" data-clarity-mask="true"></textarea>
               <button type="submit" class="btn btn-grn btn-block lp-submit">Get Factory Quote &amp; Video →</button>
               <div class="form-msg" data-form-msg aria-live="polite"></div>
               <div class="lp-or">

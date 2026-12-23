@@ -158,22 +158,22 @@ const waPartner = whatsappUrl('becoming a regional Fodderax distributor');
       <form action={SITE.inquiryAction} method="POST" data-inquiry-form class="apply-form">
         <input type="hidden" name="source" value="distributor-application" />
         <input type="hidden" name="product" value="Distributor Partnership" />
-        <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
+        <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" data-clarity-mask="true" />
         <h3>Distributor Application Form</h3>
         <div class="form-grid">
-          <input type="text" name="name" class="field" placeholder="Contact Name *" aria-label="Contact name" required />
-          <input type="text" name="company" class="field" placeholder="Company Name *" aria-label="Company name" required />
-          <input type="email" name="email" class="field" placeholder="Business Email *" aria-label="Business email" required />
-          <input type="text" name="whatsapp" class="field" placeholder="WhatsApp / Phone *" aria-label="WhatsApp or phone number" required />
-          <input type="text" name="country" class="field" placeholder="Target Country / Region *" aria-label="Target country or region" required />
-          <select name="capacity" class="field" aria-label="Expected Initial Order">
+          <input type="text" name="name" class="field" placeholder="Contact Name *" aria-label="Contact name" required data-clarity-mask="true" />
+          <input type="text" name="company" class="field" placeholder="Company Name *" aria-label="Company name" required data-clarity-mask="true" />
+          <input type="email" name="email" class="field" placeholder="Business Email *" aria-label="Business email" required data-clarity-mask="true" />
+          <input type="text" name="whatsapp" class="field" placeholder="WhatsApp / Phone *" aria-label="WhatsApp or phone number" required data-clarity-mask="true" />
+          <input type="text" name="country" class="field" placeholder="Target Country / Region *" aria-label="Target country or region" required data-clarity-mask="true" />
+          <select name="capacity" class="field" aria-label="Expected Initial Order" data-clarity-mask="true">
             <option value="">Expected Initial Volume</option>
             <option value="Sample / Demo Units">Sample / Demo Units (1–5 sets)</option>
             <option value="20GP Container">20GP Mixed Container</option>
             <option value="40HQ Container">40HQ Full Container</option>
             <option value="Multi-Container Annual">Multi-Container Annual Plan</option>
           </select>
-          <textarea name="message" class="field full" placeholder="Briefly describe your current agricultural machinery lines, showroom/warehouse setup and target customer segments..." aria-label="Company profile and target market notes"></textarea>
+          <textarea name="message" class="field full" placeholder="Briefly describe your current agricultural machinery lines, showroom/warehouse setup and target customer segments..." aria-label="Company profile and target market notes" data-clarity-mask="true"></textarea>
           <div class="full apply-submit">
             <button type="submit" class="btn btn-grn">Submit Partnership Application</button>
             <span>Our export team reviews your application and follows up with any questions.</span>

@@ -321,6 +321,7 @@ const content = renderLocale(await Astro.slots.render('default'), {
             <p class="footer-col-title">التواصل والشحن المباشر</p>
             <ul class="footer-contact">
               <li><a href={waHref} target="_blank" rel="noopener">واتساب: <span class="ltr-inline" dir="ltr">{SITE.whatsappDisplay}</span></a></li>
+              <li><a href={SITE.phoneHref}>الهاتف: <bdi dir="ltr">{SITE.phoneDisplay}</bdi></a></li>
               <li><a href={`mailto:${SITE.email}`}>البريد: <span class="ltr-inline" dir="ltr">{SITE.email}</span></a></li>
               <li>تشنغتشو، مقاطعة خنان، الصين</li>
               <li>شحن مباشر: جدة / الدمام / جبل علي</li>
@@ -369,24 +370,24 @@ const content = renderLocale(await Astro.slots.render('default'), {
         <form class="quote-form" action={SITE.inquiryAction} method="POST" data-ar-inquiry-form>
           <input type="hidden" name="lang" value="ar" />
           <input type="hidden" name="source" value="ar-quote-modal" />
-          <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
+          <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" data-clarity-mask="true" />
           <div class="form-grid">
             <div class="control">
               <label for="ar-modal-name">الاسم *</label>
-              <input type="text" id="ar-modal-name" name="name" class="field" required />
+              <input type="text" id="ar-modal-name" name="name" class="field" required data-clarity-mask="true" />
             </div>
             <div class="control">
               <label for="ar-modal-contact">واتساب أو بريد إلكتروني *</label>
-              <input dir="auto" type="text" id="ar-modal-contact" name="contact" class="field" required />
+              <input dir="auto" type="text" id="ar-modal-contact" name="contact" class="field" required data-clarity-mask="true" />
             </div>
             <div class="control full">
               <label for="ar-modal-country">الدولة والميناء (مثال: السعودية، جدة)</label>
-              <input type="text" id="ar-modal-country" name="country" class="field" />
+              <input type="text" id="ar-modal-country" name="country" class="field" data-clarity-mask="true" />
             </div>
             <div class="control full">
               <label for="ar-modal-power">الجهد الكهربائي ونوع التشغيل</label>
               <div class="choice">
-                <select id="ar-modal-power" name="power" class="field">
+                <select id="ar-modal-power" name="power" class="field" data-clarity-mask="true">
                   <option value="380V / 60Hz (السعودية والخليج)">{native("كهرباء: 380V / 60Hz (السعودية)")}</option>
                   <option value="380V–415V / 50Hz (الإمارات، عمان، مصر، الأردن)">{native("كهرباء: 380–415V / 50Hz")}</option>
                   <option value="عمود إدارة الجرار PTO (540 / 1000)">{native("عمود الجرار PTO (540 / 1000)")}</option>
@@ -398,7 +399,7 @@ const content = renderLocale(await Astro.slots.render('default'), {
             <div class="control full">
               <label for="ar-modal-product">المعدات المطلوبة</label>
               <div class="choice">
-                <select id="ar-modal-product" name="product" class="field full">
+                <select id="ar-modal-product" name="product" class="field full" data-clarity-mask="true">
                   <option value="معدات أعلاف Fodderax (AR)">{native("اختر الخط أو الموديل المطلوب (اختياري)")}</option>
                   <option value="خط إنتاج أعلاف الحيوانات والدواجن 1–5 طن/ساعة (FX-PM)">{native("خط إنتاج أعلاف 1–5 طن/ساعة (FX-PM)")}</option>
                   <option value="خط إنتاج مكعبات البرسيم والأعلاف الخضراء (FX-PV)">{native("خط مكعبات البرسيم والرودس (FX-PV)")}</option>
@@ -417,7 +418,7 @@ const content = renderLocale(await Astro.slots.render('default'), {
               <textarea
                 id="ar-modal-message" name="message"
                 class="field full"
-                placeholder="اذكر عدد الرؤوس (أبقار، أغنام، إبل، دواجن) أو المواد الخام المتوفرة (ذرة، شعير، برسيم، رودس، سيلاج) والطاقة الإنتاجية المطلوبة..."
+                placeholder="اذكر عدد الرؤوس (أبقار، أغنام، إبل، دواجن) أو المواد الخام المتوفرة (ذرة، شعير، برسيم، رودس، سيلاج) والطاقة الإنتاجية المطلوبة..." data-clarity-mask="true"
 
               ></textarea>
             </div>

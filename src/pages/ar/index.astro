@@ -187,13 +187,13 @@ const faqLd = {
           <input type="hidden" name="source" value="ar-hub-hero" />
           <input type="hidden" name="product" value="AR Hub — طلب عرض سعر (السعودية والخليج)" />
           <input type="hidden" data-ar-default-prod value="AR Hub (السعودية والخليج)" />
-          <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
+          <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" data-clarity-mask="true" />
 
           <div class="ar-fields">
-            <input type="text" name="name" class="field" placeholder="الاسم الكريم *" aria-label="الاسم" required />
-            <input type="text" name="contact" class="field" placeholder="رقم الواتساب أو البريد الإلكتروني *" aria-label="رقم الواتساب أو البريد الإلكتروني" required />
-            <input type="text" name="country" class="field" placeholder="الدولة والميناء (مثال: السعودية، جدة / الدمام) *" aria-label="الدولة والميناء" required />
-            <select name="capacity" class="field" aria-label="اختر نوع المعدات">
+            <input type="text" name="name" class="field" placeholder="الاسم الكريم *" aria-label="الاسم" required data-clarity-mask="true" />
+            <input type="text" name="contact" class="field" placeholder="رقم الواتساب أو البريد الإلكتروني *" aria-label="رقم الواتساب أو البريد الإلكتروني" required data-clarity-mask="true" />
+            <input type="text" name="country" class="field" placeholder="الدولة والميناء (مثال: السعودية، جدة / الدمام) *" aria-label="الدولة والميناء" required data-clarity-mask="true" />
+            <select name="capacity" class="field" aria-label="اختر نوع المعدات" data-clarity-mask="true">
               <option value="أحتاج مساعدة المهندس في الاختيار">اختر نوع الخط أو الماكينة المطلوبة</option>
               <option value="خط إنتاج أعلاف الحيوانات والدواجن 1–5 طن/ساعة">خط إنتاج أعلاف 1–5 طن/ساعة (FX-PM / FX-PV)</option>
               <option value="خلاط أعلاف TMR للمواشي 3–20 م³">خلاط أعلاف TMR بسعة 3–20 م³ (FX-TV / TT / TH)</option>
@@ -201,7 +201,7 @@ const faqLd = {
               <option value="فرامة بالات برسيم / فرامة تبن / عربة توزيع علف">فرامة بالات برسيم / فرامة تبن / عربة توزيع علف</option>
               <option value="استيراد تجاري / وكالة (حاوية 40HQ)">شراء جملة / وكيل محلي (حاوية 40HQ)</option>
             </select>
-            <select name="power" class="field" aria-label="نظام الكهرباء">
+            <select name="power" class="field" aria-label="نظام الكهرباء" data-clarity-mask="true">
               <option value="380V / 60Hz (السعودية)">كهرباء: 380V / 60Hz (شبكة السعودية)</option>
               <option value="380V–415V / 50Hz (الإمارات، عمان، مصر، الأردن)">كهرباء: 380–415V / 50Hz (الخليج ومصر والأردن)</option>
               <option value="عمود الجرار PTO (540 / 1000)">عمود الجرار PTO (540 / 1000)</option>
@@ -211,7 +211,7 @@ const faqLd = {
               name="message"
               class="field"
               placeholder="عدد الرؤوس (أبقار، أغنام، إبل، دواجن)، المواد الخام (برسيم، رودس، ذرة، شعير)، والطاقة الإنتاجية المطلوبة..."
-              aria-label="تفاصيل المشروع"
+              aria-label="تفاصيل المشروع" data-clarity-mask="true"
             ></textarea>
             <button type="submit" class="btn btn-grn btn-block ar-submit">احصل على عرض سعر مجاني ←</button>
             <div class="form-msg" data-form-msg aria-live="polite"></div>

@@ -316,19 +316,19 @@ const faqLd = {
           <input type="hidden" name="source" value={p.form.source} />
           <input type="hidden" name="product" value={p.form.defaultProduct} />
           <input type="hidden" data-dl-default-prod value={p.form.defaultProduct} />
-          <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
+          <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" data-clarity-mask="true" />
 
           <div class="dl-fields">
-            <input type="text" name="name" class="field" placeholder="Your Name *" aria-label="Your name" required />
-            <input type="text" name="contact" class="field" placeholder="WhatsApp Number or Email *" aria-label="WhatsApp number or email" required />
-            <input type="text" name="country" class="field" placeholder="Country &amp; Nearest Port *" aria-label="Country and nearest port" required />
-            <select name="capacity" id="dlTierSelect" class="field" aria-label="Target equipment or capacity">
+            <input type="text" name="name" class="field" placeholder="Your Name *" aria-label="Your name" required data-clarity-mask="true" />
+            <input type="text" name="contact" class="field" placeholder="WhatsApp Number or Email *" aria-label="WhatsApp number or email" required data-clarity-mask="true" />
+            <input type="text" name="country" class="field" placeholder="Country &amp; Nearest Port *" aria-label="Country and nearest port" required data-clarity-mask="true" />
+            <select name="capacity" id="dlTierSelect" class="field" aria-label="Target equipment or capacity" data-clarity-mask="true">
               <option value={p.form.defaultProduct}>{p.form.capacityPlaceholder}</option>
               {p.form.capacityOptions.map((opt) => (
                 <option value={opt}>{opt}</option>
               ))}
             </select>
-            <select name="power" class="field" aria-label="Local power voltage and frequency">
+            <select name="power" class="field" aria-label="Local power voltage and frequency" data-clarity-mask="true">
               {p.form.powerOptions.map((opt, idx) => (
                 <option value={opt} selected={idx === 0}>{opt}</option>
               ))}
@@ -337,7 +337,7 @@ const faqLd = {
               name="message"
               class="field"
               placeholder={p.form.messagePlaceholder}
-              aria-label="Optional herd scale, raw materials or workshop requirements"
+              aria-label="Optional herd scale, raw materials or workshop requirements" data-clarity-mask="true"
             ></textarea>
             <button type="submit" class="btn btn-grn btn-block dl-submit">Send Free Quote Request →</button>
             <div class="form-msg" data-form-msg aria-live="polite"></div>
