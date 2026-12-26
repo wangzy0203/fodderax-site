@@ -44,41 +44,8 @@ const ogSize = ogImage.startsWith('/images/mill/') ? imgSize(ogImage) : imgSize(
 const ogImageUrl = new URL(ogImage, Astro.site || SITE.url).toString();
 const hreflangAlternates = !noindex ? getHreflangAlternates(Astro.url.pathname, String(Astro.site || SITE.url)) : [];
 const ogLocaleAlternates = !noindex ? getOgLocaleAlternates(Astro.url.pathname, 'en') : [];
-const orgSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  '@id': `${SITE.url}/#organization`,
-  name: SITE.brand,
-  legalName: SITE.legalName,
-  url: SITE.url,
-  logo: `${SITE.url}/images/brand/logo-light.png`,
-  email: SITE.email,
-  telephone: SITE.phoneDisplay,
-  contactPoint: {
-    '@type': 'ContactPoint',
-    telephone: SITE.phoneDisplay,
-    email: SITE.email,
-    contactType: 'sales',
-    availableLanguage: ['en', 'ru', 'ar'],
-  },
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Zhengzhou',
-    addressRegion: 'Henan',
-    addressCountry: 'CN',
-  },
-  knowsAbout: [
-    'Animal Feed Machinery',
-    'TMR Feed Mixers',
-    'Ring-Die Feed Pellet Mills',
-    'Flat-Die Feed Pellet Machines',
-    'Silage Round Balers and Wrappers',
-    'Forage Processing Equipment',
-    'Turnkey Commercial Feed Mills',
-    'Floating Aquafeed Extruders',
-  ],
-  sameAs: SITE.socials.map((s) => s.href),
-};
+import { orgSchema } from '../data/organization';
+import LanguageHint from '../components/core/LanguageHint.astro';
 ---
 
 <!doctype html>
@@ -198,6 +165,7 @@ const orgSchema = {
     });
   })();
 </script>
+    <LanguageHint />
     <main>
       <slot />
     </main>

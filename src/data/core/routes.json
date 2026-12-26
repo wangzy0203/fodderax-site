@@ -1,0 +1,222 @@
+{
+  "groups": {
+    "home": {
+      "en": "/",
+      "ar": "/ar/",
+      "ru": "/ru/",
+      "id": "/id/",
+      "vi": "/vi/"
+    },
+    "about": {
+      "en": "/about/",
+      "ar": "/ar/about/",
+      "ru": "/ru/about/",
+      "id": "/id/about/",
+      "vi": "/vi/about/"
+    },
+    "pellet": {
+      "en": "/solutions/1-5-tph-feed-pellet-production-line/",
+      "ar": "/ar/feed-pellet-production-line/",
+      "ru": "/ru/linii-granulirovaniya-kombikorma/",
+      "id": "/id/solutions/1-5-tph-feed-pellet-production-line/",
+      "vi": "/vi/solutions/1-5-tph-feed-pellet-production-line/"
+    },
+    "tmr": {
+      "en": "/solutions/ruminant-forage-tmr/",
+      "ar": "/ar/tmr-feed-mixer/",
+      "ru": "/ru/smesiteli-kormorazdatchiki-tmr/",
+      "id": "/id/solutions/ruminant-forage-tmr/",
+      "vi": "/vi/solutions/ruminant-forage-tmr/"
+    },
+    "aqua": {
+      "en": "/solutions/commercial-feed-aqua/",
+      "ar": "/ar/solutions/commercial-feed-aqua/",
+      "ru": "/ru/solutions/commercial-feed-aqua/",
+      "id": "/id/solutions/commercial-feed-aqua/",
+      "vi": "/vi/solutions/commercial-feed-aqua/"
+    },
+    "farm": {
+      "en": "/solutions/on-farm-poultry-feed/",
+      "ar": "/ar/solutions/on-farm-poultry-feed/",
+      "ru": "/ru/solutions/on-farm-poultry-feed/",
+      "id": "/id/solutions/on-farm-poultry-feed/",
+      "vi": "/vi/solutions/on-farm-poultry-feed/"
+    },
+    "products": {
+      "en": "/products/",
+      "ar": "/ar/products/",
+      "ru": "/ru/products/",
+      "id": "/id/products/",
+      "vi": "/vi/products/"
+    },
+    "fx-pm": {
+      "en": "/products/ring-die-pellet-mill/",
+      "ar": "/ar/products/ring-die-pellet-mill/",
+      "ru": "/ru/products/ring-die-pellet-mill/",
+      "id": "/id/products/ring-die-pellet-mill/",
+      "vi": "/vi/products/ring-die-pellet-mill/"
+    },
+    "fx-pv": {
+      "en": "/products/vertical-ring-die-pellet-mill/",
+      "ar": "/ar/products/vertical-ring-die-pellet-mill/",
+      "ru": "/ru/products/vertical-ring-die-pellet-mill/",
+      "id": "/id/products/vertical-ring-die-pellet-mill/",
+      "vi": "/vi/products/vertical-ring-die-pellet-mill/"
+    },
+    "fx-ex": {
+      "en": "/products/feed-aquafeed-extruder/",
+      "ar": "/ar/products/feed-aquafeed-extruder/",
+      "ru": "/ru/products/feed-aquafeed-extruder/",
+      "id": "/id/products/feed-aquafeed-extruder/",
+      "vi": "/vi/products/feed-aquafeed-extruder/"
+    },
+    "fx-wd": {
+      "en": "/products/water-drop-hammer-mill/",
+      "ar": "/ar/products/water-drop-hammer-mill/",
+      "ru": "/ru/products/water-drop-hammer-mill/",
+      "id": "/id/products/water-drop-hammer-mill/",
+      "vi": "/vi/products/water-drop-hammer-mill/"
+    },
+    "fx-mp": {
+      "en": "/products/twin-shaft-paddle-mixer/",
+      "ar": "/ar/products/twin-shaft-paddle-mixer/",
+      "ru": "/ru/products/twin-shaft-paddle-mixer/",
+      "id": "/id/products/twin-shaft-paddle-mixer/",
+      "vi": "/vi/products/twin-shaft-paddle-mixer/"
+    },
+    "fx-cl": {
+      "en": "/products/counterflow-pellet-cooler/",
+      "ar": "/ar/products/counterflow-pellet-cooler/",
+      "ru": "/ru/products/counterflow-pellet-cooler/",
+      "id": "/id/products/counterflow-pellet-cooler/",
+      "vi": "/vi/products/counterflow-pellet-cooler/"
+    },
+    "fx-slb": {
+      "en": "/products/galvanized-feed-silo/",
+      "ar": "/ar/products/galvanized-feed-silo/",
+      "ru": "/ru/products/galvanized-feed-silo/",
+      "id": "/id/products/galvanized-feed-silo/",
+      "vi": "/vi/products/galvanized-feed-silo/"
+    },
+    "fx-tv": {
+      "en": "/products/vertical-tmr-mixer/",
+      "ar": "/ar/products/vertical-tmr-mixer/",
+      "ru": "/ru/products/vertical-tmr-mixer/",
+      "id": "/id/products/vertical-tmr-mixer/",
+      "vi": "/vi/products/vertical-tmr-mixer/"
+    },
+    "fx-tt": {
+      "en": "/products/trailed-tmr-mixer-wagon/",
+      "ar": "/ar/products/trailed-tmr-mixer-wagon/",
+      "ru": "/ru/products/trailed-tmr-mixer-wagon/",
+      "id": "/id/products/trailed-tmr-mixer-wagon/",
+      "vi": "/vi/products/trailed-tmr-mixer-wagon/"
+    },
+    "fx-rb": {
+      "en": "/products/silage-round-baler-wrapper/",
+      "ar": "/ar/silage-baler-wrapper/",
+      "ru": "/ru/press-podborshchiki-silosa/",
+      "id": "/id/products/silage-round-baler-wrapper/",
+      "vi": "/vi/products/silage-round-baler-wrapper/"
+    },
+    "contact": {
+      "en": "/contact/",
+      "ar": "/ar/contact/",
+      "ru": "/ru/contact/",
+      "id": "/id/contact/",
+      "vi": "/vi/contact/"
+    },
+    "thanks": {
+      "en": "/thank-you/",
+      "ar": "/ar/thank-you/",
+      "ru": "/ru/thank-you/",
+      "id": "/id/thank-you/",
+      "vi": "/vi/thank-you/"
+    }
+  },
+  "englishOnly": {
+    "/cases/india-chaff-dealer-batch/": true,
+    "/cases/indonesia-poultry-feed-mill/": true,
+    "/cases/kazakhstan-dairy-tmr/": true,
+    "/cases/south-africa-silage-baling/": true,
+    "/cases/uzbekistan-beef-forage/": true,
+    "/cases/vietnam-commercial-pellet-line/": true,
+    "/distributor/": true,
+    "/lp/chaff-cutter/": false,
+    "/news/": true,
+    "/news/1-5-tph-feed-pellet-line-equipment-power-shed-height/": true,
+    "/news/1-5-tph-halal-poultry-cattle-feed-plant-indonesia/": true,
+    "/news/alfalfa-grass-pellet-vertical-ring-die-mill/": true,
+    "/news/cattle-sheep-tmr-feed-mixer-sizing-guide/": true,
+    "/news/company/": true,
+    "/news/factory-test-base-iso-quality-control/": true,
+    "/news/guides/": true,
+    "/news/how-to-choose-chaff-cutter-vs-straw-shredder/": true,
+    "/news/industry/": true,
+    "/news/on-farm-poultry-feed-workshop-economics/": true,
+    "/news/ring-die-vs-flat-die-feed-pellet-mill/": true,
+    "/news/silage-round-baler-wrapper-vs-hydraulic-square-baler/": true,
+    "/news/specifying-380v-60hz-feed-tmr-machinery-saudi-arabia/": true,
+    "/news/two-40hq-containers-shipped-central-asia/": true,
+    "/news/vertical-vs-horizontal-tmr-mixer-guide/": true,
+    "/news/wrapped-round-bale-silage-best-practices/": true,
+    "/privacy/": true,
+    "/products/automatic-bagging-scale/": true,
+    "/products/automatic-square-baler/": true,
+    "/products/cattle-sheep-forage-tmr/": true,
+    "/products/chaff-cutter/": true,
+    "/products/chaff-grain-combo/": true,
+    "/products/commercial-feed-mills/": true,
+    "/products/disc-chaff-cutter/": true,
+    "/products/drum-chaff-cutter/": true,
+    "/products/drum-pre-cleaner-magnetic-separator/": true,
+    "/products/feed-belt-rotary-dryer/": true,
+    "/products/feed-bucket-elevator/": true,
+    "/products/feed-delivery-dispenser/": true,
+    "/products/feed-valves-rotary-distributors/": true,
+    "/products/flat-die-pellet-mill/": true,
+    "/products/forage-grinder/": true,
+    "/products/hammer-mill-grinder/": true,
+    "/products/heavy-duty-timber-crusher/": true,
+    "/products/horizontal-forage-pellet-mill/": true,
+    "/products/horizontal-ribbon-mixer/": true,
+    "/products/horizontal-tmr-mixer/": true,
+    "/products/liquid-adding-system/": true,
+    "/products/maize-husker-sheller/": true,
+    "/products/mobile-branch-shredder/": true,
+    "/products/pellet-crumbler-grading-sieve/": true,
+    "/products/poultry-self-mix-workshops/": true,
+    "/products/pulse-jet-dust-collector/": true,
+    "/products/retention-conditioner/": true,
+    "/products/retrofit-smart-upgrade/": true,
+    "/products/screw-drag-feed-conveyor/": true,
+    "/products/silage-pit-unloader/": true,
+    "/products/single-shaft-paddle-mixer/": true,
+    "/products/straw-rubbing-shredder/": true,
+    "/products/trailed-silage-chopper/": true,
+    "/products/uniform-impeller-screw-feeder/": true,
+    "/products/vertical-ultra-fine-pulverizer/": true,
+    "/products/wood-sawdust-crusher/": true,
+    "/solutions/": true,
+    "/solutions/alfalfa-grass-pellet-line/": true,
+    "/solutions/cattle-tmr-feed-plant-saudi-arabia/": true,
+    "/solutions/poultry-aquafeed-mill-indonesia/": true,
+    "/solutions/retrofit-smart-upgrade/": true,
+    "/solutions/tmr-feed-mixer-manufacturer/": true,
+    "/t00-global/": false,
+    "/terms/": true,
+    "/404.html": false
+  },
+  "legacy": [
+    "/ar/",
+    "/ru/",
+    "/ar/feed-pellet-production-line/",
+    "/ru/linii-granulirovaniya-kombikorma/",
+    "/ar/tmr-feed-mixer/",
+    "/ru/smesiteli-kormorazdatchiki-tmr/",
+    "/ar/silage-baler-wrapper/",
+    "/ru/press-podborshchiki-silosa/",
+    "/ar/thank-you/",
+    "/ru/thank-you/"
+  ]
+}

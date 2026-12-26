@@ -8,7 +8,7 @@ import { imgSize } from '../utils/img';
 const featured = ['chaff-cutter', 'straw-rubbing-shredder', 'ring-die-pellet-mill']
   .map((s) => getProductBySlug(s))
   .filter(Boolean);
-const waHref = whatsappUrl('follow-up on my recent website inquiry');
+const waHref = whatsappUrl(Astro.url.pathname);
 ---
 
 <BaseLayout

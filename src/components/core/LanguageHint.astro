@@ -1,0 +1,8 @@
+---
+import { keyFor } from '../../data/routes';
+import { prompts } from '../../i18n/resolve';
+import '../../styles/language.css';
+const key=keyFor(Astro.url.pathname);
+---
+<aside id="fx-prompt" data-nosnippet hidden aria-live="polite" data-prompt={JSON.stringify(prompts)} data-page={key || ''}></aside>
+<script src="../../scripts/language-hint.ts"></script>

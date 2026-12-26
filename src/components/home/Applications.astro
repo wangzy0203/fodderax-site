@@ -3,13 +3,29 @@ import MachineFilm from '../products/MachineFilm.astro';
 import Catalogues from '../Catalogues.astro';
 import { ALL_PRODUCTS } from '../../data/site';
 import { imgSize } from '../../utils/img';
-import content from './content.json';
+import {flagship,type Home} from './flagship';
+import {context} from '../../i18n/resolve';
+import {productField,type Slug} from '../../data/core';
+import Phrase from './Phrase.astro';
+interface Props { home?:Home }
+const {home=flagship()}=Astro.props;
+const {content,ui,locale,localized,rtl,href}=home;
+const c=context(locale,'home');
+const dir=localized?'ltr':undefined;
+const filmContext=(key:string)=>localized?context(locale,key==='fx-tv'?'fx-tv':'fx-rb'):undefined;
 
 import Illustration from './Illustration.astro';
 const {dualBusiness:business,products,controls,workshopFeature:workshop,photos}=content;
+if (localized && products.heading!==c.text('shared.action.equipment'))
+  throw new Error('Equipment heading differs from shared lock ' + locale);
 const {linesColumn:lines,ranchColumn:ranch}=business;
 const scenes=['poultry','ruminant','aqua','pet','farm'] as const;
-const machine=(code:string)=>ALL_PRODUCTS.find(p=>p.fxCode==='FX-'+code)!;
+const machine=(code:string)=>{
+ const p=ALL_PRODUCTS.find(p=>p.fxCode==='FX-'+code)!;
+ const lock=products.items.find(item=>item.fxCode===p.fxCode);
+ const name=localized?(lock?.name??c.text(productField(p.slug as Slug))):p.name;
+ return {...p, name, lock, href:href(p.href)};
+};
 const cuts = Object.values(import.meta.env.MACHINE_FILMS as Record<string,any>).filter(f =>
   ['fx-rb','fx-tv'].includes(f.key) && f.ui && import.meta.env.FARM_CUTS);
 const collections=[
@@ -19,98 +35,124 @@ const collections=[
 const photographs = [
   {key:'aisle',id:'workshop-floor',...photos.aisle,sizes:'(max-width:760px) 92vw, (max-width:1500px) 70vw, 1030px'},
   {key:'steel',id:'feed-line-frame',...photos.steel,sizes:'(max-width:760px) 92vw, (max-width:1500px) 22vw, 320px'},
-  {key:'units',id:'assembled-units',title:'Assembled Units',alt:'Photograph of feed processing machines standing on a workshop floor',sizes:'(max-width:760px) 92vw, (max-width:1500px) 52vw, 775px'},
-  {key:'detail',id:'equipment-detail',title:'Equipment Detail',alt:'Close photograph of assembled feed-line machinery and framing',sizes:'(max-width:760px) 92vw, (max-width:1500px) 38vw, 590px'}
+  {key:'units',id:'assembled-units',title:ui.apps.unitsTitle,alt:ui.apps.unitsAlt,sizes:'(max-width:760px) 92vw, (max-width:1500px) 52vw, 775px'},
+  {key:'detail',id:'equipment-detail',title:ui.apps.detailTitle,alt:ui.apps.detailAlt,sizes:'(max-width:760px) 92vw, (max-width:1500px) 38vw, 590px'}
 ] as const;
 const gallerySize='(max-width:980px) 45vw, (max-width:1600px) 25vw, 400px';
 const half='(max-width:980px) 91vw, (max-width:1600px) 55vw, 880px';
 ---
 <section id={business.sectionId} class="chapter uses" aria-label={business.sectionAriaLabel}>
- <div class="measure">
+ <div class="measure" id={localized?'core-lines':undefined}>
   <div class="split" id="applications">
    <div id={lines.sectionId}>
     <h2 id={business.headingId}>{lines.heading}</h2>
     <nav class="quad" aria-label={lines.listAriaLabel}>
-     {lines.items.map((item,i)=><a href={item.href} data-line aria-haspopup="dialog">
-      <span class="media"><Illustration name={scenes[i]} alt={i===2?item.media.caption:item.media.alt} sizes={gallerySize}/></span>
+     {lines.items.map((item,i)=><a href={item.href} title={localized?item.ctaLabel:undefined} data-line aria-haspopup="dialog">
+      <span class="media" dir={dir} title={localized?item.media.caption:undefined}><Illustration name={scenes[i]} alt={!localized&&i===2?item.media.caption:item.media.alt} sizes={gallerySize}/></span>
       <span class="caption">{item.title}</span>
+      {localized&&<span class="line-sub">{item.audience}</span>}
+      {localized&&<span class="line-steps">{item.stages}</span>}
      </a>)}
     </nav>
    </div>
    <div id={ranch.sectionId} class="farm">
     <h2>{ranch.heading}</h2>
-    <a class="media" href={ranch.detailCta.href} aria-label={ranch.detailCta.label} data-line aria-haspopup="dialog"><Illustration name="farm" alt={ranch.media.alt} sizes={half}/></a>
-    <p class="task-intro">{ranch.summary}</p>
+    <a class="media" dir={dir} title={localized?ranch.media.caption:undefined} href={ranch.detailCta.href} aria-label={ranch.detailCta.label} data-line aria-haspopup="dialog"><Illustration name="farm" alt={ranch.media.alt} sizes={half}/></a>
+    <p class="task-intro" title={localized?ranch.audience:undefined}>{ranch.summary}</p>
     <div data-picker>
      <div class="choices" role="group" aria-label={ranch.stepsAriaLabel}>
-      {ranch.steps.map((step,i)=><button type="button" aria-controls={'task-'+step.key} aria-pressed={i===0}>{step.stage}</button>)}
+      {ranch.steps.map((step,i)=><button type="button" aria-controls={'task-'+step.key} aria-pressed={i===0}><Phrase value={step.stage} {rtl}/></button>)}
      </div>
      {ranch.steps.map(step=><div id={'task-'+step.key} data-panel class="task-info">
-       <p>{step.desc}</p>
+       <p><Phrase value={step.desc} {rtl}/></p>
        <div class="task-links">
-        {step.codes.map(machine).map(p=><a href={p.href}>{p.fxCode} · {p.name}</a>)}
-        {import.meta.env.FARM_CUTS && step.cutaway && <button class="inspect-farm" aria-haspopup="dialog" data-cut={step.key}>＋ View cutaway</button>}
+        {step.codes.map(machine).map(p=><a href={p.href}>{localized?<bdi dir="ltr">{p.fxCode}</bdi>:p.fxCode} · <Phrase value={p.name} {rtl}/></a>)}
+        {import.meta.env.FARM_CUTS && step.cutaway && <button class="inspect-farm" aria-haspopup="dialog" data-cut={step.key}>{ui.apps.viewCutaway}</button>}
        </div>
      </div>)}
     </div>
     {ranch.steps.filter(s=>import.meta.env.FARM_CUTS && s.cutaway).map(step=>
       <dialog class="line-detail farm-cut" id={'cut-'+step.key} aria-labelledby={'cut-title-'+step.key}>
-        <button type="button" class="dismiss-line" autofocus aria-label="Close cutaway">×</button>
-        <img loading="lazy" decoding="async" src={'/images/mill/fx-'+step.codes[0].toLowerCase()+'-cutaway.webp'} width="1280" height="720" alt={step.cutaway}/>
+        <button type="button" class="dismiss-line" autofocus aria-label={ui.apps.closeCutaway}>×</button>
+        <img dir={dir} loading="lazy" decoding="async" src={'/images/mill/fx-'+step.codes[0].toLowerCase()+'-cutaway.webp'} width="1280" height="720" alt={step.cutaway}/>
         <div class="spec">
-         <h3 id={'cut-title-'+step.key}>{machine(step.codes[0]).name}</h3>
-         <p>{step.cutaway}</p>
+         <h3 id={'cut-title-'+step.key}><Phrase value={machine(step.codes[0]).name} {rtl}/></h3>
+         <p><Phrase value={step.cutaway} {rtl}/></p>
          {cuts.filter(f=>f.key === 'fx-'+step.codes[0].toLowerCase()).map(f=>
            <button type="button" class="inspect-farm" hidden data-film-trigger={f.key}
-             aria-controls={'machine-'+f.key} aria-haspopup="dialog">{f.ui.play} · {f.key.toUpperCase()}</button>)}
+             aria-controls={'machine-'+f.key} aria-haspopup="dialog">{localized?<Phrase value={c.text('shared.video.play')} {rtl}/>:f.ui.play} · {localized?<bdi dir="ltr">{f.key.toUpperCase()}</bdi>:f.key.toUpperCase()}</button>)}
 
-         <a class="action" href={machine(step.codes[0]).href}>{machine(step.codes[0]).fxCode}</a>
+         <a class="action" href={machine(step.codes[0]).href}><Phrase value={machine(step.codes[0]).fxCode} {rtl}/></a>
         </div>
       </dialog>)}
-    <a class="action" href={ranch.cta.href}>{ranch.cta.label}</a>
+    <a class="action" href={href(ranch.cta.href)}>{ranch.cta.label}</a>
    </div>
   </div>
+  {localized&&<p class="note">{business.visualDisclosure}</p>}
+  <slot name="solutions"/>
   {business.details.map(detail=><dialog class="line-detail" id={detail.id} aria-labelledby={detail.id+'-title'}>
 
-    <button type="button" class="dismiss-line" autofocus aria-label={controls.closeDetails}>×</button>
+    <button type="button" class="dismiss-line" autofocus title={localized?controls.closeDialog:undefined} aria-label={controls.closeDetails}>×</button>
     <div class="spec">
       <h3 id={detail.id+'-title'}>{detail.title}</h3>
-      <p>{detail.summary}</p>
+      {localized&&<p class="line-scope"><Phrase value={detail.scope} {rtl}/></p>}
+      <p><Phrase value={detail.summary} {rtl}/></p>
+      {localized&&<p class="note"><Phrase value={detail.scaleNote} {rtl}/></p>}
       <nav class="spec-links" aria-label={business.detailsEquipmentLabel}>
-        {detail.equipmentLinks.map(link=><a href={link.href}>{link.label}</a>)}
+        {detail.equipmentLinks.map(link=><a href={href(link.href)}>{localized?<span><Phrase value={link.label} {rtl}/></span>:link.label}</a>)}
       </nav>
       <nav class="spec-links" aria-label={business.detailsSolutionLabel}>
-        {detail.solutionLinks.map(link=><a href={link.href}>{link.label}</a>)}
+        {detail.solutionLinks.map(link=><a href={href(link.href)}>{localized?<span><Phrase value={link.label} {rtl}/></span>:link.label}</a>)}
       </nav>
-      <a class="action" data-open-quote data-product={detail.inquiryPreset.quoteContext} href="#machine-finder">{detail.inquiryPreset.ctaLabel}</a>
+      {localized?
+        <button type="button" class="action" data-open-quote data-quote="application" data-product={detail.title} data-note={detail.inquiryPreset.note}>{detail.inquiryPreset.ctaLabel}</button>:
+        <a class="action" data-open-quote data-product={detail.inquiryPreset.quoteContext} href="#machine-finder">{detail.inquiryPreset.ctaLabel}</a>}
     </div>
   </dialog>)}
  </div>
 </section>
-{cuts.map(f=><MachineFilm film={{...f, schema: undefined}}/>)}
+{cuts.map(f=><MachineFilm c={filmContext(f.key)} home={localized} film={{...f, schema: undefined}}/>)}
 <section class="chapter equipment" id={products.sectionId} aria-labelledby={products.headingId}>
  <div class="measure" id="product-range">
+  {localized&&<div class="section-tag">{products.eyebrow}</div>}
   <div class="headline">
-   <h2 id={products.headingId}>{products.heading}</h2>
-   <a class="route" href={products.actions.allProducts.href}>{products.actions.allProducts.label}</a>
+   <h2 id={products.headingId} data-i18n={localized?c.slot("shared.action.equipment"):undefined}>{products.heading}</h2>
+   <a class="route" href={href(products.actions.allProducts.href)}>{products.actions.allProducts.label}</a>
   </div>
+  {localized&&<div class="equipment-tools">
+    <p>{products.intro}</p>
+    <details class="quick-filter">
+      <summary title={controls.search}>{products.actions.search.label}</summary>
+      <div>
+        <input type="search" dir="auto" aria-label={products.actions.search.ariaLabel} placeholder={controls.search} data-clarity-mask="true"/>
+        <button type="button" title={controls.clearSearch}><Phrase value={products.filterAllLabel} {rtl}/></button>
+        <output dir="ltr" aria-live="polite"></output>
+      </div>
+    </details>
+  </div>}
   <div data-picker>
    <div class="collection-bar">
-    <div class="choices" role="group" aria-label="Equipment groups">
+    <div class="choices" role="group" aria-label={ui.apps.equipmentGroups}>
      {products.groups.map((label,i)=><button type="button" aria-pressed={i===0} aria-controls={'collection-'+i}>{label}</button>)}
     </div>
-    <Catalogues />
+    <Catalogues {home}/>
    </div>
    {collections.map((codes,i)=><div id={'collection-'+i} data-panel class="machines">
-    {codes.map(machine).map(p=><a href={p.href}>
-     <span class="media"><img src={p.heroImage} {...imgSize(p.heroImage)} alt="" loading="lazy" decoding="async" /></span>
-     <span class="caption">{p.fxCode}</span>
-     <h3>{p.name}</h3>
-     <p>{p.spec.split(' · ')[0]}</p>
+    {codes.map(machine).map(p=><a href={p.href} data-stage={localized?p.lock?.stageKey:undefined} title={localized?(p.lock?.stage??products.cardCtaLabel):undefined}>
+     <span class="media" dir={dir}><img src={p.heroImage} {...imgSize(p.heroImage)} alt={localized?p.lock?.alt??c.text(productField(p.slug as Slug,'alt')):''} loading="lazy" decoding="async" /></span>
+     <span class="caption"><Phrase value={p.fxCode} {rtl}/></span>
+     <h3><Phrase value={p.name} {rtl}/></h3>
+     {localized?
+      <p>{p.lock?<><span>{p.lock.specLabel}</span> · <Phrase value={p.lock.keySpec} {rtl}/></>:products.cardCtaLabel}</p>:
+      <p>{p.spec.split(' · ')[0]}</p>}
     </a>)}
    </div>)}
   </div>
-  <p class="note">{products.specBasisNote}</p>
+  <p class="note"><Phrase value={products.specBasisNote} {rtl}/></p>
+  {localized&&<nav class="stage-links" aria-label={business.stageStrip.ariaLabel}>
+    <strong>{business.stageStrip.label}</strong>
+    {business.stageStrip.items.map(item=><a href={href(item.pageHref)}>{item.label}</a>)}
+  </nav>}
  </div>
 </section>
 <section class="chapter works" id={workshop.sectionId} aria-labelledby={workshop.headingId}>
@@ -119,7 +161,7 @@ const half='(max-width:980px) 91vw, (max-width:1600px) 55vw, 880px';
   <div class="site-photos" role="group" aria-label={workshop.galleryAriaLabel}>
     {[photographs.slice(0,2),photographs.slice(2)].map(row=><div class="workshop-pair">
     {row.map(({key,id,alt,title,sizes})=><figure class={key} id={id}>
-      <button class="media" type="button" aria-label={controls.expand} aria-describedby={key+'-title'} aria-haspopup="dialog" data-photo>
+      <button class="media" dir={dir} type="button" aria-label={controls.expand} aria-describedby={key+'-title'} aria-haspopup="dialog" data-photo>
         <Illustration name={key} alt={alt} sizes={sizes}/>
         <svg aria-hidden="true" viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.7">
           <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" />
@@ -130,13 +172,17 @@ const half='(max-width:980px) 91vw, (max-width:1600px) 55vw, 880px';
     </div>)}
   </div>
   <div id="process-examples" class="visit-links">
-    <a class="route" href={workshop.links.about.href}>{workshop.links.about.label}</a>
-    <a class="route" id="cases" href={workshop.links.casesIndex.href}>{workshop.links.casesIndex.label}</a>
+    <a class="route" href={href(workshop.links.about.href)}><Phrase value={workshop.links.about.label} {rtl}/></a>
+    <a class="route" id="cases" href={href(workshop.links.casesIndex.href)}>{workshop.links.casesIndex.label}</a>
   </div>
   <dialog class="photo-viewer" aria-labelledby={workshop.headingId}>
-    <button type="button" autofocus aria-label={controls.closePreview}>×</button>
-    <div class="photo-scroll" tabindex="0"></div>
-    <button class="zoom" type="button" aria-pressed="false" aria-label={controls.expand}>
+    <button type="button" autofocus title={localized?controls.close:undefined} aria-label={controls.closePreview}>×</button>
+    <div class="photo-scroll" dir={dir} tabindex="0"></div>
+    {localized&&<div class="photo-arrows">
+      <button type="button" data-step="-1" title={controls.previous} aria-label={controls.previousImage}>‹</button>
+      <button type="button" data-step="1" title={controls.next} aria-label={controls.nextImage}>›</button>
+    </div>}
+    <button class="zoom" type="button" data-expand={localized?controls.expand:undefined} data-collapse={localized?controls.collapse:undefined} aria-pressed="false" aria-label={controls.expand}>
       <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
         <circle cx="10" cy="10" r="7"/><path d="M15 15 21 21M6 10h8"/><path class="vertical" d="M10 6v8"/>
       </svg>

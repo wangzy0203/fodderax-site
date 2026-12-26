@@ -1,0 +1,1169 @@
+{
+  "pellet": {
+    "source": "/solutions/1-5-tph-feed-pellet-production-line/",
+    "models": [
+      "water-drop-hammer-mill",
+      "twin-shaft-paddle-mixer",
+      "ring-die-pellet-mill",
+      "counterflow-pellet-cooler",
+      "automatic-bagging-scale"
+    ],
+    "hero": "/images/applications/poultry-1080.webp",
+    "card": "/images/solutions/sol03-commercial-hero.webp",
+    "tier_rows": [
+      {
+        "source_row": 1,
+        "fields": [
+          {
+            "pattern": "{0}–{1} t/h Entry Commercial Line",
+            "tokens": [
+              {
+                "kind": "decimal",
+                "value": "1",
+                "display": "1"
+              },
+              {
+                "kind": "decimal",
+                "value": "2",
+                "display": "2"
+              }
+            ],
+            "slot_suffix": "tier.r1_c1"
+          },
+          {
+            "pattern": "Regional startup mills & {0}k–{1}k poultry bases",
+            "tokens": [
+              {
+                "kind": "decimal",
+                "value": "30",
+                "display": "30"
+              },
+              {
+                "kind": "decimal",
+                "value": "60",
+                "display": "60"
+              }
+            ],
+            "slot_suffix": "tier.r1_c2"
+          },
+          {
+            "pattern": "{0} or {1} Grinder · {2} or {3} Mixer · {4} ({5} kW) · {6} Cooler · {7} Sieve · {8} Bagger",
+            "tokens": [
+              {
+                "kind": "model",
+                "value": "FX-HM50"
+              },
+              {
+                "kind": "model",
+                "value": "FX-WD5640"
+              },
+              {
+                "kind": "model",
+                "value": "FX-MP500"
+              },
+              {
+                "kind": "model",
+                "value": "FX-MR1000"
+              },
+              {
+                "kind": "model",
+                "value": "FX-PM250"
+              },
+              {
+                "kind": "decimal",
+                "value": "22",
+                "display": "22"
+              },
+              {
+                "kind": "model",
+                "value": "FX-CL15"
+              },
+              {
+                "kind": "model",
+                "value": "FX-CR80S"
+              },
+              {
+                "kind": "model",
+                "value": "FX-BG50"
+              }
+            ],
+            "slot_suffix": "tier.r1_c3"
+          },
+          {
+            "pattern": "~{0}–{1} kW",
+            "tokens": [
+              {
+                "kind": "decimal",
+                "value": "55",
+                "display": "55"
+              },
+              {
+                "kind": "decimal",
+                "value": "75",
+                "display": "75"
+              }
+            ]
+          },
+          {
+            "pattern": "≥ {0}–{1} m",
+            "tokens": [
+              {
+                "kind": "decimal",
+                "value": "5.0",
+                "display": "5.0"
+              },
+              {
+                "kind": "decimal",
+                "value": "6.0",
+                "display": "6.0"
+              }
+            ]
+          },
+          {
+            "pattern": "{0}× {1}HQ",
+            "tokens": [
+              {
+                "kind": "decimal",
+                "value": "1",
+                "display": "1"
+              },
+              {
+                "kind": "decimal",
+                "value": "40",
+                "display": "40"
+              }
+            ]
+          }
+        ],
+        "master_line": 561,
+        "stage3_check": "factory",
+        "master_row_sha256": "d029ebb9e35afe4b5c565db07c6df148675b848e1edfcb93b3a649d0fdb90382"
+      },
+      {
+        "source_row": 3,
+        "fields": [
+          {
+            "pattern": "{0}–{1} t/h Commercial Feed Plant",
+            "tokens": [
+              {
+                "kind": "decimal",
+                "value": "3",
+                "display": "3"
+              },
+              {
+                "kind": "decimal",
+                "value": "5",
+                "display": "5"
+              }
+            ],
+            "slot_suffix": "tier.r3_c1"
+          },
+          {
+            "pattern": "Multi-shift regional feed mills & scale farms",
+            "tokens": [],
+            "slot_suffix": "tier.r3_c2"
+          },
+          {
+            "pattern": "{0} ({1} kW) · {2} ({3} kW) · {4} ({5}–{6} kW) · {7} · {8} Crumbler · {9} · {10} · {11} + {12} t Boiler",
+            "tokens": [
+              {
+                "kind": "model",
+                "value": "FX-WD6660"
+              },
+              {
+                "kind": "decimal",
+                "value": "55",
+                "display": "55"
+              },
+              {
+                "kind": "model",
+                "value": "FX-MP1000"
+              },
+              {
+                "kind": "decimal",
+                "value": "15",
+                "display": "15"
+              },
+              {
+                "kind": "model",
+                "value": "FX-PM320/350"
+              },
+              {
+                "kind": "decimal",
+                "value": "37",
+                "display": "37"
+              },
+              {
+                "kind": "decimal",
+                "value": "55",
+                "display": "55"
+              },
+              {
+                "kind": "model",
+                "value": "FX-CL30"
+              },
+              {
+                "kind": "model",
+                "value": "FX-CR50"
+              },
+              {
+                "kind": "model",
+                "value": "FX-CR80S"
+              },
+              {
+                "kind": "model",
+                "value": "FX-DF36"
+              },
+              {
+                "kind": "model",
+                "value": "FX-BG50"
+              },
+              {
+                "kind": "decimal",
+                "value": "0.5",
+                "display": "0.5"
+              }
+            ],
+            "slot_suffix": "tier.r3_c3"
+          },
+          {
+            "pattern": "~{0}–{1} kW",
+            "tokens": [
+              {
+                "kind": "decimal",
+                "value": "140",
+                "display": "140"
+              },
+              {
+                "kind": "decimal",
+                "value": "185",
+                "display": "185"
+              }
+            ]
+          },
+          {
+            "pattern": "≥ {0}–{1} m",
+            "tokens": [
+              {
+                "kind": "decimal",
+                "value": "7.5",
+                "display": "7.5"
+              },
+              {
+                "kind": "decimal",
+                "value": "9.0",
+                "display": "9.0"
+              }
+            ]
+          },
+          {
+            "pattern": "{0}× {1}HQ",
+            "tokens": [
+              {
+                "kind": "decimal",
+                "value": "2",
+                "display": "2"
+              },
+              {
+                "kind": "decimal",
+                "value": "40",
+                "display": "40"
+              }
+            ]
+          }
+        ],
+        "master_line": 562,
+        "stage3_check": "factory",
+        "master_row_sha256": "fd472702fae32b9393715211863369f5e9e8227aa316e732a89ff6f316712523"
+      }
+    ],
+    "column_keys": [
+      "column.th0",
+      "column.th1",
+      "column.th2",
+      "column.th3",
+      "column.th4",
+      "column.th5"
+    ],
+    "process": [
+      "/images/mill/fx-sl63.webp",
+      "/images/mill/fx-wd.webp",
+      "/images/mill/fx-mp.webp",
+      "/images/mill/fx-pm.webp",
+      "/images/mill/fx-cl.webp",
+      "/images/mill/fx-bg.webp"
+    ]
+  },
+  "tmr": {
+    "source": "/solutions/ruminant-forage-tmr/",
+    "models": [
+      "disc-chaff-cutter",
+      "vertical-tmr-mixer",
+      "trailed-tmr-mixer-wagon",
+      "silage-round-baler-wrapper",
+      "silage-pit-unloader"
+    ],
+    "hero": "/images/solutions/sol01-ruminant-hero.webp",
+    "card": "/images/cases/case-08-im-dual-tmr.webp",
+    "tier_rows": [
+      {
+        "source_row": 1,
+        "fields": [
+          {
+            "pattern": "Small Farm",
+            "tokens": [],
+            "slot_suffix": "tier.r1_c1"
+          },
+          {
+            "pattern": "{0}–{1} cattle / {2}–{3} sheep",
+            "tokens": [
+              {
+                "kind": "decimal",
+                "value": "50",
+                "display": "50"
+              },
+              {
+                "kind": "decimal",
+                "value": "150",
+                "display": "150"
+              },
+              {
+                "kind": "decimal",
+                "value": "200",
+                "display": "200"
+              },
+              {
+                "kind": "decimal",
+                "value": "500",
+                "display": "500"
+              }
+            ],
+            "slot_suffix": "tier.r1_c2"
+          },
+          {
+            "pattern": "{0}–{1} t/day",
+            "tokens": [
+              {
+                "kind": "decimal",
+                "value": "2",
+                "display": "2"
+              },
+              {
+                "kind": "decimal",
+                "value": "5",
+                "display": "5"
+              }
+            ],
+            "slot_suffix": "tier.r1_c3"
+          },
+          {
+            "pattern": "{0} Chaff Cutter / {1} + {2} Grinder + {3} Horizontal TMR",
+            "tokens": [
+              {
+                "kind": "model",
+                "value": "FX-CC"
+              },
+              {
+                "kind": "model",
+                "value": "FX-SR"
+              },
+              {
+                "kind": "model",
+                "value": "FX-HM"
+              },
+              {
+                "kind": "model",
+                "value": "FX-TH03/05"
+              }
+            ],
+            "slot_suffix": "tier.r1_c4"
+          },
+          {
+            "pattern": "{0}–{1} V or Diesel",
+            "tokens": [
+              {
+                "kind": "decimal",
+                "value": "220",
+                "display": "220"
+              },
+              {
+                "kind": "decimal",
+                "value": "380",
+                "display": "380"
+              }
+            ],
+            "slot_suffix": "tier.r1_c5"
+          }
+        ],
+        "master_line": null,
+        "stage3_check": "master_and_factory"
+      },
+      {
+        "source_row": 2,
+        "fields": [
+          {
+            "pattern": "Medium Ranch",
+            "tokens": [],
+            "slot_suffix": "tier.r2_c1"
+          },
+          {
+            "pattern": "{0}–{1} cattle / {2}–{3} sheep",
+            "tokens": [
+              {
+                "kind": "decimal",
+                "value": "150",
+                "display": "150"
+              },
+              {
+                "kind": "decimal",
+                "value": "500",
+                "display": "500"
+              },
+              {
+                "kind": "decimal",
+                "value": "500",
+                "display": "500"
+              },
+              {
+                "kind": "decimal",
+                "value": "2000",
+                "display": "2,000"
+              }
+            ],
+            "slot_suffix": "tier.r2_c2"
+          },
+          {
+            "pattern": "{0}–{1} t/day",
+            "tokens": [
+              {
+                "kind": "decimal",
+                "value": "8",
+                "display": "8"
+              },
+              {
+                "kind": "decimal",
+                "value": "25",
+                "display": "25"
+              }
+            ],
+            "slot_suffix": "tier.r2_c3"
+          },
+          {
+            "pattern": "{0} Shredder + {1} Baler + {2} Vertical TMR + {3} Dispenser",
+            "tokens": [
+              {
+                "kind": "model",
+                "value": "FX-SR"
+              },
+              {
+                "kind": "model",
+                "value": "FX-RB/SB"
+              },
+              {
+                "kind": "model",
+                "value": "FX-TV08/12"
+              },
+              {
+                "kind": "model",
+                "value": "FX-FD"
+              }
+            ],
+            "slot_suffix": "tier.r2_c4"
+          },
+          {
+            "pattern": "{0}–{1} V {2}-Phase",
+            "tokens": [
+              {
+                "kind": "decimal",
+                "value": "380",
+                "display": "380"
+              },
+              {
+                "kind": "decimal",
+                "value": "415",
+                "display": "415"
+              },
+              {
+                "kind": "decimal",
+                "value": "3",
+                "display": "3"
+              }
+            ],
+            "slot_suffix": "tier.r2_c5"
+          }
+        ],
+        "master_line": null,
+        "stage3_check": "master_and_factory"
+      },
+      {
+        "source_row": 3,
+        "fields": [
+          {
+            "pattern": "Large Scale",
+            "tokens": [],
+            "slot_suffix": "tier.r3_c1"
+          },
+          {
+            "pattern": "{0}–{1}+ head dairy / beef",
+            "tokens": [
+              {
+                "kind": "decimal",
+                "value": "500",
+                "display": "500"
+              },
+              {
+                "kind": "decimal",
+                "value": "1200",
+                "display": "1,200"
+              }
+            ],
+            "slot_suffix": "tier.r3_c2"
+          },
+          {
+            "pattern": "{0}+ t/day",
+            "tokens": [
+              {
+                "kind": "decimal",
+                "value": "30",
+                "display": "30"
+              }
+            ],
+            "slot_suffix": "tier.r3_c3"
+          },
+          {
+            "pattern": "{0} / {1} Bale Cutter + {2} Pit Unloader + {3} / {4} + {5} Bedding",
+            "tokens": [
+              {
+                "kind": "model",
+                "value": "FX-SC"
+              },
+              {
+                "kind": "model",
+                "value": "FX-TC"
+              },
+              {
+                "kind": "model",
+                "value": "FX-SU"
+              },
+              {
+                "kind": "model",
+                "value": "FX-TV16"
+              },
+              {
+                "kind": "model",
+                "value": "FX-TT16"
+              },
+              {
+                "kind": "model",
+                "value": "FX-WC"
+              }
+            ],
+            "slot_suffix": "tier.r3_c4"
+          },
+          {
+            "pattern": "{0}–{1} V / Tractor PTO",
+            "tokens": [
+              {
+                "kind": "decimal",
+                "value": "380",
+                "display": "380"
+              },
+              {
+                "kind": "decimal",
+                "value": "415",
+                "display": "415"
+              }
+            ],
+            "slot_suffix": "tier.r3_c5"
+          }
+        ],
+        "master_line": null,
+        "stage3_check": "master_and_factory"
+      }
+    ],
+    "column_keys": [
+      "column.th0",
+      "column.th1",
+      "column.th2",
+      "column.th3",
+      "column.th4"
+    ],
+    "process": [
+      "/images/materials/mat-01-shred.webp",
+      "/images/materials/mat-02-bale.webp",
+      "/images/materials/mat-04-tmr.webp",
+      "/images/materials/mat-wood-sawdust.webp"
+    ]
+  },
+  "aqua": {
+    "source": "/solutions/commercial-feed-aqua/",
+    "models": [
+      "galvanized-feed-silo",
+      "water-drop-hammer-mill",
+      "twin-shaft-paddle-mixer",
+      "feed-aquafeed-extruder",
+      "feed-belt-rotary-dryer",
+      "automatic-bagging-scale"
+    ],
+    "hero": "/images/solutions/sol03-commercial-hero.webp",
+    "card": "/images/applications/aqua-1080.webp",
+    "tier_rows": [
+      {
+        "source_row": 1,
+        "fields": [
+          {
+            "pattern": "Entry Commercial Mill",
+            "tokens": [],
+            "slot_suffix": "tier.r1_c1"
+          },
+          {
+            "pattern": "Regional dealer / co-op",
+            "tokens": [],
+            "slot_suffix": "tier.r1_c2"
+          },
+          {
+            "pattern": "{0}–{1} t/h",
+            "tokens": [
+              {
+                "kind": "decimal",
+                "value": "1",
+                "display": "1"
+              },
+              {
+                "kind": "decimal",
+                "value": "2",
+                "display": "2"
+              }
+            ]
+          },
+          {
+            "pattern": "{0} + {1} + {2} (or {3}) + {4} Cooler & {5} Bagger",
+            "tokens": [
+              {
+                "kind": "model",
+                "value": "FX-WD5640"
+              },
+              {
+                "kind": "model",
+                "value": "FX-MP500"
+              },
+              {
+                "kind": "model",
+                "value": "FX-PM250"
+              },
+              {
+                "kind": "model",
+                "value": "FX-EX80"
+              },
+              {
+                "kind": "model",
+                "value": "FX-CL"
+              },
+              {
+                "kind": "model",
+                "value": "FX-BG"
+              }
+            ],
+            "slot_suffix": "tier.r1_c4"
+          },
+          {
+            "pattern": "{0}–{1} V {2}-Phase · {3}–{4} staff",
+            "tokens": [
+              {
+                "kind": "decimal",
+                "value": "380",
+                "display": "380"
+              },
+              {
+                "kind": "decimal",
+                "value": "415",
+                "display": "415"
+              },
+              {
+                "kind": "decimal",
+                "value": "3",
+                "display": "3"
+              },
+              {
+                "kind": "decimal",
+                "value": "2",
+                "display": "2"
+              },
+              {
+                "kind": "decimal",
+                "value": "3",
+                "display": "3"
+              }
+            ],
+            "slot_suffix": "tier.r1_c5"
+          }
+        ],
+        "master_line": null,
+        "stage3_check": "master_and_factory"
+      },
+      {
+        "source_row": 2,
+        "fields": [
+          {
+            "pattern": "Regional Feed Mill",
+            "tokens": [],
+            "slot_suffix": "tier.r2_c1"
+          },
+          {
+            "pattern": "Multi-species brand",
+            "tokens": [],
+            "slot_suffix": "tier.r2_c2"
+          },
+          {
+            "pattern": "{0}–{1} t/h",
+            "tokens": [
+              {
+                "kind": "decimal",
+                "value": "3",
+                "display": "3"
+              },
+              {
+                "kind": "decimal",
+                "value": "5",
+                "display": "5"
+              }
+            ]
+          },
+          {
+            "pattern": "{0} Silos + {1} + {2} + {3} + Full {4} Suite",
+            "tokens": [
+              {
+                "kind": "model",
+                "value": "FX-SL"
+              },
+              {
+                "kind": "model",
+                "value": "FX-WD6660"
+              },
+              {
+                "kind": "model",
+                "value": "FX-MP1000"
+              },
+              {
+                "kind": "model",
+                "value": "FX-PM320/350"
+              },
+              {
+                "kind": "model",
+                "value": "FX-CL/CR/DF/BG"
+              }
+            ],
+            "slot_suffix": "tier.r2_c4"
+          },
+          {
+            "pattern": "{0}–{1} V + Steam + {2} Panel",
+            "tokens": [
+              {
+                "kind": "decimal",
+                "value": "380",
+                "display": "380"
+              },
+              {
+                "kind": "decimal",
+                "value": "415",
+                "display": "415"
+              },
+              {
+                "kind": "model",
+                "value": "FX-PL"
+              }
+            ],
+            "slot_suffix": "tier.r2_c5"
+          }
+        ],
+        "master_line": null,
+        "stage3_check": "master_and_factory"
+      },
+      {
+        "source_row": 3,
+        "fields": [
+          {
+            "pattern": "Industrial Scale Line",
+            "tokens": [],
+            "slot_suffix": "tier.r3_c1"
+          },
+          {
+            "pattern": "Commercial distribution plant",
+            "tokens": [],
+            "slot_suffix": "tier.r3_c2"
+          },
+          {
+            "pattern": "{0}–{1} t/h",
+            "tokens": [
+              {
+                "kind": "decimal",
+                "value": "5",
+                "display": "5"
+              },
+              {
+                "kind": "decimal",
+                "value": "10",
+                "display": "10"
+              }
+            ]
+          },
+          {
+            "pattern": "Steel Platform + {0} + {1} + {2} + Central {3} Batching Desk",
+            "tokens": [
+              {
+                "kind": "model",
+                "value": "FX-WD6680"
+              },
+              {
+                "kind": "model",
+                "value": "FX-MP2000"
+              },
+              {
+                "kind": "model",
+                "value": "FX-PM420"
+              },
+              {
+                "kind": "model",
+                "value": "FX-PL"
+              }
+            ],
+            "slot_suffix": "tier.r3_c4"
+          },
+          {
+            "pattern": "Custom Transformer Spec",
+            "tokens": [],
+            "slot_suffix": "tier.r3_c5"
+          }
+        ],
+        "master_line": null,
+        "stage3_check": "master_and_factory"
+      }
+    ],
+    "column_keys": [
+      "column.th0",
+      "column.th1",
+      "column.th2",
+      "column.th3",
+      "column.th4"
+    ],
+    "process": [
+      "/images/materials/mat-03-grain.webp",
+      "/images/materials/mat2-03-mash.webp",
+      "/images/materials/mat3-03-extruded.webp",
+      "/images/materials/mat3-04-bagged.webp"
+    ]
+  },
+  "farm": {
+    "source": "/solutions/on-farm-poultry-feed/",
+    "models": [
+      "maize-husker-sheller",
+      "hammer-mill-grinder",
+      "horizontal-ribbon-mixer",
+      "flat-die-pellet-mill"
+    ],
+    "hero": "/images/solutions/sol02-poultry-hero.webp",
+    "card": "/images/applications/poultry-1080.webp",
+    "tier_rows": [
+      {
+        "source_row": 1,
+        "fields": [
+          {
+            "pattern": "Small Self-Mix Shed",
+            "tokens": [],
+            "slot_suffix": "tier.r1_c1"
+          },
+          {
+            "pattern": "{0}k–{1}k layers / {2}–{3} t/h",
+            "tokens": [
+              {
+                "kind": "decimal",
+                "value": "10",
+                "display": "10"
+              },
+              {
+                "kind": "decimal",
+                "value": "30",
+                "display": "30"
+              },
+              {
+                "kind": "decimal",
+                "value": "0.5",
+                "display": "0.5"
+              },
+              {
+                "kind": "decimal",
+                "value": "1",
+                "display": "1"
+              }
+            ],
+            "slot_suffix": "tier.r1_c2"
+          },
+          {
+            "pattern": "{0}–{1} t/h mash",
+            "tokens": [
+              {
+                "kind": "decimal",
+                "value": "0.5",
+                "display": "0.5"
+              },
+              {
+                "kind": "decimal",
+                "value": "1.0",
+                "display": "1.0"
+              }
+            ],
+            "slot_suffix": "tier.r1_c3"
+          },
+          {
+            "pattern": "{0} Sheller + {1} Cyclone Grinder + {2} {3} SS Ribbon Mixer",
+            "tokens": [
+              {
+                "kind": "model",
+                "value": "FX-MS"
+              },
+              {
+                "kind": "model",
+                "value": "FX-HM36/40"
+              },
+              {
+                "kind": "model",
+                "value": "FX-MR500"
+              },
+              {
+                "kind": "decimal",
+                "value": "304",
+                "display": "304"
+              }
+            ],
+            "slot_suffix": "tier.r1_c4"
+          },
+          {
+            "pattern": "{0}–{1} V {2}/{3} Hz",
+            "tokens": [
+              {
+                "kind": "decimal",
+                "value": "220",
+                "display": "220"
+              },
+              {
+                "kind": "decimal",
+                "value": "380",
+                "display": "380"
+              },
+              {
+                "kind": "decimal",
+                "value": "50",
+                "display": "50"
+              },
+              {
+                "kind": "decimal",
+                "value": "60",
+                "display": "60"
+              }
+            ]
+          }
+        ],
+        "master_line": null,
+        "stage3_check": "master_and_factory"
+      },
+      {
+        "source_row": 2,
+        "fields": [
+          {
+            "pattern": "Medium Farm Workshop",
+            "tokens": [],
+            "slot_suffix": "tier.r2_c1"
+          },
+          {
+            "pattern": "{0}k–{1}k birds / {2}–{3} t/h",
+            "tokens": [
+              {
+                "kind": "decimal",
+                "value": "30",
+                "display": "30"
+              },
+              {
+                "kind": "decimal",
+                "value": "100",
+                "display": "100"
+              },
+              {
+                "kind": "decimal",
+                "value": "1",
+                "display": "1"
+              },
+              {
+                "kind": "decimal",
+                "value": "3",
+                "display": "3"
+              }
+            ],
+            "slot_suffix": "tier.r2_c2"
+          },
+          {
+            "pattern": "{0}–{1} t/h boiler-free pellets",
+            "tokens": [
+              {
+                "kind": "decimal",
+                "value": "0.3",
+                "display": "0.3"
+              },
+              {
+                "kind": "decimal",
+                "value": "1.1",
+                "display": "1.1"
+              }
+            ],
+            "slot_suffix": "tier.r2_c3"
+          },
+          {
+            "pattern": "{0} Grinder + {1} Mixer + {2} Boiler-Free Flat-Die Mill",
+            "tokens": [
+              {
+                "kind": "model",
+                "value": "FX-HM50/60"
+              },
+              {
+                "kind": "model",
+                "value": "FX-MR1000"
+              },
+              {
+                "kind": "model",
+                "value": "FX-PF260/300"
+              }
+            ],
+            "slot_suffix": "tier.r2_c4"
+          },
+          {
+            "pattern": "{0}–{1} V {2}-Phase or Diesel",
+            "tokens": [
+              {
+                "kind": "decimal",
+                "value": "380",
+                "display": "380"
+              },
+              {
+                "kind": "decimal",
+                "value": "415",
+                "display": "415"
+              },
+              {
+                "kind": "decimal",
+                "value": "3",
+                "display": "3"
+              }
+            ],
+            "slot_suffix": "tier.r2_c5"
+          }
+        ],
+        "master_line": null,
+        "stage3_check": "master_and_factory"
+      },
+      {
+        "source_row": 3,
+        "fields": [
+          {
+            "pattern": "Large Poultry Base",
+            "tokens": [],
+            "slot_suffix": "tier.r3_c1"
+          },
+          {
+            "pattern": "{0}k+ birds / {1}–{2}+ t/h",
+            "tokens": [
+              {
+                "kind": "decimal",
+                "value": "100",
+                "display": "100"
+              },
+              {
+                "kind": "decimal",
+                "value": "3",
+                "display": "3"
+              },
+              {
+                "kind": "decimal",
+                "value": "5",
+                "display": "5"
+              }
+            ],
+            "slot_suffix": "tier.r3_c2"
+          },
+          {
+            "pattern": "{0}–{1} t/h steam pellets",
+            "tokens": [
+              {
+                "kind": "decimal",
+                "value": "3.0",
+                "display": "3.0"
+              },
+              {
+                "kind": "decimal",
+                "value": "5.0",
+                "display": "5.0"
+              }
+            ],
+            "slot_suffix": "tier.r3_c3"
+          },
+          {
+            "pattern": "Ch. {0} Upgrade: {1} Grinder + {2} Paddle Mixer + {3} Ring-Die + {4}",
+            "tokens": [
+              {
+                "kind": "decimal",
+                "value": "02",
+                "display": "02"
+              },
+              {
+                "kind": "model",
+                "value": "FX-WD"
+              },
+              {
+                "kind": "model",
+                "value": "FX-MP"
+              },
+              {
+                "kind": "model",
+                "value": "FX-PM"
+              },
+              {
+                "kind": "model",
+                "value": "FX-CL/CR"
+              }
+            ],
+            "slot_suffix": "tier.r3_c4"
+          },
+          {
+            "pattern": "{0}–{1} V + Steam Boiler",
+            "tokens": [
+              {
+                "kind": "decimal",
+                "value": "380",
+                "display": "380"
+              },
+              {
+                "kind": "decimal",
+                "value": "415",
+                "display": "415"
+              }
+            ],
+            "slot_suffix": "tier.r3_c5"
+          }
+        ],
+        "master_line": null,
+        "stage3_check": "master_and_factory"
+      }
+    ],
+    "column_keys": [
+      "column.th0",
+      "column.th1",
+      "column.th2",
+      "column.th3",
+      "column.th4"
+    ],
+    "process": [
+      "/images/materials/mat2-01-maize.webp",
+      "/images/materials/mat-03-grain.webp",
+      "/images/materials/mat2-03-mash.webp",
+      "/images/materials/mat2-04-pellets.webp"
+    ]
+  }
+}

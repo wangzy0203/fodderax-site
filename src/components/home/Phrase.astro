@@ -1,0 +1,9 @@
+---
+import Inline from '../core/Inline.astro';
+interface Props { value:string; rtl?:boolean }
+const {value,rtl}=Astro.props;
+const localized=rtl||/\/(?:ar|ru|id|vi)\/$/.test(Astro.url.pathname);
+---
+{localized ? value.split(/(\(EN\))/).map((part,i)=>i%2
+  ? <bdi dir="ltr" class="en">{part}</bdi>
+  : <Inline value={part} {rtl} isolateUnits/>) : value}

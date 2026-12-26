@@ -177,6 +177,11 @@ html:has(#mobileDrawer:not([hidden])) {
 #siteHeader .nav-item:has(>a[href='/solutions/']) > a {color:var(--green-ink)}
 body:has(dialog[open],#searchOverlay:not([hidden]),#mobileDrawer:not([hidden]),#quoteModal:not([hidden])) {overflow:hidden}
 body:has(dialog[open],#searchOverlay:not([hidden])) .rail {visibility:hidden}
-@media(max-width:640px) {
- #siteHeader .lang-wrap {display:none}
+@media(max-width:440px){
+ #siteHeader:not([data-inner]) .lang-btn svg{display:none}
+}
+@media(max-width:374px){
+ #siteHeader:not([data-inner]) .header-inner{padding:0 2vw}
+ #siteHeader:not([data-inner]) .header-quote{padding:9px 6px;font-size:13px}
+ #siteHeader:not([data-inner]) .mobile-menu-btn,#siteHeader:not([data-inner]) [data-open-search]{width:34px}
 }

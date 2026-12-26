@@ -37,12 +37,22 @@ const zoom=viewer.querySelector<HTMLButtonElement>('.zoom')!;
 function toggleZoom(){
   const big=pane.classList.toggle('enlarged');
   zoom.ariaPressed=String(big);
+  if(zoom.dataset.expand)zoom.ariaLabel=big?zoom.dataset.collapse!:zoom.dataset.expand;
   pane.scrollLeft=(pane.scrollWidth-pane.clientWidth)/2;
   pane.scrollTop=(pane.scrollHeight-pane.clientHeight)/2;
 }
 zoom.addEventListener('click',toggleZoom);
 pane.addEventListener('click',e=>{if(e.target instanceof HTMLImageElement)toggleZoom()});
-for(const button of document.querySelectorAll<HTMLButtonElement>('[data-photo]')){
+const photos=[...document.querySelectorAll<HTMLButtonElement>('[data-photo]')];
+let queuedPhoto:HTMLButtonElement|undefined;
+for(const control of viewer.querySelectorAll<HTMLButtonElement>('[data-step]')){
+  control.onclick=()=>{
+    const index=photos.findIndex(el=>!el.querySelector('img'));
+    queuedPhoto=photos[(index+Number(control.dataset.step)+photos.length)%photos.length];
+    viewer.close();
+  };
+}
+for(const button of photos){
   button.addEventListener('click',()=>{
     const photo=button.querySelector('img')!;
     const before=photo.sizes;
@@ -51,11 +61,18 @@ for(const button of document.querySelectorAll<HTMLButtonElement>('[data-photo]')
     pane.classList.remove('enlarged');
     pane.setAttribute('aria-label',photo.alt);
     zoom.ariaPressed='false';
+    if(zoom.dataset.expand)zoom.ariaLabel=zoom.dataset.expand;
     photo.sizes=photo.getAttribute('width')+'px';
     viewer.showModal();
     viewer.addEventListener('close',()=>{
       photo.sizes=before;
       button.prepend(photo);
+      if(queuedPhoto){
+        const next=queuedPhoto;
+        queuedPhoto=undefined;
+        next.click();
+        return;
+      }
       window.scrollTo({top:y,behavior:'instant'});
       button.focus({preventScroll:true});
     },{once:true});

@@ -1,9 +1,22 @@
 ---
-import { explainers, showcase as copy } from '../data/explainerVideos';
-import content from './home/content.json';
+import { explainers } from '../data/explainerVideos';
+import { flagship,type Home } from './home/flagship';
+import Phrase from './home/Phrase.astro';
+interface Props {home?:Home}
+const {home=flagship()}=Astro.props;
+const {content,explainer:copy,localized,rtl,href}=home;
 const {videos}=content;
 const {modal:{closeAriaLabel:closeLabel},previewControls:toggle}=videos;
-const films=[...explainers].reverse();
+const commands=videos.extraControls;
+const films=explainers.map((resource,index)=>{
+  const film=copy.videos[index];
+  const format=(template:string)=>template.replace('{Video Title}',()=>film.title)
+    .replace('{Duration}',resource.duration).replace('{Group Name}',()=>copy.groups[film.group]);
+  return {...resource,...film,playLabel:format(copy.controls.playLabel),videoLabel:format(copy.controls.videoLabel),
+    selected:format(copy.controls.selected),related:format(copy.controls.related),region:format(copy.controls.region)};
+}).reverse();
+if (films.some((film,i)=>film.id!==videos.displayOrder[i] || film.duration!==videos.cards[i].duration))
+  throw new Error('Playlist lock out of sync');
 const first = films[0];
 ---
 
@@ -11,59 +24,76 @@ const first = films[0];
   <div class="container">
     <div class="sec-head">
       <div>
-        <div class="kick">
+        <div class="kick" title={localized?copy.kicker:undefined}>
           <svg width="16" height="14" viewBox="0 0 16 14" fill="none" aria-hidden="true">
             <rect x="1" y="1" width="14" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/>
             <path d="M6 4v6l5-3z" fill="currentColor"/>
           </svg>
           {videos.eyebrow}
         </div>
-        <h2 id="process-explainers-heading">{videos.heading}</h2>
-        <p class="sec-sub">{videos.previewHint}</p>
+        <h2 id="process-explainers-heading" title={localized?copy.heading:undefined}>{videos.heading}</h2>
+        <p class="sec-sub" title={localized?copy.subtitle:undefined}>{videos.previewHint}</p>
       </div>
-      <button data-preview-toggle type="button" aria-label={toggle.toggleAriaLabel} data-pause={toggle.disable} data-resume={toggle.enable} aria-pressed="false">{toggle.disable}</button>
+      <button data-preview-toggle type="button" data-start={localized?toggle.start:undefined} data-stop={localized?toggle.stop:undefined}
+        title={localized?content.controls.disablePreview:undefined} data-on={localized?content.controls.enablePreview:undefined} data-off={localized?content.controls.disablePreview:undefined} aria-label={toggle.toggleAriaLabel} data-pause={toggle.disable} data-resume={toggle.enable} aria-pressed="false">{toggle.disable}</button>
     </div>
 
-    <fx-explainers>
+    <fx-explainers data-templates={localized?JSON.stringify({
+      video:copy.controls.videoLabel,play:copy.controls.playLabel,selected:copy.controls.selected,
+      related:copy.controls.related,region:copy.controls.region
+    }):undefined} aria-label={localized?videos.coverageNote:undefined} role={localized?'group':undefined}>
       <dialog class="film-stage" aria-labelledby="process-explainers-heading">
         <button class="dismiss" type="button" autofocus aria-label={closeLabel}>×</button>
-        <div class="screen" tabindex="-1">
-          <video playsinline webkit-playsinline preload="none" width="1280" height="720" crossorigin="anonymous"
+        <div class="screen" dir={localized?"ltr":undefined} tabindex="-1">
+          <video dir={localized?content.dir:undefined} playsinline webkit-playsinline preload="none" width="1280" height="720" crossorigin="anonymous"
             aria-label={first.videoLabel} aria-keyshortcuts="Space K M C F">
             <track kind="captions" srclang="en" label={copy.controls.captions} />
             {copy.controls.fallback}
           </video>
           <button class="start" type="button" hidden aria-label={first.playLabel}>
-            <span class="play-pill">
+            <span class="play-pill" dir={localized?content.dir:undefined}>
               <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true">
                 <path d="M4 2 Q4 0 6 1 L19 9 Q20 10 19 11 L6 19 Q4 20 4 18Z" fill="currentColor"/>
               </svg>
               {copy.controls.play}
-              <span>{first.duration}</span>
+              <span>{localized?<bdi dir="ltr">{first.duration}</bdi>:first.duration}</span>
             </span>
           </button>
         </div>
         <div class="captions" hidden></div>
+        {localized&&<div class="film-actions">
+          <button type="button" data-film-step="-1" aria-label={commands.previousVideo} title={content.controls.previousItem}>‹</button>
+          <button type="button" data-local-cue hidden aria-pressed="true" aria-label={content.controls.collapse} data-more={content.controls.expand} data-less={content.controls.collapse}>CC</button>
+          <button type="button" data-film-step="1" aria-label={commands.nextVideo} title={content.controls.nextItem}>›</button>
+          <button type="button" data-quote="animation" data-sizing>{commands.requestLineSizing}</button>
+        </div>}
+        {localized&&<p class="video-error" hidden role="status">{videos.unavailableNote}</p>}
 
         <div class="info">
           <div class="settings" hidden>
+            {localized&&<div class="film-tools">
+              <button type="button" data-video-action="play" data-on={commands.playVideo} data-off={commands.pauseVideo} aria-label={commands.playVideo}>▷</button>
+              <button type="button" data-video-action="mute" data-on={commands.muteAudio} data-off={commands.unmuteAudio} aria-label={commands.muteAudio}>◖</button>
+              <button type="button" data-video-action="fullscreen" data-on={commands.enterFullscreen} data-off={commands.exitFullscreen} aria-label={commands.enterFullscreen}>⛶</button>
+            </div>}
             <button type="button" aria-pressed="false" aria-label={copy.controls.enable} data-enable={copy.controls.enable} data-disable={copy.controls.disable}
               title={copy.controls.captions} aria-keyshortcuts="C"><span>CC</span></button>
-            <select aria-label={copy.controls.resolution}>
+            <select data-clarity-mask="true" dir={localized?"ltr":undefined} aria-label={copy.controls.resolution}>
               <option value="auto">{copy.controls.auto}</option>
               <option value="1080p">1080p</option>
               <option value="720p">720p</option>
             </select>
           </div>
-          <div class="sr-only" aria-live="polite">{first.selected}</div>
+          <div class="sr-only" aria-live="polite"><Phrase value={first.selected} {rtl}/></div>
           <div class="details">
             {films.map((film, i) => (
-              <article data-current={String(i === 0)}>
-                <div class="meta">{film.badge}</div>
-                <h3>{film.title}</h3>
-                <p>{film.summary}</p>
+              <article data-group={localized?copy.groups[film.group]:undefined} data-current={String(i === 0)} aria-label={localized?film.region:undefined}>
+                {localized&&<template data-local-caption><Phrase value={film.label} {rtl}/> · <Phrase value={film.spec} {rtl}/></template>}
+                <div class="meta">{localized?<span><Phrase value={film.badge} {rtl}/></span>:film.badge}</div>
+                <h3><Phrase value={film.title} {rtl}/></h3>
+                <p><Phrase value={film.summary} {rtl}/></p>
                 <div class="related" role="group" aria-label={film.related}>
-                  {film.links.map(link => <a href={link.href}>{link.label}</a>)}
+                  {film.links.map(link => <a href={href(link.href)}><Phrase value={link.label} {rtl}/></a>)}
                 </div>
               </article>
             ))}
@@ -76,22 +106,24 @@ const first = films[0];
             data-hd={film.hd} data-full={film.full} data-poster={film.poster} data-captions={film.captions}
             data-video={film.videoLabel} data-play={film.playLabel} data-selected={film.selected}
             aria-label={videos.cards[index].openAriaLabel} aria-haspopup="dialog" aria-current={film===first?'true':'false'}>
-            <span class="still">
-              <img loading="lazy" decoding="async" src={'/images/applications/film-'+film.id+'-0.webp'} width="620" height="348" alt=""/>
+            <span class="still" dir={localized?"ltr":undefined}>
+              <img loading="lazy" decoding="async" src={'/images/applications/film-'+film.id+'-0.webp'} width="620" height="348" alt={localized?film.alt:""}/>
               <img data-still hidden loading="lazy" decoding="async" fetchpriority="low" src={'/images/applications/film-'+film.id+'-1.webp'} width="380" height="213" alt=""/>
               <i aria-hidden="true"></i>
-              <time datetime={`PT${film.duration.replace(':','M')}S`}>{film.duration}</time>
+              <time dir={localized?"ltr":undefined} datetime={`PT${film.duration.replace(':','M')}S`}>{localized?<bdi dir="ltr">{videos.cards[index].duration}</bdi>:film.duration}</time>
             </span>
-            <strong>{videos.cards[index].shortTitle}</strong><span class="film-name">{videos.cards[index].approvedTitle}</span>
+            <strong><Phrase value={videos.cards[index].shortTitle} {rtl}/></strong><span class="film-name"><Phrase value={videos.cards[index].approvedTitle} {rtl}/></span>
           </a>
         ))}
       </nav>
     </fx-explainers>
-    <p class="pv-note">{copy.note}</p>
+    <p class="pv-note" title={localized?videos.note:undefined}><Phrase value={copy.note} {rtl}/></p>
+    {localized&&<a class="route more-films" href={href(videos.browseCta.href)} title={videos.browseCta.label}>{copy.browse}</a>}
   </div>
 </section>
 
 <script>
+  import { showFeedback } from '../i18n/inline';
   import {preview} from './home/preview';
   import {dialogPlayback} from './dialogPlayback';
   class ExplainerPlayer extends HTMLElement {
@@ -105,7 +137,7 @@ const first = films[0];
       const start = this.querySelector<HTMLButtonElement>('.start')!;
       const live = this.querySelector<HTMLElement>('[aria-live]')!;
       const settings = this.querySelector<HTMLElement>('.settings')!;
-      const cc = settings.querySelector('button')!;
+      const cc = settings.querySelector<HTMLButtonElement>(':scope > button')!;
       const quality = settings.querySelector('select')!;
       const captions = this.querySelector<HTMLElement>('.captions')!;
       const items = Array.from(this.querySelectorAll<HTMLAnchorElement>('.item'));
@@ -113,7 +145,27 @@ const first = films[0];
       const player = this;
       let current = items[0];
       let pendingTime = 0;
+      // A loopback review uses the matching packaged still and the existing film summary.
+      const local = ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+      const poster = (item: HTMLAnchorElement) =>
+        local ? item.querySelector('img')!.src : item.dataset.poster!;
 
+      const cueButton=modal.querySelector<HTMLButtonElement>('[data-local-cue]');
+      const sizing=modal.querySelector<HTMLButtonElement>('[data-sizing]');
+      const error=modal.querySelector<HTMLElement>('.video-error');
+      // On loopback the caption describes the packaged still. No media or VTT URLs are assigned.
+      function showStillCaption() {
+        if (!local || !cueButton) return;
+        cueButton.hidden=false;
+        const template=details[items.indexOf(current)].querySelector<HTMLTemplateElement>('[data-local-caption]')!;
+        captions.replaceChildren(template.content.cloneNode(true));
+        captions.hidden=cueButton.ariaPressed!=='true';
+        cueButton.ariaLabel=captions.hidden?cueButton.dataset.more!:cueButton.dataset.less!;
+      }
+      if(cueButton)cueButton.onclick=()=>{
+        cueButton.ariaPressed=String(cueButton.ariaPressed!=='true');
+        showStillCaption();
+      };
       // Determine the automatic resolution after the dialog has a layout.
       function url() {
         const network = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
@@ -125,11 +177,16 @@ const first = films[0];
       const posters = new IntersectionObserver(entries => {
         if (!entries.some(e=>e.isIntersecting)) return;
         posters.disconnect();
-        video.poster = current.dataset.poster!;
+        video.poster = poster(current);
       },{rootMargin:'280px 0px'});
       posters.observe(screen);
 
       function play() {
+        if (local) {
+          start.hidden = settings.hidden = true;
+          showStillCaption();
+          return;
+        }
         if (!track.hasAttribute('src')) track.src = current.dataset.captions!;
         if (!video.hasAttribute('src') || video.error) video.src = url();
         video.controls = true;
@@ -154,6 +211,7 @@ const first = films[0];
       }
 
       function syncCaptions() {
+        if(local && cueButton){showStillCaption();return}
         const mode = track.track.mode;
         cc.setAttribute('aria-pressed', String(mode !== 'disabled'));
         cc.setAttribute('aria-label', mode === 'disabled' ? cc.dataset.enable! : cc.dataset.disable!);
@@ -190,12 +248,14 @@ const first = films[0];
           row.setAttribute('aria-current', String(row === item));
           details[i].setAttribute('data-current', String(row === item));
         });
-        start.querySelector('.play-pill span')!.textContent = item.querySelector('time')!.textContent;
+        const duration = start.querySelector('.play-pill bdi') ?? start.querySelector('.play-pill span')!;
+        duration.textContent = item.querySelector('time')!.textContent;
         start.setAttribute('aria-label', item.dataset.play!);
         video.setAttribute('aria-label', item.dataset.video!);
-        live.textContent = item.dataset.selected!;
+        if (document.documentElement.lang==='ar') showFeedback(live,item.dataset.selected!);
+        else live.textContent = item.dataset.selected!;
         posters.disconnect();
-        video.poster = item.dataset.poster!;
+        video.poster = poster(item);
         video.preload = 'none';
         video.removeAttribute('src');
         video.load();
@@ -214,6 +274,7 @@ const first = films[0];
       }
 
       video.addEventListener('error', () => {
+        if(error)error.hidden=false;
         // A manual retry can reselect the same URL or choose a different resolution.
         start.hidden = false;
         video.controls = false;
@@ -243,12 +304,36 @@ const first = films[0];
           restore=scrollY;
         }
         select(item);
-        video.poster=current.dataset.poster!;
+        if (sizing) sizing.dataset.product=details[items.indexOf(item)].querySelector('h3')!.textContent!;
+        if (error) error.hidden=true;
+        video.poster=poster(current);
         if(!modal.open)modal.showModal();
         video.muted = false;
         play();
         if(!direct)history.replaceState(history.state,'',item.hash);
       }
+      modal.querySelectorAll<HTMLButtonElement>('[data-film-step]').forEach(btn=>{
+        btn.onclick=()=>openFilm(items[(items.indexOf(current)+Number(btn.dataset.filmStep)+items.length)%items.length]);
+      });
+      sizing?.addEventListener('click',playback.dismiss);
+      modal.querySelectorAll<HTMLButtonElement>('[data-video-action]').forEach(btn=>{
+        const action=btn.dataset.videoAction;
+        const sync=()=>{
+          const active=action==='play'?!video.paused:action==='mute'?video.muted:document.fullscreenElement===video;
+          btn.ariaLabel=active?btn.dataset.off!:btn.dataset.on!;
+          btn.title=btn.ariaLabel;
+          if(action==='play')btn.textContent=active?'Ⅱ':'▷';
+        };
+        btn.onclick=()=>{
+          if (local) return;
+          if (action==='play') togglePlay();
+          else if (action==='mute') video.muted=!video.muted;
+          else if (document.fullscreenElement) void document.exitFullscreen();
+          else video.requestFullscreen?.().catch(()=>{});
+        };
+        for(const event of ['play','pause','volumechange','fullscreenchange'])video.addEventListener(event,sync);
+        sync();
+      });
       closer.addEventListener('click', playback.dismiss);
       modal.addEventListener('click',e=>{if(e.target===modal)playback.dismiss()});
       modal.addEventListener('close',()=>{
@@ -262,7 +347,7 @@ const first = films[0];
         if(location.hash.match(/^#(process-explainers[-/]|film-|video-)/))
           history.replaceState(history.state,'',location.pathname+location.search+prior);
         scrollTo({top:restore,behavior:'instant'});
-        current.focus({preventScroll:true});
+        if(!document.querySelector('#quote[open]'))current.focus({preventScroll:true});
       });
       function followHash() {
         const match = location.hash.match(/^#(?:process-explainers[-/]|film-|video-)(0?[1-6])$/);
@@ -291,7 +376,7 @@ const first = films[0];
           next.focus();
         } else if (key === ' ' && row) {
           row.click();
-        } else if(!modal.open || target===closer || target===cc || target===start) return;
+        } else if(local || !modal.open || target===closer || target===cc || target===start || target.closest('button')) return;
         else if (key === 'k' || (key === ' ' && target === screen)) {
           // Space on the video itself is already handled by the native controls.
           togglePlay();
@@ -310,7 +395,7 @@ const first = films[0];
       track.track.mode = 'disabled';
       video.controls = false;
       this.classList.add('enhanced');
-      settings.hidden = start.hidden = false;
+      settings.hidden = start.hidden = local;
     }
   }
   customElements.define('fx-explainers', ExplainerPlayer);

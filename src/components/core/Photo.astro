@@ -1,0 +1,14 @@
+---
+import { imgSize, cardSource } from '../../utils/img';
+import type { Context } from '../../i18n/resolve';
+interface Props { c:Context; src:string; k:string; eager?:boolean; small?:boolean; cert?:boolean; class?:string }
+const {c,src,k,eager=false,small=true,cert=false}=Astro.props;
+const size=imgSize(src);
+if(!size.width || !size.height)throw new Error('Dimensions missing '+src);
+const source=small && !cert && cardSource(src);
+---
+<picture class={Astro.props.class}>
+ {source && <source {...source}/>}
+ <img src={src} {...size} {...c.attr(k,'alt')} draggable="false" decoding="async"
+    loading={eager?'eager':'lazy'} fetchpriority={eager?'high':undefined}/>
+</picture>

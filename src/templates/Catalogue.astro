@@ -1,0 +1,26 @@
+---
+import {catalogueAnchors} from '../components/home/flagship';
+import Text from '../components/core/Text.astro';
+import ProductCard from '../components/core/ProductCard.astro';
+import { slugs,products } from '../data/core';
+const {c}=Astro.props;
+const sorted=[...slugs].sort((a,b)=>Number(!!products[b].page_key)-Number(!!products[a].page_key));
+---
+<section class="catalogue">
+ <div class="wrap">
+  <div class="row-head"><h1><Text c={c} k="hero.h1"/></h1>
+   <label class="search"><span class="fx-sr"><Text c={c} k="shared.action.model"/></span>
+    <input data-filter-input type="search" dir="auto" {...c.attr('shared.action.search','placeholder')} data-clarity-mask="true"/>
+   </label>
+  </div>
+  <div class="filters">
+   {['','commercial','ranch','auxiliary','wood'].map(group=><button type="button" data-category={group} aria-pressed={group?'false':'true'}><Text c={c} k={group?'filter.'+group:'shared.action.all'}/></button>)}
+   <button type="button" data-clear hidden><Text c={c} k="shared.action.clear"/></button>
+  </div>
+  <div class="row-head">
+   <span class="ref"><Text c={c} k="shared.action.reference"/> · <bdi lang="en" dir="ltr">Industry Reference Value</bdi></span>
+   <output dir="ltr" aria-live="polite">{slugs.length} / {slugs.length}</output>
+  </div>
+  <div class="grid">{sorted.map(slug=><ProductCard c={c} slug={slug} anchors={Object.keys(catalogueAnchors).filter(key=>catalogueAnchors[key]===slug)}/>)}</div>
+ </div>
+</section>

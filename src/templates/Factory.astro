@@ -1,0 +1,77 @@
+---
+import Text from '../components/core/Text.astro';
+import Photo from '../components/core/Photo.astro';
+import Quote from '../components/core/Quote.astro';
+import Tour from '../components/core/Tour.astro';
+import {asset} from '../data/core';
+import {SITE} from '../data/site';
+const {c}=Astro.props;
+const facts=['','3','100,000 m²','400+','50+'];
+const sets=[['workshop',[0,1,3]],['delivery',[0,1,2]]] as const;
+---
+<section class="lead-section">
+ <div class="wrap hero">
+  <div class="lead">
+   <div class="eyebrow"><span></span><Text c={c} k="facts.since"/></div>
+   <h1><Text c={c} k="hero.h1"/></h1><p><Text c={c} k="hero.body"/></p>
+   <div class="actions"><Quote c={c} source="factory"/><a class="secondary" href="#support"><Text c={c} k="support.h2"/></a></div>
+  </div>
+  <figure class="scene"><Photo c={c} src={asset('hero.alt').path} k="hero.alt" eager/><figcaption class="caption"><Text c={c} k="hero.caption"/></figcaption></figure>
+ </div>
+ <div class="wrap facts">
+  {facts.map((value,i)=><div><strong>{i===0?<Text c={c} k="facts.since"/>:<bdi dir="ltr">{value}</bdi>}</strong>
+   <Text c={c} k={'facts.label'+(i+1)}/></div>)}
+ </div>
+ <nav class="wrap anchors">
+  {['delivery','parts','support','downloads','faq'].map(key=><a href={'#'+key}><Text c={c} k={key==='faq'?'shared.action.faq':key+'.h2'}/></a>)}
+ </nav>
+</section>
+<Tour c={c}/>
+{sets.map(([name,items])=><section class="band" id={name}>
+ <div class="wrap">
+  <h2><Text c={c} k={name+'.h2'}/></h2><p class="intro"><Text c={c} k={name+'.intro'}/></p>
+  <div class="grid photos" style="--cols:3">
+   {items.map(i=><figure><Photo c={c} src={asset(name+'.alt'+i).path} k={name+'.alt'+i}/>
+    <figcaption><Text c={c} k={name+'.caption'+i}/></figcaption></figure>)}
+  </div>
+ </div>
+</section>)}
+<section class="band" id="honors">
+ <div class="wrap half">
+  <div>
+   <h2><Text c={c} k="honors.h2"/></h2><p class="intro"><Text c={c} k="honors.systems"/></p>
+   <h3><Text c={c} k="honors.scope_title"/></h3><p><Text c={c} k="honors.scope"/></p>
+  </div>
+  <div class="certs">
+   {['ISO 9001','ISO 14001','ISO 45001'].map((id,i)=><figure>
+    <Photo c={c} src={asset('honors.alt'+(i+1)).path} k={'honors.alt'+(i+1)} cert/>
+    <figcaption><bdi dir="ltr">{id}</bdi></figcaption>
+   </figure>)}
+  </div>
+ </div>
+</section>
+<section class="band" id="parts">
+ <div class="wrap"><h2><Text c={c} k="parts.h2"/></h2>
+ <ul class="parts-list">{[0,1,2,3,4].map(i=><li><Text c={c} k={'parts.label'+i}/></li>)}</ul></div>
+</section>
+<section class="band" id="support">
+ <div class="wrap">
+  <h2><Text c={c} k="support.h2"/></h2>
+  <div class="grid topics" style="--cols:3">
+   {[0,1,2].map(i=><article><h3><Text c={c} k={'support.step'+i}/></h3>
+    <ul>{[0,1,2,3].map(j=><li><Text c={c} k={'support.step'+i+'_item'+j}/></li>)}</ul>
+   </article>)}
+  </div>
+ </div>
+</section>
+<section class="band" id="downloads">
+ <div class="wrap">
+  <h2><Text c={c} k="downloads.h2"/></h2>
+  <div class="books">
+   {[SITE.cataloguePdf,SITE.feedPdf].map((url,i)=><a href={url} target="_blank" rel="noopener" hreflang="en">
+    <img src={i===0?SITE.catalogueCover:SITE.feedCover} width="300" height="420" loading="lazy" alt=""/>
+    <Text c={c} k={'downloads.pdf'+i}/><bdi dir="ltr" class="en">EN</bdi>
+   </a>)}
+  </div>
+ </div>
+</section>

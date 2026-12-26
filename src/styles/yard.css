@@ -204,7 +204,7 @@
 @container (aspect-ratio < 125/100) {
   .intro,
   .process-link {
-    top: 9%;
+    top: max(52px, 9%);
   }
   .intro h1 {
     font-size: 4.18cqw;
@@ -218,7 +218,7 @@
   .intro,
   .process-link,
   .mix-copy {
-    top: 7%;
+    top: max(52px, 7%);
     left: 0;
     text-align: center;
     align-items: center;
@@ -275,7 +275,7 @@
   .process-link {
     left: 0;
     right: 0;
-    top: 7%;
+    top: max(52px, 7%);
     text-align: center;
     align-items: center;
   }
@@ -318,7 +318,7 @@
       bottom: calc((100cqh - 177.68cqw) * 0.53);
     }
     .intro {
-      top: 5%;
+      top: max(52px, 5%);
     }
     .process-link {
       top: 2%;

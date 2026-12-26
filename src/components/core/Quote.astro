@@ -1,0 +1,12 @@
+---
+import { machineFor, label, products, subject, type Slug } from '../../data/core';
+import Text from './Text.astro';
+import type { Context } from '../../i18n/resolve';
+interface Props { c:Context; source:string; k?:string; slug?:Slug; model?:string; tier?:string; class?:string }
+const {c,source,k='shared.action.quote',slug=machineFor(c.page),model='',tier=''}=Astro.props;
+const product=slug ? label(c,slug) : subject(c);
+---
+<button class:list={['cta',Astro.props.class]} type="button" data-quote={source} data-slug={slug || ''} data-product={product}
+ data-model={model || (slug?products[slug].code:'')} data-tier={tier}>
+ <Text c={c} k={k}/><svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+</button>

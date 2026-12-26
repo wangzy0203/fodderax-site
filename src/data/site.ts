@@ -1,3 +1,5 @@
+import { chat, contacts } from './contacts';
+import { keyFor, normalize } from './routes';
 import extractedRaw from './extractedProducts.json';
 
 export interface ProductLink {
@@ -36,18 +38,18 @@ export const SITE = {
   legalName: 'Fodderax Agricultural & Livestock Machinery',
   tagline: 'Fodderax supplies forage and feed processing machinery for farms and feed mills.',
   url: 'https://www.fodderax.com',
-  email: 'sales@fodderax.com',
-  phoneDisplay: '+86 175 0399 6333',
-  phoneHref: 'tel:+8617503996333',
-  whatsappNumber: '8617503996333',
-  whatsappDisplay: '+86 175 0399 6333',
+  email: contacts.email,
+  phoneDisplay: contacts.display,
+  phoneHref: contacts.tel,
+  whatsappNumber: contacts.number,
+  whatsappDisplay: contacts.display,
   address: 'Zhengzhou, Henan, China',
   hours: 'Mon–Sat 8:00–18:00 (GMT+8)',
   feedCover: '/images/brand/feed-mills-cover.webp?v=ca7971c9ba76',
   feedPdf: '/downloads/fodderax-feed-mills-en.pdf',
   cataloguePdf: '/downloads/fodderax-catalogue-2026-en.pdf',
   catalogueCover: '/images/brand/catalogue-cover.webp?v=a1ea3812c214',
-  inquiryAction: '/api/inquiry.php',
+  inquiryAction: contacts.action,
   ga4Id: 'G-D2Z69CJNWH',
   clarityId: 'zn6513q2ho',
   socials: [
@@ -58,8 +60,10 @@ export const SITE = {
   ],
   languages: [
     { code: 'en', label: 'English', short: 'EN', href: '/', dir: 'ltr', active: true },
-    { code: 'ru', label: 'Русский', short: 'RU', href: '/ru/', dir: 'ltr', active: true },
     { code: 'ar', label: 'العربية', short: 'AR', href: '/ar/', dir: 'rtl', active: true },
+    { code: 'ru', label: 'Русский', short: 'RU', href: '/ru/', dir: 'ltr', active: true },
+    { code: 'id', label: 'Bahasa Indonesia', short: 'ID', href: '/id/', dir: 'ltr', active: true },
+    { code: 'vi', label: 'Tiếng Việt', short: 'VI', href: '/vi/', dir: 'ltr', active: true },
   ],
 } as const;
 
@@ -276,9 +280,17 @@ export const ALL_PRODUCTS = PRODUCT_CATEGORIES.flatMap((c) =>
   }))
 );
 
-export function whatsappUrl(contextLabel?: string): string {
-  const msg = contextLabel
-    ? `Hi Fodderax, I'm interested in ${contextLabel}. Please send specifications and quotation.`
-    : `Hi Fodderax, I'd like to request a quote for fodder & feed machinery.`;
-  return `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+// Only catalogue data and a fixed, existing English category label may enter a chat URL.
+export function whatsappUrl(pathname: string, sharedControl = false) {
+  const path = normalize(pathname);
+  if (sharedControl && !keyFor(path)) return chat('en');
+  const device = ALL_PRODUCTS.find(item => item.href === path);
+  if (device) return chat('en', device.fxCode === 'FX-WC' ? device.fxCode + ' · ' + device.name : device.fxCode);
+  const line = [...SOLUTIONS, ...DEDICATED_GUIDES].find(item => '/solutions/' + item.slug + '/' === path);
+  if (line) return chat('en', line.name);
+  if (sharedControl) return chat('en');
+  if (path === '/lp/chaff-cutter/') return chat('en', 'FX-CC');
+  if (['/','/contact/','/about/','/distributor/','/solutions/','/thank-you/'].includes(path))
+    return chat('en', 'Feed & Forage Machinery');
+  return chat('en');
 }

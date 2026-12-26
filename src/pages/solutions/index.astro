@@ -30,7 +30,7 @@ const benchGroups = [
   { key: 'ranch', label: 'Cattle & Sheep Ranches', count: DOMESTIC_BENCHMARK_CASES.filter((b) => b.group === 'ranch').length },
 ];
 
-const waCustom = whatsappUrl('a custom feed or forage processing solution');
+const waCustom = whatsappUrl(Astro.url.pathname);
 ---
 
 <BaseLayout pageClass="t3 page-S"

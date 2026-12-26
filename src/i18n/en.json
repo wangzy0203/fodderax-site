@@ -1,0 +1,17 @@
+{
+  "shared.prompt.dismiss": "Close",
+  "shared.prompt.equivalent": "Switch to English",
+  "shared.prompt.fallback": "English Home",
+  "shared.prompt.message": "This page is also available in English.",
+  "shared.switch.ar": "العربية",
+  "shared.switch.badge": "EN",
+  "shared.switch.en": "English",
+  "shared.switch.id": "Bahasa Indonesia",
+  "shared.switch.label": "Select language",
+  "shared.switch.menu": "Available languages",
+  "shared.switch.ru": "Русский",
+  "shared.switch.trigger": "Language",
+  "shared.switch.vi": "Tiếng Việt",
+  "shared.whatsapp.context": "Hello Fodderax, please send specifications and a quotation for ${contextLabel}.",
+  "shared.whatsapp.greeting": "Hello Fodderax, please send machinery specifications and a quotation."
+}

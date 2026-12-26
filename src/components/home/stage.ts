@@ -26,8 +26,26 @@ let choice: Layout = 'tower',
   origin: HTMLElement,
   scroll = 0;
 let closing = false;
+const motion = detail.querySelector<HTMLButtonElement>('[data-motion]');
+const reset = detail.querySelector<HTMLButtonElement>('[data-reset-view]');
+let paused = reduced.matches;
+if (motion) motion.onclick = () => {
+  paused = !paused;
+  syncPlayback();
+};
+if (reset) reset.onclick = () => {
+  pellet?.destroy();
+  cut.replaceChildren();
+  pellet = scene.mountPellet(cut);
+  syncPlayback();
+};
 function syncPlayback() {
-  if (detail.open && !closing && !document.hidden && !reduced.matches) pellet?.play();
+  if (motion) {
+    motion.dataset.paused = String(paused);
+    motion.ariaLabel = paused ? motion.dataset.play! : motion.dataset.pause!;
+    motion.hidden = !!cut.querySelector('[data-fallback]');
+  }
+  if (detail.open && !closing && !document.hidden && !(motion ? paused : reduced.matches)) pellet?.play();
   else pellet?.pause();
 }
 overview.addEventListener('pointerdown', (e) => {
@@ -105,7 +123,7 @@ detail.addEventListener('click', (event) => {
   if (releasedOnMask && onMask(event)) void dismiss();
   releasedOnMask = false;
 });
-reduced.addEventListener('change', syncPlayback);
+reduced.addEventListener('change', () => { paused = reduced.matches; syncPlayback(); });
 document.addEventListener('visibilitychange', syncPlayback);
 tabs.forEach(
   (tab) =>
@@ -149,6 +167,7 @@ const lazy = new IntersectionObserver(
     lazy.disconnect();
     scene = await import(/* @vite-ignore */ stage.dataset.module!).catch(staticScene);
     line = scene.mountLayout(overview, { layout: choice, onPellet: open });
+    stage.querySelector('.scene-loading')?.remove();
     trigger.disabled = false;
   },
   { rootMargin: '30% 0px' },

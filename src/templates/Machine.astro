@@ -1,0 +1,56 @@
+---
+import Inline from '../components/core/Inline.astro';
+import Text from '../components/core/Text.astro';
+import Quote from '../components/core/Quote.astro';
+import Photo from '../components/core/Photo.astro';
+import Specs from '../components/core/Specs.astro';
+import Group from '../components/core/Group.astro';
+import MachineFilm from '../components/products/MachineFilm.astro';
+import { products,media,machineFor,specs } from '../data/core';
+const {c}=Astro.props;
+const slug=machineFor(c.page)!;
+const machine=products[slug], art=media.machines[slug];
+const gallery=[art.image,...art.details];
+const {columns,rows}=specs(c);
+const film=import.meta.env.MACHINE_FILMS[slug];
+if(film && (!art.video || film.base+'-1080p.mp4'!==art.video['-1080p.mp4']))throw new Error('Unmatched video '+slug);
+---
+<section class="lead-section">
+ <div class="wrap hero machine-hero">
+  <div class="lead">
+   <bdi dir="ltr" class="model">{machine.code}</bdi>
+   <h1><Text c={c} k="hero.h1"/></h1>
+   <p><Text c={c} k="hero.body"/></p>
+   <div class:list={['summary', {extended:rows[0].slice(0,3).some(cell=>cell.value.length>10)}]}>
+    {rows[0].slice(0,3).map(({value,key},i)=><div>
+     <small><Text c={c} k={columns[i]}/></small>
+     <strong>{key?<Text c={c} k={key}/>:<bdi dir="ltr"><Inline {value}/></bdi>}</strong>
+    </div>)}
+   </div>
+   <small class="ref"><Text c={c} k="shared.action.reference"/> · <bdi lang="en" dir="ltr">Industry Reference Value</bdi></small>
+   <div class="actions"><Quote c={c} source="hero"/><a href="#specs" class="secondary"><Text c={c} k="shared.action.compare"/></a></div>
+  </div>
+  <div class="gallery" data-gallery>
+   <div class="machine-image">
+    {gallery.map((src,i)=><div data-frame hidden={i!==0}><Photo c={c} src={src} k={i?'features.alt'+(i-1):'hero.alt'} eager={i===0}/></div>)}
+    {film && <button class="film-btn" type="button" hidden data-film-trigger={film.key} {...c.attr('shared.video.watch','aria-label')}>
+     <svg width="13" height="13" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2 0l10 6-10 6z"/></svg>
+     <Text c={c} k="shared.video.play"/>
+    </button>}
+   </div>
+   <div class="thumbs">
+    {gallery.map((src,i)=><button data-slide={i} type="button" aria-pressed={i===0?'true':'false'}>
+     <Photo c={c} src={src} k={i?'features.alt'+(i-1):'hero.alt'}/>
+    </button>)}
+   </div>
+  </div>
+ </div>
+</section>
+{film&&<MachineFilm film={film} c={c}/>}
+<Specs c={c}/>
+<Group c={c} name="overview"/>
+<Group c={c} name="features"/>
+<Group c={c} name="applications"/>
+<Group c={c} name="engineering"/>
+<Group c={c} name="export"/>
+<section class="band"><div class="wrap"><h2><Text c={c} k="packing.h2"/></h2><p class="intro"><Text c={c} k="packing.body"/></p></div></section>

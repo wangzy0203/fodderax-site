@@ -34,7 +34,7 @@ const products = item.equipment.map((e) => ({
   prod: getProductBySlug(e.slug),
 })).filter((x) => x.prod);
 const related = PROJECT_CASES.filter((c) => c.slug !== item.slug).slice(0, 3);
-const waHref = whatsappUrl(`a project setup similar to ${item.title}`);
+const waHref = whatsappUrl(Astro.url.pathname);
 
 const breadcrumbLd = {
   '@context': 'https://schema.org',

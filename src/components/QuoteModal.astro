@@ -13,7 +13,9 @@ import { SITE, PRODUCT_CATEGORIES, ALL_PRODUCTS } from '../data/site'; import co
     </div>
 
     {home && <Chat />}<form class="quote-form" action={SITE.inquiryAction} method="POST" data-inquiry-form>
-      <input type="hidden" name="source" value="quote-modal" />
+      <input type="hidden" name="lang" value="en" data-clarity-mask="true" />
+      <input type="text" name="website_url" data-clarity-mask="true" autocomplete="off" tabindex="-1" aria-hidden="true" class="fx-sr" />
+      <input data-clarity-mask="true" type="hidden" name="source" value="quote-modal" />
       <div class="form-grid">
         <input type="text" name="name" class="field" placeholder="Name *" aria-label="Your name" required data-clarity-mask="true" />
         <input type="email" name="email" class="field" placeholder="Email *" aria-label="Email address" required data-clarity-mask="true" />
@@ -41,10 +43,10 @@ import { SITE, PRODUCT_CATEGORIES, ALL_PRODUCTS } from '../data/site'; import co
         </select>
         <textarea name="message" class="field full" placeholder={home?.fields.message.placeholder ?? 'Your requirements: raw material, target capacity (t/h), local voltage (e.g. 380V 50Hz)...'} aria-label="Inquiry requirements" data-clarity-mask="true"></textarea>
         <div class="full quote-foot">
-          <button type="submit" class="btn btn-pri">Send Inquiry</button>
+          <button type="submit" data-clarity-mask="true" class="btn btn-pri">Send Inquiry</button>
           <span class="quote-hint">{home?.hint ?? 'Redirects to confirmation page on production server.'}</span>
         </div>
-        <div class="full form-msg" data-form-msg aria-live="polite"></div>
+        <div class="full form-msg" data-form-msg role="alert" aria-live="polite"></div>
       </div>
     </form>
   </div>

@@ -1,0 +1,2089 @@
+{
+  "vertical-tmr-mixer": {
+    "code": "FX-TV",
+    "label": "Stationary Vertical TMR Mixer",
+    "category": "ranch",
+    "media_key": "vertical-tmr-mixer",
+    "en": "/products/vertical-tmr-mixer/",
+    "page_key": "fx-tv",
+    "reference": {
+      "headers": [
+        "Model",
+        "Chamber Volume",
+        "Main Power"
+      ],
+      "rows": [
+        {
+          "model": "FX-TV05",
+          "cells": [
+            "FX-TV05",
+            "5 m³",
+            "15–18.5 kW"
+          ],
+          "reference_line": 53,
+          "quantities": [
+            {
+              "pattern": "{0} m³",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "5",
+                  "display": "5"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}–{1} kW",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "15",
+                  "display": "15"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "18.5",
+                  "display": "18.5"
+                }
+              ]
+            }
+          ],
+          "master_row_sha256": "4c990972c8ffe9cdcd7c949dd699b9fd2d564bf2331ae0772aae5b3320987cb1"
+        },
+        {
+          "model": "FX-TV08",
+          "cells": [
+            "FX-TV08",
+            "8 m³",
+            "22–30 kW"
+          ],
+          "reference_line": 54,
+          "quantities": [
+            {
+              "pattern": "{0} m³",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "8",
+                  "display": "8"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}–{1} kW",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "22",
+                  "display": "22"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "30",
+                  "display": "30"
+                }
+              ]
+            }
+          ],
+          "master_row_sha256": "c5dfa1f283bd019a7e6aad267aa9c39f98371c27a97f192ca8ccc6e492541b87"
+        }
+      ],
+      "column_keys": [
+        "column.th1",
+        "column.th2",
+        "column.th3"
+      ]
+    },
+    "featured": true
+  },
+  "trailed-tmr-mixer-wagon": {
+    "code": "FX-TT",
+    "label": "Trailed TMR Mixer Wagon",
+    "category": "ranch",
+    "media_key": "trailed-tmr-mixer-wagon",
+    "en": "/products/trailed-tmr-mixer-wagon/",
+    "page_key": "fx-tt",
+    "reference": {
+      "headers": [
+        "Model",
+        "Chamber Volume",
+        "Tractor PTO"
+      ],
+      "rows": [
+        {
+          "model": "FX-TT05",
+          "cells": [
+            "FX-TT05",
+            "5 m³",
+            "45–60 HP"
+          ],
+          "reference_line": 81,
+          "quantities": [
+            {
+              "pattern": "{0} m³",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "5",
+                  "display": "5"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}–{1} HP",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "45",
+                  "display": "45"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "60",
+                  "display": "60"
+                }
+              ]
+            }
+          ],
+          "master_row_sha256": "c101410411eef8af58e820de3165ad170c8a9285884cf43a4a311558f0164dab"
+        },
+        {
+          "model": "FX-TT08",
+          "cells": [
+            "FX-TT08",
+            "8 m³",
+            "65–85 HP"
+          ],
+          "reference_line": 82,
+          "quantities": [
+            {
+              "pattern": "{0} m³",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "8",
+                  "display": "8"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}–{1} HP",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "65",
+                  "display": "65"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "85",
+                  "display": "85"
+                }
+              ]
+            }
+          ],
+          "master_row_sha256": "698cb0dd2a53aba59fb12789e36d6c00cb000ad6ddd30ffa3561ae55d0ddb6b9"
+        },
+        {
+          "model": "FX-TT12",
+          "cells": [
+            "FX-TT12",
+            "12 m³",
+            "90–115 HP"
+          ],
+          "reference_line": 83,
+          "quantities": [
+            {
+              "pattern": "{0} m³",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "12",
+                  "display": "12"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}–{1} HP",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "90",
+                  "display": "90"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "115",
+                  "display": "115"
+                }
+              ]
+            }
+          ],
+          "master_row_sha256": "167d37dfb48a54b9013e76f1ca702102d3d079598d4f600e71f15f654c52baf0"
+        }
+      ],
+      "column_keys": [
+        "column.th1",
+        "column.th2",
+        "column.th3"
+      ]
+    },
+    "featured": true
+  },
+  "horizontal-tmr-mixer": {
+    "code": "FX-TH",
+    "label": "Horizontal TMR Mixer",
+    "category": "ranch",
+    "media_key": "horizontal-tmr-mixer",
+    "en": "/products/horizontal-tmr-mixer/",
+    "page_key": null,
+    "reference": null,
+    "featured": false
+  },
+  "trailed-silage-chopper": {
+    "code": "FX-SC",
+    "label": "Trailed Silage Chopper",
+    "category": "ranch",
+    "media_key": "trailed-silage-chopper",
+    "en": "/products/trailed-silage-chopper/",
+    "page_key": null,
+    "reference": null,
+    "featured": false
+  },
+  "disc-chaff-cutter": {
+    "code": "FX-TC",
+    "label": "Rotary Tub Hay Cutter",
+    "category": "ranch",
+    "media_key": "disc-chaff-cutter",
+    "en": "/products/disc-chaff-cutter/",
+    "page_key": null,
+    "reference": null,
+    "featured": false
+  },
+  "straw-rubbing-shredder": {
+    "code": "FX-SR",
+    "label": "Straw Rubbing Shredder",
+    "category": "ranch",
+    "media_key": "straw-rubbing-shredder",
+    "en": "/products/straw-rubbing-shredder/",
+    "page_key": null,
+    "reference": null,
+    "featured": false
+  },
+  "chaff-cutter": {
+    "code": "FX-CC",
+    "label": "Chaff Cutter",
+    "category": "ranch",
+    "media_key": "chaff-cutter",
+    "en": "/products/chaff-cutter/",
+    "page_key": null,
+    "reference": null,
+    "featured": false
+  },
+  "drum-chaff-cutter": {
+    "code": "FX-CD",
+    "label": "Drum Chaff Cutter",
+    "category": "ranch",
+    "media_key": "drum-chaff-cutter",
+    "en": "/products/drum-chaff-cutter/",
+    "page_key": null,
+    "reference": null,
+    "featured": false
+  },
+  "chaff-grain-combo": {
+    "code": "FX-CG",
+    "label": "Chaff & Grain Combo",
+    "category": "ranch",
+    "media_key": "chaff-grain-combo",
+    "en": "/products/chaff-grain-combo/",
+    "page_key": null,
+    "reference": null,
+    "featured": false
+  },
+  "silage-round-baler-wrapper": {
+    "code": "FX-RB",
+    "label": "Silage Round Baler & Wrapper",
+    "category": "ranch",
+    "media_key": "silage-round-baler-wrapper",
+    "en": "/products/silage-round-baler-wrapper/",
+    "page_key": "fx-rb",
+    "reference": {
+      "headers": [
+        "Model",
+        "Bale Size (Ø×L)",
+        "Output (Bales/h)"
+      ],
+      "rows": [
+        {
+          "model": "FX-RB55",
+          "cells": [
+            "FX-RB55",
+            "Ø550 × 520 mm (45–85 kg)",
+            "50–65 bales/h (3–5 t/h)"
+          ],
+          "reference_line": 170,
+          "quantities": [
+            {
+              "pattern": "Ø{0} × {1} mm ({2}–{3} kg)",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "550",
+                  "display": "550"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "520",
+                  "display": "520"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "45",
+                  "display": "45"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "85",
+                  "display": "85"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}–{1} bales/h ({2}–{3} t/h)",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "50",
+                  "display": "50"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "65",
+                  "display": "65"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "3",
+                  "display": "3"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "5",
+                  "display": "5"
+                }
+              ]
+            }
+          ],
+          "master_row_sha256": "80ef81e94ad5c893df9d6abfc5bdd3611e8fa4980f458c5bffd188787f330203"
+        }
+      ],
+      "column_keys": [
+        "column.th1",
+        "column.th2",
+        "column.th3"
+      ]
+    },
+    "featured": true
+  },
+  "automatic-square-baler": {
+    "code": "FX-SB",
+    "label": "Automatic Square Baler",
+    "category": "ranch",
+    "media_key": "automatic-square-baler",
+    "en": "/products/automatic-square-baler/",
+    "page_key": null,
+    "reference": null,
+    "featured": false
+  },
+  "feed-delivery-dispenser": {
+    "code": "FX-FD",
+    "label": "Feed Delivery Dispenser",
+    "category": "ranch",
+    "media_key": "feed-delivery-dispenser",
+    "en": "/products/feed-delivery-dispenser/",
+    "page_key": null,
+    "reference": null,
+    "featured": false
+  },
+  "silage-pit-unloader": {
+    "code": "FX-SU",
+    "label": "Silage Pit Unloader",
+    "category": "ranch",
+    "media_key": "silage-pit-unloader",
+    "en": "/products/silage-pit-unloader/",
+    "page_key": null,
+    "reference": null,
+    "featured": false
+  },
+  "wood-sawdust-crusher": {
+    "code": "FX-WC",
+    "label": "Wood Sawdust Crusher",
+    "category": "wood",
+    "media_key": "wood-sawdust-crusher",
+    "en": "/products/wood-sawdust-crusher/",
+    "page_key": null,
+    "reference": null,
+    "featured": false
+  },
+  "heavy-duty-timber-crusher": {
+    "code": "FX-WC",
+    "label": "Heavy-Duty Timber Crusher",
+    "category": "wood",
+    "media_key": "heavy-duty-timber-crusher",
+    "en": "/products/heavy-duty-timber-crusher/",
+    "page_key": null,
+    "reference": null,
+    "featured": false
+  },
+  "mobile-branch-shredder": {
+    "code": "FX-BC",
+    "label": "Mobile Branch Shredder",
+    "category": "wood",
+    "media_key": "mobile-branch-shredder",
+    "en": "/products/mobile-branch-shredder/",
+    "page_key": null,
+    "reference": null,
+    "featured": false
+  },
+  "ring-die-pellet-mill": {
+    "code": "FX-PM",
+    "label": "Horizontal Ring-Die Feed Pellet Mill",
+    "category": "commercial",
+    "media_key": "ring-die-pellet-mill",
+    "en": "/products/ring-die-pellet-mill/",
+    "page_key": "fx-pm",
+    "reference": {
+      "headers": [
+        "Model",
+        "Ring die (mm)",
+        "Output (t/h)",
+        "Main motor (kW)",
+        "Feeder + conditioner (kW)",
+        "Pellet diameter (mm)"
+      ],
+      "rows": [
+        {
+          "model": "FX-PM250",
+          "cells": [
+            "FX-PM250",
+            "250",
+            "1.0–2.0",
+            "22",
+            "1.1+1.5",
+            "2.0–8.0"
+          ],
+          "reference_line": 379,
+          "quantities": [
+            {
+              "pattern": "{0}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "250",
+                  "display": "250"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}–{1}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "1.0",
+                  "display": "1.0"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "2.0",
+                  "display": "2.0"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "22",
+                  "display": "22"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}+{1}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "1.1",
+                  "display": "1.1"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "1.5",
+                  "display": "1.5"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}–{1}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "2.0",
+                  "display": "2.0"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "8.0",
+                  "display": "8.0"
+                }
+              ]
+            }
+          ],
+          "master_row_sha256": "150954e1cc694e0f8dbedfb43ff7be459c465636a3e33a5d3c874d1c2752a956"
+        },
+        {
+          "model": "FX-PM320",
+          "cells": [
+            "FX-PM320",
+            "320",
+            "2.5–4.0",
+            "37",
+            "1.5+2.2",
+            "2.0–10.0"
+          ],
+          "reference_line": 380,
+          "quantities": [
+            {
+              "pattern": "{0}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "320",
+                  "display": "320"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}–{1}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "2.5",
+                  "display": "2.5"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "4.0",
+                  "display": "4.0"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "37",
+                  "display": "37"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}+{1}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "1.5",
+                  "display": "1.5"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "2.2",
+                  "display": "2.2"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}–{1}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "2.0",
+                  "display": "2.0"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "10.0",
+                  "display": "10.0"
+                }
+              ]
+            }
+          ],
+          "master_row_sha256": "95d84cb02d6ae96d702bb450e9cc7649969fcb299780c1fa6453fd57c77b39d0"
+        },
+        {
+          "model": "FX-PM350",
+          "cells": [
+            "FX-PM350",
+            "350",
+            "4.0–6.0",
+            "55",
+            "1.5+3–4",
+            "2.0–10.0"
+          ],
+          "reference_line": 381,
+          "quantities": [
+            {
+              "pattern": "{0}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "350",
+                  "display": "350"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}–{1}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "4.0",
+                  "display": "4.0"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "6.0",
+                  "display": "6.0"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "55",
+                  "display": "55"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}+{1}–{2}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "1.5",
+                  "display": "1.5"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "3",
+                  "display": "3"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "4",
+                  "display": "4"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}–{1}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "2.0",
+                  "display": "2.0"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "10.0",
+                  "display": "10.0"
+                }
+              ]
+            }
+          ],
+          "master_row_sha256": "f7870557108e7dedc53e6834819077f1e0e88a5b64d0bbb25593bb5d6e8021d2"
+        },
+        {
+          "model": "FX-PM420",
+          "cells": [
+            "FX-PM420",
+            "420",
+            "8.0–12.0",
+            "90/110",
+            "2.2+5.5–7.5",
+            "2.5–12.0"
+          ],
+          "reference_line": 382,
+          "quantities": [
+            {
+              "pattern": "{0}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "420",
+                  "display": "420"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}–{1}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "8.0",
+                  "display": "8.0"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "12.0",
+                  "display": "12.0"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}/{1}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "90",
+                  "display": "90"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "110",
+                  "display": "110"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}+{1}–{2}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "2.2",
+                  "display": "2.2"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "5.5",
+                  "display": "5.5"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "7.5",
+                  "display": "7.5"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}–{1}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "2.5",
+                  "display": "2.5"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "12.0",
+                  "display": "12.0"
+                }
+              ]
+            }
+          ],
+          "master_row_sha256": "9b3b06d21edc243918ccdf030609246e7ddec82e274fcb8517195c28fd15f8c8"
+        },
+        {
+          "model": "FX-PM508",
+          "cells": [
+            "FX-PM508",
+            "508",
+            "13.0–18.0",
+            "132/160",
+            "3+7.5–11",
+            "2.5–12.0"
+          ],
+          "reference_line": 383,
+          "quantities": [
+            {
+              "pattern": "{0}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "508",
+                  "display": "508"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}–{1}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "13.0",
+                  "display": "13.0"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "18.0",
+                  "display": "18.0"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}/{1}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "132",
+                  "display": "132"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "160",
+                  "display": "160"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}+{1}–{2}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "3",
+                  "display": "3"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "7.5",
+                  "display": "7.5"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "11",
+                  "display": "11"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}–{1}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "2.5",
+                  "display": "2.5"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "12.0",
+                  "display": "12.0"
+                }
+              ]
+            }
+          ],
+          "master_row_sha256": "eba41b4027ccc37ca104809d42658ec68329b7f0e95acfc4278ea541ac2e0566"
+        }
+      ],
+      "column_keys": [
+        "column.th1",
+        "column.th2",
+        "column.th3",
+        "column.th4",
+        "column.th5",
+        "column.th6"
+      ]
+    },
+    "featured": true
+  },
+  "vertical-ring-die-pellet-mill": {
+    "code": "FX-PV",
+    "label": "Vertical Ring-Die Pellet Mill",
+    "category": "commercial",
+    "media_key": "vertical-ring-die-pellet-mill",
+    "en": "/products/vertical-ring-die-pellet-mill/",
+    "page_key": "fx-pv",
+    "reference": {
+      "headers": [
+        "Model",
+        "Ring Die Dia.",
+        "Forage / Wood Output",
+        "Main Power"
+      ],
+      "rows": [
+        {
+          "model": "FX-PV450",
+          "cells": [
+            "FX-PV450",
+            "Ø 450 mm",
+            "0.8–1.4 / 0.6–1.0 t/h",
+            "55 kW"
+          ],
+          "reference_line": 405,
+          "quantities": [
+            {
+              "pattern": "Ø {0} mm",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "450",
+                  "display": "450"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}–{1} / {2}–{3} t/h",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "0.8",
+                  "display": "0.8"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "1.4",
+                  "display": "1.4"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "0.6",
+                  "display": "0.6"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "1.0",
+                  "display": "1.0"
+                }
+              ]
+            },
+            {
+              "pattern": "{0} kW",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "55",
+                  "display": "55"
+                }
+              ]
+            }
+          ],
+          "master_row_sha256": "d3c9259ac53561ece677a41e26fc6077fdb4686f66fa7186f3732bf5488dbba8"
+        }
+      ],
+      "column_keys": [
+        "column.th1",
+        "column.th2",
+        "column.th3",
+        "column.th4"
+      ]
+    },
+    "featured": true
+  },
+  "feed-aquafeed-extruder": {
+    "code": "FX-EX",
+    "label": "Feed & Aquafeed Extruder",
+    "category": "commercial",
+    "media_key": "feed-aquafeed-extruder",
+    "en": "/products/feed-aquafeed-extruder/",
+    "page_key": "fx-ex",
+    "reference": {
+      "headers": [
+        "Model",
+        "Output",
+        "Main motor (kW)"
+      ],
+      "rows": [
+        {
+          "model": "FX-EX60",
+          "cells": [
+            "FX-EX60",
+            "120–150 kg/h",
+            "15"
+          ],
+          "reference_line": 429,
+          "quantities": [
+            {
+              "pattern": "{0}–{1} kg/h",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "120",
+                  "display": "120"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "150",
+                  "display": "150"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "15",
+                  "display": "15"
+                }
+              ]
+            }
+          ],
+          "master_row_sha256": "d65119a5e147180b4e37fd8d3f56d64667c967d64c3b361208762ebdf2efca38"
+        },
+        {
+          "model": "FX-EX80",
+          "cells": [
+            "FX-EX80",
+            "300–350 kg/h",
+            "22"
+          ],
+          "reference_line": 430,
+          "quantities": [
+            {
+              "pattern": "{0}–{1} kg/h",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "300",
+                  "display": "300"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "350",
+                  "display": "350"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "22",
+                  "display": "22"
+                }
+              ]
+            }
+          ],
+          "master_row_sha256": "2ca60586f1a3e0c9bc6f2f6afc57e0771507dd48d5f76dd2ea6569207da312e0"
+        },
+        {
+          "model": "FX-EX100",
+          "cells": [
+            "FX-EX100",
+            "450–600 kg/h",
+            "37"
+          ],
+          "reference_line": 431,
+          "quantities": [
+            {
+              "pattern": "{0}–{1} kg/h",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "450",
+                  "display": "450"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "600",
+                  "display": "600"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "37",
+                  "display": "37"
+                }
+              ]
+            }
+          ],
+          "master_row_sha256": "b7c9c073efb1a679428e18ca955be2f60da88ff5f98679047a85e5d22dd6b69c"
+        }
+      ],
+      "column_keys": [
+        "column.th1",
+        "column.th2",
+        "column.th3"
+      ]
+    },
+    "featured": true
+  },
+  "twin-shaft-paddle-mixer": {
+    "code": "FX-MP",
+    "label": "Twin-Shaft Paddle Mixer",
+    "category": "commercial",
+    "media_key": "twin-shaft-paddle-mixer",
+    "en": "/products/twin-shaft-paddle-mixer/",
+    "page_key": "fx-mp",
+    "reference": {
+      "headers": [
+        "Model",
+        "Volume (m³)",
+        "Batch (kg)",
+        "Mixing (s)",
+        "CV (%)",
+        "Main motor (kW)"
+      ],
+      "rows": [
+        {
+          "model": "FX-MP500",
+          "cells": [
+            "FX-MP500",
+            "0.5",
+            "250–300",
+            "45–90",
+            "≤5",
+            "5.5–7.5"
+          ],
+          "reference_line": 454,
+          "quantities": [
+            {
+              "pattern": "{0}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "0.5",
+                  "display": "0.5"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}–{1}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "250",
+                  "display": "250"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "300",
+                  "display": "300"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}–{1}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "45",
+                  "display": "45"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "90",
+                  "display": "90"
+                }
+              ]
+            },
+            {
+              "pattern": "≤{0}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "5",
+                  "display": "5"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}–{1}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "5.5",
+                  "display": "5.5"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "7.5",
+                  "display": "7.5"
+                }
+              ]
+            }
+          ],
+          "master_row_sha256": "94e7493ae743c1d600da3d031a4c24ea250cf59e3ddc71b9353a2ef6ae23db07"
+        },
+        {
+          "model": "FX-MP1000",
+          "cells": [
+            "FX-MP1000",
+            "1.0",
+            "500–600",
+            "45–90",
+            "≤5",
+            "11–15"
+          ],
+          "reference_line": 455,
+          "quantities": [
+            {
+              "pattern": "{0}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "1.0",
+                  "display": "1.0"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}–{1}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "500",
+                  "display": "500"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "600",
+                  "display": "600"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}–{1}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "45",
+                  "display": "45"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "90",
+                  "display": "90"
+                }
+              ]
+            },
+            {
+              "pattern": "≤{0}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "5",
+                  "display": "5"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}–{1}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "11",
+                  "display": "11"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "15",
+                  "display": "15"
+                }
+              ]
+            }
+          ],
+          "master_row_sha256": "bc1a908bb42ac7c2da017655432cd585d55c1820449fd4ed8c0c362246362d52"
+        },
+        {
+          "model": "FX-MP2000",
+          "cells": [
+            "FX-MP2000",
+            "2.0",
+            "1,000–1,200",
+            "60–90",
+            "≤5",
+            "18.5–22"
+          ],
+          "reference_line": 456,
+          "quantities": [
+            {
+              "pattern": "{0}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "2.0",
+                  "display": "2.0"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}–{1}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "1000",
+                  "display": "1,000"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "1200",
+                  "display": "1,200"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}–{1}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "60",
+                  "display": "60"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "90",
+                  "display": "90"
+                }
+              ]
+            },
+            {
+              "pattern": "≤{0}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "5",
+                  "display": "5"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}–{1}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "18.5",
+                  "display": "18.5"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "22",
+                  "display": "22"
+                }
+              ]
+            }
+          ],
+          "master_row_sha256": "265ae80eb0edef42aaa44b6d494cb7017336435a3cf4450297b98dddb47862ea"
+        },
+        {
+          "model": "FX-MP4000",
+          "cells": [
+            "FX-MP4000",
+            "4.0",
+            "2,000",
+            "60–90",
+            "≤5",
+            "30–37"
+          ],
+          "reference_line": 457,
+          "quantities": [
+            {
+              "pattern": "{0}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "4.0",
+                  "display": "4.0"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "2000",
+                  "display": "2,000"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}–{1}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "60",
+                  "display": "60"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "90",
+                  "display": "90"
+                }
+              ]
+            },
+            {
+              "pattern": "≤{0}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "5",
+                  "display": "5"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}–{1}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "30",
+                  "display": "30"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "37",
+                  "display": "37"
+                }
+              ]
+            }
+          ],
+          "master_row_sha256": "4743924d3092b178a1533f75fb3750b92c977d039275b258802c972d339a21b6"
+        }
+      ],
+      "column_keys": [
+        "column.th1",
+        "column.th2",
+        "column.th3",
+        "column.th4",
+        "column.th5",
+        "column.th6"
+      ]
+    },
+    "featured": true
+  },
+  "water-drop-hammer-mill": {
+    "code": "FX-WD",
+    "label": "Water-Drop Hammer Mill",
+    "category": "commercial",
+    "media_key": "water-drop-hammer-mill",
+    "en": "/products/water-drop-hammer-mill/",
+    "page_key": "fx-wd",
+    "reference": {
+      "headers": [
+        "Model",
+        "Rotor diameter × width (mm)",
+        "Maize (t/h)",
+        "Hammers",
+        "Main motor (kW)"
+      ],
+      "rows": [
+        {
+          "model": "FX-WD5640",
+          "cells": [
+            "FX-WD5640",
+            "560×400",
+            "2.5–5.0",
+            "40–48",
+            "30/37"
+          ],
+          "reference_line": 475,
+          "quantities": [
+            {
+              "pattern": "{0}×{1}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "560",
+                  "display": "560"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "400",
+                  "display": "400"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}–{1}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "2.5",
+                  "display": "2.5"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "5.0",
+                  "display": "5.0"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}–{1}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "40",
+                  "display": "40"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "48",
+                  "display": "48"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}/{1}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "30",
+                  "display": "30"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "37",
+                  "display": "37"
+                }
+              ]
+            }
+          ],
+          "master_row_sha256": "068667a88852b78cf91aea92a57f0994c99a06ad5cb5c89528a2de9f265d141d"
+        },
+        {
+          "model": "FX-WD6660",
+          "cells": [
+            "FX-WD6660",
+            "660×600",
+            "6.0–10.0",
+            "60–72",
+            "55/75"
+          ],
+          "reference_line": 476,
+          "quantities": [
+            {
+              "pattern": "{0}×{1}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "660",
+                  "display": "660"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "600",
+                  "display": "600"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}–{1}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "6.0",
+                  "display": "6.0"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "10.0",
+                  "display": "10.0"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}–{1}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "60",
+                  "display": "60"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "72",
+                  "display": "72"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}/{1}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "55",
+                  "display": "55"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "75",
+                  "display": "75"
+                }
+              ]
+            }
+          ],
+          "master_row_sha256": "b9f66250bdf649a49afd4fc314437e74725ed7ecd262337dc2324f6cd92ded33"
+        }
+      ],
+      "column_keys": [
+        "column.th1",
+        "column.th2",
+        "column.th3",
+        "column.th4",
+        "column.th5"
+      ]
+    },
+    "featured": true
+  },
+  "horizontal-ribbon-mixer": {
+    "code": "FX-MR",
+    "label": "Horizontal Ribbon Mixer",
+    "category": "commercial",
+    "media_key": "horizontal-ribbon-mixer",
+    "en": "/products/horizontal-ribbon-mixer/",
+    "page_key": null,
+    "reference": null,
+    "featured": false
+  },
+  "hammer-mill-grinder": {
+    "code": "FX-HM",
+    "label": "Cyclone Hammer Mill Grinder",
+    "category": "commercial",
+    "media_key": "hammer-mill-grinder",
+    "en": "/products/hammer-mill-grinder/",
+    "page_key": null,
+    "reference": null,
+    "featured": false
+  },
+  "flat-die-pellet-mill": {
+    "code": "FX-PF",
+    "label": "Flat-Die Feed Pellet Mill",
+    "category": "commercial",
+    "media_key": "flat-die-pellet-mill",
+    "en": "/products/flat-die-pellet-mill/",
+    "page_key": null,
+    "reference": null,
+    "featured": false
+  },
+  "maize-husker-sheller": {
+    "code": "FX-MS",
+    "label": "Maize Husker & Sheller",
+    "category": "commercial",
+    "media_key": "maize-husker-sheller",
+    "en": "/products/maize-husker-sheller/",
+    "page_key": null,
+    "reference": null,
+    "featured": false
+  },
+  "drum-pre-cleaner-magnetic-separator": {
+    "code": "FX-SL63",
+    "label": "Feed Cleaners & Magnetic Separator",
+    "category": "auxiliary",
+    "media_key": "drum-pre-cleaner-magnetic-separator",
+    "en": "/products/drum-pre-cleaner-magnetic-separator/",
+    "page_key": null,
+    "reference": null,
+    "featured": false
+  },
+  "uniform-impeller-screw-feeder": {
+    "code": "FX-FE",
+    "label": "Impeller & Screw Uniform Feeder",
+    "category": "auxiliary",
+    "media_key": "uniform-impeller-screw-feeder",
+    "en": "/products/uniform-impeller-screw-feeder/",
+    "page_key": null,
+    "reference": null,
+    "featured": false
+  },
+  "screw-drag-feed-conveyor": {
+    "code": "FX-SLC",
+    "label": "Screw & Drag Feed Conveyor",
+    "category": "auxiliary",
+    "media_key": "screw-drag-feed-conveyor",
+    "en": "/products/screw-drag-feed-conveyor/",
+    "page_key": null,
+    "reference": null,
+    "featured": false
+  },
+  "feed-bucket-elevator": {
+    "code": "FX-SLE",
+    "label": "Commercial Feed Bucket Elevator",
+    "category": "auxiliary",
+    "media_key": "feed-bucket-elevator",
+    "en": "/products/feed-bucket-elevator/",
+    "page_key": null,
+    "reference": null,
+    "featured": false
+  },
+  "galvanized-feed-silo": {
+    "code": "FX-SLB",
+    "label": "Galvanized Feed Storage & Batching Silo",
+    "category": "auxiliary",
+    "media_key": "galvanized-feed-silo",
+    "en": "/products/galvanized-feed-silo/",
+    "page_key": "fx-slb",
+    "reference": {
+      "headers": [
+        "Model",
+        "Capacity (Maize / Pellets)"
+      ],
+      "rows": [
+        {
+          "model": "FX-SLB",
+          "cells": [
+            "FX-SLB",
+            "5 / 10 / 20 / 30 / 50 t"
+          ],
+          "reference_line": 527,
+          "quantities": [
+            {
+              "pattern": "{0} / {1} / {2} / {3} / {4} t",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "5",
+                  "display": "5"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "10",
+                  "display": "10"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "20",
+                  "display": "20"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "30",
+                  "display": "30"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "50",
+                  "display": "50"
+                }
+              ]
+            }
+          ],
+          "master_row_sha256": "e222951c5ceb1e8960fb1a6b613c75336189bf514f0852e23b3c54b1958d4540"
+        }
+      ],
+      "column_keys": [
+        "column.th1",
+        "column.th2"
+      ]
+    },
+    "featured": false
+  },
+  "pulse-jet-dust-collector": {
+    "code": "FX-DF",
+    "label": "Pulse-Jet & Cyclone Dust Collector",
+    "category": "auxiliary",
+    "media_key": "pulse-jet-dust-collector",
+    "en": "/products/pulse-jet-dust-collector/",
+    "page_key": null,
+    "reference": null,
+    "featured": false
+  },
+  "feed-belt-rotary-dryer": {
+    "code": "FX-DR",
+    "label": "Multi-Layer Belt & Rotary Feed Dryer",
+    "category": "auxiliary",
+    "media_key": "feed-belt-rotary-dryer",
+    "en": "/products/feed-belt-rotary-dryer/",
+    "page_key": null,
+    "reference": null,
+    "featured": false
+  },
+  "counterflow-pellet-cooler": {
+    "code": "FX-CL",
+    "label": "Counterflow Pellet Cooler",
+    "category": "auxiliary",
+    "media_key": "counterflow-pellet-cooler",
+    "en": "/products/counterflow-pellet-cooler/",
+    "page_key": "fx-cl",
+    "reference": {
+      "headers": [
+        "Model",
+        "Volume (m³)",
+        "Output (t/h)",
+        "Discharge + airlock + fan (kW)"
+      ],
+      "rows": [
+        {
+          "model": "FX-CL15",
+          "cells": [
+            "FX-CL15",
+            "1.5",
+            "1.5–3.0",
+            "0.75+0.75+4"
+          ],
+          "reference_line": 506,
+          "quantities": [
+            {
+              "pattern": "{0}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "1.5",
+                  "display": "1.5"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}–{1}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "1.5",
+                  "display": "1.5"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "3.0",
+                  "display": "3.0"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}+{1}+{2}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "0.75",
+                  "display": "0.75"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "0.75",
+                  "display": "0.75"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "4",
+                  "display": "4"
+                }
+              ]
+            }
+          ],
+          "master_row_sha256": "711a31ee952ca74f1f58e543f8da4ce54aa3dbe43905b4c58af53d50cc160cec"
+        },
+        {
+          "model": "FX-CL30",
+          "cells": [
+            "FX-CL30",
+            "3.0",
+            "3.0–6.0",
+            "1.1+1.1+7.5"
+          ],
+          "reference_line": 507,
+          "quantities": [
+            {
+              "pattern": "{0}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "3.0",
+                  "display": "3.0"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}–{1}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "3.0",
+                  "display": "3.0"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "6.0",
+                  "display": "6.0"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}+{1}+{2}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "1.1",
+                  "display": "1.1"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "1.1",
+                  "display": "1.1"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "7.5",
+                  "display": "7.5"
+                }
+              ]
+            }
+          ],
+          "master_row_sha256": "e854ce058d2e8c9f82d1b4e25b39e45c341565d37fccacd242bc020a5d7c454e"
+        },
+        {
+          "model": "FX-CL60",
+          "cells": [
+            "FX-CL60",
+            "6.0",
+            "6.0–12.0",
+            "1.5+1.5+11"
+          ],
+          "reference_line": 508,
+          "quantities": [
+            {
+              "pattern": "{0}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "6.0",
+                  "display": "6.0"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}–{1}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "6.0",
+                  "display": "6.0"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "12.0",
+                  "display": "12.0"
+                }
+              ]
+            },
+            {
+              "pattern": "{0}+{1}+{2}",
+              "tokens": [
+                {
+                  "kind": "decimal",
+                  "value": "1.5",
+                  "display": "1.5"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "1.5",
+                  "display": "1.5"
+                },
+                {
+                  "kind": "decimal",
+                  "value": "11",
+                  "display": "11"
+                }
+              ]
+            }
+          ],
+          "master_row_sha256": "e93cb51781a47a3b5a1fdd8dc0027745ff84ef7d5c30e8a5059ab40452525a0d"
+        }
+      ],
+      "column_keys": [
+        "column.th1",
+        "column.th2",
+        "column.th3",
+        "column.th4"
+      ]
+    },
+    "featured": false
+  },
+  "pellet-crumbler-grading-sieve": {
+    "code": "FX-CR",
+    "label": "Pellet Crumbler & Rotary Grading Sieve",
+    "category": "auxiliary",
+    "media_key": "pellet-crumbler-grading-sieve",
+    "en": "/products/pellet-crumbler-grading-sieve/",
+    "page_key": null,
+    "reference": null,
+    "featured": false
+  },
+  "automatic-bagging-scale": {
+    "code": "FX-BG",
+    "label": "Automatic Quantitative Bagging Scale",
+    "category": "auxiliary",
+    "media_key": "automatic-bagging-scale",
+    "en": "/products/automatic-bagging-scale/",
+    "page_key": null,
+    "reference": null,
+    "featured": false
+  },
+  "horizontal-forage-pellet-mill": {
+    "code": "FX-FP",
+    "label": "Horizontal Forage Pellet Mill",
+    "category": "commercial",
+    "media_key": "horizontal-forage-pellet-mill",
+    "en": "/products/horizontal-forage-pellet-mill/",
+    "page_key": null,
+    "reference": null,
+    "featured": false
+  },
+  "vertical-ultra-fine-pulverizer": {
+    "code": "FX-UP",
+    "label": "Vertical Ultra-Fine Pulverizer",
+    "category": "commercial",
+    "media_key": "vertical-ultra-fine-pulverizer",
+    "en": "/products/vertical-ultra-fine-pulverizer/",
+    "page_key": null,
+    "reference": null,
+    "featured": false
+  },
+  "single-shaft-paddle-mixer": {
+    "code": "FX-SP",
+    "label": "Single-Shaft Paddle Mixer",
+    "category": "commercial",
+    "media_key": "single-shaft-paddle-mixer",
+    "en": "/products/single-shaft-paddle-mixer/",
+    "page_key": null,
+    "reference": null,
+    "featured": false
+  },
+  "forage-grinder": {
+    "code": "FX-FG",
+    "label": "Forage Grinder",
+    "category": "commercial",
+    "media_key": "forage-grinder",
+    "en": "/products/forage-grinder/",
+    "page_key": null,
+    "reference": null,
+    "featured": false
+  },
+  "retention-conditioner": {
+    "code": "FX-RC",
+    "label": "Retention Conditioner",
+    "category": "auxiliary",
+    "media_key": "retention-conditioner",
+    "en": "/products/retention-conditioner/",
+    "page_key": null,
+    "reference": null,
+    "featured": false
+  },
+  "liquid-adding-system": {
+    "code": "FX-LA",
+    "label": "Liquid Adding System",
+    "category": "auxiliary",
+    "media_key": "liquid-adding-system",
+    "en": "/products/liquid-adding-system/",
+    "page_key": null,
+    "reference": null,
+    "featured": false
+  },
+  "feed-valves-rotary-distributors": {
+    "code": "FX-PT",
+    "label": "Feed Valves & Rotary Distributors",
+    "category": "auxiliary",
+    "media_key": "feed-valves-rotary-distributors",
+    "en": "/products/feed-valves-rotary-distributors/",
+    "page_key": null,
+    "reference": null,
+    "featured": false
+  }
+}

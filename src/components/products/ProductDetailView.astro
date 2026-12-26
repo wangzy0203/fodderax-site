@@ -35,8 +35,8 @@ const confirmPacking = [
 const multipleMachines = ['drum-pre-cleaner-magnetic-separator', 'pellet-crumbler-grading-sieve'].includes(product.slug);
 const candidate = import.meta.env.MACHINE_FILMS[product.slug];
 const film = candidate?.key === product.fxCode.toLowerCase() ? candidate : null;
-const waHref = whatsappUrl(product.title);
-const waVideoHref = whatsappUrl(`a factory running video of the ${product.title}`);
+const waHref = whatsappUrl(Astro.url.pathname);
+const waVideoHref = waHref;
 const relatedProducts = product.relatedSlugs
   .map((s) => getProductBySlug(s))
   .filter((x): x is RichProduct => Boolean(x));
@@ -209,7 +209,7 @@ const seoDesc = (descriptions as Record<string, string>)[product.slug] || produc
             <div class="ba-line" id="pdBaLine"><span>↔</span></div>
             <div class="ba-lbl left"><strong>{product.input.tag}</strong><small>{product.input.sub}</small></div>
             <div class="ba-lbl right"><strong>{product.output.tag}</strong><small>{product.output.sub}</small></div>
-            <input type="range" min="10" max="90" value="50" class="ba-range" id="pdBaRange" aria-label="Drag to compare raw input and finished output" />
+            <input data-clarity-mask="true" type="range" min="10" max="90" value="50" class="ba-range" id="pdBaRange" aria-label="Drag to compare raw input and finished output" />
           </div>
         </div>
         <div class="mats-box">
@@ -429,7 +429,9 @@ const seoDesc = (descriptions as Record<string, string>)[product.slug] || produc
         <h2>Inquire About {product.title}</h2>
         <p class="inq-sub">Tell us about your material, the amount you need to process and the power supply at your site.</p>
         <form class="form-grid" action={SITE.inquiryAction} method="POST" data-inquiry-form>
-          <input type="hidden" name="source" value={`product-${product.slug}`} />
+          <input type="hidden" name="lang" value="en" data-clarity-mask="true" />
+          <input type="text" name="website_url" data-clarity-mask="true" autocomplete="off" tabindex="-1" aria-hidden="true" class="fx-sr" />
+          <input data-clarity-mask="true" type="hidden" name="source" value={`product-${product.slug}`} />
           <input type="text" name="name" class="field" placeholder="Name *" aria-label="Your name" required data-clarity-mask="true" />
           <input type="email" name="email" class="field" placeholder="Email *" aria-label="Email address" required data-clarity-mask="true" />
           <input type="text" name="whatsapp" class="field" placeholder="WhatsApp / Phone" aria-label="WhatsApp or phone number" data-clarity-mask="true" />
@@ -437,10 +439,10 @@ const seoDesc = (descriptions as Record<string, string>)[product.slug] || produc
           <input type="text" name="product" class="field full" value={`${product.title} (${product.series})`} aria-label="Selected machine" readonly data-clarity-mask="true" />
           <textarea name="message" class="field full" placeholder="Target capacity (t/h), raw materials, electric / diesel / PTO preference..." aria-label="Target capacity, raw materials and power requirements" data-clarity-mask="true"></textarea>
           <div class="full inq-acts">
-            <button type="submit" class="btn btn-pri">Send Machine Inquiry</button>
+            <button type="submit" data-clarity-mask="true" class="btn btn-pri">Send Machine Inquiry</button>
             <a href={waHref} target="_blank" rel="noopener" class="btn btn-grn">Chat on WhatsApp</a>
           </div>
-          <div class="full form-msg" data-form-msg aria-live="polite"></div>
+          <div class="full form-msg" data-form-msg role="alert" aria-live="polite"></div>
         </form>
       </div>
     </div>

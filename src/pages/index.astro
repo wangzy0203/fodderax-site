@@ -54,7 +54,9 @@ const unsent=form.unsentNotice;
         </div>
       </div>
       <form action={SITE.inquiryAction} method="POST" data-inquiry-form>
-        <input type="hidden" name="source" value="cta-band" />
+        <input type="hidden" name="lang" value="en" data-clarity-mask="true" />
+        <input type="text" name="website_url" data-clarity-mask="true" autocomplete="off" tabindex="-1" aria-hidden="true" class="fx-sr" />
+        <input data-clarity-mask="true" type="hidden" name="source" value="cta-band" />
         <input type="text" name="name" autocomplete="name" class="field" placeholder={form.name.placeholder} aria-label={form.name.ariaLabel} required data-clarity-mask="true" />
         <input type="text" name="contact" class="field" placeholder={form.contact.placeholder} aria-label={form.contact.ariaLabel} required data-clarity-mask="true" />
         <select class="field" name="product" aria-label={form.product.ariaLabel} data-clarity-mask="true">
@@ -63,8 +65,8 @@ const unsent=form.unsentNotice;
           {content.products.items.map(m=><option value={m.fxCode}>{m.name}</option>)}
         </select>
         <textarea name="message" rows="3" class="field" placeholder={form.message.placeholder} aria-label={form.message.ariaLabel} data-clarity-mask="true"></textarea>
-        <button type="submit" class="btn btn-pri">{form.submitLabel}</button>
-        <div class="form-msg" data-form-msg aria-live="polite"></div>
+        <button type="submit" data-clarity-mask="true" class="btn btn-pri">{form.submitLabel}</button>
+        <div class="form-msg" data-form-msg role="alert" aria-live="polite"></div>
       </form>
     </div>
     <nav class="resources" aria-label={inquiry.resourcesAriaLabel}>

@@ -1,0 +1,6 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { additions } from '../../data/routes';
+export function getStaticPaths() { return additions.filter(item=>item.props.page!=='home'); }
+---
+<SiteLayout {...Astro.props} />

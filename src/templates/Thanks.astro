@@ -1,0 +1,18 @@
+---
+import Text from '../components/core/Text.astro';
+import {chat} from '../data/contacts';
+const {c}=Astro.props;
+---
+<section class="thanks band">
+ <div class="wrap">
+  <div class="eyebrow"><span></span><Text c={c} k="hero.status"/></div>
+  <h1><Text c={c} k="hero.h1"/></h1>
+  <p class="intro"><Text c={c} k="hero.body"/></p>
+  <div class="grid topics" style="--cols:3">
+   {[0,1,2].map(i=><article><bdi dir="ltr">0{i+1}</bdi><h3><Text c={c} k={'steps.title'+i}/></h3>
+    <p><Text c={c} k={'steps.body'+i}/></p></article>)}
+  </div>
+  <div class="actions"><a class="cta" href={chat(c.locale)} rel="noopener noreferrer" target="_blank"><Text c={c} k="action.whatsapp"/></a>
+   <a class="secondary" href={c.link('home')}><Text c={c} k="action.home"/></a></div>
+ </div>
+</section>

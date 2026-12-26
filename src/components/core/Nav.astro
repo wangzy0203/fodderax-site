@@ -1,0 +1,36 @@
+---
+import Text from './Text.astro';
+import LanguageButton from './LanguageButton.astro';
+import LanguageMenu from './LanguageMenu.astro';
+import Quote from './Quote.astro';
+import {isLine,machineFor} from '../../data/core';
+import {SITE} from '../../data/site';
+const {c}=Astro.props;
+const nav=[['home',c.link('home')],['solutions',c.link('home')+'#core-lines'],['products',c.link('products')],['about',c.link('about')],['news','/news/'],['contact',c.link('contact')]];
+const current=isLine(c.page)?'solutions':machineFor(c.page)?'products':c.page;
+---
+<header id="siteHeader">
+ <div class="wrap top">
+  <a class="brand" dir={c.page==='home'?'ltr':undefined} href={c.link('home')}><img dir={c.page==='home'?'ltr':undefined} src="/images/brand/logo-light.png" width="360" height="101" alt={SITE.brand}/></a>
+  <nav class="main-nav" {...c.attr('shared.nav.main','aria-label')}>
+   {nav.map(([key,url])=><a href={url} aria-current={key===current?'page':undefined} hreflang={key==='news'?'en':undefined}>
+    <Text c={c} k={'shared.nav.'+key}/>{key==='news'&&<bdi class="en" dir="ltr">EN</bdi>}
+   </a>)}
+  </nav>
+  <LanguageButton locale={c.locale}/>
+  <Quote c={c} source="header" class="nav-quote"/>
+  <button class="burger" aria-expanded="false" aria-controls="mobileDrawer" {...c.attr('shared.nav.open','aria-label')}>
+   <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg>
+  </button>
+ </div>
+</header>
+<dialog id="mobileDrawer" {...c.attr('shared.nav.main','aria-label')}>
+ <div class="drawer-top"><img dir={c.page==='home'?'ltr':undefined} src="/images/brand/logo-light.png" width="360" height="101" alt={SITE.brand}/>
+  <button data-dismiss autofocus {...c.attr('shared.nav.close','aria-label')}>×</button>
+ </div>
+ <nav>{nav.map(([key,url])=><a href={url} hreflang={key==='news'?'en':undefined}>
+  <Text c={c} k={'shared.nav.'+key}/>{key==='news'&&<bdi class="en" dir="ltr">EN</bdi>}</a>)}
+ </nav>
+ <LanguageMenu locale={c.locale} drawer/>
+ <Quote c={c} source="drawer"/>
+</dialog>

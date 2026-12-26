@@ -129,7 +129,7 @@ main > section.fx-reveal {opacity:1;transform:none;transition:none}
 }
 .rail.away,
 .in-mill .rail,
-body:has(#quoteModal:not([hidden]), #mobileDrawer:not([hidden]), .nav-item:is(:hover, :focus-within))
+body:has(#quoteModal:not([hidden]), #mobileDrawer:not(dialog):not([hidden]), .nav-item:is(:hover, :focus-within))
   .rail {
   visibility: hidden;
   pointer-events: none;
@@ -348,7 +348,7 @@ body:has(#quoteModal:not([hidden]), #mobileDrawer:not([hidden]), .nav-item:is(:h
 .rail :is(button,a):focus-visible {outline-offset:-4px}
 @media (min-width:901px) {
   .in-mill .rail:not(.away) {visibility:visible;pointer-events:auto}
-  body:has(dialog[open],#mobileDrawer:not([hidden]),#quoteModal:not([hidden]),#searchOverlay:not([hidden]),.nav-item:is(:hover,:focus-within)) .rail {visibility:hidden;pointer-events:none}
+  body:has(dialog[open],#mobileDrawer:not(dialog):not([hidden]),#quoteModal:not([hidden]),#searchOverlay:not([hidden]),.nav-item:is(:hover,:focus-within)) .rail {visibility:hidden;pointer-events:none}
 }
 @media (max-width:900px) {
  .rail .chat-direct {width:50px;height:46px}

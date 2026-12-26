@@ -1,0 +1,11 @@
+---
+import Text from './Text.astro';
+import { contacts,chat } from '../../data/contacts';
+import { subject } from '../../data/core';
+const {c}=Astro.props;
+---
+<div class="channels">
+ <a href={chat(c.locale,subject(c))} target="_blank" rel="noopener noreferrer"><Text c={c} k="shared.channel.wa"/><bdi dir="ltr">{contacts.display}</bdi></a>
+ <a href={contacts.tel}><Text c={c} k="shared.channel.tel"/><bdi dir="ltr">{contacts.display}</bdi></a>
+ <a href={'mailto:'+contacts.email}><Text c={c} k="shared.channel.mail"/><bdi dir="ltr">{contacts.email}</bdi></a>
+</div>

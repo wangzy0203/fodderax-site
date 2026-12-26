@@ -1,0 +1,16 @@
+---
+import Text from '../components/core/Text.astro';
+import Photo from '../components/core/Photo.astro';
+import Inquiry from '../components/core/Inquiry.astro';
+import Channels from '../components/core/Channels.astro';
+import {media} from '../data/core';
+const {c}=Astro.props;
+---
+<section class="contact-block"><div class="wrap split-contact">
+ <div>
+  <h1><Text c={c} k="hero.h1"/></h1>
+  <Channels c={c}/>
+  <Photo c={c} src={media.images['contact.hero.alt']} k="hero.alt" eager/>
+ </div>
+ <Inquiry c={c}/>
+</div></section>

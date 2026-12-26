@@ -1,0 +1,34 @@
+---
+import Text from './Text.astro';
+import Photo from './Photo.astro';
+import { media } from '../../data/core';
+const {c}=Astro.props;
+const scenes=media.factory.filter(f=>f.path.startsWith('/images/panoramas/'));
+const thumbs=media.factory.filter(f=>f.path.includes('/about/tour/'));
+const base=import.meta.env.BASE_URL.replace(/\/$/,'');
+---
+<section class="band">
+ <div class="wrap">
+  <h2><Text c={c} k="tour.h2"/></h2><p class="intro"><Text c={c} k="tour.body"/></p>
+  <div class="tour" data-vendor={base+'/vendor/pannellum/'}>
+   <div class="tour-stage">
+    <div class="tour-canvas" dir="ltr"></div>
+    <button class="start" type="button">
+     <Photo c={c} src={thumbs[0].path} k="tour.location1"/>
+     <bdi dir="ltr">360°</bdi>
+    </button>
+    <div class="tour-tools">
+     {Object.entries({prev:'‹',next:'›',zoomin:'+',zoomout:'−',reset:'↺'}).map(([action,icon])=><button type="button" data-view={action} {...c.attr('tour.'+action,'aria-label')}>{icon}</button>)}
+    </div>
+   </div>
+   <div class="tour-location" aria-live="polite">
+    {scenes.map((_,i)=><div data-location hidden={i!==0}><Text c={c} k={'tour.location'+(i+1)}/></div>)}
+   </div>
+   <div class="tour-tiles">{scenes.map(({path},i)=><button type="button" data-scene={base+path} aria-pressed={i===0?'true':'false'}>
+    <Photo c={c} src={thumbs[i].path} k={'tour.location'+(i+1)}/>
+    <Text c={c} k={'tour.label'+(i+1)}/>
+   </button>)}</div>
+  </div>
+ </div>
+</section>
+<script src="../../scripts/tour.ts"></script>

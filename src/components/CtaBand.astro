@@ -49,7 +49,9 @@ const PRESETS = [
     </div>
 
     <form class="cta-form" action={SITE.inquiryAction} method="POST" data-inquiry-form>
-      <input type="hidden" name="source" value="cta-band" />
+      <input type="hidden" name="lang" value="en" data-clarity-mask="true" />
+      <input type="text" name="website_url" data-clarity-mask="true" autocomplete="off" tabindex="-1" aria-hidden="true" class="fx-sr" />
+      <input data-clarity-mask="true" type="hidden" name="source" value="cta-band" />
       <div class="form-grid">
         <input type="text" name="name" class="field" placeholder="Name *" aria-label="Your name" required data-clarity-mask="true" />
         <input type="text" name="contact" class="field" placeholder="Email / WhatsApp *" aria-label="Email or WhatsApp" required data-clarity-mask="true" />
@@ -80,10 +82,10 @@ const PRESETS = [
         <input type="text" name="country" class="field" placeholder="Country &amp; Voltage" aria-label="Country and local voltage" data-clarity-mask="true" />
         <input type="text" name="message" class="field full" placeholder="Short note (optional): herd size, raw material, or click a quick tag on the left" aria-label="Additional requirements" data-cta-note data-clarity-mask="true" />
         <div class="full cta-submit-row">
-          <button type="submit" class="btn btn-grn">Send Inquiry</button>
+          <button type="submit" data-clarity-mask="true" class="btn btn-grn">Send Inquiry</button>
           <span class="cta-note">Your contact details are never shared with third parties.</span>
         </div>
-        <div class="full form-msg cta-msg" data-form-msg aria-live="polite"></div>
+        <div class="full form-msg cta-msg" data-form-msg role="alert" aria-live="polite"></div>
       </div>
     </form>
   </div>

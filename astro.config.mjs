@@ -72,7 +72,7 @@ function excludeLocalExplainers() {
 }
 
 const KNOWN_PREFIXES =
-  'images|fonts|media|downloads|vendor|products|solutions|cases|news|about|service|contact|distributor|privacy|terms|thank-you|api|lp|t00-global|sitemap-index\\.xml|es|fr|ar|ru';
+  'images|fonts|media|downloads|vendor|products|solutions|cases|news|about|service|contact|distributor|privacy|terms|thank-you|api|lp|t00-global|sitemap-index\\.xml|es|fr|ar|ru|id|vi';
 
 async function walkFiles(dir) {
   const entries = await fs.readdir(dir, { withFileTypes: true });

@@ -1,0 +1,16 @@
+---
+import { context } from '../../i18n/resolve';
+import { switchMap, codes, type Locale } from '../../data/routes';
+import Text from './Text.astro';
+interface Props { locale:Locale; drawer?:boolean }
+const { locale,drawer=false }=Astro.props;
+const c=context(locale,'home');
+const targets=switchMap(Astro.url.pathname);
+---
+<div class:list={[drawer?'drawer-langs':'lang-menu','fx-language-list']} role={drawer?'group':'menu'} {...c.attr('shared.switch.menu','aria-label')}>
+  {codes.map(lang=><a data-switch={lang} href={targets[lang]} hreflang={lang} lang={lang} dir={locale==='ar'?'rtl':'ltr'}
+    class:list={[drawer?'dlang':'lang-opt',locale===lang && 'on']} role={drawer?undefined:'menuitem'}
+    aria-current={locale===lang?'page':undefined}>
+    <Text c={c} k={'shared.switch.'+lang}/><bdi class="lang-code" dir="ltr">{lang.toUpperCase()}</bdi>
+  </a>)}
+</div>

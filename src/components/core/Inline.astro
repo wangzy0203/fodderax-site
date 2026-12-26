@@ -1,0 +1,20 @@
+---
+import { textRuns } from '../../i18n/inline';
+interface Props { value:string; rtl?:boolean; isolateUnits?:boolean }
+const {value,rtl=false,isolateUnits=false}=Astro.props;
+// Keep a measurement and its unit on the same line. Do not insert a nonbreaking
+// space into locked text or change the direction of an Arabic unit.
+const unit = /(\d+(?:[.,]\d+)?(?:[–-]\d+(?:[.,]\d+)?)? (?:MB|МБ|ميجابايت|°C|t\/h|kg\/h|bales\/h|t|kW|kg|mm|V|Hz|cm|HP|[mмم][²³]?|g\/m²|ton\/(?:jam|hari)|ton|bal\/jam|tấn\/(?:giờ|ngày|h)|cuộn\/giờ|tấn|т\/ч|г\/м²|т|мм|В|Гц|кВт|кг|л|см|об\/мин|рулонов\/ч|بالة\/ساعة|طن\/ساعة|طن|مم|جم\/م²|كجم(?:\/دفعة|\/كيس)?|meter persegi|mét vuông|متر مربع))(?![\p{L}\p{N}])/gu;
+const groups=value.split(unit).map((value,i)=>({
+  runs:textRuns(value, rtl),
+  joined:i%2===1,
+})).filter(group=>group.runs.some(run=>run.text));
+---
+{groups.map(({runs,joined})=> {
+  const contents=runs.map(({text,isolate,keep})=>isolate
+    ? <bdi dir="ltr" class:list={{'fixed-run':keep}}>{text}</bdi>
+    : rtl && isolateUnits && joined && text.startsWith(' ')
+      ? <>{' '}<bdi dir="ltr">{text.slice(1)}</bdi></>
+      : text);
+  return joined ? <span class="fixed-run">{contents}</span> : contents;
+})}

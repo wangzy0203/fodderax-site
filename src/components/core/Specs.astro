@@ -1,0 +1,25 @@
+---
+import Inline from './Inline.astro';
+import { specs, machineFor } from '../../data/core';
+import Text from './Text.astro';
+import Quote from './Quote.astro';
+const {c}=Astro.props;
+const {columns,rows}=specs(c);
+const machine=!!machineFor(c.page);
+---
+<section class="band" id="specs">
+ <div class="wrap">
+  <h2 id="specs-heading"><Text c={c} k={machine?'shared.action.specs':'tiers.h2'}/></h2>
+  {!machine && <p class="intro"><Text c={c} k="tiers.intro"/></p>}
+  <div class="scroll-table" role="region" tabindex="0" aria-labelledby="specs-heading">
+   <table>
+    <thead><tr>{columns.map(key=><th scope="col"><Text c={c} k={key}/></th>)}<th scope="col"><Text c={c} k="shared.action.quote"/></th></tr></thead>
+    <tbody>{rows.map(row=><tr>
+     {row.map(({key,value},index)=>{ const Cell=index===0?'th':'td';return <Cell scope={index===0?'row':undefined}>{key?<Text c={c} k={key}/>:<bdi dir="ltr"><Inline {value}/></bdi>}</Cell>})}
+     <td><Quote c={c} k="shared.action.price" source="specs" model={machine?row[0].value:''} tier={machine?'':row[0].value}/></td>
+    </tr>)}</tbody>
+   </table>
+  </div>
+  <p class="ref"><Text c={c} k="shared.action.reference"/> · <bdi lang="en" dir="ltr">Industry Reference Value</bdi></p>
+ </div>
+</section>

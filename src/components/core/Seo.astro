@@ -1,0 +1,45 @@
+---
+import { SITE } from '../../data/site';
+import { orgSchema } from '../../data/organization';
+import { getHreflangAlternates,getOgLocaleAlternates,LOCALE_OG_MAP } from '../../data/i18n';
+import { faq,pathItems,machineFor,productImage,isLine,solutions,media } from '../../data/core';
+import type { Context } from '../../i18n/resolve';
+interface Props {c:Context}
+const {c}=Astro.props;
+const {locale,page}=c;
+const path=c.link(page);
+const origin=String(Astro.site || SITE.url).replace(/\/$/,'')+import.meta.env.BASE_URL.replace(/\/$/,'');
+const canonical=origin+path;
+const index=page!=='thanks';
+const title=c.text('meta.title'),description=c.text('meta.description');
+const slug=machineFor(page);
+const image=slug?productImage(slug):isLine(page)?solutions[page].hero:page==='about'?media.factory[0].path:media.images['home.hero.alt1'];
+const schema:any[]=[orgSchema];
+if(index){
+ schema.push({'@context':'https://schema.org','@type':page==='about'?'AboutPage':'WebPage',inLanguage:locale,
+    url:SITE.url+path,name:title,description,publisher:{'@id':orgSchema['@id']}});
+ if(page!=='home')schema.push({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:
+    pathItems(c).map(({url,key},i)=>({'@type':'ListItem',position:i+1,item:SITE.url+url,name:c.text(key)}))});
+ if(page!=='home'&&faq(c).length)schema.push({'@context':'https://schema.org','@type':'FAQPage',inLanguage:locale,
+    mainEntity:faq(c).map(({q,a})=>({'@type':'Question',name:c.text(q),acceptedAnswer:{'@type':'Answer',text:c.text(a)}}))});
+}
+---
+<title data-i18n={c.slot('meta.title')}>{title}</title>
+<meta name="description" {...c.attr('meta.description','content')}/>
+{index?<link rel="canonical" href={canonical}/>:<meta name="robots" content="noindex, nofollow"/>}
+{getHreflangAlternates(path,String(Astro.site || SITE.url)).map(a=><link rel="alternate" {...a}/>)}
+<link rel="icon" type="image/png" href="/images/brand/favicon.png"/>
+<link rel="alternate" type="text/plain" title="Fodderax LLMs.txt" href="/llms.txt"/>
+<meta property="og:site_name" content={SITE.brand}/>
+<meta property="og:locale" content={LOCALE_OG_MAP[locale]}/>
+{getOgLocaleAlternates(path,locale).map(code=><meta property="og:locale:alternate" content={code}/>)}
+<meta property="og:type" content="website"/>
+<meta property="og:title" content={title}/>
+<meta property="og:description" content={description}/>
+<meta property="og:url" content={canonical}/>
+<meta property="og:image" content={origin+image}/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content={title}/>
+<meta name="twitter:description" content={description}/>
+<meta name="twitter:image" content={origin+image}/>
+{schema.map(item=><script type="application/ld+json" set:html={JSON.stringify(item).replaceAll('<','\\u003c')}></script>)}

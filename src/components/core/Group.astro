@@ -1,0 +1,21 @@
+---
+import Text from './Text.astro';
+import type {Context} from '../../i18n/resolve';
+interface Props {c:Context; name:string}
+const {c,name}=Astro.props;
+const key=(v:string)=>name+'.'+v;
+const blocks=c.list(key('label'));
+---
+{blocks.length>0 && <section class="band">
+ <div class="wrap">
+  {c.has(key('h2'))&&<h2><Text c={c} k={key('h2')}/></h2>}
+  {c.has(key('lead'))&&<p class="intro"><Text c={c} k={key('lead')}/></p>}
+  <div class="grid topics" style={'--cols:'+blocks.length}>
+   {blocks.map(i=><article>
+    <h3><Text c={c} k={key('label'+i)}/></h3>
+    {c.has(key('body'+i))&&<p><Text c={c} k={key('body'+i)}/></p>}
+    {c.list(key('body'+i+'_')).map(j=><p><Text c={c} k={key('body'+i+'_'+j)}/></p>)}
+   </article>)}
+  </div>
+ </div>
+</section>}

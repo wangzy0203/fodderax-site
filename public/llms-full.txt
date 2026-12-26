@@ -81,16 +81,82 @@ All capacity, power, shed height, and container load figures below are Industry 
 - Summary: Stationary vertical (FX-TV), trailed PTO (FX-TT) & low-barn horizontal (FX-TH) cattle & sheep TMR lines
 
 ## Multilingual Landing Pages
-### Russian (RU)
-- Fodderax Россия и СНГ — Главная: https://www.fodderax.com/ru/
-- Линии гранулирования комбикорма 1–5 т/ч: https://www.fodderax.com/ru/linii-granulirovaniya-kombikorma/
-- Смесители-кормораздатчики TMR 3–20 м³: https://www.fodderax.com/ru/smesiteli-kormorazdatchiki-tmr/
-- Пресс-подборщики и обмотчики силоса: https://www.fodderax.com/ru/press-podborshchiki-silosa/
-### Arabic (AR)
-- Fodderax العربية — الصفحة الرئيسية: https://www.fodderax.com/ar/
-- خطوط إنتاج أعلاف الدواجن والماشية 1–5 طن/ساعة: https://www.fodderax.com/ar/feed-pellet-production-line/
-- خلاطات أعلاف TMR للأبقار والأغنام 3–20 م³: https://www.fodderax.com/ar/tmr-feed-mixer/
-- مكابس وتغليف السيلاج والبرسيم: https://www.fodderax.com/ar/silage-baler-wrapper/
+### العربية
+- مصنع خطوط الأعلاف وخلاطات TMR ومكابس السيلاج | Fodderax: https://www.fodderax.com/ar/
+- عن Fodderax | مصنع معدات أعلاف منذ 1973 والدعم والكتالوجات: https://www.fodderax.com/ar/about/
+- خط إنتاج أعلاف الحيوانات والدواجن 1–5 طن/ساعة | Fodderax: https://www.fodderax.com/ar/feed-pellet-production-line/
+- خلاط أعلاف TMR للأبقار والأغنام 3–20 م³ | Fodderax: https://www.fodderax.com/ar/tmr-feed-mixer/
+- خط إنتاج علف الدواجن والأسماك (1–10 طن/ساعة) | Fodderax: https://www.fodderax.com/ar/solutions/commercial-feed-aqua/
+- مشروع مصنع أعلاف صغير للدواجن (0.3–3 طن/ساعة) | Fodderax: https://www.fodderax.com/ar/solutions/on-farm-poultry-feed/
+- معدات مصانع الأعلاف والمزارع (42 موديلاً FX) | Fodderax: https://www.fodderax.com/ar/products/
+- مكبس أعلاف حلقي وماكينة تكعيب العلف (FX-PM) | Fodderax: https://www.fodderax.com/ar/products/ring-die-pellet-mill/
+- مكبس علف البرسيم والأعلاف الخشنة العمودي (FX-PV) | Fodderax: https://www.fodderax.com/ar/products/vertical-ring-die-pellet-mill/
+- ماكينة ومبثقة علف الأسماك الطافي (FX-EX) | Fodderax: https://www.fodderax.com/ar/products/feed-aquafeed-extruder/
+- جراشة ومجرشة أعلاف صناعية بشكل القطرة (FX-WD) | Fodderax: https://www.fodderax.com/ar/products/water-drop-hammer-mill/
+- خلاط أعلاف أفقي مزدوج المحور بالمجاديف (FX-MP) | Fodderax: https://www.fodderax.com/ar/products/twin-shaft-paddle-mixer/
+- مبرد مكعبات الأعلاف عكسي التدفق (FX-CL) | Fodderax: https://www.fodderax.com/ar/products/counterflow-pellet-cooler/
+- صوامع تخزين الأعلاف والحبوب المجلفنة (FX-SLB) | Fodderax: https://www.fodderax.com/ar/products/galvanized-feed-silo/
+- خلاط أعلاف TMR عمودي ثابت للأبقار والأغنام (FX-TV) | Fodderax: https://www.fodderax.com/ar/products/vertical-tmr-mixer/
+- عربة خلط وتوزيع أعلاف TMR مقطورة بالجرار (FX-TT) | Fodderax: https://www.fodderax.com/ar/products/trailed-tmr-mixer-wagon/
+- ماكينة كبس وتغليف السيلاج ومكابس البرسيم | Fodderax: https://www.fodderax.com/ar/silage-baler-wrapper/
+- تواصل معنا | طلب عرض سعر مصنع أعلاف مباشر — Fodderax: https://www.fodderax.com/ar/contact/
+### Русский
+- Оборудование для комбикорма и TMR из Китая | Fodderax: https://www.fodderax.com/ru/
+- О заводе Fodderax с 1973 года | Производитель кормовых машин: https://www.fodderax.com/ru/about/
+- Линия гранулирования комбикорма 1–5 т/ч | Fodderax: https://www.fodderax.com/ru/linii-granulirovaniya-kombikorma/
+- Смесители-кормораздатчики TMR 3–20 м³ | Fodderax: https://www.fodderax.com/ru/smesiteli-kormorazdatchiki-tmr/
+- Комбикормовый завод 1–10 т/ч и экструзия кормов | Fodderax: https://www.fodderax.com/ru/solutions/commercial-feed-aqua/
+- Цех комбикорма для птицефабрики (0.3–3 т/ч) | Fodderax: https://www.fodderax.com/ru/solutions/on-farm-poultry-feed/
+- Каталог кормового оборудования (42 модели FX) | Fodderax: https://www.fodderax.com/ru/products/
+- Гранулятор комбикорма с кольцевой матрицей FX-PM | Fodderax: https://www.fodderax.com/ru/products/ring-die-pellet-mill/
+- Гранулятор для травы и люцерны FX-PV вертикальный | Fodderax: https://www.fodderax.com/ru/products/vertical-ring-die-pellet-mill/
+- Экструдер для кормов и рыбных гранул FX-EX | Fodderax: https://www.fodderax.com/ru/products/feed-aquafeed-extruder/
+- Дробилка зерна молотковая каплевидная FX-WD | Fodderax: https://www.fodderax.com/ru/products/water-drop-hammer-mill/
+- Двухвальный лопастной смеситель комбикорма FX-MP | Fodderax: https://www.fodderax.com/ru/products/twin-shaft-paddle-mixer/
+- Противоточный охладитель гранул комбикорма FX-CL | Fodderax: https://www.fodderax.com/ru/products/counterflow-pellet-cooler/
+- Оцинкованный силос для зерна и кормов FX-SLB | Fodderax: https://www.fodderax.com/ru/products/galvanized-feed-silo/
+- Вертикальный кормосмеситель TMR стационарный FX-TV | Fodderax: https://www.fodderax.com/ru/products/vertical-tmr-mixer/
+- Прицепной кормораздатчик-смеситель TMR FX-TT | Fodderax: https://www.fodderax.com/ru/products/trailed-tmr-mixer-wagon/
+- Пресс-подборщик и обмотчик силоса в плёнку | Fodderax: https://www.fodderax.com/ru/press-podborshchiki-silosa/
+- Контакты Fodderax | Запросить КП на оборудование завода: https://www.fodderax.com/ru/contact/
+### Bahasa Indonesia
+- Fodderax — Mesin Pabrik Pakan Ternak, Pelet & Hijauan: https://www.fodderax.com/id/
+- Tentang Fodderax | Pabrik Mesin Pakan Sejak 1973 & Katalog: https://www.fodderax.com/id/about/
+- Lini Pabrik Pakan Ternak & Pelet 1–5 ton/jam | Fodderax: https://www.fodderax.com/id/solutions/1-5-tph-feed-pellet-production-line/
+- Lini Pengolahan Hijauan & Mixer TMR Sapi Domba | Fodderax: https://www.fodderax.com/id/solutions/ruminant-forage-tmr/
+- Pabrik Pakan Ayam & Pelet Ikan Apung (1–10 ton/jam) | Fodderax: https://www.fodderax.com/id/solutions/commercial-feed-aqua/
+- Unit Mesin Pakan Ayam Mandiri (0.3–3 ton/jam) | Fodderax: https://www.fodderax.com/id/solutions/on-farm-poultry-feed/
+- Katalog Mesin Pakan Ternak & Pelet (42 Model FX) | Fodderax: https://www.fodderax.com/id/products/
+- Mesin Cetak Pelet Ring Die Horizontal (FX-PM) | Fodderax: https://www.fodderax.com/id/products/ring-die-pellet-mill/
+- Mesin Pelet Ring Die Vertikal Hijauan (FX-PV) | Fodderax: https://www.fodderax.com/id/products/vertical-ring-die-pellet-mill/
+- Mesin Extruder Pelet Ikan Apung & Pakan (FX-EX) | Fodderax: https://www.fodderax.com/id/products/feed-aquafeed-extruder/
+- Mesin Hammer Mill Pakan Ternak Tetesan Air (FX-WD) | Fodderax: https://www.fodderax.com/id/products/water-drop-hammer-mill/
+- Mesin Mixer Pakan Ternak Dua Poros (FX-MP) | Fodderax: https://www.fodderax.com/id/products/twin-shaft-paddle-mixer/
+- Mesin Pendingin Pelet Counterflow (FX-CL) | Fodderax: https://www.fodderax.com/id/products/counterflow-pellet-cooler/
+- Silo Pabrik Pakan Ternak Galvanis (FX-SLB) | Fodderax: https://www.fodderax.com/id/products/galvanized-feed-silo/
+- Mesin Mixer TMR Vertikal Sapi Stasioner (FX-TV) | Fodderax: https://www.fodderax.com/id/products/vertical-tmr-mixer/
+- Wagon Mixer Pakan TMR Tarik Traktor (FX-TT) | Fodderax: https://www.fodderax.com/id/products/trailed-tmr-mixer-wagon/
+- Mesin Press & Bungkus Silase Bal Bulat (FX-RB) | Fodderax: https://www.fodderax.com/id/products/silage-round-baler-wrapper/
+- Hubungi Fodderax | Minta Penawaran Mesin Pakan Langsung: https://www.fodderax.com/id/contact/
+### Tiếng Việt
+- Dây chuyền sản xuất thức ăn chăn nuôi, máy ép cám viên | Fodderax: https://www.fodderax.com/vi/
+- Về Fodderax | Nhà máy thiết bị thức ăn chăn nuôi từ 1973: https://www.fodderax.com/vi/about/
+- Dây chuyền sản xuất thức ăn chăn nuôi 1–5 tấn/giờ | Fodderax: https://www.fodderax.com/vi/solutions/1-5-tph-feed-pellet-production-line/
+- Giải pháp chế biến cỏ ủ chua & trộn TMR bò cừu | Fodderax: https://www.fodderax.com/vi/solutions/ruminant-forage-tmr/
+- Dây chuyền thức ăn thủy sản & gia cầm (1–10 t/h) | Fodderax: https://www.fodderax.com/vi/solutions/commercial-feed-aqua/
+- Xưởng tự trộn & ép cám gà tại trại (0.3–3 t/h) | Fodderax: https://www.fodderax.com/vi/solutions/on-farm-poultry-feed/
+- Danh mục 42 máy sản xuất thức ăn chăn nuôi FX | Fodderax: https://www.fodderax.com/vi/products/
+- Máy ép cám viên khuôn vòng công nghiệp FX-PM | Fodderax: https://www.fodderax.com/vi/products/ring-die-pellet-mill/
+- Máy ép viên khuôn vòng đứng FX-PV cho cỏ & xơ cao | Fodderax: https://www.fodderax.com/vi/products/vertical-ring-die-pellet-mill/
+- Máy ép cám viên nổi & đùn thức ăn thủy sản FX-EX | Fodderax: https://www.fodderax.com/vi/products/feed-aquafeed-extruder/
+- Máy nghiền nguyên liệu & thức ăn giọt nước FX-WD | Fodderax: https://www.fodderax.com/vi/products/water-drop-hammer-mill/
+- Máy trộn thức ăn chăn nuôi hai trục mái chèo FX-MP | Fodderax: https://www.fodderax.com/vi/products/twin-shaft-paddle-mixer/
+- Máy làm nguội cám viên dòng ngược công nghiệp FX-CL | Fodderax: https://www.fodderax.com/vi/products/counterflow-pellet-cooler/
+- Silo chứa nguyên liệu & thức ăn mạ kẽm FX-SLB | Fodderax: https://www.fodderax.com/vi/products/galvanized-feed-silo/
+- Máy trộn thức ăn TMR đứng cố định cho bò FX-TV | Fodderax: https://www.fodderax.com/vi/products/vertical-tmr-mixer/
+- Xe trộn & rải thức ăn TMR kéo máy cày FX-TT | Fodderax: https://www.fodderax.com/vi/products/trailed-tmr-mixer-wagon/
+- Máy cuốn ủ cỏ silage & quấn màng ủ chua FX-RB | Fodderax: https://www.fodderax.com/vi/products/silage-round-baler-wrapper/
+- Liên hệ Fodderax | Báo giá dây chuyền cám trực tiếp: https://www.fodderax.com/vi/contact/
 
 ## FX Equipment Specifications (Industry Reference Values)
 
@@ -1002,3 +1068,14 @@ All capacity, power, shed height, and container load figures below are Industry 
 - Section 2. Choosing 2, 4 or 6 Stretch-Film Layers — Our FX-RB Silage Round Baler & Wrapper adjusts automatically between 2 and 6 layers of UV-stabilized stretch film depending on planned storage duration and handling distance.
 - [Service & Support](https://www.fodderax.com/about/#support)
 - [Downloads & Docs](https://www.fodderax.com/about/#downloads)
+- https://www.fodderax.com/distributor/
+- https://www.fodderax.com/news/
+- https://www.fodderax.com/news/company/
+- https://www.fodderax.com/news/guides/
+- https://www.fodderax.com/news/industry/
+- https://www.fodderax.com/privacy/
+- https://www.fodderax.com/products/retrofit-smart-upgrade/
+- https://www.fodderax.com/solutions/
+- https://www.fodderax.com/terms/
+- https://www.fodderax.com/products/
+- https://www.fodderax.com/contact/

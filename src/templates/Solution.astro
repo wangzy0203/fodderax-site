@@ -1,0 +1,47 @@
+---
+import Text from '../components/core/Text.astro';
+import Quote from '../components/core/Quote.astro';
+import Photo from '../components/core/Photo.astro';
+import Specs from '../components/core/Specs.astro';
+import Group from '../components/core/Group.astro';
+import ProductCard from '../components/core/ProductCard.astro';
+import {solutions,type Line,type Slug} from '../data/core';
+const {c}=Astro.props;
+const line=solutions[c.page as Line];
+---
+<section class="lead-section">
+ <div class="wrap hero">
+  <div class="lead">
+   <h1><Text c={c} k="hero.h1"/></h1>
+   <p><Text c={c} k="hero.body"/></p>
+   <div class="actions"><Quote c={c} source="hero"/><a class="secondary" href="#specs"><Text c={c} k="hero.cta"/></a></div>
+  </div>
+  <figure class="scene">
+   <Photo c={c} src={line.hero} k="hero.alt" eager/>
+   <figcaption class="caption"><Text c={c} k="hero.caption"/></figcaption>
+  </figure>
+ </div>
+</section>
+<Specs c={c}/>
+<section class="band">
+ <div class="wrap">
+  <h2><Text c={c} k="process.h2"/></h2>
+  <div class="grid process" style={'--cols:'+(line.process.length===6?3:4)}>
+   {line.process.map((src,i)=><article>
+    <Photo c={c} src={src} k={'process.alt'+(i+1)}/>
+    <h3><bdi dir="ltr">0{i+1}</bdi> <Text c={c} k={'process.step'+(i+1)}/></h3>
+    {c.has('process.step'+(i+1)+'_body')&&<p><Text c={c} k={'process.step'+(i+1)+'_body'}/></p>}
+   </article>)}
+  </div>
+ </div>
+</section>
+<section class="band">
+ <div class="wrap">
+  <h2><Text c={c} k="equipment.h2"/></h2>
+  <div class="grid" style={'--cols:'+(line.models.length===6?3:line.models.length)}>
+   {line.models.map(slug=><ProductCard c={c} slug={slug as Slug}/>)}
+  </div>
+ </div>
+</section>
+<Group c={c} name="engineering"/>
+<Group c={c} name="export"/>

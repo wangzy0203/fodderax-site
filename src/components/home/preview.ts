@@ -11,7 +11,7 @@ export function preview(gallery:HTMLElement, items:HTMLAnchorElement[]) {
    const staticMode=motion.matches||network?.saveData||/2g|3g/.test(network?.effectiveType||'');
    pause.hidden=!!staticMode;
    let next:HTMLAnchorElement|undefined;
-   if(!paused&&!staticMode&&!document.hidden&&!document.querySelector('dialog[open],#quoteModal:not([hidden]),#searchOverlay:not([hidden]),#mobileDrawer:not([hidden])')){
+   if(!paused&&!staticMode&&!document.hidden&&!document.querySelector('dialog[open],#quoteModal:not([hidden]),#searchOverlay:not([hidden]),#mobileDrawer:not(dialog):not([hidden])')){
      if(requested&&visible.has(requested)) next=requested;
      else if(touch.matches){
        let distance=innerHeight*.21;
@@ -58,6 +58,7 @@ export function preview(gallery:HTMLElement, items:HTMLAnchorElement[]) {
   paused=!paused;
   pause.setAttribute('aria-pressed',String(paused));
   pause.textContent=paused?pause.dataset.resume!:pause.dataset.pause!;
+  if(pause.dataset.on)pause.title=paused?pause.dataset.on:pause.dataset.off!;
   refresh();
  });
  for(const layer of document.querySelectorAll('dialog,#quoteModal,#mobileDrawer,#searchOverlay'))

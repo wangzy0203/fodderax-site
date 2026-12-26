@@ -13,13 +13,21 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
+const THANKS = [
+    'en' => '/thank-you/',
+    'ar' => '/ar/thank-you/',
+    'ru' => '/ru/thank-you/',
+    'id' => '/id/thank-you/',
+    'vi' => '/vi/thank-you/',
+];
+
 $acceptHeader = $_SERVER['HTTP_ACCEPT'] ?? '';
 $secFetchMode = $_SERVER['HTTP_SEC_FETCH_MODE'] ?? '';
 $isBrowserNav = ($secFetchMode === 'navigate') || (stripos($acceptHeader, 'text/html') !== false && stripos($acceptHeader, 'application/json') === false && $secFetchMode !== 'cors');
 
 function respond(bool $ok, string $message, int $status = 200, bool $isBrowserNav = false, string $lang = 'en'): void {
     if ($ok && $isBrowserNav) {
-        $redir = ($lang === 'ru') ? '/ru/thank-you/' : (($lang === 'ar') ? '/ar/thank-you/' : '/thank-you/');
+        $redir = THANKS[$lang] ?? THANKS['en'];
         header("Location: {$redir}", true, 303);
         exit;
     }
@@ -39,10 +47,19 @@ function clean_text(string $value, int $maxLen = 3000): string {
     return mb_substr($value, 0, $maxLen, 'UTF-8');
 }
 
+foreach ($_POST as $field => $value) {
+    if (!is_string($value)) {
+        if ($field === 'lang') { $_POST['lang'] = 'en'; continue; }
+        respond(false, 'Please provide your name and email or WhatsApp contact.', 400);
+    }
+}
+$lang = strtolower(clean_line($_POST['lang'] ?? 'en', 12));
+if (!isset(THANKS[$lang])) $lang = 'en';
+
 // Honeypot check (bots fill hidden field)
 $honeypot = trim((string)($_POST['website_url'] ?? ''));
 if ($honeypot !== '') {
-    respond(true, 'Inquiry received.', 200, $isBrowserNav);
+    respond(true, 'Inquiry received.', 200, $isBrowserNav, $lang);
 }
 
 $name        = clean_line((string)($_POST['name'] ?? ''), 120);
@@ -56,7 +73,6 @@ $capacity    = clean_line((string)($_POST['capacity'] ?? ''), 160);
 $power       = clean_line((string)($_POST['power'] ?? ''), 120);
 $requestType = clean_line((string)($_POST['request_type'] ?? ''), 120);
 $source      = clean_line((string)($_POST['source'] ?? 'website'), 80);
-$lang        = strtolower(clean_line((string)($_POST['lang'] ?? 'en'), 12));
 $message     = clean_text((string)($_POST['message'] ?? ''), 3000);
 
 $primaryContact = $email !== '' ? $email : ($contact !== '' ? $contact : $whatsapp);
@@ -78,6 +94,10 @@ $lines = [
     "Time:          {$utcTime}",
     "Language:      " . ($lang !== '' ? strtoupper($lang) : 'EN'),
     "Source:        {$source}",
+    "Page:          " . clean_line($_POST['page_key'] ?? '', 80),
+    "Equipment:     " . clean_line($_POST['slug'] ?? '', 100),
+    "Model:         " . clean_line($_POST['model'] ?? '', 80),
+    "Tier:          " . clean_line($_POST['tier'] ?? '', 180),
     "Name:          {$name}",
     "Email:         " . ($email !== '' ? $email : '-'),
     "Contact Field: " . ($contact !== '' ? $contact : '-'),

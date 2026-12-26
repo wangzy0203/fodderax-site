@@ -49,6 +49,7 @@ body[class] main .btn-grn:hover{background:var(--green-btn-hover);color:white}
 .v-navgrid i{display:none}
 .v-compact a:hover i,.v-eight a:hover i{opacity:1}
 body .form-msg[data-form-msg]:not(:empty){display:block;color:var(--ink);background:#edf6ee;padding:12px 15px;border-left:3px solid var(--green);font-size:14px;line-height:1.45;overflow-wrap:anywhere;grid-column:1/-1}
+body .form-msg.err[data-form-msg]:not(:empty){color:#ac1c25;background:#fff1f1;border-color:#ac1c25}
 body .cta-band{margin-top:0}
 body .site-footer .footer-legal{gap:18px;flex-wrap:wrap}
 body .site-footer .footer-grid a{overflow-wrap:anywhere}

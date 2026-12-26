@@ -21,7 +21,7 @@ const equipment = sol.equipmentSlugs.map((s) => getProductBySlug(s)).filter(Bool
 const relatedCases = sol.caseSlugs.map((s) => getProjectCase(s)).filter(Boolean);
 const otherSolutions = RICH_SOLUTIONS.filter((s) => s.slug !== sol.slug);
 const matchedGuides = DEDICATED_GUIDES.filter((g) => (g.pillars as readonly string[]).includes(sol.slug));
-const waHref = whatsappUrl(`the ${sol.name} solution`);
+const waHref = whatsappUrl(Astro.url.pathname);
 
 const breadcrumbLd = {
   '@context': 'https://schema.org',

@@ -1,0 +1,29 @@
+.fx-sr{position:absolute!important;width:1px!important;height:1px!important;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+#fx-prompt[hidden]{display:none}
+#fx-prompt{position:fixed;top:var(--head,68px);inset-inline:0;z-index:55;display:flex;align-items:center;justify-content:center;gap:18px;height:46px;box-sizing:border-box;background:#092f58;color:white;box-shadow:0 3px 12px #07274a1a;font:500 15px/1.45 Arial,sans-serif;padding-inline:12px}
+#fx-prompt a{font-weight:700;color:#fff;text-decoration:underline;text-underline-offset:4px}
+#fx-prompt button{background:transparent;color:white;border:0;font-size:24px;width:42px;height:42px;text-align:center;cursor:pointer}
+#siteHeader .lang-wrap{position:relative}
+#siteHeader .lang-btn{display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 4px;background:transparent;color:var(--deep,var(--navy,#07315e));font:inherit;font-size:14px;font-weight:700;border:0;cursor:pointer}
+#siteHeader .lang-btn svg{width:17px;height:17px}
+#siteHeader .lang-btn:is(:focus-visible,:hover){color:#146830}
+#siteHeader .lang-menu.fx-language-list{position:absolute;inset:calc(100% + 6px) 0 auto auto;display:none;grid-template-columns:1fr;border:1px solid #dae3eb;background:#fff;border-radius:7px;min-width:208px;box-shadow:0 10px 32px #042a5226;padding:6px;z-index:20}
+[dir=rtl] #siteHeader .lang-menu.fx-language-list{inset-inline:auto 0}
+#siteHeader .lang-wrap.open .lang-menu.fx-language-list{display:grid}
+.fx-language-list a:is(.lang-opt,.dlang){display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;font-size:15px;color:#123958;line-height:1.5;min-height:43px;text-decoration:none;box-sizing:border-box}
+.fx-language-list a:is(.on,:hover,:focus-visible){color:#146830;background:#eaf5ec}
+.fx-language-list .lang-code{font-size:12px;font-weight:650}
+#mobileDrawer .drawer-langs.fx-language-list{display:grid;grid-template-columns:1fr;gap:3px;padding-block:12px}
+@media(max-width:740px){
+ #fx-prompt span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ #fx-prompt{gap:10px;font-size:14px}
+ #siteHeader .lang-menu.fx-language-list{position:fixed;top:var(--head,60px);inset-inline:auto 10px}
+}
+#siteHeader .lang-btn .caret{flex:none}
+html:lang(en) #fx-prompt{z-index:56}
+#fx-prompt[data-scrolled]:not(:focus-within){visibility:hidden}
+/* Reserve the first line in the English templates, even when the floating hint is closed. */
+#siteHeader[data-inner] ~ main > :is(.v-hero,.v-contact){padding-block-start:max(var(--gap),54px)}
+#siteHeader[data-inner] ~ main > .v-intro{padding-block-start:clamp(54px,3.9vw,64px)}
+#siteHeader[data-inner] ~ main > :is(.v-pcrumb,.v-reading,.step-banner){padding-block-start:54px}
+#siteHeader[data-inner] ~ main .opening .lead{padding-block-start:clamp(54px,4vw,74px)}

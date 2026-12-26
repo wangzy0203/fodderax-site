@@ -1,0 +1,171 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Mill from '../components/home/Mill.astro';
+import Applications from '../components/home/Applications.astro';
+import Chat from '../components/home/Chat.astro';
+import Phrase from '../components/home/Phrase.astro';
+import Text from '../components/core/Text.astro';
+import Photo from '../components/core/Photo.astro';
+import Group from '../components/core/Group.astro';
+import { flagship } from '../components/home/flagship';
+import { context } from '../i18n/resolve';
+import { faq,lines,solutions,media } from '../data/core';
+import { SITE } from '../data/site';
+import type { Locale } from '../data/routes';
+import '../styles/yard.css';
+import '../styles/applications.css';
+import '../styles/flagship.css';
+
+interface Props {locale:Exclude<Locale,'en'>}
+const {locale}=Astro.props;
+const c=context(locale,'home');
+const home=flagship(locale);
+const {content,ui,href,rtl}=home;
+const {serviceAndDelivery:service,technicalGuides:guides,inquiry,controls,dualBusiness:business}=content;
+const {desktopRail:rail}=content.floatingInquiry;
+const {form,directContact:direct}=inquiry;
+const gallery=['about','pellet','tmr'] as const;
+const more=business.otherScenarios;
+const ExplainerVideoShowcase=import.meta.env.EXPLAINER_BASE
+  ? (await import('../components/ExplainerVideoShowcase.astro')).default : null;
+---
+<SiteLayout locale={locale} page="home" {home}>
+  <Mill {home}/>
+  <Applications {home}>
+    <details slot="solutions" class="selection fold">
+      <summary title={controls.openDetails}>
+        <span>{business.detailsHeading}</span>
+        <span class="when-shut">{business.detailsToggleOpen}</span><span class="when-open">{business.detailsToggleClose}</span>
+      </summary>
+      <div class="hero">
+        <div class="lead">
+          <h2><Text c={c} k="hero.h1"/></h2>
+          <p><Text c={c} k="hero.lead"/></p>
+          <div class="actions"><a class="secondary" href="#solutions"><Text c={c} k="hero.cta"/><svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+        </div>
+        <div class="slide" data-gallery>
+          {gallery.map((key,i)=><a data-frame href={c.link(key)} hidden={i!==0}>
+            <Photo c={c} k={'hero.alt'+(i+1)} src={media.images['home.hero.alt'+(i+1)]}/>
+            <span class="caption"><Text c={c} k={'hero.caption'+(i+1)}/></span>
+          </a>)}
+          <div class="dots">
+            {gallery.map((_,i)=><button type="button" data-slide={i} aria-pressed={i===0} aria-label={c.text('hero.caption'+(i+1))}><span></span></button>)}
+          </div>
+          <div class="step-gallery">
+            <button type="button" data-slide-step="-1" aria-label={controls.previousSlide}>‹</button>
+            <button type="button" data-slide-step="1" aria-label={controls.nextSlide}>›</button>
+          </div>
+        </div>
+      </div>
+      <h2><Text c={c} k="lines.h2"/></h2>
+      <div class="grid lines">
+        {lines.map(key=><a href={c.link(key)} class="line-card" aria-description={controls.open} title={controls.learnMore}>
+          <Photo c={c} src={solutions[key].card} k={'lines.'+key+'_alt'}/>
+          <div><h3><Text c={c} k={'link.'+key}/></h3>
+          <p><Text c={c} k={'lines.'+key+'_body'}/></p></div>
+        </a>)}
+      </div>
+      <nav class="stage-links" aria-label={controls.more}>
+        <strong>{more.label}</strong>
+        {more.links.map(link=><a href={href(link.href)}>{link.label}</a>)}
+      </nav>
+    </details>
+  </Applications>
+  {ExplainerVideoShowcase&&<ExplainerVideoShowcase {home}/>}
+  <section class="chapter service" id={service.sectionId} aria-labelledby={service.headingId}>
+    <div class="measure">
+      <div>
+        <div class="section-tag">{service.eyebrow}</div>
+        <h2 id={service.headingId}>{service.heading}</h2>
+        <p><Phrase value={service.intro} {rtl}/></p>
+        <nav class="spec-links">{service.links.map((link,i)=><a href={c.link('about')+'#'+['support','delivery','parts','faq'][i]}>{link.label}</a>)}</nav>
+        <details class="fold">
+          <summary title={controls.viewMore}><Text c={c} k="factory.h2"/></summary>
+          <Photo c={c} k="factory.alt" src={media.images['home.factory.alt']}/>
+          <p><Text c={c} k="factory.body"/></p>
+          {service.items.map(item=><article><h3>{item.title}</h3><p><Phrase value={item.description} {rtl}/></p></article>)}
+          <Group c={c} name="export"/>
+        </details>
+        <details class="fold questions">
+          <summary><Text c={c} k="faq.h2"/><span class="when-shut">{controls.showMore}</span><span class="when-open">{controls.showLess}</span></summary>
+          {faq(c).map(({q,a})=><details><summary><Text c={c} k={q}/></summary><p><Text c={c} k={a}/></p></details>)}
+        </details>
+        <p class="note"><Phrase value={service.scopeNote} {rtl}/></p>
+      </div>
+      <div class="guide" id={guides.sectionId}>
+        <div class="section-tag">{guides.eyebrow}</div>
+        <h2 id={guides.headingId}>{guides.heading}</h2>
+        {guides.items.map(link=><a href={link.href} hreflang="en" class="route" title={guides.readCtaLabel}>
+          <span><Phrase value={link.title} {rtl}/><small><Phrase value={link.summary} {rtl}/> · <Phrase value={link.readTime} {rtl}/></small></span>
+          <bdi class="en" dir="ltr">EN</bdi>
+        </a>)}
+        <a class="route" title={controls.viewAll} href={guides.viewAllCta.href} hreflang="en">{guides.viewAllCta.label}<bdi class="en" dir="ltr">EN</bdi></a>
+      </div>
+    </div>
+  </section>
+  <section class="chapter contact" id={inquiry.sectionId} aria-labelledby={inquiry.headingId}>
+    <div class="spread" id="inquiry">
+      <div>
+        <div class="section-tag">{inquiry.eyebrow}</div>
+        <h2 id={inquiry.headingId}>{inquiry.heading}</h2>
+        <p><Phrase value={inquiry.intro} {rtl}/></p>
+        <div class="direct">
+          <Chat number {home}/>
+          <a href={direct.emailHref}><bdi dir="ltr">{direct.email}</bdi></a>
+          <a href={direct.phoneHref}><bdi dir="ltr">{direct.whatsappDisplay}</bdi></a>
+          <small>{direct.location} · <Phrase value={direct.hours} {rtl}/></small>
+        </div>
+      </div>
+      <form action={SITE.inquiryAction} method="POST" data-inquiry-form class="inquiry"
+        data-thanks={c.link('thanks')} data-validation={form.validationError} data-unsent={form.unsentNotice}>
+        <input type="hidden" name="lang" value={locale} data-clarity-mask="true"/>
+        <input type="hidden" name="source" value="cta-band" data-clarity-mask="true"/>
+        <input type="hidden" name="page_key" value="home" data-clarity-mask="true"/>
+        <input type="text" name="website_url" data-clarity-mask="true" autocomplete="off" tabindex="-1" aria-hidden="true" class="fx-sr"/>
+        <div class="form-fields">
+          <label>{form.name.label}
+            <input type="text" name="name" required dir="auto" maxlength="120" autocomplete="name" placeholder={form.name.placeholder} aria-label={form.name.ariaLabel} data-clarity-mask="true"/>
+          </label>
+          <label>{form.contact.label}
+            <input type="text" name="contact" dir="auto" required maxlength="160" placeholder={form.contact.placeholder} aria-label={form.contact.ariaLabel} data-clarity-mask="true"/>
+          </label>
+          <label class="wide">{form.product.label}
+            <select name="product" aria-label={form.product.ariaLabel} data-clarity-mask="true">
+              <option value="">{form.product.placeholder}</option>
+              <optgroup label={inquiry.quickTopicsAriaLabel}>
+                {inquiry.quickTopics.map(t=><option value={t.label} data-note={t.note}>{t.label}</option>)}
+              </optgroup>
+              <optgroup label={content.products.heading}>
+                {content.products.items.map(m=><option value={m.fxCode}>{m.name}</option>)}
+              </optgroup>
+            </select>
+          </label>
+          <label class="wide">{form.countryVoltage.label}
+            <input type="text" name="power" dir="auto" maxlength="120" placeholder={form.countryVoltage.placeholder} aria-label={form.countryVoltage.ariaLabel} data-clarity-mask="true"/>
+          </label>
+          <label class="wide">{form.message.label}
+            <textarea name="message" dir="auto" maxlength="3000" rows="4" placeholder={form.message.placeholder} aria-label={form.message.ariaLabel} data-clarity-mask="true"></textarea>
+          </label>
+        </div>
+        <button type="submit" data-clarity-mask="true" class="cta">{form.submitLabel}</button>
+        <small>{form.privacyNote}</small>
+        <div class="err" data-form-msg role="alert" aria-live="polite"></div>
+      </form>
+    </div>
+    <nav class="resources" aria-label={inquiry.resourcesAriaLabel}>
+      <a href={SITE.cataloguePdf} download hreflang="en" title={controls.downloadPdf}><Phrase value={ui.index.pdfCatalogue} {rtl}/></a>
+      <a href={c.link('about')+'#downloads'}><Text c={c} k="about.downloads.h2"/></a>
+      {inquiry.resources.map(r=><a href={href(r.href)} hreflang={r.href==='/news/'?'en':undefined}>
+        {r.label}{r.href==='/news/'&&<bdi class="en" dir="ltr">EN</bdi>}
+      </a>)}
+      <a href="#mill" aria-description={controls.backToTop} title={rail.backToTop.title} aria-label={rail.backToTop.ariaLabel}>{rail.backToTop.label} ↑</a>
+    </nav>
+  </section>
+  <aside class="rail" aria-label={rail.ariaLabel}>
+    <Chat compact {home}/>
+    <button data-quote="rail" type="button" aria-haspopup="dialog" title={rail.quote.title} aria-label={rail.quote.ariaLabel}>{rail.quote.label}</button>
+  </aside>
+</SiteLayout>
+<script>
+  import '../components/home/selection';
+</script>

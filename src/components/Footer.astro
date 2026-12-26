@@ -4,7 +4,7 @@ import { SITE, DEDICATED_GUIDES, whatsappUrl } from '../data/site';
 import { getSwitchHref } from '../data/i18n';
 
 import SocialLinks from './SocialLinks.astro';
-const waHref = whatsappUrl();
+const waHref = whatsappUrl(Astro.url.pathname, true);
 ---
 
 <footer class="site-footer">
@@ -72,9 +72,9 @@ const waHref = whatsappUrl();
     <div class="footer-bar">
       <span>© 2026 {SITE.brand}. All rights reserved.</span>
       <div class="footer-legal">
-        <a href={getSwitchHref(Astro.url.pathname, 'ru')} hreflang="ru">Русский</a>
+        <a href={getSwitchHref(Astro.url.pathname, 'ru')} hreflang="ru" data-switch="ru">Русский</a>
         <span aria-hidden="true">·</span>
-        <a href={getSwitchHref(Astro.url.pathname, 'ar')} hreflang="ar">العربية</a>
+        <a href={getSwitchHref(Astro.url.pathname, 'ar')} hreflang="ar" data-switch="ar">العربية</a>
         <span aria-hidden="true">·</span>
         <a href="/privacy/">Privacy Policy</a>
         <span aria-hidden="true">·</span>

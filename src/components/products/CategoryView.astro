@@ -71,7 +71,7 @@ const seoMeta = CATEGORY_SEO[category.slug] || {
 };
 const current = categories.find(c => c.slug===category.slug)!;
 const bannerBg = current.image;
-const waHref = whatsappUrl(category.name);
+const waHref = whatsappUrl(Astro.url.pathname);
 ---
 
 <BaseLayout pageClass={category.isEngineeringPillar?"t1 page-R":"t1 page-C"}
@@ -111,16 +111,16 @@ const waHref = whatsappUrl(category.name);
 
             <div class="fgrp">
               <div class="fgrp-lbl">Drive / Power</div>
-              <label><input type="checkbox" name="drive" value="electric" /> Electric Motor</label>
-              <label><input type="checkbox" name="drive" value="diesel" /> Diesel Engine</label>
-              <label><input type="checkbox" name="drive" value="pto" /> Tractor PTO</label>
+              <label><input data-clarity-mask="true" type="checkbox" name="drive" value="electric" /> Electric Motor</label>
+              <label><input data-clarity-mask="true" type="checkbox" name="drive" value="diesel" /> Diesel Engine</label>
+              <label><input data-clarity-mask="true" type="checkbox" name="drive" value="pto" /> Tractor PTO</label>
             </div>
 
             <div class="fgrp">
               <div class="fgrp-lbl">Capacity Scale</div>
-              <label><input type="checkbox" name="scale" value="small" /> Small Farm (&lt;1 t/h)</label>
-              <label><input type="checkbox" name="scale" value="medium" /> Medium (1–5 t/h)</label>
-              <label><input type="checkbox" name="scale" value="large" /> Large / Commercial (5+ t/h)</label>
+              <label><input data-clarity-mask="true" type="checkbox" name="scale" value="small" /> Small Farm (&lt;1 t/h)</label>
+              <label><input data-clarity-mask="true" type="checkbox" name="scale" value="medium" /> Medium (1–5 t/h)</label>
+              <label><input data-clarity-mask="true" type="checkbox" name="scale" value="large" /> Large / Commercial (5+ t/h)</label>
             </div>
           </details>
         )}

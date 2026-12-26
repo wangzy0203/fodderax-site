@@ -1,3 +1,4 @@
+import { submitInquiry } from '../../scripts/inquiry';
 const drawer = document.querySelector<HTMLElement>('#mobileDrawer')!;
 const search = document.querySelector<HTMLElement>('#searchOverlay')!;
 const menu = document.querySelector<HTMLButtonElement>('[data-open-drawer]')!;
@@ -60,46 +61,11 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-inquiry-for
       return;
     }
 
-    submit.disabled = true;
-    msg.textContent = '';
-    msg.classList.remove('err');
-    let sent = false;
-    try {
-      const res = await fetch(form.action, { method: 'POST', body: data });
-      sent = res.ok;
-    } catch {
-      // Network failures use the same contact fallback as non-2xx responses.
-    }
-    if (!sent) {
-      submit.disabled = false;
+    if (!await submitInquiry(form, data)) {
       msg.textContent = notice.message!;
       msg.classList.add('err');
-      return;
+      msg.scrollIntoView({block:'nearest'});
     }
-
-    let redirected = false;
-    const goThankYou = () => {
-      if (redirected) return;
-      redirected = true;
-      window.location.href = '/thank-you/';
-    };
-    try {
-      const { fxTrack } = window as Window & {
-        fxTrack?: (name: string, params: Record<string, string>, callback: () => void) => void;
-      };
-      if (typeof fxTrack === 'function') {
-        window.setTimeout(goThankYou, 800);
-        fxTrack('form_submit', {
-          form_source: String(data.get('source') || 'website'),
-          product: String(data.get('product') || 'general').trim() || 'general',
-          tracked_by: 'fodderax',
-        }, goThankYou);
-        return;
-      }
-    } catch {
-      // Tracking must never prevent confirmation of a successful inquiry.
-    }
-    goThankYou();
   });
 }
 const obstacles = document.querySelectorAll<HTMLElement>(

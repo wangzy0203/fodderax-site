@@ -37,7 +37,7 @@ const faqLd = {
   })),
 };
 
-const waPartner = whatsappUrl('becoming a regional Fodderax distributor');
+const waPartner = whatsappUrl(Astro.url.pathname);
 ---
 
 <BaseLayout pageClass="t6 page-G"
@@ -156,8 +156,9 @@ const waPartner = whatsappUrl('becoming a regional Fodderax distributor');
       </div>
 
       <form action={SITE.inquiryAction} method="POST" data-inquiry-form class="apply-form">
-        <input type="hidden" name="source" value="distributor-application" />
-        <input type="hidden" name="product" value="Distributor Partnership" />
+        <input type="hidden" name="lang" value="en" data-clarity-mask="true" />
+        <input data-clarity-mask="true" type="hidden" name="source" value="distributor-application" />
+        <input data-clarity-mask="true" type="hidden" name="product" value="Distributor Partnership" />
         <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" data-clarity-mask="true" />
         <h3>Distributor Application Form</h3>
         <div class="form-grid">
@@ -175,10 +176,10 @@ const waPartner = whatsappUrl('becoming a regional Fodderax distributor');
           </select>
           <textarea name="message" class="field full" placeholder="Briefly describe your current agricultural machinery lines, showroom/warehouse setup and target customer segments..." aria-label="Company profile and target market notes" data-clarity-mask="true"></textarea>
           <div class="full apply-submit">
-            <button type="submit" class="btn btn-grn">Submit Partnership Application</button>
+            <button type="submit" data-clarity-mask="true" class="btn btn-grn">Submit Partnership Application</button>
             <span>Our export team reviews your application and follows up with any questions.</span>
           </div>
-          <div class="full form-msg" data-form-msg aria-live="polite"></div>
+          <div class="full form-msg" data-form-msg role="alert" aria-live="polite"></div>
         </div>
       </form>
     </div>

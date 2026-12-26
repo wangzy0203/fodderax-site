@@ -1,0 +1,31 @@
+{
+  "mill": {
+    "machine": "Ring-Die Pellet Mill",
+    "viewProcess": "View Process & Sizing",
+    "mixerCopy": "Twin-Shaft Paddle Mixer",
+    "processFlow": "Process Flow",
+    "layoutTower": "Steel-Tower",
+    "layoutFlat": "Flat-Floor"
+  },
+  "apps": {
+    "viewCutaway": "＋ View cutaway",
+    "closeCutaway": "Close cutaway",
+    "equipmentGroups": "Equipment groups",
+    "unitsTitle": "Assembled Units",
+    "unitsAlt": "Photograph of feed processing machines standing on a workshop floor",
+    "detailTitle": "Equipment Detail",
+    "detailAlt": "Close photograph of assembled feed-line machinery and framing"
+  },
+  "catalogues": {
+    "ariaLabel": "Download English catalogues",
+    "feedPdf": "↓ Feed production lines (EN) · 36 pages · 7.8 MB",
+    "ranchPdf": "↓ Cattle & sheep equipment (EN) · 44 pages · 12.1 MB"
+  },
+  "index": {
+    "pdfCatalogue": "PDF Catalogue (EN)"
+  },
+  "chat": {
+    "ariaNumber": "WhatsApp: +86 175 0399 6333 (opens in a new tab)",
+    "ariaDirect": "Chat on WhatsApp (opens in a new tab)"
+  }
+}

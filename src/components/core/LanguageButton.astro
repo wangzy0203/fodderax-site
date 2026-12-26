@@ -1,0 +1,14 @@
+---
+import { context } from '../../i18n/resolve';
+import LanguageMenu from './LanguageMenu.astro';
+import Text from './Text.astro';
+const { locale }=Astro.props;
+const c=context(locale,'home');
+---
+<div class="lang-wrap">
+  <button type="button" class="lang-btn" aria-haspopup="menu" aria-expanded="false" data-lang-toggle {...c.attr('shared.switch.label','aria-label')}>
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2q-10 10 0 20M12 2q10 10 0 20"/></svg>
+    <span class="fx-sr"><Text c={c} k="shared.switch.trigger"/></span><Text c={c} k="shared.switch.badge"/><span class="caret" aria-hidden="true">▾</span>
+  </button>
+  <LanguageMenu locale={locale}/>
+</div>

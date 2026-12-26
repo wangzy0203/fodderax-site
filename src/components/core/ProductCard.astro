@@ -1,0 +1,21 @@
+---
+import {products,productField,productImage,label,type Slug} from '../../data/core';
+import type {Context} from '../../i18n/resolve';
+import type {Page} from '../../data/routes';
+import Photo from './Photo.astro';
+import Text from './Text.astro';
+import Quote from './Quote.astro';
+interface Props {c:Context;slug:Slug;anchors?:string[]}
+const {c,slug}=Astro.props;
+const item=products[slug], key=item.page_key as Page;
+---
+<article id={Astro.props.anchors?slug:undefined} class="machine-card" data-filter={item.category} data-name={label(c,slug)} data-item={slug}>
+ {Astro.props.anchors?.map(id=><span id={id} class="category-anchor" aria-hidden="true"/>)}
+ <bdi dir="ltr" class="model">{item.code}</bdi>
+ <Photo c={c} src={productImage(slug)} k={productField(slug,'alt')}/>
+ <h3><Text c={c} k={productField(slug)}/></h3>
+ <div class="card-actions">
+  {key&&<a href={c.link(key)}><Text c={c} k="shared.action.specs"/></a>}
+  <Quote c={c} source="catalogue" slug={slug} class="link-cta"/>
+ </div>
+</article>

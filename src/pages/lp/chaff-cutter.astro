@@ -17,7 +17,7 @@ const FAQS = [
   { q: 'How are spare blades supplied?', a: 'Heat-treated alloy blades, belts and intake chains are stocked year-round. Order 1 spare blade set inside your initial crate.' },
 ];
 
-const waHref = whatsappUrl('FX-CC Chaff Cutter factory price and running video');
+const waHref = whatsappUrl(Astro.url.pathname);
 ---
 
 <BaseLayout pageClass="t6 page-L" title="FX-CC Chaff Cutter — Factory Direct Price | Fodderax" description="Factory-direct 0.4–6.0 t/h chaff cutters for cattle, dairy and sheep farms. Electric, diesel or PTO drive. Request FOB or CIF pricing for your configuration." noindex activeNav="products"
@@ -38,7 +38,8 @@ const waHref = whatsappUrl('FX-CC Chaff Cutter factory price and running video')
       <div class="v-frame">
         <h2>Request a Factory Quote</h2>
           <form action={SITE.inquiryAction} method="POST" data-lp-form class="lp-form">
-            <input type="hidden" name="source" value="lp-chaff-cutter" />
+            <input type="hidden" name="lang" value="en" data-clarity-mask="true" />
+            <input data-clarity-mask="true" type="hidden" name="source" value="lp-chaff-cutter" />
             <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" data-clarity-mask="true" />
             <div class="lp-fields">
               <input type="text" name="name" class="field" placeholder="Your Name *" aria-label="Your name" required data-clarity-mask="true" />
@@ -58,8 +59,8 @@ const waHref = whatsappUrl('FX-CC Chaff Cutter factory price and running video')
                 <option value="Tractor PTO">Power: Tractor PTO</option>
               </select>
               <textarea name="message" class="field" placeholder="Optional: herd size, raw crop (Napier grass / corn stalks) or spare blade request..." aria-label="Optional herd size or crop requirements" data-clarity-mask="true"></textarea>
-              <button type="submit" class="btn btn-grn btn-block lp-submit">Get Factory Quote &amp; Video →</button>
-              <div class="form-msg" data-form-msg aria-live="polite"></div>
+              <button type="submit" data-clarity-mask="true" class="btn btn-grn btn-block lp-submit">Get Factory Quote &amp; Video →</button>
+              <div class="form-msg" data-form-msg role="alert" aria-live="polite"></div>
               <div class="lp-or">
                 Prefer instant chat? <a href={waHref} target="_blank" rel="noopener">WhatsApp {SITE.whatsappDisplay}</a>
               </div>
@@ -173,6 +174,7 @@ const waHref = whatsappUrl('FX-CC Chaff Cutter factory price and running video')
 
 </BaseLayout>
     <script>
+      import { submitInquiry } from '../../scripts/inquiry';
       (() => {
         const modelSel = document.getElementById('lpModelSelect');
         document.querySelectorAll('[data-pick-tier]').forEach((btn) => {
@@ -197,39 +199,15 @@ const waHref = whatsappUrl('FX-CC Chaff Cutter factory price and running video')
             if (msgEl) {
               msgEl.textContent = 'Please fill in your name and WhatsApp / Email.';
               msgEl.className = 'form-msg err';
+              msgEl.scrollIntoView({block:'nearest'});
             }
             return;
           }
-          try {
-            const res = await fetch(form.action, { method: 'POST', body: data });
-            if (res.ok) {
-              const goThankYou = () => {
-                window.location.href = '/thank-you/';
-              };
-              const fxTrack = (
-                window as unknown as {
-                  fxTrack?: (name: string, params?: Record<string, unknown>, cb?: () => void) => void;
-                }
-              ).fxTrack;
-              if (typeof fxTrack === 'function') {
-                fxTrack(
-                  'form_submit',
-                  {
-                    form_source: String(data.get('source') || 'lp-chaff-cutter'),
-                    product: String(data.get('product') || 'FX-CC Chaff Cutter').trim() || 'FX-CC Chaff Cutter',
-                    tracked_by: 'fodderax',
-                  },
-                  goThankYou
-                );
-              } else {
-                goThankYou();
-              }
-              return;
-            }
-          } catch {}
+          if (await submitInquiry(form, data)) return;
           if (msgEl) {
             msgEl.textContent = "Your message was not sent. Please contact us on WhatsApp at +86 175 0399 6333 or email sales@fodderax.com.";
             msgEl.className = 'form-msg err';
+            msgEl.scrollIntoView({block:'nearest'});
           }
         });
       })();

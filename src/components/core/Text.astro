@@ -1,0 +1,7 @@
+---
+import type { Context } from '../../i18n/resolve';
+import Inline from './Inline.astro';
+interface Props { c:Context; k:string }
+const {c,k}=Astro.props;
+---
+<span data-i18n={c.slot(k)}><Inline value={c.text(k)} rtl={c.locale==='ar'}/></span>

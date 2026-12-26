@@ -10,15 +10,6 @@ type Props = ComponentProps<typeof HomeHeader>;
 <script>
   const header = document.querySelector<HTMLElement>('#siteHeader[data-inner]');
   if (header) {
-    const lang = header.querySelector<HTMLElement>('.lang-wrap')!;
-    const toggle = lang.querySelector<HTMLButtonElement>('[data-lang-toggle]')!;
-    lang.addEventListener('focusout', (event) => {
-      if (!lang.contains(event.relatedTarget as Node) && lang.classList.contains('open')) toggle.click();
-    });
-    lang.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') toggle.focus({ preventScroll: true });
-    });
-
     const search = document.getElementById('searchOverlay')!;
     const quote = document.getElementById('quoteModal')!;
     let origin: HTMLElement | null = null;

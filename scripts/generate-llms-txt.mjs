@@ -85,9 +85,9 @@ function extractExportedLiteral(source, exportName) {
   throw new Error(`Unclosed literal for export const ${exportName}`);
 }
 
-function evalLiteral(source, exportName) {
+function evalLiteral(source, exportName, globals = {}) {
   const literal = extractExportedLiteral(source, exportName);
-  return vm.runInNewContext(`(${literal})`, {});
+  return vm.runInNewContext(`(${literal})`, globals);
 }
 
 const extractedProducts = JSON.parse(
@@ -97,7 +97,8 @@ const siteTs = fs.readFileSync(path.join(srcDataDir, 'site.ts'), 'utf8');
 const newsTs = fs.readFileSync(path.join(srcDataDir, 'news.ts'), 'utf8');
 const solutionsTs = fs.readFileSync(path.join(srcDataDir, 'solutions.ts'), 'utf8');
 
-const SITE = evalLiteral(siteTs, 'SITE');
+const contacts = evalLiteral(fs.readFileSync(path.join(srcDataDir, 'contacts.ts'), 'utf8'), 'contacts');
+const SITE = evalLiteral(siteTs, 'SITE', { contacts });
 const SOLUTIONS = evalLiteral(siteTs, 'SOLUTIONS');
 const DEDICATED_GUIDES = evalLiteral(siteTs, 'DEDICATED_GUIDES');
 const NEWS_ARTICLES = evalLiteral(newsTs, 'NEWS_ARTICLES');
@@ -135,26 +136,14 @@ for (const p of extractedProducts) {
   }
 }
 
-const multilingualHubs = [
-  {
-    lang: 'Russian (RU)',
-    items: [
-      { title: 'Fodderax Россия и СНГ — Главная', url: `${baseUrl}/ru/` },
-      { title: 'Линии гранулирования комбикорма 1–5 т/ч', url: `${baseUrl}/ru/linii-granulirovaniya-kombikorma/` },
-      { title: 'Смесители-кормораздатчики TMR 3–20 м³', url: `${baseUrl}/ru/smesiteli-kormorazdatchiki-tmr/` },
-      { title: 'Пресс-подборщики и обмотчики силоса', url: `${baseUrl}/ru/press-podborshchiki-silosa/` },
-    ],
-  },
-  {
-    lang: 'Arabic (AR)',
-    items: [
-      { title: 'Fodderax العربية — الصفحة الرئيسية', url: `${baseUrl}/ar/` },
-      { title: 'خطوط إنتاج أعلاف الدواجن والماشية 1–5 طن/ساعة', url: `${baseUrl}/ar/feed-pellet-production-line/` },
-      { title: 'خلاطات أعلاف TMR للأبقار والأغنام 3–20 م³', url: `${baseUrl}/ar/tmr-feed-mixer/` },
-      { title: 'مكابس وتغليف السيلاج والبرسيم', url: `${baseUrl}/ar/silage-baler-wrapper/` },
-    ],
-  },
-];
+const { groups, englishOnly } = JSON.parse(fs.readFileSync(path.join(srcDataDir, 'core/routes.json'), 'utf8'));
+const hubs = ['home','about','products','pellet','tmr','aqua','farm'];
+const multilingualHubs = Object.keys(groups.home).filter(locale=>locale!=='en').map(locale=>{
+  const copy=JSON.parse(fs.readFileSync(path.join(siteDir,'src/i18n',locale+'.json'),'utf8'));
+  return {lang:copy['shared.switch.'+locale],items:Object.keys(groups).filter(k=>k!=='thanks').map(k=>({
+    key:k, title:copy[k+'.meta.title'], url:baseUrl+groups[k][locale]
+  }))};
+});
 
 // Approved engineering answers shared by both indexes. Keep independent of build time.
 const answers = `## Direct Engineering Answers (GEO Quick Facts)
@@ -207,10 +196,10 @@ for (const g of DEDICATED_GUIDES) {
   shortLines.push(`- [${g.code}: ${g.name}](${baseUrl}/solutions/${g.slug}/): ${g.summary}`);
 }
 shortLines.push('');
-shortLines.push('## Multilingual Hubs (EN / RU / AR)');
+shortLines.push('## Multilingual Hubs (EN / AR / RU / ID / VI)');
 shortLines.push(`- [English Hub](${baseUrl}/): FX equipment catalogue, engineering guides and turnkey solutions`);
 for (const hub of multilingualHubs) {
-  for (const item of hub.items) {
+  for (const item of hub.items.filter(row=>hubs.includes(row.key))) {
     shortLines.push(`- [${hub.lang}: ${item.title}](${item.url})`);
   }
 }
@@ -381,6 +370,13 @@ for (const a of NEWS_ARTICLES) {
 
 fullLines.push(`- [Service & Support](${baseUrl}/about/#support)`);
 fullLines.push(`- [Downloads & Docs](${baseUrl}/about/#downloads)`);
+
+// Preserve existing articles and append any missing English canonical URLs.
+const existing = new Set([...fullLines.join('\n').matchAll(/https:\/\/www\.fodderax\.com(\/[a-z0-9/-]*\/|\/)(?=[\s)#.,\]]|$)/gm)].map(m=>m[1]));
+for (const url of [...Object.entries(englishOnly).filter(([,index])=>index).map(([url])=>url),
+  ...Object.entries(groups).filter(([key])=>key!=='thanks').map(([,g])=>g.en)]) {
+  if (!existing.has(url)) fullLines.push('- '+baseUrl+url);
+}
 
 const llmsShort = shortLines.join('\n') + '\n';
 const llmsFull = fullLines.join('\n') + '\n';

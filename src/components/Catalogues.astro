@@ -1,10 +1,15 @@
 ---
 import { SITE } from '../data/site';
+import Phrase from './home/Phrase.astro';
+import type { Home } from './home/flagship';
+interface Props { home?: Home }
+const {home}=Astro.props;
+const copy=home?.localized?home.ui.catalogues:null;
 const dual = import.meta.env.DUAL_BOOKS;
 ---
-{dual && <div class="catalogues" role="group" aria-label="Download English catalogues">
-  <a href={SITE.feedPdf} download>↓ Feed production lines · 36 pages · 7.8 MB</a>
-  <a href={SITE.cataloguePdf} download>↓ Cattle &amp; sheep equipment · 44 pages · 12.1 MB</a>
+{dual && <div class="catalogues" role="group" aria-label={copy?.ariaLabel??'Download English catalogues'}>
+  <a href={SITE.feedPdf} download hreflang={copy?'en':undefined}>{copy?<Phrase value={copy.feedPdf} rtl={home?.rtl}/>: '↓ Feed production lines · 36 pages · 7.8 MB'}</a>
+  <a href={SITE.cataloguePdf} download hreflang={copy?'en':undefined}>{copy?<Phrase value={copy.ranchPdf} rtl={home?.rtl}/>: '↓ Cattle & sheep equipment · 44 pages · 12.1 MB'}</a>
 </div>}
 <style>
   .catalogues { display:flex; flex-wrap:wrap; gap:2px 16px; align-items:center; }

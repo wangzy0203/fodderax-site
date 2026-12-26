@@ -21,7 +21,9 @@ const smooth = (x: number) => {
   return t * t * (3 - 2 * t);
 };
 const pct = (x: number) => 100 * x + '%';
-let span = 0,
+const fitCopy = !mill.matches(':lang(en)');
+let compactZoom = 0.343,
+  span = 0,
   progress = -1,
   raf = 0,
   offset = 0,
@@ -55,7 +57,7 @@ function render() {
   const x = (c.x + (c.r - c.x) * cuts[1]) / c.w,
     sy = y(0, start) / c.h;
   const f = smooth((t - 0.1) / 0.85),
-    zoom = reduced.matches ? 1 : 1 + f * (compact.matches ? 0.343 : 0.151);
+    zoom = reduced.matches ? 1 : 1 + f * (compact.matches ? compactZoom : 0.151);
   const dx = (0.5 - c.die[0] / c.w) * width * (zoom - 1);
   const dy = (0.5 - (compact.matches ? 0.876 : 0.56)) * height * (zoom - 1);
   plate.style.transform = reduced.matches
@@ -91,6 +93,14 @@ function measure() {
   limit = pin.clientWidth - 32;
   width = plate.offsetWidth;
   height = plate.offsetHeight;
+  // In short portrait viewports, keep the upper beam below the final callout.
+  // The camera zooms about 87.6% of the image height, as in render().
+  if (fitCopy && compact.matches && height) {
+    const beam = c.right[0] / c.h;
+    const clearance = plate.offsetTop + beam * height - end.offsetTop - end.offsetHeight;
+    const safeZoom = (clearance - pin.clientHeight * 0.023) / ((0.876 - beam) * height);
+    compactZoom = Math.min(0.343, Math.max(0, safeZoom));
+  }
   cx = plate.offsetLeft + width / 2;
   cy = plate.offsetTop + height / 2;
   Object.assign(wall.style, {
@@ -143,6 +153,7 @@ splitter.onkeydown = (e) => {
 };
 const observer = new ResizeObserver(measure);
 for (const el of [pin, plate, mill]) observer.observe(el);
+if (fitCopy) observer.observe(end);
 window.addEventListener(
   'scroll',
   () => {

@@ -1,0 +1,102 @@
+---
+import '../styles/core.css';
+import arabicFace from '../styles/locale-ar.css?url';
+import notoFace from '../styles/noto-core.css?url';
+import { SITE } from '../data/site';
+import { type Locale,type Page } from '../data/routes';
+import { chat } from '../data/contacts';
+import { context } from '../i18n/resolve';
+import { subject,faq,isLine,pathItems,machineFor } from '../data/core';
+import AnalyticsHead from '../components/AnalyticsHead.astro';
+import Seo from '../components/core/Seo.astro';
+import Text from '../components/core/Text.astro';
+import Nav from '../components/core/Nav.astro';
+import LanguageHint from '../components/core/LanguageHint.astro';
+import Inquiry from '../components/core/Inquiry.astro';
+import Quote from '../components/core/Quote.astro';
+import Channels from '../components/core/Channels.astro';
+import type { Home } from '../components/home/flagship';
+import Factory from '../templates/Factory.astro';
+import Catalogue from '../templates/Catalogue.astro';
+import Solution from '../templates/Solution.astro';
+import Machine from '../templates/Machine.astro';
+import Contact from '../templates/Contact.astro';
+import Thanks from '../templates/Thanks.astro';
+interface Props {locale:Exclude<Locale,'en'>;page:Page;home?:Home}
+const {locale,page,home}=Astro.props;
+const mobile=home?.content.floatingInquiry.mobileBar;
+const c=context(locale,page);
+const Template=machineFor(page)?Machine:isLine(page)?Solution:({about:Factory,products:Catalogue,contact:Contact,thanks:Thanks} as Record<string,any>)[page];
+if(!Template&&!home)throw new Error('No template for '+page);
+const rtl=locale==='ar';
+const face=rtl?arabicFace:locale==='id'?null:notoFace;
+const questions=home?[]:faq(c);
+---
+<!doctype html>
+<html lang={locale} dir={rtl?'rtl':'ltr'}>
+ <head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <link rel="preload" href="/fonts/Figtree-VF.ttf" as="font" type="font/ttf" crossorigin fetchpriority="high"/>
+  {face&&<link rel="preload" href={face} as="style" fetchpriority="high"/>}
+  {face&&<link rel="stylesheet" href={face} fetchpriority="high"/>}
+  {rtl&&<script is:inline>document.fonts?.load('17px "Noto Sans Arabic"', '\u0627').catch(()=>{});</script>}
+  {home&&<link rel="preload" as="image" href="/images/cutaway/land.webp" media="(aspect-ratio > 7/10)" fetchpriority="high"/>}
+  <Seo c={c}/>
+  <AnalyticsHead/>
+ </head>
+ <body>
+  {home&&<a class="skip-home" href="#mill">{home.content.controls.skipToContent}</a>}
+  <Nav c={c}/>
+  <LanguageHint/>
+  <main>
+   {page!=='home'&&page!=='thanks'&&<div class="wrap crumbs">
+    {pathItems(c).map(({url,key},i,all)=><Fragment>
+     {i>0&&<span aria-hidden="true">/</span>}
+     {i===all.length-1?<span aria-current="page"><Text c={c} k={key}/></span>:<a href={url}><Text c={c} k={key}/></a>}
+    </Fragment>)}
+   </div>}
+   {home?<slot/>:<Template c={c}/>}
+   {questions.length>0&&<section class="band" id="faq">
+    <div class="wrap faq"><h2><Text c={c} k="faq.h2"/></h2>
+     <div>{questions.map(({q,a})=><details><summary><Text c={c} k={q}/></summary><p><Text c={c} k={a}/></p></details>)}</div>
+    </div>
+   </section>}
+   {!home&&page!=='contact'&&page!=='thanks'&&<section class="band reach" id="inquiry">
+    <div class="wrap split-contact">
+     <div><h2><Text c={c} k="shared.nav.contact"/></h2><Channels c={c}/></div>
+     <Inquiry c={c}/>
+    </div>
+   </section>}
+  </main>
+  <footer>
+   <div class="wrap">
+    <div class="foot-grid">
+     <div><a class="brand" dir={home?'ltr':undefined} href={c.link('home')}><img src="/images/brand/logo-light.png" width="360" height="101" alt={SITE.brand}/></a>
+      <Quote c={c} source="footer"/>
+     </div>
+     <nav>{(['home','products','about','contact'] as const).map(k=><a href={c.link(k)}><Text c={c} k={'shared.nav.'+k}/></a>)}
+      <a href={c.link('about')+'#support'}><Text c={c} k="shared.nav.support"/></a>
+     </nav>
+     <Channels c={c}/>
+    </div>
+    <small class="copyright"><Text c={c} k="shared.footer.copyright"/></small>
+   </div>
+  </footer>
+  <div class="mobile-bar" role={mobile?'group':undefined} aria-label={mobile?.ariaLabel}>
+   {mobile?<Fragment>
+    <a href={chat(locale)} rel="noopener noreferrer" target="_blank" aria-label={mobile.whatsapp.ariaLabel}>{mobile.whatsapp.label}</a>
+    <a href={home!.content.inquiry.directContact.phoneHref} aria-label={mobile.call.ariaLabel}>{mobile.call.label}</a>
+    <button type="button" class="cta" data-quote="mobile" aria-label={mobile.quote.ariaLabel}>{mobile.quote.label}</button>
+   </Fragment>:<Fragment>
+   <a href={chat(locale,subject(c))} rel="noopener noreferrer" target="_blank"><Text c={c} k="shared.action.wa"/></a>
+   <Quote c={c} k="shared.action.mobile" source="mobile"/>
+   </Fragment>}
+  </div>
+  <dialog id="quote" aria-labelledby="quote-title">
+   <button class="close" type="button" data-dismiss {...(home?{'aria-label':home.content.quoteModal.closeAriaLabel}:c.attr('shared.modal.close','aria-label'))}><Text c={c} k="shared.action.close"/> ×</button>
+   <Inquiry c={c} modal {home}/>
+  </dialog>
+  <script src="../scripts/core.ts"></script>
+ </body>
+</html>

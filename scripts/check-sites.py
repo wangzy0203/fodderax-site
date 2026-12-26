@@ -30,8 +30,29 @@ def inventory(root):return {p.relative_to(root).as_posix():stamp(p.read_bytes())
 class Links(HTMLParser):
     def __init__(self,check):
         super().__init__();self.visit=check
+        self.canonical=[];self.alternates=[];self.robots=[];self.lang=None;self.controls=0
+        self.prompt=False;self.forms=0;self.traps=0
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
+        if tag=='html':
+            self.lang=a.get('lang')
+            need(a.get('dir','ltr')==('rtl' if self.lang=='ar' else 'ltr'),'text direction')
+        if tag=='link' and a.get('rel')=='canonical':self.canonical.append(a.get('href'))
+        if tag=='link' and 'hreflang' in a:
+            need(a.get('rel')=='alternate','invalid hreflang')
+            self.alternates.append((a['hreflang'],a.get('href')))
+        if tag=='meta' and a.get('name')=='robots':
+            self.robots.append(re.sub(r'\s+','',a.get('content','').lower()))
+        if tag=='form':
+            self.forms+=1
+            need(a.get('method','').lower()=='post' and a.get('action','').endswith('/api/inquiry.php'),'inquiry action')
+        if tag in ('input','select','textarea') or (tag=='button' and a.get('type')=='submit'):
+            self.controls+=1
+            self.traps+=int(a.get('name')=='website_url')
+            need(a.get('data-clarity-mask')=='true','unmasked '+tag)
+        if a.get('id')=='fx-prompt':
+            need('hidden' in a and a.get('data-prompt'),'language prompt must be opt-in')
+            self.prompt=True
         if tag=='img':
             need(all(re.fullmatch(r'[1-9][0-9]*',a.get(k) or '') for k in ('width','height')),
                  'image dimensions '+str(a.get('src')))
@@ -50,6 +71,14 @@ def scan(root,site,c):
     normalized=observed.copy()
     need(normalized.keys()==texts.keys(),'text routes or unexpected output '+str(sorted(observed.keys()^texts.keys())[:12]))
     seen=[];movies=set();html=0
+    route_map=json.loads((repo/'src/data/core/routes.json').read_text())
+    groups=route_map['groups']
+    mapped={url:(key,lang) for key,group in groups.items() for lang,url in group.items()}
+    routes=set(mapped)|set(route_map['englishOnly'])
+    indexable={url for url in routes if route_map['englishOnly'].get(url,True) and url not in groups['thanks'].values()}
+    need(len(mapped)==95 and len(routes)==166 and len(indexable)==158,'locale inventory')
+    origin=domain+base
+    pages=set();sitemap=[];alternates=0;masked=0;thanks=0
     for name in observed:
         url=domain+base+'/'+name
         def link(ref,form=False):
@@ -65,10 +94,29 @@ def scan(root,site,c):
         need('/service/' not in s,'retired URL in '+name)
         if name.endswith('.html'):
             html+=1;parser=Links(link);parser.feed(s);parser.close()
+            route='/'+name.removesuffix('index.html')
+            need(route in routes and route not in pages,'unexpected route '+route)
+            pages.add(route)
+            key,lang=mapped.get(route,(None,'en'))
+            need(parser.lang==lang and parser.prompt,'locale mismatch '+name)
+            need(parser.forms==parser.traps,'inquiry honeypot '+name)
+            masked+=parser.controls
+            indexed=route in indexable
+            need(parser.canonical==([origin+route] if indexed else []),'canonical '+name+' '+str(parser.canonical))
+            need(('noindex,nofollow' in parser.robots)==(not indexed),'robots '+name)
+            if key=='thanks':thanks+=1
+            expected={}
+            if key and indexed:
+                expected={code:origin+groups[key][code] for code in ('en','ar','ru','id','vi')}
+                expected['x-default']=expected['en']
+            need(len(parser.alternates)==len(expected) and dict(parser.alternates)==expected,'hreflang '+name)
+            alternates+=len(parser.alternates)
             normalized[name]=stamp(s.encode())
             movies.update(re.findall(r'https://media\.fodderax\.com/[\w./-]+\.mp4',s))
         if name.endswith('.xml'):
             for loc in ET.fromstring(s).iterfind('.//{*}loc'):
+                if name=='sitemap-0.xml':sitemap.append(loc.text)
+                if name=='sitemap-index.xml':need(loc.text==origin+'/sitemap-0.xml','sitemap index')
                 need(loc.text.startswith(domain+base+'/'),'sitemap origin');link(loc.text)
         if name in ('llms.txt','llms-full.txt'):
             prefix=domain+base+'/'
@@ -77,10 +125,13 @@ def scan(root,site,c):
             for ref in re.findall(re.escape(prefix)+r'[^\s)\]]*',s):
                 link(ref.rstrip('.,'))
     want={f'{video}/{i:02d}-{v}p.mp4' for i in range(1,7) for v in (720,1080)} if site=='main' else set()
-    need(html==100 and movies==want and set(c['books']+c['mill'])<=set(seen),'coverage')
+    need(html==166 and movies==want and set(c['books']+c['mill'])<=set(seen),'coverage')
+    need(pages==routes and alternates==540 and thanks==5,'multilingual coverage')
+    need(len(sitemap)==158 and set(sitemap)=={origin+url for url in indexable},'sitemap inventory')
     mismatch=[k for k in texts if texts[k]!=normalized[k]]
     need(not mismatch,'text drift '+str(mismatch[:3]))
     print(json.dumps(dict(site=site,html=html,text=len(texts),references=len(seen),unique=len(set(seen)),form_actions=seen.count('api/inquiry.php'),
+        indexable=len(indexable),sitemap=len(sitemap),hreflang=alternates,masked=masked,thank_you=thanks,
         retired_links=seen.count('service/index.html'),matching_media_paths=len(set(seen)&set(c['media'])),media_bytes_checked=0,mp4_urls=len(movies),deployable=False)))
 
 def check_text(parent,c):

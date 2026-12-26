@@ -7,7 +7,7 @@ export interface Props {
 }
 
 const { quoteContext = '', mobileOnly = false } = Astro.props;
-const waHref = whatsappUrl(quoteContext);
+const waHref = whatsappUrl(Astro.url.pathname, true);
 ---
 
 <!-- Desktop Right Floating Buttons -->
