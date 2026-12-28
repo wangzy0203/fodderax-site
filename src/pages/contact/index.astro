@@ -1,8 +1,9 @@
 ---
+import InquiryForm from '../../components/InquiryForm.astro';
 import { imgSize } from '../../utils/img';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageBanner from '../../components/PageBanner.astro';
-import { SITE, PRODUCT_CATEGORIES, ALL_PRODUCTS, whatsappUrl } from '../../data/site';
+import { SITE, whatsappUrl } from '../../data/site';
 
 const waDirect = whatsappUrl(Astro.url.pathname);
 ---
@@ -11,7 +12,6 @@ const waDirect = whatsappUrl(Astro.url.pathname);
   title="Contact Us | Direct Factory Quote — Fodderax"
   description="Contact Fodderax in Zhengzhou, China via WhatsApp +86 175 0399 6333 or sales@fodderax.com for machine specs, test videos and FOB quotes."
   activeNav="contact"
-  quoteContext="Direct Factory Inquiry"
   preloadImage="/images/company/aerial-campus-east.webp"
 >
   <section class="v-frame v-contact">
@@ -28,76 +28,8 @@ const waDirect = whatsappUrl(Astro.url.pathname);
     </div>
     <div class="v-contactform">
       <h2>Send Your Machinery Requirements</h2>
-        <form action={SITE.inquiryAction} method="POST" data-inquiry-form class="full-form">
-          <input type="hidden" name="lang" value="en" data-clarity-mask="true" />
-          <input data-clarity-mask="true" type="hidden" name="source" value="contact-page" />
-          <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" data-clarity-mask="true" />
-
-          <div class="form-grid">
-            <label class="f-wrap">
-              <span>Your Name *</span>
-              <input type="text" name="name" class="field" placeholder="Full name" required data-clarity-mask="true" />
-            </label>
-            <label class="f-wrap">
-              <span>Email Address *</span>
-              <input type="email" name="email" class="field" required data-clarity-mask="true" />
-            </label>
-            <label class="f-wrap">
-              <span>WhatsApp / Phone</span>
-              <input type="text" name="whatsapp" class="field" placeholder="+Country code & number" data-clarity-mask="true" />
-            </label>
-            <label class="f-wrap">
-              <span>Country &amp; Nearest Port</span>
-              <input type="text" name="country" class="field" placeholder="e.g. Indonesia / Surabaya" data-clarity-mask="true" />
-            </label>
-            <label class="f-wrap">
-              <span>Company / Farm Name</span>
-              <input type="text" name="company" class="field" data-clarity-mask="true" />
-            </label>
-            <label class="f-wrap">
-              <span>Machine or Solution of Interest</span>
-              <select name="product" class="field" data-clarity-mask="true">
-                <option value="">Select an option</option>
-                <optgroup label="Products">
-                  {PRODUCT_CATEGORIES.map((c) => <option value={c.name}>{c.name}</option>)}
-                </optgroup>
-                <optgroup label="Core FX Machines">
-                  {ALL_PRODUCTS.filter((p) => !p.isAuxiliary).map((p) => <option value={`${p.fxCode} ${p.name}`}>{p.fxCode} · {p.name}</option>)}
-                </optgroup>
-                <optgroup label="Feed-Line Auxiliaries">
-                  {ALL_PRODUCTS.filter((p) => p.isAuxiliary).map((p) => <option value={`${p.fxCode} ${p.name}`}>{p.fxCode} · {p.name}</option>)}
-                </optgroup>
-                <option value="Spare Parts / Technical Support">Spare Parts / Technical Support</option>
-              </select>
-            </label>
-            <label class="f-wrap">
-              <span>Target Capacity / Herd Size</span>
-              <input type="text" name="capacity" class="field" placeholder="e.g. 3 t/h, 300 cattle, 20,000 birds" data-clarity-mask="true" />
-            </label>
-            <label class="f-wrap">
-              <span>Local Power Supply</span>
-              <select name="power" class="field" data-clarity-mask="true">
-                <option value="">Not sure yet</option>
-                <option value="220V Single-Phase (50/60Hz)">220 V Single-Phase (50/60 Hz)</option>
-                <option value="380-415V 3-Phase 50Hz">380–415 V 3-Phase (50 Hz)</option>
-                <option value="380-480V 3-Phase 60Hz">380–480 V 3-Phase (60 Hz)</option>
-                <option value="Diesel Engine Drive">Standalone Diesel Engine</option>
-                <option value="Tractor PTO Drive">Tractor PTO Shaft</option>
-              </select>
-            </label>
-            <label class="f-wrap full">
-              <span>Raw Materials &amp; Project Notes</span>
-              <textarea name="message" class="field" placeholder="Tell us your raw materials (fresh grass, dry corn stalks, maize, wood logs), preferred trade term (FOB / CIF / DDP) and expected delivery window..." data-clarity-mask="true"></textarea>
-            </label>
-            <div class="full submit-row">
-              <button type="submit" data-clarity-mask="true" class="btn btn-pri">Send Factory Inquiry</button>
-              <span class="privacy-note">Direct to {SITE.email} · Never shared with third parties.</span>
-            </div>
-            <div class="full form-msg" data-form-msg role="alert" aria-live="polite"></div>
-          </div>
-        </form>
-      </div>
-
+      <InquiryForm source="contact" />
+    </div>
   </section>
 
   <section class="dist-band">
@@ -158,12 +90,6 @@ const waDirect = whatsappUrl(Astro.url.pathname);
   }
   .form-panel h2 { margin: 0 0 8px; font-size: 26px; font-weight: 800; }
   .form-intro { margin: 0 0 22px; font-size: 14px; color: var(--g6); line-height: 1.58; }
-
-  .f-wrap { display: flex; flex-direction: column; gap: 5px; }
-  .f-wrap span { font-size: 12.5px; font-weight: 700; color: var(--ink); }
-  .full-form textarea.field { height: 112px; }
-  .submit-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 6px; }
-  .privacy-note { font-size: 12px; color: var(--g5); }
 
   .side-col { display: flex; flex-direction: column; gap: 18px; }
   .side-card {

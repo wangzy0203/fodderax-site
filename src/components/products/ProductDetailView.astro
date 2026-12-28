@@ -1,4 +1,5 @@
 ---
+import InquiryForm from '../InquiryForm.astro';
 import MachineFilm from './MachineFilm.astro';
 import Books from '../Books.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -98,7 +99,7 @@ const seoDesc = (descriptions as Record<string, string>)[product.slug] || produc
   title={seoTitle}
   description={seoDesc}
   activeNav="products"
-  quoteContext={product.title}
+  quoteContext={product.fxCode+' '+product.title}
   ogImage={product.heroCaption ? product.hero : `/images/og/prod-${product.slug}.jpg`}
   preloadImage={gallery[0].src}
 >
@@ -167,7 +168,7 @@ const seoDesc = (descriptions as Record<string, string>)[product.slug] || produc
         </div>
 
         <div class="pd-actions">
-          <button type="button" class="btn btn-pri" data-open-quote data-product={product.title}>Get a Quote</button>
+          <button type="button" class="btn btn-pri" data-open-quote data-product={product.fxCode+' '+product.title}>Get a Quote</button>
           <a href={waHref} target="_blank" rel="noopener" class="btn btn-grn">WhatsApp</a>
           <a href="#specifications" class="btn">Compare models</a>
         </div>
@@ -428,22 +429,9 @@ const seoDesc = (descriptions as Record<string, string>)[product.slug] || produc
         <div class="kick">Direct Factory Quote</div>
         <h2>Inquire About {product.title}</h2>
         <p class="inq-sub">Tell us about your material, the amount you need to process and the power supply at your site.</p>
-        <form class="form-grid" action={SITE.inquiryAction} method="POST" data-inquiry-form>
-          <input type="hidden" name="lang" value="en" data-clarity-mask="true" />
-          <input type="text" name="website_url" data-clarity-mask="true" autocomplete="off" tabindex="-1" aria-hidden="true" class="fx-sr" />
-          <input data-clarity-mask="true" type="hidden" name="source" value={`product-${product.slug}`} />
-          <input type="text" name="name" class="field" placeholder="Name *" aria-label="Your name" required data-clarity-mask="true" />
-          <input type="email" name="email" class="field" placeholder="Email *" aria-label="Email address" required data-clarity-mask="true" />
-          <input type="text" name="whatsapp" class="field" placeholder="WhatsApp / Phone" aria-label="WhatsApp or phone number" data-clarity-mask="true" />
-          <input type="text" name="country" class="field" placeholder="Country &amp; Voltage" aria-label="Country and local voltage" data-clarity-mask="true" />
-          <input type="text" name="product" class="field full" value={`${product.title} (${product.series})`} aria-label="Selected machine" readonly data-clarity-mask="true" />
-          <textarea name="message" class="field full" placeholder="Target capacity (t/h), raw materials, electric / diesel / PTO preference..." aria-label="Target capacity, raw materials and power requirements" data-clarity-mask="true"></textarea>
-          <div class="full inq-acts">
-            <button type="submit" data-clarity-mask="true" class="btn btn-pri">Send Machine Inquiry</button>
-            <a href={waHref} target="_blank" rel="noopener" class="btn btn-grn">Chat on WhatsApp</a>
-          </div>
-          <div class="full form-msg" data-form-msg role="alert" aria-live="polite"></div>
-        </form>
+        <InquiryForm source="machine" product={product.fxCode+' '+product.title}>
+          <a slot="after" href={waHref} style="margin-top:12px" target="_blank" rel="noopener" class="btn btn-grn">Chat on WhatsApp</a>
+        </InquiryForm>
       </div>
     </div>
   </section>

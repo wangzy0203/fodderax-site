@@ -66,7 +66,7 @@ const seoDesc = clampDesc(article.excerpt, 154);
   title={seoTitle}
   description={seoDesc}
   activeNav="news"
-  quoteContext={recProd?.title || article.title}
+  quoteContext={recProd?.title || ''}
   ogImage={`/images/og/news-${article.slug}.jpg`}
   preloadImage={cover(article.cover)}
 >

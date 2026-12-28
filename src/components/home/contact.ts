@@ -1,11 +1,9 @@
-import { submitInquiry } from '../../scripts/inquiry';
 const drawer = document.querySelector<HTMLElement>('#mobileDrawer')!;
 const search = document.querySelector<HTMLElement>('#searchOverlay')!;
 const menu = document.querySelector<HTMLButtonElement>('[data-open-drawer]')!;
 const quote = document.querySelector<HTMLElement>('#quoteModal')!;
 const rail = document.querySelector<HTMLElement>('.rail')!;
 const contact = document.querySelector<HTMLElement>('#machine-finder')!;
-const notice = document.querySelector<HTMLElement>('#inquiry-status')!.dataset;
 let origin: HTMLElement | null = null;
 // Capture the trigger before a pointer click hides it or makes the page inert.
 document.addEventListener(
@@ -43,31 +41,6 @@ const modalObserver = new MutationObserver(() => {
 for (const layer of [drawer, quote, search])
   modalObserver.observe(layer, { attributes: true, attributeFilter: ['hidden'] });
 
-for (const form of document.querySelectorAll<HTMLFormElement>('[data-inquiry-form]')) {
-  const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
-  const msg = form.querySelector<HTMLElement>('[data-form-msg]')!;
-  const isQuote = quote.contains(form);
-  const invalid = () => {
-    msg.textContent = isQuote ? notice.quoteInvalid! : notice.invalid!;
-    msg.classList.add('err');
-  };
-  form.addEventListener('invalid', invalid, true);
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    if (submit.disabled) return;
-    const data = new FormData(form);
-    if (!['name', isQuote ? 'email' : 'contact'].every(key => String(data.get(key) ?? '').trim())) {
-      invalid();
-      return;
-    }
-
-    if (!await submitInquiry(form, data)) {
-      msg.textContent = notice.message!;
-      msg.classList.add('err');
-      msg.scrollIntoView({block:'nearest'});
-    }
-  });
-}
 const obstacles = document.querySelectorAll<HTMLElement>(
   'main :is(a,button:not(.rail),h2,h3,p,summary,figure,figcaption,.media,.jumpbar,.stage-head,dt,dd,select,video,.item,.plans,.splitter)',
 );
@@ -105,15 +78,3 @@ new ResizeObserver(schedule).observe(document.body);
 document.addEventListener('click', schedule);
 positionRail();
 export {};
-
-const selected = document.querySelector<HTMLSelectElement>('.contact select')!;
-const modalSelect = quote.querySelector<HTMLSelectElement>('select')!;
-modalSelect.addEventListener('change',sync);
-function sync() {
- const option = Array.from(selected.options).find(o=>o.value===modalSelect.value);
- if(option)selected.value=option.value;
-}
-document.addEventListener('click',event=>{
- const trigger=(event.target as Element).closest<HTMLElement>('[data-open-quote]');
- if(trigger?.dataset.product)queueMicrotask(sync);
-});

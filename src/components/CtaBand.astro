@@ -1,5 +1,5 @@
 ---
-import { SITE, PRODUCT_CATEGORIES, ALL_PRODUCTS } from '../data/site';
+import InquiryForm from './InquiryForm.astro';
 
 export interface Props {
   kicker?: string;
@@ -16,10 +16,10 @@ const {
 } = Astro.props;
 
 const PRESETS = [
-  { label: 'Request the PDF catalogue', product: 'Complete Feed / Forage Line', note: 'Please send the product catalogue in PDF format and the price list.' },
-  { label: 'Ask for Machine Price', product: 'Chaff Cutter', note: 'Please send FOB / CIF quotation and lead time.' },
-  { label: 'Book Video Factory Audit', product: 'Complete Feed / Forage Line', note: 'I would like to schedule a live WhatsApp video factory audit.' },
-  { label: 'Apply as Distributor', product: 'Distributor Partnership', note: 'Interested in becoming a regional Fodderax dealer/importer.' },
+  { label: 'Request the PDF catalogue', note: 'Please send the product catalogue in PDF format and the price list.' },
+  { label: 'Ask for Machine Price', note: 'Please send FOB / CIF quotation and lead time.' },
+  { label: 'Book Video Factory Audit', note: 'I would like to schedule a live WhatsApp video factory audit.' },
+  { label: 'Apply as Distributor', note: 'Interested in becoming a regional Fodderax dealer/importer.' },
 ];
 ---
 
@@ -34,7 +34,6 @@ const PRESETS = [
           <button
             type="button"
             class="preset-chip"
-            data-cta-preset-product={pr.product}
             data-cta-preset-note={pr.note}
           >
             + {pr.label}
@@ -48,65 +47,21 @@ const PRESETS = [
       </div>
     </div>
 
-    <form class="cta-form" action={SITE.inquiryAction} method="POST" data-inquiry-form>
-      <input type="hidden" name="lang" value="en" data-clarity-mask="true" />
-      <input type="text" name="website_url" data-clarity-mask="true" autocomplete="off" tabindex="-1" aria-hidden="true" class="fx-sr" />
-      <input data-clarity-mask="true" type="hidden" name="source" value="cta-band" />
-      <div class="form-grid">
-        <input type="text" name="name" class="field" placeholder="Name *" aria-label="Your name" required data-clarity-mask="true" />
-        <input type="text" name="contact" class="field" placeholder="Email / WhatsApp *" aria-label="Email or WhatsApp" required data-clarity-mask="true" />
-        <select name="product" class="field" aria-label="Product of interest" data-cta-product data-clarity-mask="true">
-          <option value="">Product of interest</option>
-          <optgroup label="4 Business Pillars &amp; Complete Lines">
-            {PRODUCT_CATEGORIES.map((c) => (
-              <option value={c.name} selected={defaultProduct === c.name}>{c.num} · {c.name}</option>
-            ))}
-            <option value="Complete Feed / Forage Line">Complete Feed / Forage Line</option>
-            <option value="Distributor Partnership">Distributor Partnership</option>
-          </optgroup>
-          <optgroup label="Core FX Machines">
-            {ALL_PRODUCTS.filter((p) => !p.isAuxiliary).map((p) => (
-              <option value={`${p.fxCode} ${p.name}`} selected={defaultProduct === p.name || defaultProduct === `${p.fxCode} ${p.name}`}>
-                {p.fxCode} · {p.name}
-              </option>
-            ))}
-          </optgroup>
-          <optgroup label="Feed-Line Auxiliaries">
-            {ALL_PRODUCTS.filter((p) => p.isAuxiliary).map((p) => (
-              <option value={`${p.fxCode} ${p.name}`} selected={defaultProduct === p.name || defaultProduct === `${p.fxCode} ${p.name}`}>
-                {p.fxCode} · {p.name}
-              </option>
-            ))}
-          </optgroup>
-        </select>
-        <input type="text" name="country" class="field" placeholder="Country &amp; Voltage" aria-label="Country and local voltage" data-clarity-mask="true" />
-        <input type="text" name="message" class="field full" placeholder="Short note (optional): herd size, raw material, or click a quick tag on the left" aria-label="Additional requirements" data-cta-note data-clarity-mask="true" />
-        <div class="full cta-submit-row">
-          <button type="submit" data-clarity-mask="true" class="btn btn-grn">Send Inquiry</button>
-          <span class="cta-note">Your contact details are never shared with third parties.</span>
-        </div>
-        <div class="full form-msg cta-msg" data-form-msg role="alert" aria-live="polite"></div>
-      </div>
-    </form>
+    <InquiryForm class="cta-form" source="cta-band" product={defaultProduct} />
   </div>
 </section>
 
 <script>
   (() => {
     document.querySelectorAll('.cta-band').forEach((band) => {
-      const prodSel = band.querySelector('[data-cta-product]');
-      const noteInput = band.querySelector('[data-cta-note]');
-      const chips = band.querySelectorAll('[data-cta-preset-product]');
+      const noteInput = band.querySelector('textarea[name=message]');
+      const chips = band.querySelectorAll('[data-cta-preset-note]');
       chips.forEach((chip) => {
         chip.addEventListener('click', () => {
           chips.forEach((c) => c.classList.remove('on'));
           chip.classList.add('on');
-          if (prodSel instanceof HTMLSelectElement) {
-            const p = chip.getAttribute('data-cta-preset-product') || '';
-            if (p) prodSel.value = p;
-          }
-          if (noteInput instanceof HTMLInputElement) {
-            noteInput.value = chip.getAttribute('data-cta-preset-note') || '';
+          if (noteInput instanceof HTMLTextAreaElement && (!noteInput.value || noteInput.value===noteInput.dataset.preset)) {
+            noteInput.value = noteInput.dataset.preset = chip.getAttribute('data-cta-preset-note') || '';
           }
           const nameInput = band.querySelector('input[name="name"]');
           if (nameInput instanceof HTMLInputElement) nameInput.focus();
@@ -172,27 +127,6 @@ const PRESETS = [
     margin-top: 16px;
     font-size: 12.5px;
     color: #DCE6F2;
-  }
-  .cta-form .field {
-    border-color: rgba(255, 255, 255, 0.25);
-    background: rgba(255, 255, 255, 0.97);
-  }
-  .cta-submit-row {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    flex-wrap: wrap;
-    margin-top: 2px;
-  }
-  .cta-note {
-    font-size: 12px;
-    color: #B7C9DF;
-  }
-  .cta-msg.ok {
-    color: #96E6A6;
-  }
-  .cta-msg.err {
-    color: #FECACA;
   }
   @media (max-width: 960px) {
     .cta-inner {

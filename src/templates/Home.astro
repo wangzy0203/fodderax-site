@@ -1,4 +1,5 @@
 ---
+import InquiryForm from '../components/InquiryForm.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import Mill from '../components/home/Mill.astro';
 import Applications from '../components/home/Applications.astro';
@@ -23,7 +24,7 @@ const home=flagship(locale);
 const {content,ui,href,rtl}=home;
 const {serviceAndDelivery:service,technicalGuides:guides,inquiry,controls,dualBusiness:business}=content;
 const {desktopRail:rail}=content.floatingInquiry;
-const {form,directContact:direct}=inquiry;
+const {directContact:direct}=inquiry;
 const gallery=['about','pellet','tmr'] as const;
 const more=business.otherScenarios;
 const ExplainerVideoShowcase=import.meta.env.EXPLAINER_BASE
@@ -116,41 +117,7 @@ const ExplainerVideoShowcase=import.meta.env.EXPLAINER_BASE
           <small>{direct.location} · <Phrase value={direct.hours} {rtl}/></small>
         </div>
       </div>
-      <form action={SITE.inquiryAction} method="POST" data-inquiry-form class="inquiry"
-        data-thanks={c.link('thanks')} data-validation={form.validationError} data-unsent={form.unsentNotice}>
-        <input type="hidden" name="lang" value={locale} data-clarity-mask="true"/>
-        <input type="hidden" name="source" value="cta-band" data-clarity-mask="true"/>
-        <input type="hidden" name="page_key" value="home" data-clarity-mask="true"/>
-        <input type="text" name="website_url" data-clarity-mask="true" autocomplete="off" tabindex="-1" aria-hidden="true" class="fx-sr"/>
-        <div class="form-fields">
-          <label>{form.name.label}
-            <input type="text" name="name" required dir="auto" maxlength="120" autocomplete="name" placeholder={form.name.placeholder} aria-label={form.name.ariaLabel} data-clarity-mask="true"/>
-          </label>
-          <label>{form.contact.label}
-            <input type="text" name="contact" dir="auto" required maxlength="160" placeholder={form.contact.placeholder} aria-label={form.contact.ariaLabel} data-clarity-mask="true"/>
-          </label>
-          <label class="wide">{form.product.label}
-            <select name="product" aria-label={form.product.ariaLabel} data-clarity-mask="true">
-              <option value="">{form.product.placeholder}</option>
-              <optgroup label={inquiry.quickTopicsAriaLabel}>
-                {inquiry.quickTopics.map(t=><option value={t.label} data-note={t.note}>{t.label}</option>)}
-              </optgroup>
-              <optgroup label={content.products.heading}>
-                {content.products.items.map(m=><option value={m.fxCode}>{m.name}</option>)}
-              </optgroup>
-            </select>
-          </label>
-          <label class="wide">{form.countryVoltage.label}
-            <input type="text" name="power" dir="auto" maxlength="120" placeholder={form.countryVoltage.placeholder} aria-label={form.countryVoltage.ariaLabel} data-clarity-mask="true"/>
-          </label>
-          <label class="wide">{form.message.label}
-            <textarea name="message" dir="auto" maxlength="3000" rows="4" placeholder={form.message.placeholder} aria-label={form.message.ariaLabel} data-clarity-mask="true"></textarea>
-          </label>
-        </div>
-        <button type="submit" data-clarity-mask="true" class="cta">{form.submitLabel}</button>
-        <small>{form.privacyNote}</small>
-        <div class="err" data-form-msg role="alert" aria-live="polite"></div>
-      </form>
+      <InquiryForm {locale} source="home" class="inquiry" />
     </div>
     <nav class="resources" aria-label={inquiry.resourcesAriaLabel}>
       <a href={SITE.cataloguePdf} download hreflang="en" title={controls.downloadPdf}><Phrase value={ui.index.pdfCatalogue} {rtl}/></a>

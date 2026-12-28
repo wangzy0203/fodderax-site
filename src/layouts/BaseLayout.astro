@@ -171,7 +171,7 @@ import LanguageHint from '../components/core/LanguageHint.astro';
     </main>
     <Footer home={activeNav==='home'} />
     {!hideFloating && <FloatingActions quoteContext={quoteContext} mobileOnly={activeNav === 'home'} />}
-    <QuoteModal home={activeNav==='home'} />
+    <QuoteModal product={quoteContext} home={activeNav==='home'} />
 
     <script>
       (() => {

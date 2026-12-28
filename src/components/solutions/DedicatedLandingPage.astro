@@ -1,4 +1,5 @@
 ---
+import InquiryForm from '../InquiryForm.astro';
 import Resources from '../Resources.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CtaBand from '../CtaBand.astro';
@@ -312,42 +313,11 @@ const faqLd = {
           <h2>{p.form.headTitle}</h2>
           <p>{p.form.headSub}</p>
         </div>
-        <form action={SITE.inquiryAction} method="POST" data-dl-form class="dl-form">
-          <input type="hidden" name="lang" value="en" data-clarity-mask="true" />
-          <input data-clarity-mask="true" type="hidden" name="source" value={p.form.source} />
-          <input data-clarity-mask="true" type="hidden" name="product" value={p.form.defaultProduct} />
-          <input data-clarity-mask="true" type="hidden" data-dl-default-prod value={p.form.defaultProduct} />
-          <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" data-clarity-mask="true" />
-
-          <div class="dl-fields">
-            <input type="text" name="name" class="field" placeholder="Your Name *" aria-label="Your name" required data-clarity-mask="true" />
-            <input type="text" name="contact" class="field" placeholder="WhatsApp Number or Email *" aria-label="WhatsApp number or email" required data-clarity-mask="true" />
-            <input type="text" name="country" class="field" placeholder="Country &amp; Nearest Port *" aria-label="Country and nearest port" required data-clarity-mask="true" />
-            <select name="capacity" id="dlTierSelect" class="field" aria-label="Target equipment or capacity" data-clarity-mask="true">
-              <option value={p.form.defaultProduct}>{p.form.capacityPlaceholder}</option>
-              {p.form.capacityOptions.map((opt) => (
-                <option value={opt}>{opt}</option>
-              ))}
-            </select>
-            <select name="power" class="field" aria-label="Local power voltage and frequency" data-clarity-mask="true">
-              {p.form.powerOptions.map((opt, idx) => (
-                <option value={opt} selected={idx === 0}>{opt}</option>
-              ))}
-            </select>
-            <textarea
-              name="message"
-              class="field"
-              placeholder={p.form.messagePlaceholder}
-              aria-label="Optional herd scale, raw materials or workshop requirements" data-clarity-mask="true"
-            ></textarea>
-            <button type="submit" data-clarity-mask="true" class="btn btn-grn btn-block dl-submit">Send Free Quote Request →</button>
-            <div class="form-msg" data-form-msg role="alert" aria-live="polite"></div>
-            <div class="dl-or">
-              Prefer direct chat? <a href={waHref} target="_blank" rel="noopener">WhatsApp {SITE.whatsappDisplay}</a>
-            </div>
-            <p class="dl-form-trust">No minimum order · Factory quote based on your configuration</p>
+        <InquiryForm source="line" product={p.form.defaultProduct} class="dl-form">
+          <div slot="after" class="dl-or">
+            Prefer direct chat? <a href={waHref} target="_blank" rel="noopener">WhatsApp {SITE.whatsappDisplay}</a>
           </div>
-        </form>
+        </InquiryForm>
       </div>
     </div>
   </section>
@@ -524,57 +494,6 @@ const faqLd = {
   />
 </BaseLayout>
 
-<script>
-  import { submitInquiry } from '../../scripts/inquiry';
-  (() => {
-    const tierSel = document.getElementById('dlTierSelect');
-    document.querySelectorAll('[data-pick-tier]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const val = btn.getAttribute('data-pick-tier') || '';
-        if (tierSel instanceof HTMLSelectElement && val) {
-          if (![...tierSel.options].some(opt => opt.value===val)) tierSel.add(new Option(val,val));
-          tierSel.value = val;
-        }
-        document.getElementById('quote-top')?.scrollIntoView({ behavior: 'smooth' });
-        const nameInput = document.querySelector('[data-dl-form] input[name="name"]');
-        if (nameInput instanceof HTMLInputElement) {
-          setTimeout(() => nameInput.focus(), 350);
-        }
-      });
-    });
-
-    const form = document.querySelector('[data-dl-form]');
-    form?.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!(form instanceof HTMLFormElement)) return;
-      const msgEl = form.querySelector('[data-form-msg]');
-      const data = new FormData(form);
-      const name = String(data.get('name') || '').trim();
-      const contact = String(data.get('contact') || '').trim();
-      if (!name || !contact) {
-        if (msgEl) {
-          msgEl.textContent = 'Please enter your name and WhatsApp or Email.';
-          msgEl.className = 'form-msg err';
-          msgEl.scrollIntoView({block:'nearest'});
-        }
-        return;
-      }
-
-      const cap = String(data.get('capacity') || '').trim();
-      const fallbackProd =
-        (form.querySelector('[data-dl-default-prod]') as HTMLInputElement | null)?.value || 'Feed & Forage Machinery';
-      const prodVal = cap || fallbackProd;
-      data.set('product', prodVal);
-
-      if (await submitInquiry(form, data)) return;
-      if (msgEl) {
-        msgEl.textContent = "Your message was not sent. Please contact us on WhatsApp at +86 175 0399 6333 or email sales@fodderax.com.";
-        msgEl.className = 'form-msg err';
-        msgEl.scrollIntoView({block:'nearest'});
-      }
-    });
-  })();
-</script>
 
 <style>
   .dl-hero {

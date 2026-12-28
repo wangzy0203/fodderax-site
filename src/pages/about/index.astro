@@ -143,7 +143,7 @@ const filters = ["All", "Workshop Floor Overview", "Ring-Die Pellet Mill", "Show
 });
 ---
 <BaseLayout pageClass="t4 page-A" title={title} description={description}
-  activeNav="about" quoteContext="Factory Audit / Company Inquiry">
+  activeNav="about">
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(about)} />
     <script type="application/ld+json" set:html={JSON.stringify(breadcrumb)} />
@@ -319,7 +319,7 @@ const filters = ["All", "Workshop Floor Overview", "Ring-Die Pellet Mill", "Show
           </div>
           <div class="visit-actions">
             <a href={waAudit} target="_blank" rel="noopener" class="btn btn-grn">Book WhatsApp Video Audit</a>
-            <button type="button" class="btn btn-pri" data-open-quote data-product="Factory Visit / Inspection">Schedule In-Person Visit</button>
+            <button type="button" class="btn btn-pri" data-open-quote>Schedule In-Person Visit</button>
             <a href="#downloads" class="btn">Downloads &amp; Docs</a>
           </div>
         </div>
@@ -363,7 +363,7 @@ const filters = ["All", "Workshop Floor Overview", "Ring-Die Pellet Mill", "Show
             <p>Send your serial number and a short video via WhatsApp. We respond to reports of standard faults within 48 hours.</p>
           </div>
         </div>
-        <button type="button" class="btn btn-pri" data-open-quote data-product="Spare Parts Order">
+        <button type="button" class="btn btn-pri" data-open-quote>
           Order Replacement Spare Parts
         </button>
       </div>
@@ -421,7 +421,7 @@ const filters = ["All", "Workshop Floor Overview", "Ring-Die Pellet Mill", "Show
           <span class="dl-type">By Serial / Model</span>
           <h3>Operation Manuals &amp; Wiring</h3>
           <p>Need an English manual, belt chart or wiring diagram for your Fodderax unit? Request by model number.</p>
-          <button type="button" class="btn btn-sm" data-open-quote data-product="Operation Manual Request">Request Manual</button>
+          <button type="button" class="btn btn-sm" data-open-quote>Request Manual</button>
         </div>
       </div>
     </div>

@@ -1,4 +1,5 @@
 ---
+import InquiryForm from '../../components/InquiryForm.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SITE, whatsappUrl } from '../../data/site';
 import { imgSize } from '../../utils/img';
@@ -20,7 +21,7 @@ const FAQS = [
 const waHref = whatsappUrl(Astro.url.pathname);
 ---
 
-<BaseLayout pageClass="t6 page-L" title="FX-CC Chaff Cutter — Factory Direct Price | Fodderax" description="Factory-direct 0.4–6.0 t/h chaff cutters for cattle, dairy and sheep farms. Electric, diesel or PTO drive. Request FOB or CIF pricing for your configuration." noindex activeNav="products"
+<BaseLayout pageClass="t6 page-L" title="FX-CC Chaff Cutter — Factory Direct Price | Fodderax" description="Factory-direct 0.4–6.0 t/h chaff cutters for cattle, dairy and sheep farms. Electric, diesel or PTO drive. Request FOB or CIF pricing for your configuration." noindex activeNav="products" quoteContext="FX-CC Chaff Cutter"
   ogImage="/images/og/prod-chaff-cutter.jpg" preloadImage="/images/products/p01-chaff-hero.webp">
     <section class="v-frame v-hero">
       <div>
@@ -37,35 +38,11 @@ const waHref = whatsappUrl(Astro.url.pathname);
     <section class="v-inline" id="quote-top">
       <div class="v-frame">
         <h2>Request a Factory Quote</h2>
-          <form action={SITE.inquiryAction} method="POST" data-lp-form class="lp-form">
-            <input type="hidden" name="lang" value="en" data-clarity-mask="true" />
-            <input data-clarity-mask="true" type="hidden" name="source" value="lp-chaff-cutter" />
-            <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" data-clarity-mask="true" />
-            <div class="lp-fields">
-              <input type="text" name="name" class="field" placeholder="Your Name *" aria-label="Your name" required data-clarity-mask="true" />
-              <input type="text" name="contact" class="field" placeholder="WhatsApp Number or Email *" aria-label="WhatsApp number or email" required data-clarity-mask="true" />
-              <input type="text" name="country" class="field" placeholder="Country &amp; Nearest Port *" aria-label="Country and nearest port" required data-clarity-mask="true" />
-              <select name="product" id="lpModelSelect" class="field" aria-label="Model tier" data-clarity-mask="true">
-                <option value="FX-CC Chaff Cutter (Need Sizing Help)">Select Capacity Tier (or Ask Engineer)</option>
-                <option value="FX-CC04 (0.4–0.8 t/h)">FX-CC04 (0.4–0.8 t/h)</option>
-                <option value="FX-CC12 (1.2–1.8 t/h)">FX-CC12 (1.2–1.8 t/h)</option>
-                <option value="FX-CC25 (2.5–3.5 t/h)">FX-CC25 (2.5–3.5 t/h)</option>
-                <option value="FX-CC45 (4.5–6.0 t/h)">FX-CC45 (4.5–6.0 t/h)</option>
-                <option value="FX-CC Container Dealer Batch">Container Wholesale / Dealer Batch</option>
-              </select>
-              <select name="power" class="field" aria-label="Power option" data-clarity-mask="true">
-                <option value="Electric Motor (220-415V)">Power: Electric Motor (220–415 V)</option>
-                <option value="Diesel Engine">Power: Diesel Engine</option>
-                <option value="Tractor PTO">Power: Tractor PTO</option>
-              </select>
-              <textarea name="message" class="field" placeholder="Optional: herd size, raw crop (Napier grass / corn stalks) or spare blade request..." aria-label="Optional herd size or crop requirements" data-clarity-mask="true"></textarea>
-              <button type="submit" data-clarity-mask="true" class="btn btn-grn btn-block lp-submit">Get Factory Quote &amp; Video →</button>
-              <div class="form-msg" data-form-msg role="alert" aria-live="polite"></div>
-              <div class="lp-or">
-                Prefer instant chat? <a href={waHref} target="_blank" rel="noopener">WhatsApp {SITE.whatsappDisplay}</a>
-              </div>
+          <InquiryForm source="lp" class="lp-form" product="FX-CC Chaff Cutter">
+            <div slot="after" class="lp-or">
+              Prefer instant chat? <a href={waHref} target="_blank" rel="noopener">WhatsApp {SITE.whatsappDisplay}</a>
             </div>
-          </form>
+          </InquiryForm>
       </div>
     </section>
 
@@ -173,45 +150,7 @@ const waHref = whatsappUrl(Astro.url.pathname);
     </section>
 
 </BaseLayout>
-    <script>
-      import { submitInquiry } from '../../scripts/inquiry';
-      (() => {
-        const modelSel = document.getElementById('lpModelSelect');
-        document.querySelectorAll('[data-pick-tier]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const val = btn.getAttribute('data-pick-tier') || '';
-            if (modelSel instanceof HTMLSelectElement && val) modelSel.value = val;
-            document.getElementById('quote-top')?.scrollIntoView({ behavior: 'smooth' });
-            const nameInput = document.querySelector('[data-lp-form] input[name="name"]');
-            if (nameInput instanceof HTMLInputElement) setTimeout(() => nameInput.focus(), 350);
-          });
-        });
 
-        const form = document.querySelector('[data-lp-form]');
-        form?.addEventListener('submit', async (e) => {
-          e.preventDefault();
-          if (!(form instanceof HTMLFormElement)) return;
-          const msgEl = form.querySelector('[data-form-msg]');
-          const data = new FormData(form);
-          const name = String(data.get('name') || '').trim();
-          const contact = String(data.get('contact') || '').trim();
-          if (!name || !contact) {
-            if (msgEl) {
-              msgEl.textContent = 'Please fill in your name and WhatsApp / Email.';
-              msgEl.className = 'form-msg err';
-              msgEl.scrollIntoView({block:'nearest'});
-            }
-            return;
-          }
-          if (await submitInquiry(form, data)) return;
-          if (msgEl) {
-            msgEl.textContent = "Your message was not sent. Please contact us on WhatsApp at +86 175 0399 6333 or email sales@fodderax.com.";
-            msgEl.className = 'form-msg err';
-            msgEl.scrollIntoView({block:'nearest'});
-          }
-        });
-      })();
-    </script>
 
     <style>
       .lp-header {

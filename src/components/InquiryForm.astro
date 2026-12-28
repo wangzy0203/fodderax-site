@@ -1,0 +1,126 @@
+---
+import { contacts } from '../data/contacts';
+import { groups, type Locale } from '../data/routes';
+import copy from '../data/inquiry.json';
+
+interface Props {
+  locale?: Locale;
+  source: string;
+  product?: string;
+  class?: string;
+}
+const { locale = 'en', source, product = '' } = Astro.props;
+const t = copy[locale];
+const hintId = 'contact-hint-' + source;
+const path = Astro.url.pathname;
+---
+<form method="post" action={contacts.action} novalidate class:list={['fx-form', Astro.props.class]}
+  data-inquiry-form data-source={source} data-path={path} data-thanks={groups.thanks[locale]}
+  data-clarity-mask="true" data-validation={t.validation_error} data-unsent={t.unsent_notice}
+  data-fast={t.fast_submit_retry} data-rate={t.rate_limit_error}>
+  <slot />
+  <input type="hidden" name="page_url" value={new URL(path, Astro.site).href} data-clarity-mask="true" />
+  <input type="hidden" name="page_lang" value={locale} data-clarity-mask="true" />
+  <input type="hidden" name="inferred_product" value={product} data-clarity-mask="true" />
+  <input type="hidden" name="form_loaded_at" data-clarity-mask="true" />
+  <input type="hidden" name="website_url" value="" autocomplete="off" tabindex="-1" data-clarity-mask="true" />
+  <div class="fx-fields">
+    <label>{t.name_label}
+      <input type="text" name="name" autocomplete="name" maxlength="120" dir="auto"
+        placeholder={t.name_placeholder} data-clarity-mask="true" />
+    </label>
+    <div class="fx-pair">
+      <label>{t.email_label}
+        <input type="email" name="email" autocomplete="email" maxlength="254" dir="ltr"
+          placeholder={t.email_placeholder} aria-describedby={hintId} data-clarity-mask="true" />
+      </label>
+      <label>{t.whatsapp_label}
+        <input type="tel" name="whatsapp" autocomplete="tel" maxlength="80" dir="ltr"
+          placeholder={t.whatsapp_placeholder} aria-describedby={hintId} data-clarity-mask="true" />
+      </label>
+      <span id={hintId} class="fx-help">{t.contact_hint}</span>
+    </div>
+    <label>{t.message_label}
+      <textarea name="message" rows="4" dir="auto" maxlength="3000"
+        placeholder={t.message_placeholder} data-clarity-mask="true"></textarea>
+    </label>
+    <button type="submit" data-clarity-mask="true" data-ready={t.submit_button}
+      data-sending={t.submitting_button}>{t.submit_button}</button>
+    <span class="fx-help">{t.privacy_note}</span>
+    <div role="alert" data-form-msg></div>
+  </div>
+  <slot name="after" />
+</form>
+
+<script>
+  import '../scripts/inquiry';
+</script>
+
+<style>
+  form.fx-form {
+    display: block;
+    min-width: 0;
+    container-type: inline-size;
+    color: #103351;
+    --help: #455f76;
+  }
+  .fx-form.cta-form {color:white; --help:#daebf9}
+  .fx-form.inquiry:not([data-source="home"]) .fx-fields {margin-top:20px}
+  .fx-fields, .fx-pair {display:grid; gap:16px; grid-template-columns:minmax(0,1fr)}
+  .fx-pair {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;align-items:end}
+  .fx-fields label {display:grid;min-width:0;gap:6px;font-size:15px;font-weight:670;line-height:1.45}
+  .fx-fields :is(input,textarea) {
+    box-sizing:border-box;
+    width:100%;
+    min-width:0;
+    margin:0;
+    border:1px solid #b9c9d6;
+    border-radius:5px;
+    background:white;
+    color:#102d4a;
+    font:inherit;
+    font-size:16px;
+    font-weight:450;
+    line-height:1.5;
+    padding:10px 12px;
+    scroll-margin-block:96px;
+  }
+  .fx-fields :is(input,textarea)::placeholder {color:#5a7083;opacity:1}
+  .fx-fields :is(input,textarea):focus {outline:2px solid #167535;outline-offset:1px}
+  .fx-fields textarea {resize:vertical;min-height:118px}
+  .fx-fields [aria-invalid=true] {border-color:#b3262c}
+  .fx-fields :lang(ar):placeholder-shown {text-align:right;direction:rtl}
+  .fx-fields :lang(ar)[name=email]::placeholder {direction:ltr}
+  .fx-fields .fx-help {grid-column:1/-1;font-size:14px;font-weight:500;color:var(--help);line-height:1.5}
+  .fx-fields button {
+    justify-self:start;
+    min-height:48px;
+    border:0;
+    border-radius:5px;
+    padding:11px 25px;
+    font:inherit;
+    font-weight:720;
+    line-height:1.5;
+    color:white;
+    background:#177237;
+    cursor:pointer;
+  }
+  .fx-fields button:hover {background:#12592b}
+  .fx-fields button:disabled {cursor:progress;opacity:.75}
+  .fx-fields button + .fx-help {margin-top:-6px}
+  [data-form-msg] {font-size:15px;line-height:1.5;font-weight:600;color:#932029;background:#fff0ed;
+    border-radius:4px;padding:10px 12px;overflow-wrap:anywhere;scroll-margin-block:96px}
+  [data-form-msg]:empty {display:none}
+  @media (max-width: 560px) {
+    .fx-form[data-source="modal"] :global(p) {font-size:15px;line-height:1.5}
+    .fx-form.inquiry[data-source="modal"] .fx-fields {margin-top:14px}
+  }
+  @container (max-width: 432px) {
+    .fx-pair {grid-template-columns:minmax(0,1fr);row-gap:12px}
+    .fx-fields {gap:13px}
+    .fx-form[data-source="modal"] :is(.fx-fields,.fx-pair) {row-gap:10px}
+    .fx-form[data-source="modal"] textarea {height:98px;min-height:98px}
+    .fx-fields button {width:100%}
+    .fx-fields textarea {height:118px}
+  }
+</style>

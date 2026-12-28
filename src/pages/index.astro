@@ -1,4 +1,5 @@
 ---
+import InquiryForm from '../components/InquiryForm.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Mill from '../components/home/Mill.astro';
 import Applications from '../components/home/Applications.astro';
@@ -17,8 +18,7 @@ const websiteSchema = {
 };
 const {inquiry, floatingInquiry:{desktopRail:{quote}}}=content;
 const {serviceAndDelivery:service,technicalGuides:guides}=content;
-const {form,directContact}=inquiry;
-const unsent=form.unsentNotice;
+const {directContact}=inquiry;
 ---
 <BaseLayout
   title="Fodderax — Feed Pellet Lines, TMR &amp; Forage Machinery"
@@ -53,21 +53,7 @@ const unsent=form.unsentNotice;
           <a href={directContact.emailHref}>{directContact.email}</a>
         </div>
       </div>
-      <form action={SITE.inquiryAction} method="POST" data-inquiry-form>
-        <input type="hidden" name="lang" value="en" data-clarity-mask="true" />
-        <input type="text" name="website_url" data-clarity-mask="true" autocomplete="off" tabindex="-1" aria-hidden="true" class="fx-sr" />
-        <input data-clarity-mask="true" type="hidden" name="source" value="cta-band" />
-        <input type="text" name="name" autocomplete="name" class="field" placeholder={form.name.placeholder} aria-label={form.name.ariaLabel} required data-clarity-mask="true" />
-        <input type="text" name="contact" class="field" placeholder={form.contact.placeholder} aria-label={form.contact.ariaLabel} required data-clarity-mask="true" />
-        <select class="field" name="product" aria-label={form.product.ariaLabel} data-clarity-mask="true">
-          <option value="">{form.product.placeholder}</option>
-          {inquiry.quickTopics.map(t=><option value={t.productValue}>{t.label}</option>)}
-          {content.products.items.map(m=><option value={m.fxCode}>{m.name}</option>)}
-        </select>
-        <textarea name="message" rows="3" class="field" placeholder={form.message.placeholder} aria-label={form.message.ariaLabel} data-clarity-mask="true"></textarea>
-        <button type="submit" data-clarity-mask="true" class="btn btn-pri">{form.submitLabel}</button>
-        <div class="form-msg" data-form-msg role="alert" aria-live="polite"></div>
-      </form>
+      <InquiryForm source="home" />
     </div>
     <nav class="resources" aria-label={inquiry.resourcesAriaLabel}>
       <a href={SITE.cataloguePdf} download>PDF Catalogue</a>
@@ -81,7 +67,6 @@ const unsent=form.unsentNotice;
     {quote.label}
   </button>
   </aside>
-  <span hidden id="inquiry-status" data-message={unsent} data-invalid={form.validationError} data-quote-invalid={content.quoteModal.validationError}></span>
 </BaseLayout>
 <script>
   import '../components/home/contact';

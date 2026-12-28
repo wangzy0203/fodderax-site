@@ -1,39 +1,16 @@
 ---
 import Text from './Text.astro';
-import { contacts } from '../../data/contacts';
-import { subject, machineFor, products } from '../../data/core';
+import InquiryForm from '../InquiryForm.astro';
+import { subject } from '../../data/core';
 import type { Context } from '../../i18n/resolve';
 import type { Home } from '../home/flagship';
-import Phrase from '../home/Phrase.astro';
 interface Props {c:Context;modal?:boolean;home?:Home}
 const {c,modal=false,home}=Astro.props;
 const dialog=home?.content.quoteModal;
-const inputs:Record<string,{placeholder:string;ariaLabel:string}|undefined>=dialog?{
- name:dialog.fields.name,contact:home!.content.inquiry.form.contact,
- country:dialog.fields.country,product:dialog.fields.product,whatsapp:dialog.fields.whatsapp
-}:{};
-const slug=machineFor(c.page);
-const fields=dialog?['name','contact','country','whatsapp','product','capacity']:['name','contact','country','power','product','capacity'];
-const hidden={lang:c.locale,source:modal?'modal':c.page==='contact'?'contact':'page',page_key:c.page,slug:slug || '',model:slug?products[slug].code:'',tier:''};
 const heading=modal?'shared.modal.heading':c.page==='contact'?'inquiry.h2':'shared.form.heading';
 ---
-<form method="post" action={contacts.action} class="inquiry" data-thanks={c.link('thanks')}
- data-validation={dialog?.validationError??c.text('shared.form.validationError')} data-unsent={dialog?.unsentNotice??c.text('shared.form.unsentNotice')}>
+<InquiryForm locale={c.locale} class="inquiry" product={subject(c)}
+ source={modal?'modal':c.page==='contact'?'contact':'page'}>
  <h2 id={modal?'quote-title':'request-title'}>{dialog?dialog.heading:<Text c={c} k={heading}/>}</h2>
  {modal && <p>{dialog?dialog.subheading:<Text c={c} k="shared.modal.intro"/>}</p>}
- {Object.entries(hidden).map(([name,value])=><input type="hidden" {name} {value} data-clarity-mask="true"/>)}
- <input class="fx-sr" type="text" name="website_url" tabindex="-1" autocomplete="off" aria-hidden="true" data-clarity-mask="true"/>
- <div class="form-fields">
-  {fields.map((name,i)=><label>{name==='whatsapp'?dialog?.fields.whatsapp.ariaLabel:<Text c={c} k={'shared.form.'+name}/>}
-   <input type="text" name={name} placeholder={inputs[name]?.placeholder} aria-label={inputs[name]?.ariaLabel} data-clarity-mask="true" required={i<2}
-    autocomplete={i===0?'name':undefined} dir={name==='contact'?'ltr':'auto'} maxlength={[120,160,120,120,180,160][i]}
-    value={name==='product'?subject(c):undefined}/>
-  </label>)}
-  <label class="wide"><Text c={c} k="shared.form.message"/>
-   <textarea rows={modal?3:4} name="message" data-clarity-mask="true" dir="auto" maxlength="3000" {...(dialog?{placeholder:dialog.fields.message.placeholder,'aria-label':dialog.fields.message.ariaLabel}:c.attr('shared.form.placeholder','placeholder'))}></textarea>
-  </label>
- </div>
- <button type="submit" data-clarity-mask="true" class="cta">{dialog?dialog.submitLabel:<Text c={c} k={modal?'shared.modal.submit':'shared.form.submit'}/>}</button>
- <small>{dialog?<Phrase value={dialog.hint} rtl={home?.rtl}/>:<Text c={c} k="shared.form.privacy"/>}</small>
- <div role="alert" data-form-msg class="err"></div>
-</form>
+</InquiryForm>

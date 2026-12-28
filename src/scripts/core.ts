@@ -1,10 +1,10 @@
-import { submitInquiry } from './inquiry';
-import { showFeedback } from '../i18n/inline';
 const root=document.documentElement;
 const menu=document.querySelector<HTMLButtonElement>('.burger')!;
 const drawer=document.querySelector<HTMLDialogElement>('#mobileDrawer')!;
 const quote=document.querySelector<HTMLDialogElement>('#quote')!;
 const quoteForm=quote.querySelector<HTMLFormElement>('form')!;
+const inferred=quoteForm.querySelector<HTMLInputElement>('[name=inferred_product]')!;
+const pageProduct=inferred.value;
 const bar=document.querySelector<HTMLElement>('.mobile-bar')!;
 new ResizeObserver(()=>root.style.setProperty('--rail',bar.getBoundingClientRect().height+'px')).observe(bar);
 menu.onclick=()=>{drawer.showModal();menu.setAttribute('aria-expanded','true')};
@@ -20,34 +20,13 @@ for(const dialog of [drawer,quote]){
 }
 document.querySelectorAll<HTMLButtonElement>('[data-quote]').forEach(button=>button.onclick=()=>{
   if(drawer.open)drawer.close();
-  const {quote:source='',product='',slug='',model='',tier=''}=button.dataset;
+  const {product='',model='',tier=''}=button.dataset;
   const subject=model&&!product.startsWith(model)?model+' · '+product:product;
-  for(const [name,value] of Object.entries({source,slug,model,tier,product:subject,capacity:tier}))
-    (quoteForm.elements.namedItem(name) as HTMLInputElement).value=value;
-  const note = quoteForm.querySelector<HTMLTextAreaElement>('[name=message]');
-  if (note && (!note.value || note.value===note.dataset.preset)) {
-    note.value = note.dataset.preset = button.dataset.note || '';
-  }
+  inferred.value=[subject||pageProduct,tier].filter(Boolean).join(' · ');
   quoteForm.querySelector<HTMLElement>('[data-form-msg]')!.textContent='';
   quote.showModal();
   quote.scrollTop=0;
   quoteForm.querySelector<HTMLInputElement>('[name=name]')!.focus({preventScroll:true});
-});
-document.querySelectorAll<HTMLFormElement>('form.inquiry').forEach(form=>{
-  const error=form.querySelector<HTMLElement>('[data-form-msg]')!;
-  const button=form.querySelector<HTMLButtonElement>('[type=submit]')!;
-  function invalid(){showFeedback(error,form.dataset.validation!)}
-  form.addEventListener('invalid',invalid,true);
-  form.addEventListener('submit',async e=>{
-    e.preventDefault();
-    if(button.disabled)return;
-    const data=new FormData(form);
-    if(!['name','contact'].every(k=>String(data.get(k)||'').trim()))return invalid();
-    if (!await submitInquiry(form,data)) {
-      showFeedback(error,form.dataset.unsent!);
-      error.scrollIntoView({block:'nearest'});
-    }
-  });
 });
 document.querySelectorAll<HTMLElement>('[data-gallery]').forEach(group=>{
   const buttons=[...group.querySelectorAll<HTMLButtonElement>('[data-slide]')];

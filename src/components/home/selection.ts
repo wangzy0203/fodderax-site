@@ -6,13 +6,6 @@ gallery.querySelectorAll<HTMLButtonElement>('[data-slide-step]').forEach(button=
     dots[(i+Number(button.dataset.slideStep)+dots.length)%dots.length].click();
   };
 });
-const form=document.querySelector<HTMLFormElement>('.contact form')!;
-const topic=form.querySelector<HTMLSelectElement>('select')!;
-const message=form.querySelector('textarea')!;
-topic.onchange=()=>{
-  if(!message.value || message.value===message.dataset.preset)
-    message.value=message.dataset.preset=topic.selectedOptions[0].dataset.note||'';
-};
 const rail=document.querySelector<HTMLElement>('.rail')!;
 new IntersectionObserver(entries=>rail.classList.toggle('away',entries[0].isIntersecting))
   .observe(document.querySelector('#machine-finder')!);
