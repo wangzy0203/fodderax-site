@@ -1,6 +1,8 @@
 import { createHash } from 'node:crypto';
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import sharp from 'sharp';
+import { scheduleCutaway } from './schedule-cutaway.mjs';
 
 const legacy = '79c8e5037f1cf6c26bed8bd75227f83b469ab87ba887d238764a9a8d350d89e2';
 // Fill in both digests only after page, rights and content review.
@@ -40,6 +42,8 @@ export async function stageAssets(publicDir, output) {
     const bytes = await readFile(path.join(publicDir, name));
     if (createHash('sha256').update(bytes).digest('hex') !== digest) throw Error('Unexpected public file: ' + name);
   }
+  const module = await readFile(path.join(publicDir, 'vendor/cutaway/index.js'), 'utf8');
+  await writeFile(path.join(output, 'vendor/cutaway/scheduled-v1.js'), scheduleCutaway(module));
   // Preserve old image URLs for bookmarks while migrating English references.
   const support = path.join(output, 'images', 'support');
   await mkdir(support, { recursive:true });
@@ -62,5 +66,32 @@ export async function stageAssets(publicDir, output) {
     if (file === oldPath && hash === legacy) throw new Error('Original catalogue cannot be marked as revised');
     await mkdir(path.dirname(path.join(output,file)), { recursive:true });
     await writeFile(path.join(output,file), bytes);
+  }
+
+  // Derive only from approved, already verified files. Keep original URLs
+  // for landscape, zoom, and browsers without AVIF support.
+  const sizes = JSON.parse(await readFile(new URL('../src/data/portrait.json', import.meta.url), 'utf8'));
+  const dir = path.join(output, 'images/cutaway');
+  for (const [name, widths] of Object.entries(sizes)) {
+    for (const width of widths) {
+      await sharp(path.join(dir, name + '.webp')).resize(width)
+        .avif({ quality: name === 'portrait' ? 72 : 82, effort: 5 })
+        .toFile(path.join(dir, name + '-' + width + '.avif'));
+    }
+  }
+  const small = path.join(output, 'images/mill/mobile');
+  await mkdir(small, { recursive: true });
+  for (const name of Object.keys(hashes)) {
+    await sharp(path.join(output, 'images/mill', name)).resize(720, null, { withoutEnlargement: true })
+      .webp({ quality: 88, effort: 5 }).toFile(path.join(small, name));
+  }
+  // Small-screen galleries use detail thumbnails until a slide is selected.
+  const dims = JSON.parse(await readFile(new URL('../src/data/imageDims.json', import.meta.url), 'utf8'));
+  for (const [name, [width]] of Object.entries(dims)) {
+    if (width <= 240 || !/^\/images\/(details|materials)\/[\w-]+\.webp$/.test(name)) continue;
+    const thumb = path.join(output, name.replace('/images/', '/images/thumbs/'));
+    await mkdir(path.dirname(thumb), { recursive: true });
+    await sharp(path.join(publicDir, name)).resize(240)
+      .webp({ quality: 90, effort: 5 }).toFile(thumb);
   }
 }

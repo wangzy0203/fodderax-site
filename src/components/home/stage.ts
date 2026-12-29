@@ -5,13 +5,14 @@ interface Line {
   destroy: () => void;
 }
 interface Mill {
+  reset?: () => void;
   play: () => void;
   pause: () => void;
   destroy: () => void;
 }
 interface Scene {
-  mountLayout: (el: HTMLElement, opts: { layout: Layout; onPellet: () => void }) => Line;
-  mountPellet: (el: HTMLElement) => Mill;
+  mountLayout: (el: HTMLElement, opts: { layout: Layout; onPellet: () => void }) => Line | Promise<Line>;
+  mountPellet: (el: HTMLElement) => Mill | Promise<Mill>;
 }
 const stage = document.querySelector<HTMLElement>('#solutions')!;
 const overview = stage.querySelector<HTMLElement>('#layout-view')!;
@@ -26,6 +27,7 @@ let choice: Layout = 'tower',
   origin: HTMLElement,
   scroll = 0;
 let closing = false;
+let mounting = false;
 const motion = detail.querySelector<HTMLButtonElement>('[data-motion]');
 const reset = detail.querySelector<HTMLButtonElement>('[data-reset-view]');
 let paused = reduced.matches;
@@ -34,9 +36,8 @@ if (motion) motion.onclick = () => {
   syncPlayback();
 };
 if (reset) reset.onclick = () => {
-  pellet?.destroy();
-  cut.replaceChildren();
-  pellet = scene.mountPellet(cut);
+  // Reuse the context, geometry and shaders already owned by the renderer.
+  pellet?.reset?.();
   syncPlayback();
 };
 function syncPlayback() {
@@ -54,6 +55,14 @@ overview.addEventListener('pointerdown', (e) => {
 trigger.addEventListener('click', () => {
   detail.style.transformOrigin = '50% 76%';
 });
+// A frame boundary lets input and dialog painting finish before optional
+// WebGL work. On Safari use a new task after the animation frame.
+function afterPaint(work: () => void) {
+  requestAnimationFrame(() => {
+    if ('requestIdleCallback' in window) requestIdleCallback(work, { timeout: 100 });
+    else setTimeout(work, 0);
+  });
+}
 function open() {
   if (detail.open || !scene || closing) return;
   origin =
@@ -64,8 +73,17 @@ function open() {
   detail.showModal();
   document.documentElement.classList.add('in-mill');
   close.focus({ preventScroll: true });
-  pellet ??= scene.mountPellet(cut);
   syncPlayback();
+  if (!pellet) afterPaint(async () => {
+    if (!detail.open || closing || pellet || mounting) return;
+    mounting = true;
+    try {
+      pellet = await scene.mountPellet(cut);
+      syncPlayback();
+    } finally {
+      mounting = false;
+    }
+  });
 }
 function leave() {
   if (detail.open) return;
@@ -100,9 +118,9 @@ close.onclick = dismiss;
 trigger.onclick = open;
 // A backdrop event targets the dialog, as can a drag ending outside its panel.
 function onMask(event: MouseEvent) {
+  if (event.target !== detail) return false;
   const box = detail.getBoundingClientRect();
-  return event.target === detail &&
-    (event.clientX < box.left || event.clientX >= box.right ||
+  return (event.clientX < box.left || event.clientX >= box.right ||
      event.clientY < box.top || event.clientY >= box.bottom);
 }
 let maskPointer: number | undefined;
@@ -143,6 +161,10 @@ function staticScene(): Scene {
     pic.dataset.fallback = '';
     source.media = '(max-aspect-ratio: 1/1)';
     source.srcset = new URL(name + '-p.webp', url).href;
+    img.decoding = 'async';
+    img.loading = 'lazy';
+    img.width = 1620;
+    img.height = 900;
     img.src = new URL(name + '.webp', url).href;
     img.alt =
       name === 'press' ? cut.dataset.alt! : stage.querySelector<HTMLElement>('[data-choice="'+name+'"]')!.dataset.alt!;
@@ -166,10 +188,15 @@ const lazy = new IntersectionObserver(
     if (!entries.some((e) => e.isIntersecting)) return;
     lazy.disconnect();
     scene = await import(/* @vite-ignore */ stage.dataset.module!).catch(staticScene);
-    line = scene.mountLayout(overview, { layout: choice, onPellet: open });
-    stage.querySelector('.scene-loading')?.remove();
-    trigger.disabled = false;
+    afterPaint(async () => {
+      const layout = choice;
+      line = await scene.mountLayout(overview, { layout, onPellet: open });
+      if (layout !== choice) line.setLayout(choice);
+      stage.querySelector('.scene-loading')?.remove();
+      trigger.disabled = false;
+    });
   },
-  { rootMargin: '30% 0px' },
+  // Reduced motion shortens the pinned hero. Keep the next scene off the first screen.
+  { rootMargin: reduced.matches ? '20% 0px' : '55% 0px' },
 );
 lazy.observe(stage);

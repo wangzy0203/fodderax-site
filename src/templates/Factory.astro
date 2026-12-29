@@ -69,7 +69,7 @@ const sets=[['workshop',[0,1,3]],['delivery',[0,1,2]]] as const;
   <h2><Text c={c} k="downloads.h2"/></h2>
   <div class="books">
    {[SITE.cataloguePdf,SITE.feedPdf].map((url,i)=><a href={url} target="_blank" rel="noopener" hreflang="en">
-    <img src={i===0?SITE.catalogueCover:SITE.feedCover} width="300" height="420" loading="lazy" alt=""/>
+    <img src={i===0?SITE.catalogueCover:SITE.feedCover} width="300" height="420" loading="lazy" decoding="async" alt=""/>
     <Text c={c} k={'downloads.pdf'+i}/><bdi dir="ltr" class="en">EN</bdi>
    </a>)}
   </div>

@@ -9,7 +9,10 @@ export function preview(gallery:HTMLElement, items:HTMLAnchorElement[]) {
  let waiting=0, frame=0, paused=false;
  function refresh(){
    const staticMode=motion.matches||network?.saveData||/2g|3g/.test(network?.effectiveType||'');
-   pause.hidden=!!staticMode;
+   // Keep the full, localized button box when the connection changes.
+   // visibility also removes the unavailable control from keyboard navigation.
+   const visibility=staticMode?'hidden':'';
+   if(pause.style.visibility!==visibility)pause.style.visibility=visibility;
    let next:HTMLAnchorElement|undefined;
    if(!paused&&!staticMode&&!document.hidden&&!document.querySelector('dialog[open],#quoteModal:not([hidden]),#searchOverlay:not([hidden]),#mobileDrawer:not(dialog):not([hidden])')){
      if(requested&&visible.has(requested)) next=requested;

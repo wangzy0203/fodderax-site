@@ -1,4 +1,4 @@
-@font-face{font-family:Figtree;src:url(/fonts/Figtree-VF.ttf) format("truetype");font-weight:300 900;font-display:block}
+@font-face{font-family:Figtree;src:url(/fonts/Figtree-VF.woff2) format("woff2");font-weight:300 900;font-display:swap}
 @font-face{font-family:ArabFallback;src:local(Arial);size-adjust:104%;ascent-override:137%;descent-override:74%;line-gap-override:0%}
 :root{--navy:#07315e;--ink:#0a335e;--text:#455f76;--leaf:#167535;--line:#d6e1e9;--soft:#f2f6f8;--head:78px;--space:clamp(48px,5.4vw,88px);--rail:0px;color:var(--ink);font:500 16px/1.6 Figtree,Arial,sans-serif;scroll-padding-top:calc(var(--head) + 50px)}
 :root:lang(ru),:root:lang(vi){font-family:NotoCore,Arial,sans-serif}

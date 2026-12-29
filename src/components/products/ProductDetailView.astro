@@ -4,7 +4,7 @@ import MachineFilm from './MachineFilm.astro';
 import Books from '../Books.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SITE, whatsappUrl } from '../../data/site';
-import { imgSize } from '../../utils/img';
+import { imgSize, tile } from '../../utils/img';
 import descriptions from '../../data/productDescriptions.json';
 import {
   getProductBySlug,
@@ -54,6 +54,19 @@ const gallery = [
   { src: product.output.image, label: `${product.output.tag}: ${product.output.sub}`, isCutout: false }] : []),
 ];
 
+// The main image, its thumbnail and the film trigger must share a single
+// request. Retain the original src for the full-resolution zoom dialog.
+const original = gallery[0].src;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const width = imgSize(original).width!;
+const responsive = original.startsWith('/images/mill/') && width > 720
+  ? {
+      srcset: base + original.replace('/mill/', '/mill/mobile/') + ' 720w, ' + base + original + ' ' + width + 'w',
+      sizes: '(max-width: 640px) min(86vw, ' + Math.ceil(210 * width / imgSize(original).height!) + 'px), ' + width + 'px',
+    }
+  : undefined;
+const tiles = gallery.map(({ src }, index) => index ? tile(src) : responsive);
+
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -101,7 +114,7 @@ const seoDesc = (descriptions as Record<string, string>)[product.slug] || produc
   activeNav="products"
   quoteContext={product.fxCode+' '+product.title}
   ogImage={product.heroCaption ? product.hero : `/images/og/prod-${product.slug}.jpg`}
-  preloadImage={gallery[0].src}
+  preloadImage={responsive ? undefined : original}
 >
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(crumbSchema)} />
@@ -113,12 +126,13 @@ const seoDesc = (descriptions as Record<string, string>)[product.slug] || produc
     </nav>
   </div>
 
+  {responsive && <link slot="preload" rel="preload" as="image" imagesrcset={responsive.srcset} imagesizes={responsive.sizes} fetchpriority="high" />}
   <!-- ② Product Hero: Interactive Gallery + Core Specs & 3 CTAs -->
   <section class="pd-hero">
     <div class="container pd-hero-grid">
       <div class="pd-gallery">
         <button type="button" class:list={['pd-main-stage', !product.heroIsPhoto && 'is-cutout']} id="pdMainStage" aria-label="Click to zoom image">
-          <img id="pdMainImg" src={gallery[0].src} alt={gallery[0].label} {...imgSize(gallery[0].src)} fetchpriority="high" decoding="async" />
+          <img id="pdMainImg" srcset={responsive?.srcset} sizes={responsive?.sizes} src={gallery[0].src} alt={gallery[0].label} {...imgSize(gallery[0].src)} fetchpriority="high" decoding="async" />
           <span class="pd-stage-cap" id="pdMainCap">{gallery[0].label}</span>
           <span class="pd-zoom-hint">⤢ Zoom</span>
         </button>
@@ -133,10 +147,10 @@ const seoDesc = (descriptions as Record<string, string>)[product.slug] || produc
               data-gal-cap={g.label}
               data-gal-cutout={g.isCutout ? '1' : '0'}
             >
-              <img src={g.src} alt={g.label} {...imgSize(g.src)} loading="lazy" decoding="async" />
+              <img srcset={tiles[idx]?.srcset} sizes={tiles[idx]?.sizes} src={g.src} alt={g.label} {...imgSize(g.src)} loading="lazy" decoding="async" />
             </button>
             {idx === 0 && film && <button type="button" hidden data-film-trigger={film.key} aria-controls={"machine-"+film.key} aria-label={film.ui.watch+" · "+film.title} aria-haspopup="dialog">
-              <img src={g.src} alt="" {...imgSize(g.src)} loading="lazy" decoding="async" />
+              <img srcset={responsive?.srcset} sizes={responsive?.sizes} src={g.src} alt="" {...imgSize(g.src)} loading="lazy" decoding="async" />
               <span aria-hidden="true">▶ 3D</span>
             </button>}
           </>))}
@@ -515,6 +529,13 @@ const seoDesc = (descriptions as Record<string, string>)[product.slug] || produc
         if (mainImg) {
           const thumb = btn.querySelector('img')!;
           for (const attr of ['width', 'height']) mainImg.setAttribute(attr, thumb.getAttribute(attr)!);
+          if (thumb.srcset && btn === thumbs[0]) {
+            mainImg.setAttribute('sizes', thumb.sizes);
+            mainImg.setAttribute('srcset', thumb.srcset);
+          } else {
+            mainImg.removeAttribute('srcset');
+            mainImg.removeAttribute('sizes');
+          }
           mainImg.setAttribute('src', src);
           mainImg.setAttribute('alt', cap);
         }

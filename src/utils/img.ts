@@ -21,3 +21,14 @@ export function cardSource(src: string) {
     ...imgSize(path),
   };
 }
+
+// Only the small tile gets a thumbnail. Selecting it still opens the original.
+export function tile(src: string) {
+  const width = imgSize(src).width;
+  if (!width || width <= 240 || !/^\/images\/(details|materials)\/[\w-]+\.webp$/.test(src)) return;
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+  return {
+    srcset: base + src.replace('/images/', '/images/thumbs/') + ' 240w, ' + base + src + ' ' + width + 'w',
+    sizes: '(max-width: 640px) 80px, ' + width + 'px',
+  };
+}

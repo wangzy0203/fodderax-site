@@ -40,7 +40,7 @@ if(film && (!art.video || film.base+'-1080p.mp4'!==art.video['-1080p.mp4']))thro
    </div>
    <div class="thumbs">
     {gallery.map((src,i)=><button data-slide={i} type="button" aria-pressed={i===0?'true':'false'}>
-     <Photo c={c} src={src} k={i?'features.alt'+(i-1):'hero.alt'}/>
+     <Photo thumb c={c} src={src} k={i?'features.alt'+(i-1):'hero.alt'}/>
     </button>)}
    </div>
   </div>

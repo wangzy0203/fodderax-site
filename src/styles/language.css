@@ -27,3 +27,34 @@ html:lang(en) #fx-prompt{z-index:56}
 #siteHeader[data-inner] ~ main > .v-intro{padding-block-start:clamp(54px,3.9vw,64px)}
 #siteHeader[data-inner] ~ main > :is(.v-pcrumb,.v-reading,.step-banner){padding-block-start:54px}
 #siteHeader[data-inner] ~ main .opening .lead{padding-block-start:clamp(54px,4vw,74px)}
+
+/* Keep the panel in the top layer only for its short fade out. */
+@media (prefers-reduced-motion:no-preference) {
+  @supports (transition-behavior:allow-discrete) {
+    #siteHeader .lang-menu.fx-language-list,
+    dialog.line-detail, dialog.line-detail::backdrop, dialog[data-machine], dialog[data-machine]::backdrop {
+      opacity:0;
+      transition:opacity 110ms ease-in,display 110ms allow-discrete,overlay 110ms allow-discrete;
+    }
+    #siteHeader .lang-wrap.open .lang-menu.fx-language-list,
+    dialog.line-detail[open], dialog.line-detail[open]::backdrop,
+    dialog[data-machine][open], dialog[data-machine][open]::backdrop {
+      opacity:1;
+      transition-duration:160ms;
+      transition-timing-function:cubic-bezier(.22,1,.36,1);
+    }
+    @starting-style {
+      #siteHeader .lang-wrap.open .lang-menu.fx-language-list,
+      dialog.line-detail[open], dialog.line-detail[open]::backdrop,
+      dialog[data-machine][open], dialog[data-machine][open]::backdrop { opacity:0 }
+    }
+    #siteHeader .lang-wrap:not(.open) .lang-menu.fx-language-list,
+    dialog:is(.line-detail,[data-machine]):not([open]) { pointer-events:none }
+  }
+}
+#siteHeader .lang-btn:active, #siteHeader .header-quote:active,
+:is(.mbar-btn,.mobile-bar a,.mobile-bar button,[data-open-quote],[data-quote],
+.pd-main-stage,[data-film-trigger],.pd-thumb,[data-slide]):active {
+  filter:brightness(.91);
+  opacity:.92;
+}

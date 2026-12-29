@@ -14,8 +14,9 @@ matchMedia('(min-width: 1121px)').addEventListener('change',e=>{if(e.matches)dra
 for(const dialog of [drawer,quote]){
   dialog.querySelector<HTMLButtonElement>('[data-dismiss]')!.onclick=()=>dialog.close();
   dialog.addEventListener('click',e=>{
+    if(e.target!==dialog)return;
     const r=dialog.getBoundingClientRect();
-    if(e.target===dialog && (e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))dialog.close();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();
   });
 }
 document.querySelectorAll<HTMLButtonElement>('[data-quote]').forEach(button=>button.onclick=()=>{

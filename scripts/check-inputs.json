@@ -9,12 +9,12 @@
       "d03f5c09bac2003ea528594d47052fd80106881929a52a74f45e31f80801b7f1"
     ],
     "package-lock.json": [
-      199836,
-      "26dbbfd758de29810d30c8993a8a98c98f2365da750a1f2530c9709af8edd3b4"
+      199791,
+      "31ba42b630efbf5c0a9cce30e2840b4d706a3a0dd35461bee69a0bad88b4fe50"
     ],
     "package.json": [
-      292,
-      "a3231ca97fe9a5a0df59cff3edac60f2f44a54edbe4579496c30a757c564fb94"
+      315,
+      "b1b18f059d95836ad39c649ff5374ebd95c6523cf6ee8a531af5692b6b4dd3bb"
     ],
     "public/robots.txt": [
       2193,
@@ -33,8 +33,8 @@
       "92cb3025f5c070ed0352815c1dfbcb8ad3402bfbd3d54032576e9a9e9102a35b"
     ],
     "scripts/site-assets.mjs": [
-      5165,
-      "d801b2dba4b8f979e8e8e0b0665f53e696f43b2a89dbf1800288e6340ed90591"
+      6943,
+      "5e0f41b89bf033de8bd582e58387a00e9744eb5afd6a5cd66abe75599030330b"
     ],
     "tsconfig.json": [
       42,
@@ -47,6 +47,10 @@
     "downloads/fodderax-catalogue-2026-en.pdf",
     "downloads/fodderax-feed-mills-en.pdf",
     "fonts/Figtree-VF.ttf",
+    "fonts/Figtree-VF.woff2",
+    "fonts/noto-arabic-ext.woff2",
+    "fonts/noto-cyrillic-ext.woff2",
+    "fonts/noto-latin-ext.woff2",
     "images/about/book/catalogue-cover.webp",
     "images/about/book/feed-mills-cover.webp",
     "images/about/campus/f01-s.webp",
@@ -271,7 +275,13 @@
     "images/cutaway/land-mark.webp",
     "images/cutaway/land-wall.webp",
     "images/cutaway/land.webp",
+    "images/cutaway/portrait-640.avif",
+    "images/cutaway/portrait-941.avif",
+    "images/cutaway/portrait-mark-352.avif",
+    "images/cutaway/portrait-mark-560.avif",
     "images/cutaway/portrait-mark.webp",
+    "images/cutaway/portrait-wall-352.avif",
+    "images/cutaway/portrait-wall-560.avif",
     "images/cutaway/portrait-wall.webp",
     "images/cutaway/portrait.webp",
     "images/cutaway/sky.webp",
@@ -394,6 +404,33 @@
     "images/mill/fx-tv-cutaway.webp",
     "images/mill/fx-up.webp",
     "images/mill/fx-wd.webp",
+    "images/mill/mobile/fx-bg.webp",
+    "images/mill/mobile/fx-cl.webp",
+    "images/mill/mobile/fx-cr-roll.webp",
+    "images/mill/mobile/fx-cr-sieve.webp",
+    "images/mill/mobile/fx-df.webp",
+    "images/mill/mobile/fx-dr.webp",
+    "images/mill/mobile/fx-ex-dry.webp",
+    "images/mill/mobile/fx-ex-wet.webp",
+    "images/mill/mobile/fx-fg.webp",
+    "images/mill/mobile/fx-fp.webp",
+    "images/mill/mobile/fx-la.webp",
+    "images/mill/mobile/fx-mp.webp",
+    "images/mill/mobile/fx-mr.webp",
+    "images/mill/mobile/fx-pg.webp",
+    "images/mill/mobile/fx-pm.webp",
+    "images/mill/mobile/fx-ps.webp",
+    "images/mill/mobile/fx-pt.webp",
+    "images/mill/mobile/fx-rc.webp",
+    "images/mill/mobile/fx-rd.webp",
+    "images/mill/mobile/fx-sl63.webp",
+    "images/mill/mobile/fx-slc-drag.webp",
+    "images/mill/mobile/fx-slc-screw.webp",
+    "images/mill/mobile/fx-sle.webp",
+    "images/mill/mobile/fx-slm.webp",
+    "images/mill/mobile/fx-sp.webp",
+    "images/mill/mobile/fx-up.webp",
+    "images/mill/mobile/fx-wd.webp",
     "images/og/case-india-chaff-dealer-batch.jpg",
     "images/og/case-indonesia-poultry-feed-mill.jpg",
     "images/og/case-kazakhstan-dairy-tmr.jpg",
@@ -529,6 +566,91 @@
     "images/support/service-01-presales.webp",
     "images/support/service-02-production.webp",
     "images/support/service-03-aftersales.webp",
+    "images/thumbs/details/fx-bg-d1.webp",
+    "images/thumbs/details/fx-bg-d2.webp",
+    "images/thumbs/details/fx-cl-d1.webp",
+    "images/thumbs/details/fx-cl-d2.webp",
+    "images/thumbs/details/fx-cr-d1.webp",
+    "images/thumbs/details/fx-cr-d2.webp",
+    "images/thumbs/details/fx-df-d1.webp",
+    "images/thumbs/details/fx-df-d2.webp",
+    "images/thumbs/details/fx-dr-d1.webp",
+    "images/thumbs/details/fx-dr-d2.webp",
+    "images/thumbs/details/fx-ex-d1.webp",
+    "images/thumbs/details/fx-ex-d2.webp",
+    "images/thumbs/details/fx-fd-d1.webp",
+    "images/thumbs/details/fx-fd-d2.webp",
+    "images/thumbs/details/fx-fe-d1.webp",
+    "images/thumbs/details/fx-fe-d2.webp",
+    "images/thumbs/details/fx-pf-d1.webp",
+    "images/thumbs/details/fx-pf-d2.webp",
+    "images/thumbs/details/fx-slb-d1.webp",
+    "images/thumbs/details/fx-slb-d2.webp",
+    "images/thumbs/details/fx-slc-d1.webp",
+    "images/thumbs/details/fx-slc-d2.webp",
+    "images/thumbs/details/fx-slclean-d1.webp",
+    "images/thumbs/details/fx-slclean-d2.webp",
+    "images/thumbs/details/fx-sle-d1.webp",
+    "images/thumbs/details/fx-sle-d2.webp",
+    "images/thumbs/details/fx-su-d1.webp",
+    "images/thumbs/details/fx-su-d2.webp",
+    "images/thumbs/details/fx-tt-d1.webp",
+    "images/thumbs/details/fx-tt-d2.webp",
+    "images/thumbs/details/fx-wd-d1.webp",
+    "images/thumbs/details/fx-wd-d2.webp",
+    "images/thumbs/details/p01-detail-blades.webp",
+    "images/thumbs/details/p01-detail-chain.webp",
+    "images/thumbs/details/p01-raw-forage.webp",
+    "images/thumbs/details/p02-d1.webp",
+    "images/thumbs/details/p02-d2.webp",
+    "images/thumbs/details/p03-d1.webp",
+    "images/thumbs/details/p03-d2.webp",
+    "images/thumbs/details/p03-raw-straw.webp",
+    "images/thumbs/details/p04-d1.webp",
+    "images/thumbs/details/p04-d2.webp",
+    "images/thumbs/details/p06-d1.webp",
+    "images/thumbs/details/p06-d2.webp",
+    "images/thumbs/details/p07-d1.webp",
+    "images/thumbs/details/p07-d2.webp",
+    "images/thumbs/details/p07-raw-cobs.webp",
+    "images/thumbs/details/p08-d1.webp",
+    "images/thumbs/details/p08-d2.webp",
+    "images/thumbs/details/p09-d1.webp",
+    "images/thumbs/details/p09-d2.webp",
+    "images/thumbs/details/p10-d1.webp",
+    "images/thumbs/details/p10-d2.webp",
+    "images/thumbs/details/p11-d1.webp",
+    "images/thumbs/details/p11-d2.webp",
+    "images/thumbs/details/p12-d1.webp",
+    "images/thumbs/details/p12-d2.webp",
+    "images/thumbs/details/p13-d1.webp",
+    "images/thumbs/details/p13-d2.webp",
+    "images/thumbs/details/p14-d1.webp",
+    "images/thumbs/details/p14-d2.webp",
+    "images/thumbs/details/p15-d1.webp",
+    "images/thumbs/details/p15-d2.webp",
+    "images/thumbs/details/p16-d1.webp",
+    "images/thumbs/details/p16-d2.webp",
+    "images/thumbs/details/p17-d1.webp",
+    "images/thumbs/details/p17-d2.webp",
+    "images/thumbs/details/p18-d1.webp",
+    "images/thumbs/details/p18-d2.webp",
+    "images/thumbs/details/p19-d1.webp",
+    "images/thumbs/details/p19-d2.webp",
+    "images/thumbs/details/p20-d1.webp",
+    "images/thumbs/details/p20-d2.webp",
+    "images/thumbs/materials/mat-01-shred.webp",
+    "images/thumbs/materials/mat-02-bale.webp",
+    "images/thumbs/materials/mat-03-grain.webp",
+    "images/thumbs/materials/mat-04-tmr.webp",
+    "images/thumbs/materials/mat-wood-chips.webp",
+    "images/thumbs/materials/mat-wood-logs.webp",
+    "images/thumbs/materials/mat-wood-sawdust.webp",
+    "images/thumbs/materials/mat2-01-maize.webp",
+    "images/thumbs/materials/mat2-03-mash.webp",
+    "images/thumbs/materials/mat2-04-pellets.webp",
+    "images/thumbs/materials/mat3-03-extruded.webp",
+    "images/thumbs/materials/mat3-04-bagged.webp",
     "images/workshop/bg.svg",
     "images/workshop/cl.svg",
     "vendor/cutaway/flat-p.webp",
@@ -537,6 +659,7 @@
     "vendor/cutaway/mark.png",
     "vendor/cutaway/press-p.webp",
     "vendor/cutaway/press.webp",
+    "vendor/cutaway/scheduled-v1.js",
     "vendor/cutaway/tower-p.webp",
     "vendor/cutaway/tower.webp",
     "vendor/pannellum/pannellum.css",
@@ -574,16 +697,16 @@
   "text": {
     "main": {
       "404.html": [
-        75369,
-        "bc9e5e5513d3a194fd4fb9722360a736d5c03f82ad5fc334cfdfa5dc0a0accf0"
+        76732,
+        "63b52a43d51989946275b685f3ffcee66d1f58e52bff0882aeeac6847f4284a4"
       ],
       "_assets/1-5-tph-feed-pellet-production-line.jmZMwUg7.css": [
         16166,
         "054a20a6dd10268af3efe9fa6de3d0e8a987963a6afa5fed374046d8b678edce"
       ],
-      "_assets/ExplainerVideoShowcase.astro_astro_type_script_index_0_lang.Dv6Mn8sa.js": [
-        8570,
-        "30d36bc46e3ac6aaf9d645ec6c83beb57338e85c4e5c6b3adca1394ffd2491da"
+      "_assets/ExplainerVideoShowcase.astro_astro_type_script_index_0_lang.DarKKjMj.js": [
+        8620,
+        "99ec9b9e32e97b65c7770d20a833b9e6b70d837a42647bb92ffe5555ef843dd8"
       ],
       "_assets/InquiryForm.astro_astro_type_script_index_0_lang.BFkohWWN.js": [
         2705,
@@ -593,25 +716,25 @@
         2234,
         "b6a279f081748c1cc0aa22cd39eb9edda4902ff3a0fd64ff7b05e174ebbb03c5"
       ],
-      "_assets/Mill.astro_astro_type_script_index_0_lang.DiL5uzDS.js": [
-        7929,
-        "14c795f3b58a8e78b771fc3df80b205d3de2d49a1f17dca9b2c7301e0f82a2a8"
+      "_assets/Mill.astro_astro_type_script_index_0_lang.ClBSZhEE.js": [
+        8324,
+        "f3713f5a282b68057d281598b0c1cbe9815a3f1033c48bd61d9582e5472b5a70"
       ],
-      "_assets/_path_.Dpxq5yRv.css": [
-        19442,
-        "b77686b2127a08090cd6c01be39113fa3b60214ca77ae78132fab49699387aba"
+      "_assets/_path_.Emsdv19X.css": [
+        19440,
+        "afc1447b301bbee54e7bea9521e9d44242a47f9a2b7a35e75f2e287a2623b56d"
       ],
       "_assets/_slug_.CDZyhp4f.css": [
         10823,
         "a6827c2ac29731ea4f4785719340f58f61ba04c2f3fb1831009d5a6b5c8ad3ab"
       ],
+      "_assets/_slug_.CvlFsA-W.css": [
+        24457,
+        "7ec5073806552ea480e06d5677d8c1850bf5ba812e83884313b8974b993108c7"
+      ],
       "_assets/_slug_.DRFqG3H5.css": [
         9752,
         "b0391d21daf229e3d1e80647833212e61e09fd4b0d49ced4caeb7dd3ce1d0571"
-      ],
-      "_assets/_slug_.DRg00-q1.css": [
-        24458,
-        "534730088dd5f971383172422489c94a08a831d3bd013978a1623425f320d7f7"
       ],
       "_assets/_slug_.kKme_ET5.css": [
         36041,
@@ -657,209 +780,209 @@
         733,
         "d10436f7d37b7abfc50e1a4af0d9937bfd360a5f9d6a2bf07e0313b5871ca2b8"
       ],
-      "_assets/inner.D9IlqoIf.css": [
-        38858,
-        "c921701d60ca641f193cc23b450749912158479fdf06718898b3f24f2156a3c0"
+      "_assets/inner.eLeqpVIY.css": [
+        38952,
+        "55123a5648656ae8b62c5597a6954c29da2a7002d2256ba3ec97741752fab2df"
       ],
-      "_assets/locale-ar.CoNmy3qL.css": [
-        225893,
-        "0ae503636bc0d385a27892f2cbda2ad878db2598e7993db5acab4ba1d2de89d1"
+      "_assets/locale-ar.BHVN_tZP.css": [
+        95058,
+        "61bb7ade6cd5b58f910ac5eac675e162d914b03b3998179081c0c33c7c80770c"
       ],
-      "_assets/noto-core.CN4kB3DC.css": [
-        413013,
-        "6482d8eb7c730dd78f5b3055c8064810e087cc1b7f3bba123c5999bd71438d7b"
+      "_assets/noto-core.x0d7v-zV.css": [
+        101219,
+        "0570e85b5a85ecc5b39ae426f7b92582eed59525cfe2f2fbfb396d57fb4f45ab"
       ],
       "about/index.html": [
-        132510,
-        "32dd31eccf004e1f920905020bd48df5782c5cfd827b1cb3d3195489ed0db918"
+        133915,
+        "516b864cf080d119158b8eadfb94ce0ff7b2a14679d2c7449c734818c76000ad"
       ],
       "ar/about/index.html": [
-        67912,
-        "7d4e84849227127698f89ccadc4c9e1efde96efa6638ad9d148fd52aceeee0bf"
+        69257,
+        "1de700c528b9a12022427c6196f128221a66e5fd7d90f38f2dfa587d6ea6f5f3"
       ],
       "ar/contact/index.html": [
-        42438,
-        "2bcdf24278c1847c69daa975ae242638aaa8b9aa575964bd7b222fd1f24d3e6b"
+        43749,
+        "2bc797eb715ee2c14d88a35a76c30c3316bbcd373362b50c644b23d0512cc256"
       ],
       "ar/feed-pellet-production-line/index.html": [
-        74251,
-        "182fa8eaec725dafcb345ac46bc012f6d9958a83435e3122a75f85b7d2afdd80"
+        75562,
+        "7b5a8441f4ff1bab6bb8466514371a8398b1ef41346060caf8f3488291767137"
       ],
       "ar/index.html": [
-        149445,
-        "d4394e6b408bbc4820cb109cf2501939a5ae9e404f97d4731f027ee89719edc9"
+        151543,
+        "b584bcbad519746846c86b3d95ff8d7999f1b5466c247a5a463c2ec724a840fd"
       ],
       "ar/products/counterflow-pellet-cooler/index.html": [
-        58008,
-        "0d3703de5638658168cf990e383853ba80bc9390ca87e9a47e159243dedc489a"
+        59654,
+        "0978e46486cb6fcf38e6abee52d5042313b74570c21098a6080cd44bd6ed4bdc"
       ],
       "ar/products/feed-aquafeed-extruder/index.html": [
-        57511,
-        "f74fd49b7d08457d7f80aea5f2753db14295704f19f06230460aabc701b904b2"
+        59174,
+        "dd8cfbe5e8ae13dec20d6608d35e30cbdcb2e3a8f917bb3f7698e921280223dd"
       ],
       "ar/products/galvanized-feed-silo/index.html": [
-        61666,
-        "8ba1718dc630a102adf201e4b7ba8e10ab8e8eaaa94ddad7e2b93c6c42245a65"
+        63326,
+        "c16a3479f369572e46e93161fa670b9f44a9fded94cada57b0bfc9d992067b8e"
       ],
       "ar/products/index.html": [
-        94609,
-        "9dde12c1335f06ddfdf443bdc75014248ae06f4e7f2df5d14f4e9346bcb2cd93"
+        95920,
+        "0df10ede6b4fb75d8418ac4e15b14a1669542635590910f2940653cb4469d873"
       ],
       "ar/products/ring-die-pellet-mill/index.html": [
-        59595,
-        "2485b746f34e482e194d359f70e857afce68ab69b033710ce6f8a766bf5efc83"
+        61368,
+        "916829aa3a7daf8e766e1c1f57d89c5b060cb2e7722d198ba70fa08e5bf1336c"
       ],
       "ar/products/trailed-tmr-mixer-wagon/index.html": [
-        63058,
-        "5c4ededb5c808d1f52f24541b47e7c2d207502199515e1b82195b359ffb1a990"
+        64853,
+        "9cfc9800a5deaae2dad7e6e4c81cdbff9ba46ce53367237e1c3e3a20e227fb00"
       ],
       "ar/products/twin-shaft-paddle-mixer/index.html": [
-        59239,
-        "b3a1079c324441c147a7bc83d2d786a74ecd416a63b269c141661892af27162c"
+        61012,
+        "24e50ee3c908381b766d40ae357bbfbba95a21aca0c479953f2ee857738cf6cf"
       ],
       "ar/products/vertical-ring-die-pellet-mill/index.html": [
-        62072,
-        "f2f76ff820281744bca0e02e8cfa80f7f109884161c66c2547157d830b16f46b"
+        63871,
+        "b06489bec758c8cf6cca4a4ec169e8e60dd096355030a9e21c490d472c975a08"
       ],
       "ar/products/vertical-tmr-mixer/index.html": [
-        61555,
-        "4cc5cdbdc99865b34129d2258f2f589c6886c62a33a0aad81f58c649ce3d549e"
+        63346,
+        "2643b099aa008c824cff9ce25f4883e8a956062b3babd25b312121ff1551541d"
       ],
       "ar/products/water-drop-hammer-mill/index.html": [
-        57157,
-        "a21ef2bc1b48165610c4d32fb98a42a68f00725830c1ce519b374707a4890e14"
+        58938,
+        "9f889cf794cfc78f6befd8371a42e8a0d41798108b1481912de5f82be2a39df3"
       ],
       "ar/silage-baler-wrapper/index.html": [
-        66434,
-        "8ed8ddb0e8a60d00bc61ce0790dcaece331a5d5362cebac9a2515bc923419b71"
+        68239,
+        "7893acabbc8fb91c1942899b7a7132de158b5f6c99bc2597117eb327bc2b8971"
       ],
       "ar/solutions/commercial-feed-aqua/index.html": [
-        69024,
-        "2f8bce41a1cc2085a63f029a194d9f11dce768ab2009e20a1a8f9c6e65d374d7"
+        70335,
+        "46c43058ec332d2a3098f393620f6b1bc701668bb10e40f39000ac9342f04931"
       ],
       "ar/solutions/on-farm-poultry-feed/index.html": [
-        66134,
-        "7c48a502215669dee6c47da7ab74620e95ce7c1205ecf407edc8ba04f77d0946"
+        67445,
+        "61aef6884e3384c92ef3b19a799decee93ae9acf9e2fe483a83ad71b792db460"
       ],
       "ar/thank-you/index.html": [
-        37856,
-        "484d3500d57e38fb178ce2c4b8740c88ea02472ccb1b08231c82e05253998139"
+        39167,
+        "a5ce16aa0e670968b55d957ef4eabdea12246427734af084c8036e4526af2053"
       ],
       "ar/tmr-feed-mixer/index.html": [
-        70391,
-        "621b6bd318a918b208ffe387f0667e4ba429978078e657743425906a02b62521"
+        71702,
+        "51e444f5545430fe1f0b2d28c0459ca1ad9ae0361ec2e05b70ce0eb4a2b99c09"
       ],
       "cases/india-chaff-dealer-batch/index.html": [
-        100512,
-        "7fd626fa2cc448350fa8aaff1e16648348c3b154ebba834423bf08b5afa3f97f"
+        101917,
+        "a1e622cef2bd5dbffe6ae056c3e36b463ed825f83ce17df501c4186b37852982"
       ],
       "cases/indonesia-poultry-feed-mill/index.html": [
-        100482,
-        "2e468f65b041e1e46b9628d816b7023fbe3af73e007e93a1ec532af6f3aae72d"
+        101887,
+        "eeba53c00bfdafc9aa0ad3baa3a55d4a667130a33843b38b286c8d08d794a66b"
       ],
       "cases/kazakhstan-dairy-tmr/index.html": [
-        100469,
-        "e3427f939063c4dd3cab8916191c8b41c613087d555ca7365d90794fb0fafdac"
+        101874,
+        "4557d95a0f6a28a550ff265ad5cfabc3c20687725f07af9b0bbe56d127f6f6ee"
       ],
       "cases/south-africa-silage-baling/index.html": [
-        100670,
-        "089bbab9a34b78ea8cacb829ac9e290786c62e74ecf3cc8cb214612e48aa260e"
+        102075,
+        "9da1ba8c50409fab10a2094cbf20bb2bbb770bd904bfbad221035c4337b9baac"
       ],
       "cases/uzbekistan-beef-forage/index.html": [
-        100572,
-        "6fa0c34b78e8ca4cf6f1861266897d23e5d93be9b09a1febd31bc22c0567aa13"
+        101977,
+        "10b92af176f27acd0adfe4650315f8f2c5cfe17c74045c40ada3163f96572245"
       ],
       "cases/vietnam-commercial-pellet-line/index.html": [
-        100443,
-        "9aea9b0864bca15f53a16138ca64c3420d3bc17e31ac7a8a1959a27bccddfe2f"
+        101848,
+        "d1c8fbbf3b60e338773b25defd7aa27ea9cdca5e071aa50e8f6e4660f7d2a735"
       ],
       "contact/index.html": [
-        83186,
-        "cc305e19ffd9c853563874918cb0569fa40f27ebb10e73979846ef8ef3b85012"
+        84549,
+        "16118c0838e0bbb5c3d9be787f34087ae90b63b3c22b0f2c427a5c30786e44fe"
       ],
       "distributor/index.html": [
-        88198,
-        "fea62b933e373787d50bf049b492a88d5fe5cb1bb2fa381ef7696ae06e72e11f"
+        89561,
+        "2566e7b63447a4fea0b7f644bc0fe090863931b8454af7bbcdb1a6e2e5bd3e00"
       ],
       "id/about/index.html": [
-        60414,
-        "0bf3d29fdf61c1ed378488f6385ec2c556e032ed3e179d7853625b5055eb0771"
+        61759,
+        "ed4cdeef13a9f0089b66b363a81856ff97cbe64591f522662defa6c9d7f02650"
       ],
       "id/contact/index.html": [
-        39041,
-        "819eda326e8162527813bd6ffa420a3ea7f27c6c5a87221e368cd9f78bfc99a9"
+        40352,
+        "f262ef40896b15e2dd04333399fd17a3141bc3686e82d4a180faa78444f5d762"
       ],
       "id/index.html": [
-        124944,
-        "585fba3df4bc1936a5ac3afe5a0d26cc26cb995f9c823fb26dd4ef4978096784"
+        127042,
+        "ed69dfb15698bde704460cf90d10a974138e56f8a66b05c4b045492c39e268ca"
       ],
       "id/products/counterflow-pellet-cooler/index.html": [
-        51391,
-        "0c1783bdebd2346d89ef302c1f40b98ffdcc9b1fd1d3eae0e8aa2ff79ac9dd63"
+        53037,
+        "c05612cae40d8b8adc3fd0d73637b9fe8a818c6b81cb993f6b1bf8d89b5ee546"
       ],
       "id/products/feed-aquafeed-extruder/index.html": [
-        51297,
-        "d950e003e5cac0dc47927b332f595e028ff59b49f818adac8ecf356c66a87de9"
+        52960,
+        "c915a71ff7be8c2f03959c941522b4cdc3b7d9e6c904bff56b9c73946acde488"
       ],
       "id/products/galvanized-feed-silo/index.html": [
-        53528,
-        "b0872da80a2c3c757014e315776ed375fad74c1d73d38e6c6b79237e23964c72"
+        55188,
+        "6fb1ccd6ee9efcabb039e4a754cb05cf76d296bb77f478535c5e6b0598ab3daf"
       ],
       "id/products/index.html": [
-        86583,
-        "516a26bbc70db86c7da3bbe5b2f0fcbb788451f2c5ef1177b55799c44be9d003"
+        87894,
+        "f75a0f3191f79628bdffa2e5c87f47ea4330e92d0ecd3b3964856ed6f27728c9"
       ],
       "id/products/ring-die-pellet-mill/index.html": [
-        53592,
-        "62b2d559a21308148cb5918c01cf09091c8cc9ac4709e4c3477b97a98ee5954d"
+        55365,
+        "464162afa22ce676a9b3fb0941a11acb5d01a50f6a2fe368dc8966c1faa08e7f"
       ],
       "id/products/silage-round-baler-wrapper/index.html": [
-        54453,
-        "ce882fabdd17e9582e54e9cad820dcca3b82c96b26aeb21bd60b927b647d6de4"
+        56258,
+        "35741240f9dd3532046bf5349a3c61bdff3d11e1233a974d154641ac60e5d85d"
       ],
       "id/products/trailed-tmr-mixer-wagon/index.html": [
-        54889,
-        "6407ab4549813b1aa4d399e7a9f46845d96bce343ed425f29f186e956c3a466f"
+        56684,
+        "dbebbc6856f1150fd97c82ae989b9b53d68604bae3f4ba2371f14bab88e90da3"
       ],
       "id/products/twin-shaft-paddle-mixer/index.html": [
-        52551,
-        "f7b0562d4e413a08ee09aa0850bdb3972f6ac57b40d71a8a6aa21a4e38660ef5"
+        54324,
+        "d645f7bf9d165778bd94cdc97417c15e59fdd85d59e13d28cbd443d68641a2d5"
       ],
       "id/products/vertical-ring-die-pellet-mill/index.html": [
-        54017,
-        "db54289cb64511b6b984c34b62efb8d5291ab607644a6299f17e862813a76bfa"
+        55816,
+        "8510951f23eb327fa384a9fae8e7b68c9a8b88d78b10c7ad514443deb0dd4e67"
       ],
       "id/products/vertical-tmr-mixer/index.html": [
-        53981,
-        "e032cd853367afe4ae327f3032b3379b662029d15cb949416a32dbde4c58afe3"
+        55772,
+        "be496570350082f122e2af389b337cd9f5579552d04a98a376b00cc28da67256"
       ],
       "id/products/water-drop-hammer-mill/index.html": [
-        50912,
-        "43457aeeafdae2e345fcca006e7e4ca4ab81e29426393e1b58859e1d13092631"
+        52693,
+        "6e8fefb8d9edf2c2e5a8231cd0101882817e231257cb9b434eb07440d2927974"
       ],
       "id/solutions/1-5-tph-feed-pellet-production-line/index.html": [
-        67442,
-        "13cef8b61d33f1f6a166a33461daeb313f3d51ab010715dd5d55890fc095b7c4"
+        68753,
+        "6772db4069e21a4276d3b3a90edfc0e2e5941c4e6517d1c017b4527bf700562e"
       ],
       "id/solutions/commercial-feed-aqua/index.html": [
-        60244,
-        "33b17c030fb9ff577cc0df666b855887a9efc168073b3a4ac9896b19ffa47ae9"
+        61555,
+        "4945d21f13b147993249be9ca7e9b605dffafd47d7a8241d4a59efecab0bb385"
       ],
       "id/solutions/on-farm-poultry-feed/index.html": [
-        58233,
-        "d529d9caf7f25e998ea25a6ea7678dd7648690a5c805beb56bf73961d835cedd"
+        59544,
+        "29c752e114443a8639204b8fe5b1488b21230e9f897fb633ba91f3a5d4246355"
       ],
       "id/solutions/ruminant-forage-tmr/index.html": [
-        59133,
-        "d02cce6c668b8e67c329dab9b32a7439d9dd748daf041d4eb198fec3fe8f8b6b"
+        60444,
+        "8b1b67381c6401ec3d4e7b8da3580f7413b16d09e550935e509561588a863be6"
       ],
       "id/thank-you/index.html": [
-        34795,
-        "ab18b144ade7fc46eb4edfee20ae8191ae93527316eb1659873801ab8b256821"
+        36106,
+        "3cc0228e9941a2b591f59f935d49856c4dd916321bbb62389a743436677cbaea"
       ],
       "index.html": [
-        138772,
-        "c6b5d8cca234cef2505935ddf8cdda7290a9bcdc188dc43e39635b7ab7ebc7a9"
+        140927,
+        "df91a9df82cb5036ba61473113762d27bef3d75b9e54b912e43b9e6bf3f530a3"
       ],
       "llms-full.txt": [
         110881,
@@ -870,348 +993,348 @@
         "c4cb7bde7d38380424973429fe62c8b5270bc82fa2f93db508c267de2d611533"
       ],
       "lp/chaff-cutter/index.html": [
-        87108,
-        "d34ec625b89bc21353e8ac3bd1b0bacc7225cfb17bf3e6d1833c6450812ea616"
+        88471,
+        "5682ff66afbe88f3f34f05f0ceeaa47f5ad12affc605ae0858e1dc028d5b8e22"
       ],
       "news/1-5-tph-feed-pellet-line-equipment-power-shed-height/index.html": [
-        105947,
-        "5e34c8f0c979f3e09df09bf22a5f991397c1aa016032118b6085f19aa4f0242c"
+        107352,
+        "f2e97589d9607752ef75507c6a1265eee5fb540f93f766fb079588e4c10a9ed3"
       ],
       "news/1-5-tph-halal-poultry-cattle-feed-plant-indonesia/index.html": [
-        108127,
-        "fb7b5c9ed1bfee670aed44285d9da8aefe4fe2c641821e3c63be51faec7d2dcb"
+        109532,
+        "7f9286cdd81dd69d7231df7ed9441de88b05db7e1b02378d2e7a699039b14906"
       ],
       "news/alfalfa-grass-pellet-vertical-ring-die-mill/index.html": [
-        107002,
-        "ca4cb9af7d541f1d8f59de4bfd2732a128dfdd8908d44ebe5d84bcfe353b779d"
+        108407,
+        "fdd98e79f504db601d257c83e879a26ecbf8195e372bbd3da482bbd27a65ae78"
       ],
       "news/cattle-sheep-tmr-feed-mixer-sizing-guide/index.html": [
-        110475,
-        "482cd65820170f006b8dadb43fc8919b59dbc86b96a7e4d04acc6c58a573759d"
+        111880,
+        "2b7fa76df869e3f909e7915493277d3ead587aa34817864739cc4f3dada0add1"
       ],
       "news/company/index.html": [
-        84501,
-        "ffe17078ba5f1093945e6b99ef2b386779b5dd36d994f18f5ac4de1a4af95116"
+        85906,
+        "808fb85441faf3aa2b74099f13bf1a800e8d59d7ad553862cd161cb2ef5d7692"
       ],
       "news/factory-test-base-iso-quality-control/index.html": [
-        93689,
-        "fb8cd0800fab7a5915334bd4fbbd219cf375b76793675b6f0e2fb0d0c8a30d49"
+        95094,
+        "7c6a73dad88b31b09850bebef64e702e2bc0d1923ec787991559a33293b51583"
       ],
       "news/guides/index.html": [
-        93597,
-        "880f0b2764409a7ab14b95c446619067a90e4e7c578a9f7d9d364ae6292771c4"
+        95002,
+        "f6b1e2fec70d85607f5d249c51c7bb82e7bc8eb7f44a7b7fe50a19a9d2df232b"
       ],
       "news/how-to-choose-chaff-cutter-vs-straw-shredder/index.html": [
-        96800,
-        "5cf87afbb91c5b7a97391c78d852829bb8f4c271fdf29fc6dfe040fb5acc12c5"
+        98205,
+        "52b77300b680c141b63f0c96f04a46ec03eef8e57682b36800b32ff85b124334"
       ],
       "news/index.html": [
-        96908,
-        "800eb18f8f43a0d5acf415335bf73ad9f6fb41e275de7c884888f98290b08566"
+        98313,
+        "ed9e0c573365b4466001ab2ecd98d2a26c4aeab57abd615e31f0ba68941d8502"
       ],
       "news/industry/index.html": [
-        84489,
-        "82afe414f9cc3dad704a4e8474e977c6688bebeab54c35bfa956ec9d899b974b"
+        85894,
+        "6d08b2dc4041b4e8ce9ab3eeac036b5571201a3eb3cf7f99893f1f6f706e4e0d"
       ],
       "news/on-farm-poultry-feed-workshop-economics/index.html": [
-        95671,
-        "6ac990f30d6801283e166e43e485adaa75715aeb63b439e5b2d26ef9161daf43"
+        97076,
+        "e28c6c78c5cbabf0ed21dc5176d9d5c7b10f415ca79a058e9be00bcdc5e729d0"
       ],
       "news/ring-die-vs-flat-die-feed-pellet-mill/index.html": [
-        109744,
-        "ae76eb4d18a460327b687b7e7dbf342997b2742fab6022e564b0116eb9a6794e"
+        111149,
+        "fc993e7c679f2e4f96f571a46abfe40565a318bd55f0fee62b2544e0feba448e"
       ],
       "news/silage-round-baler-wrapper-vs-hydraulic-square-baler/index.html": [
-        110270,
-        "f37147e9d242c97787bbae5c4b4ca85e5d1ef7b19f73e739ceaeb3a46c7abd59"
+        111675,
+        "a91972d59c53593501ae447e08ce2ac60fe0c63185ddc18237241c829a01adf6"
       ],
       "news/specifying-380v-60hz-feed-tmr-machinery-saudi-arabia/index.html": [
-        109430,
-        "d3702d9d114f3782380ead055c4c72b5b803d97f6bbfbded3036c6f6189f82fd"
+        110835,
+        "5e0892d4dd1e1ee80a0f98d1d17fbe981bf76f79325f59bade5bfa9d8bcf553c"
       ],
       "news/two-40hq-containers-shipped-central-asia/index.html": [
-        94328,
-        "59060e04aff24eeea596bebf44e776fb3414722c5d4a95fcc95927c2ee887088"
+        95733,
+        "a78d5067ba679f50623bf2603a04fa3ec6b5faec7fe37f3771471983d48fcab0"
       ],
       "news/vertical-vs-horizontal-tmr-mixer-guide/index.html": [
-        96364,
-        "643fa8933acfd062df9d74b2426d4297baf848ffa990b49b4bc32120e8715302"
+        97769,
+        "fbb8dfdfb336ac2c2795bd9fa6e5ea783a2222344198dde726fd48f155e7280a"
       ],
       "news/wrapped-round-bale-silage-best-practices/index.html": [
-        93828,
-        "4c5ad8755bbc2b5f72249cf560bacb3e2afefdb36684689e167bb64b02bf2176"
+        95233,
+        "52be119c33948084212ba1d833ddc03ee2c49a635f61b60eb6d85341f786eafc"
       ],
       "privacy/index.html": [
-        76021,
-        "0f4bb6d0c866e86d5304b29cb9d80227ac240693da0040b3498396e29dbb37c4"
+        77384,
+        "1915d2d9b197d8b70c83fe1ba13d2a116bebdfd6d6fcfc94eb97ef25ae5264d6"
       ],
       "products/automatic-bagging-scale/index.html": [
-        106992,
-        "f67e67677a169af42ea9ffc33f2aaeacc411c92ec42d8cde45fa7f3f94d7b5a4"
+        109442,
+        "ccbc00c234038c6922f25b6352c8ce8676a8ab6cd09dc302f31402b5c0eedc5e"
       ],
       "products/automatic-square-baler/index.html": [
-        114159,
-        "3324e9c08b4143caf1a42e8a718e3ee4e9878b5cfd044492afb23d8fba1b5079"
+        116226,
+        "1674fc439bf553b01efcc356e96b59e3cd1b95abe051f8683bb2f1799c0239dd"
       ],
       "products/cattle-sheep-forage-tmr/index.html": [
-        141310,
-        "8e82ec3a6af3975b91d5b2867cf86a0db539e89b5ab82b2ca1af12be7aa3dc56"
+        142715,
+        "10ffd4817d9f63f790cda36444e3bd808adc66445188a34140467953680e05c5"
       ],
       "products/chaff-cutter/index.html": [
-        114105,
-        "f41e4cd024b81fc5952df8b1f586b6df010c97b5c93d8273c45b83a981d72654"
+        116216,
+        "5215f49d142d39436009d7ae5811f4dfe38e1d4b3cd428e72519c0cef43c5577"
       ],
       "products/chaff-grain-combo/index.html": [
-        114005,
-        "5af76f54d2aa5103872209b213c836004c4b9a378ee966d2431db9e83ea78dc5"
+        116074,
+        "cadcbf5b46e548722582a668a5bbe6eb3aed2b20441352591493490c68d249da"
       ],
       "products/commercial-feed-mills/index.html": [
-        155070,
-        "828e9a10daf6ff0e3791dc1ff23149db222f7141aacee9b8b02ec02b79b8a271"
+        156475,
+        "252b7229e1ba4ca4ea0cd81db266a7155a9077b34bb0125b627b6fe7ebc24457"
       ],
       "products/counterflow-pellet-cooler/index.html": [
-        108404,
-        "c1323855f61b6eedbfc31d1874e7254eef8ae8f3792bba98597d9a6da4e466aa"
+        110856,
+        "20216049a7713f199e6625ba0e2bc5578342269f8dc0c8888c03bbe6aa904040"
       ],
       "products/disc-chaff-cutter/index.html": [
-        114059,
-        "cd4848c58f6c59e833f9cfc1ff9b3730846dca2495b881c07bbb0d38d5c2be8e"
+        116126,
+        "8b79930fe1d12605a31fc4d230a78fca668c978b612cd8964e22800bd5ef69ca"
       ],
       "products/drum-chaff-cutter/index.html": [
-        113738,
-        "6a45035e1f2008db5d8e03d643ab05dc177b24df85f7dd7102cca3367d60b6fa"
+        115807,
+        "62b6d65572015ebb2a777fbc1208daa52d8df835fd14ecc9b9a4bb9e73362207"
       ],
       "products/drum-pre-cleaner-magnetic-separator/index.html": [
-        110042,
-        "ab6dd2692315b61fa05365d0d9630b7592469f41a2041211a8edac1d941c6e1c"
+        112514,
+        "79c4f4a5393d9db031eda37a3af751414746f52985899d0c3803f6b8117bf6c8"
       ],
       "products/feed-aquafeed-extruder/index.html": [
-        111974,
-        "f752737e992169f4ab2855e303fb619fb97c66b0ea5f51290a54d3a154efda9d"
+        114442,
+        "3c99318819c84ff60584686a41ee13838666aff74e9d7160725954bd6821760b"
       ],
       "products/feed-belt-rotary-dryer/index.html": [
-        107856,
-        "43e808ae33c446da8ac0812ec6694c367d29095a37a70199fae76e4de83182a3"
+        110310,
+        "e4579cff60df1f632273242684cbfca2dad1794ef80d43b15becdaff943e8982"
       ],
       "products/feed-bucket-elevator/index.html": [
-        105980,
-        "c627907d0e7a89ef69e1b360a5e3aec27265ce1a611634ac81e5c76563a65c8c"
+        108437,
+        "115f5712a6f3c0427e14aaa52632040c5f8f9bfe757a672cf038c2af40dc26c5"
       ],
       "products/feed-delivery-dispenser/index.html": [
-        114866,
-        "2e278a82bbb9fee3df54abaf3eeea34614947b5e404f631be838ab08ff2b9031"
+        116939,
+        "c8244e019a6f147cded3a61adce498e404d6cc12bfd2eb5b822f407f96f8d5f3"
       ],
       "products/feed-valves-rotary-distributors/index.html": [
-        105263,
-        "a387ecca19c5252cdf7729a3e3fb332e6caae3fc23bf5d3e292de62ae4b1ce7a"
+        107175,
+        "96f8ad1d3e77db61e80735b88841a1bb704744e1785fce3439affb1daf56f09b"
       ],
       "products/flat-die-pellet-mill/index.html": [
-        114010,
-        "54151de7243f1e4038bc51875b97f713694182d9e0b922bf61206b533ec4fb6b"
+        116093,
+        "251db27af5c58f4427deb89c9f8303c1b5fe06ddbbf75662d047d340c0e61061"
       ],
       "products/forage-grinder/index.html": [
-        99357,
-        "4bc8e97282e160d5a38b861fbee1cf2997270fe28b6e5c44391089ae6cb62d37"
+        101269,
+        "046dcf3154977cfab06331fcedaf4fadcf234c48d3aa305afd1a6b8c80b0e2c1"
       ],
       "products/galvanized-feed-silo/index.html": [
-        117077,
-        "5f5882d6d03a0404a2d0d89b2bd1712ff8b5ec0bfe8639ec401a2012b2f717ef"
+        119164,
+        "9f9815b650109f9aaae7b7c586aaa29fe54e3e872d71c203758292ce400af32d"
       ],
       "products/hammer-mill-grinder/index.html": [
-        113787,
-        "56c8e4de458bd1433bb2b2ee7e20755956d6f0a7ca1ce7fbbaecdfd3ab48ee17"
+        115858,
+        "86e1023e10d7945e2f6d423b7fee437e50f6d99af9bcd4b943e6d870d0a17446"
       ],
       "products/heavy-duty-timber-crusher/index.html": [
-        114441,
-        "d0e3aa4fbfb414297c5ff25edcd958036afb7b1c79d54dcb334bf1306bab59e0"
+        116520,
+        "101655f6c09ca8676f5106e19e9e9fffcfae565651583616ff6f971663bbb7dc"
       ],
       "products/horizontal-forage-pellet-mill/index.html": [
-        100497,
-        "e914724d3fdffdd2bbd6ffb698e01e65f158baa702641be102245875b308ea66"
+        102409,
+        "459888ea9de0cc77f8a6cf0163d748d51dd03dec77d4b31b3032aef5e21e486c"
       ],
       "products/horizontal-ribbon-mixer/index.html": [
-        107093,
-        "e2773071a8f8532702a021e653844e39b6ef245584a732ace4d9728b89233ec3"
+        109525,
+        "4b729ea5533f32cc50cf8710356f820b55fae2dac78bf9971c69929b5dd5dd5e"
       ],
       "products/horizontal-tmr-mixer/index.html": [
-        114624,
-        "8f054990aac620a6b40e316ac701cb9a58706dbda61f60ba500c768f87f5f0bd"
+        116689,
+        "5c26e6b3020120649c35bc248ee5cf922282be28cb890ad2dd130d809fb305bb"
       ],
       "products/index.html": [
-        119244,
-        "189ac469cb861847ce0fce773e00456b6a92ec28e6800c4270b4472f5e42040a"
+        120649,
+        "62faed69fdc5b64e0394a135d74c62f365a5c92b83be95a30ffc2f8734850dbf"
       ],
       "products/liquid-adding-system/index.html": [
-        98693,
-        "6a5f06c03a9d217bc6a587dfbfcec158445574d79b1bb94d63b0ba62cd8ea14a"
+        100605,
+        "31cd09c2a359fd9dd310f47ca8aaed161f9fd89cce6f64b28f9c55bc5ac5a223"
       ],
       "products/maize-husker-sheller/index.html": [
-        113028,
-        "1c4fc26af6fbe1d3ac8e80b883a208668c7560c8281286bed659d9910647a315"
+        115095,
+        "2153ab5552fdeda9286b9663b19c75330a22a0d69944251d2e939016a25ac84c"
       ],
       "products/mobile-branch-shredder/index.html": [
-        114078,
-        "086f67cd2adaaa81883f6445df087c267d403e489e34d4805e2056749070b51a"
+        116153,
+        "ff2dd421f0bb3bd178006b0125e1571f4acf3ec06df029d22e363bc017e19ee4"
       ],
       "products/pellet-crumbler-grading-sieve/index.html": [
-        108885,
-        "b5e1ed74f47cbeac58945ba28a656a07cf49ecc3a84719219c5cef365c064f4c"
+        111362,
+        "a5a3a71133002b152ca3434752f891decfc4cffd339753d6c880827aaf21ce03"
       ],
       "products/poultry-self-mix-workshops/index.html": [
-        106788,
-        "a7d00f657c9aab02c74fa4a44184f1c07f488a325ef04f58633d5e660da38baa"
+        108193,
+        "0eb4c0c4b2861a45fc6c11500d314a2070bd8a392a6f1cc8d052b7c595bd5108"
       ],
       "products/pulse-jet-dust-collector/index.html": [
-        107137,
-        "1adfae2ae86b5914afbbf41908aa1cf42b3d508cd0f9da869fc708515a7001ee"
+        109577,
+        "5fc0b1843480a7de859fd776c4fa04c786388bce7a892659861b6bc409336589"
       ],
       "products/retention-conditioner/index.html": [
-        98783,
-        "bc37df62d33b8690c54f8de92832889384614800e3761f1ebe6533b2f6b0bea3"
+        100695,
+        "cd85a057f029f4f3f04b0b798c38379543adbee22ba6bfb9fabd1715658a9b96"
       ],
       "products/retrofit-smart-upgrade/index.html": [
-        97077,
-        "a714187fb825aae38c6747057ee620f45d5d2fce3ecbc8c554f65d895517dec2"
+        98482,
+        "761f8d574497bf9f3f11113ef7476bf3573c7a0eaeef7e47b79f41433766ee21"
       ],
       "products/ring-die-pellet-mill/index.html": [
-        113117,
-        "d2e873ee7f641e1c28ec1f974704a113d8dd9ec2a93b20f378bad8d4938e654c"
+        115555,
+        "28db00b39375360cdb4eb56b5101d67c7dad7b07635e00f4a6b09a0f789642f3"
       ],
       "products/screw-drag-feed-conveyor/index.html": [
-        106784,
-        "198230f85a7c2b9faf70a9f0689bff00c5b0187878edf1c2597b28f78a50a368"
+        109269,
+        "da0f0a7b4d219c9925d5cb6730f9871b88dddf549bcfad8d094b6de44bbc4cca"
       ],
       "products/silage-pit-unloader/index.html": [
-        114509,
-        "47b31d08d9db77703436dcdf6383d1ab2b9488ed676183854ade8bf6c75be598"
+        116584,
+        "83b7203b8e189902f5d60259997aaa0a1705dbf1aad3acd1a2a0d1e8fab36c3c"
       ],
       "products/silage-round-baler-wrapper/index.html": [
-        115612,
-        "63475c4149de5f9310bd5c782dddaebd296bad3ef995913d04112223e9a37cea"
+        117679,
+        "e0c2b174ee375eaaeca4c469fceb3311f16a2f895a999bc3a4f0c82feeebb198"
       ],
       "products/single-shaft-paddle-mixer/index.html": [
-        100134,
-        "046fff22ab9c3c512ec6c9b64a0a914a78d463c56b09932e1d8edb3c1abec8c6"
+        102046,
+        "2030b1040588ca586ae7f3dbe4188dbef91dcc9f5117fab42e58bc5ee5f348b5"
       ],
       "products/straw-rubbing-shredder/index.html": [
-        114578,
-        "bc41e169b90d609dec5b0b71bf8f04b5008e92da83ac4fcc5194c9c82dcc5643"
+        116645,
+        "223017ee1845940b1e2c4338145a65aa41f111fe75c49a3312db107646bfe741"
       ],
       "products/trailed-silage-chopper/index.html": [
-        114127,
-        "76b9487a9556db8aae024054b99f4e4b82ffdd26072859519681cb6cfed29b00"
+        116196,
+        "758788f925cf1b6ef6d8c7e104738874d93706ba211c260bef9e51f6ecca6c41"
       ],
       "products/trailed-tmr-mixer-wagon/index.html": [
-        115840,
-        "a81e5316e543a87dca1feb0917966097f4d7db69114e234c2f43aa59ed409fb6"
+        117913,
+        "110bf387ee690f5c13962ba77fb3dbe94b56594ed06181a17da0bd4d5e9c7b7d"
       ],
       "products/twin-shaft-paddle-mixer/index.html": [
-        109165,
-        "505a487e30c7723f46193994901ce5ec83da7a399865c6f0bbee4253c007d5b4"
+        111597,
+        "fd8ea86c38cef9b88dde826008231e719bc7e942bd776a4ef4363fbf88dc2479"
       ],
       "products/uniform-impeller-screw-feeder/index.html": [
-        115469,
-        "f8728d685e1aa1c5f9d9ddce0877a3d79c4e791b41a917527b7705ba005c494c"
+        117548,
+        "2e169ee5dd77949b60c887c518306269e24fcccb3326697a6a9a251a860d95d3"
       ],
       "products/vertical-ring-die-pellet-mill/index.html": [
-        116395,
-        "8c70e5c1b270d91b0d9a23f9472647d68833bb8e07cbef0b12e0bec5bf637385"
+        118470,
+        "d7ad02e276f184cd151448539e9a1c5e1a4a3ac9cc33b7918c378ddbbd2c9272"
       ],
       "products/vertical-tmr-mixer/index.html": [
-        116481,
-        "a2becd06546b050c4a1e8cad624ba82dea58747c924734971037a865422526a7"
+        118546,
+        "d79c3a4d32255bd2f77d6ca9212272a798a0cb383bb34672b112c5a48c388f42"
       ],
       "products/vertical-ultra-fine-pulverizer/index.html": [
-        102300,
-        "781846b13bd2a965226a27149a3e013644eb42ad02dc621af6886923a2ca1f9c"
+        104212,
+        "732533561fd6ae3be4c89e8aaa18d4d1b00dba61bccb0e9b201fc593449794d0"
       ],
       "products/water-drop-hammer-mill/index.html": [
-        109068,
-        "85200aec98c5dacf8ab0c6d6e5e51f15a30c29fe169f130a3eae7475584ee2d8"
+        111510,
+        "f166925814b50a94b487c8977d7bee703cee960855e68cb4ba2884bda0c848e8"
       ],
       "products/wood-sawdust-crusher/index.html": [
-        114147,
-        "f068876b1835fe667613a4b9922dce88362c539dc344366a33936d967e8b2230"
+        116226,
+        "fe779285c80b0982b5ff1dbbc9fa58ef85911302d66be680dd4522ab43d95203"
       ],
       "robots.txt": [
         2193,
         "0af636a9be035484d52aa9f4f66086579fb1750aa291149f8b6fd1f7144b926a"
       ],
       "ru/about/index.html": [
-        69478,
-        "7a227b9596e6d4813eeb014e5d9df9ebf6a97332951452135e8b9dc8cad932a5"
+        70846,
+        "74f0e024b464c8314654f5d32bacd91f0fa4285bb827b641a3a4549addd51611"
       ],
       "ru/contact/index.html": [
-        42685,
-        "76aa951ad9c36b241e5ee5192285c016582fc12e2a4ec75f50ef304bd51492c6"
+        44019,
+        "ad6533cab3b244c2dce5b64ec3ea63d74618568538e2344d398b81baa1cd5b74"
       ],
       "ru/index.html": [
-        156425,
-        "a93948bb2159f6f48118055329e951182e6bad90a6a54bc51b9a56255d0161fb"
+        158546,
+        "9645a7139f06a31b4af51b74168822e23c0678dcfcb8cf570578b0df0a3c03e9"
       ],
       "ru/linii-granulirovaniya-kombikorma/index.html": [
-        75887,
-        "36a216a6d021cda3c5b734a23fe64dbd52be42505bed50e88d43484ed4ca96b7"
+        77221,
+        "005075b7fbedc018a8b6479298f47249f1e31a0bce12ea9743fc2a8e1b0d2c78"
       ],
       "ru/press-podborshchiki-silosa/index.html": [
-        68401,
-        "579e37c5fbd0212e23903d94c4db3eff6040be8e3cfba258a8711d51ece5461c"
+        70229,
+        "02f16672f408a5aa480a44b37ad6865d8be19223cdf46820d0e8268ac124179e"
       ],
       "ru/products/counterflow-pellet-cooler/index.html": [
-        58557,
-        "5a83362334f62e2167b2907d73cbfad4c7988ec010583da2b0fd55e46baad3cf"
+        60226,
+        "b3aad15df50776c677959ce77043357f22971dd9c5f52df6c80346ae0f2d7bce"
       ],
       "ru/products/feed-aquafeed-extruder/index.html": [
-        58540,
-        "b1e4d95038cd51a1ebbd087a7c68c898d8e6a182b72c9a41afd813b761a9e818"
+        60226,
+        "d19f9191eb8d92cf51f3cceca598554efa4027eaaa8fc929c13b8e1a83a9ebcb"
       ],
       "ru/products/galvanized-feed-silo/index.html": [
-        62798,
-        "b37835439ad2dbf86e3d76e6313e29bc76f21a1a0263dc55c9842c846dc492f7"
+        64481,
+        "4c79f1820a626720b0518b7ed4fd9af06c0bf72e35ad6852b1e7eddade77b098"
       ],
       "ru/products/index.html": [
-        96455,
-        "c3158da7083138a5cc1b15c4b710a4d293d18e4607793fa86046a940a7354d30"
+        97789,
+        "b879259e2bf96c5fb50148a23a15adb3f3efad3cdb2cfed13a49e0ea4eb90c7b"
       ],
       "ru/products/ring-die-pellet-mill/index.html": [
-        60970,
-        "5f7517c3015928da79d17d582593613ad4c747b3f4a5ee30de2fd40f00f19a92"
+        62766,
+        "8cf813a5f467bad4b66f5fd1bbaf5a3220a0e106905049480326cc3791d88697"
       ],
       "ru/products/trailed-tmr-mixer-wagon/index.html": [
-        64045,
-        "932d50db99284a0dc8d8cdea9735bbcc565d5188d3a3370563eafe00db05b0eb"
+        65863,
+        "456927e7c1c86cde50ed205b5a2483e9996a3e240da050264371fbc5a701428c"
       ],
       "ru/products/twin-shaft-paddle-mixer/index.html": [
-        59675,
-        "055b0536fb77a40dda89f6e48777e4699129d416ac761b8ed1712b119ab09fd5"
+        61471,
+        "dfc8e102ba09c155229a2db8181b864a702bc98ca2eb8d78429ce825c8cfe64e"
       ],
       "ru/products/vertical-ring-die-pellet-mill/index.html": [
-        63314,
-        "85513708accd901e83883d6395ca569def66cf2184e3ca88471cf299371ccf9b"
+        65136,
+        "57c5b91873aa8992edeaaeee0f493e278495db090312445bcdde6cbbd5c6aab2"
       ],
       "ru/products/vertical-tmr-mixer/index.html": [
-        63286,
-        "b2f71e6f989752569842eef3e1d4dcd7f40abf8f1033f868cb70f67541c9a0d6"
+        65100,
+        "d8a7f810b1dca33e9692238bcb3663c66a7af460b6e322963eea56d46ecb4077"
       ],
       "ru/products/water-drop-hammer-mill/index.html": [
-        57941,
-        "535cdfbb94d3313b9eba3b0d81ad345d85b72026543a015c85d0d8b3e17408d2"
+        59745,
+        "fbf422b12e8d1192d83a4c0a4cda07eacc732aed9736783dda07bb8db1116dc4"
       ],
       "ru/smesiteli-kormorazdatchiki-tmr/index.html": [
-        72131,
-        "3ae37ab94b0ae583e76e807bb28320da957822862320623e6efc81e88ac2b04c"
+        73465,
+        "6c04d1008b879c5cc3e71253e066fc37f70712bca9a5cf2ee0b6131ec7b09196"
       ],
       "ru/solutions/commercial-feed-aqua/index.html": [
-        69084,
-        "10b2e6c11d96fde9ad435c39533cdcd67bf3840660897e49cc52ef532a3b994e"
+        70418,
+        "856a51afd7ae901841085079be615aef6b25c1465810908fac83247dc0632215"
       ],
       "ru/solutions/on-farm-poultry-feed/index.html": [
-        66768,
-        "90d98a2b7b7badcf759e917794a7c09cc6d3517441b31b0bcfdcda863360d647"
+        68102,
+        "2d1540a43ce85fadf32568cb8d6db9be0df7d1de7393564cd7329ab6cfce41f1"
       ],
       "ru/thank-you/index.html": [
-        37857,
-        "28c23790c6044a8a7b931e7845fc10e110dd9eb1cf590f36ab8cc26b752e11a2"
+        39191,
+        "f0b2cc9d92e6aa028c5e7a909b08ce0a4d05c1cb0854060e39315213a5356721"
       ],
       "sitemap-0.xml": [
         12626,
@@ -1222,162 +1345,162 @@
         "14a3ed820ca0d6792aef90c51822d48910d2a128fd8f09ea8d9f4ae6b0a5c4f2"
       ],
       "solutions/1-5-tph-feed-pellet-production-line/index.html": [
-        114659,
-        "945c996aa2b811c16d4538c6c10fdfc89798b6884a73c19210cefb4302099a3e"
+        116064,
+        "ee357514eea45f0a0c736120800f0a3aa4e9ebc3034364cd9c7e6cbca5726f75"
       ],
       "solutions/alfalfa-grass-pellet-line/index.html": [
-        111134,
-        "89bb6f295321f83bf436aaeb928480cc3563db375a45125d92a03d3f99e74af3"
+        112539,
+        "a93ef28b948d80b6b31cc56cf0d9e46523a5a750069c0880bac67caeb50021f1"
       ],
       "solutions/cattle-tmr-feed-plant-saudi-arabia/index.html": [
-        112356,
-        "581085048ad96d7acc552fa44f1ed9d5a5968de48b8b2066729ff646fea8179d"
+        113761,
+        "ba980357c8bf891d1cbc19bdaa7efa1bc3230f7b3b51fe37b31560081d194171"
       ],
       "solutions/commercial-feed-aqua/index.html": [
-        112923,
-        "20b34f2ae008fd915171815ac25790879f2914964b81ffe6b5e7cddb239f8c77"
+        114328,
+        "b368487cce8528b1eed83bddb16e4c8635b42cb7644fde60697ee30a4c185c11"
       ],
       "solutions/index.html": [
-        124497,
-        "35420cf8ace698849f2db1a4e7f90b18e1f5e29ba8e936f94144e22ec4693dbd"
+        125902,
+        "94cc62e4991bef4e5e6ce14aaf0fdb14448c5374f0922c5cf9b105e4bd0b0b51"
       ],
       "solutions/on-farm-poultry-feed/index.html": [
-        108360,
-        "35d30602db0fce57bec0facce909c53469f01c13143d860d0c079eda4fe5591a"
+        109765,
+        "58f687caa3936b94d480dd406563448dbd240cfdc6982cfcafb8ee605ec14f5c"
       ],
       "solutions/poultry-aquafeed-mill-indonesia/index.html": [
-        112533,
-        "0c2980705a7b905fc0ec0cbbf922794ceca6552d0796d1abc16c3ccbda8c66b2"
+        113938,
+        "f87c903f0dd726e08b0cd7ac299df6e71ea9d54babba432bfb7d53a1e2bf87fd"
       ],
       "solutions/retrofit-smart-upgrade/index.html": [
-        106744,
-        "4008bcb1d51cb16aecb6de5c341359a001c3807f0ddc92fe2ad7a1dbed77e400"
+        108149,
+        "fcff7cc33f162aab0bcb1246c397af9afae8f0b38b9e903b8e1da5025b4c5030"
       ],
       "solutions/ruminant-forage-tmr/index.html": [
-        111396,
-        "cba77200ec6e62fca75d4e771a5a4a119e5a63a3a3c100204de6c78ab932113d"
+        112801,
+        "f46786bb4061d7d77ba63d4c632078125aaf61352f28a64672a4639c1089867c"
       ],
       "solutions/tmr-feed-mixer-manufacturer/index.html": [
-        113605,
-        "c0b7f7d620acd336b8bb40caa5d26093a79b3626400fc9fd76b0283a11206cb5"
+        115010,
+        "5bd543b62fc771e18363fb8d9344dc909eeed6908fe680faf7d8bb2c5075a50e"
       ],
       "t00-global/index.html": [
-        89455,
-        "8cf96142a57ea5bcec7d925a43d4870b5553d14b42d87215190a0f4c846c438e"
+        90860,
+        "759779f8351f4c08f426a376debfa1e7b6c3ddbd8e626287fcb96eb41a5e0b9a"
       ],
       "terms/index.html": [
-        75848,
-        "1bd5b9824b34ffdfa2911d008654c8aad117978556908ba33efe3e1a7e87621d"
+        77211,
+        "d1fd9af1e13718ca910a57c7272af6675a22e628ebcc690d92eb738cfc7bce73"
       ],
       "thank-you/index.html": [
-        78724,
-        "3670b042229e50ec37db36aaaee2a8837697382dfa796cb7bf868f23f9da3c45"
+        80087,
+        "3a7c1822cc3f55749565244074eb357c113757a783bdaa3cae870d2e49c7e93e"
       ],
       "vi/about/index.html": [
-        64229,
-        "5d405574b6afcf0852afcf0e310ac5afddcde48b919d1d99d1c9d27bca4e1959"
+        65597,
+        "4b60fcb7fb579c0d1107215f7840e500604e9a712b859593d4da6bf2838cbd85"
       ],
       "vi/contact/index.html": [
-        40484,
-        "62d74bd7069f45c9478f3de9d408e1caecf275f63ff667f6efcee227bee021a2"
+        41818,
+        "37be3d69320c526be94e171e9a3a9403889ab9db07feb98c1433b8d8401be45d"
       ],
       "vi/index.html": [
-        134589,
-        "7b6eb728fc19c4213f7390fcab5d074889180d001d94327d622a06f67cdbe474"
+        136710,
+        "4420f0190b0dfdbf524f1448179da39da561ae1b5b7de76a1d1da21247eec4b6"
       ],
       "vi/products/counterflow-pellet-cooler/index.html": [
-        54131,
-        "cbc26718cfef162068bf7cb5aca02fda192b379b6653f12376950e914727d0a1"
+        55800,
+        "ecce94a46bfbb0af8c7d943daceeb736b00f93058fec0c37d6346eeb6229103a"
       ],
       "vi/products/feed-aquafeed-extruder/index.html": [
-        54030,
-        "5cc763072a032ace1f2a374f4fb457074655d4f9d9d9c5d7fa0e1e1f840038fe"
+        55716,
+        "636007445202d2fac4d694db34831d065459abcc114a83a8dfc4163eb733f76d"
       ],
       "vi/products/galvanized-feed-silo/index.html": [
-        56697,
-        "cb5f2993f69dbdb7b0f512bf8774b896ffe215bad2125b2a3b724c45dea0f9d2"
+        58380,
+        "8e9e19da91950d659f0639b0d4844017bb524ce0a837d1efb26c19977cf025df"
       ],
       "vi/products/index.html": [
-        89791,
-        "fb5dcb1d5c1b5af1af02bdf35d5d3cfbf63ae804d28af6058af2ab24529e1e56"
+        91125,
+        "ded247faeed2ffc00726d691880f966ec964ff699bfd5cb3a2df79ba8013eff9"
       ],
       "vi/products/ring-die-pellet-mill/index.html": [
-        56055,
-        "1a00f2af45e4031abc09c7a511f11f03c2c55d7a2c03547f143b7c714cf55fbd"
+        57851,
+        "3a06570fc6cb4ab2821161b6e5dc2673935a2c98137bd349a33e278a05ee4d02"
       ],
       "vi/products/silage-round-baler-wrapper/index.html": [
-        57337,
-        "1751272af6126e218ef51af87d135c87d8c27ccb8a36fde2dbe56169875ad3a7"
+        59165,
+        "71dd83d08e956d7826335a96aff88c16c0b7f5f09132294b7264345019171982"
       ],
       "vi/products/trailed-tmr-mixer-wagon/index.html": [
-        57966,
-        "e32461e7c5965aa2f10eb410f70e0ca082660b61517d78682fcd4524305c4e15"
+        59784,
+        "5647156aac62daba04ebee13ba796bcf2cfbe150d7b8c5d97152c2a5ae3c521f"
       ],
       "vi/products/twin-shaft-paddle-mixer/index.html": [
-        55286,
-        "6dcbb78152dff4bd628a14f1bfa6868dca68dd4acd767ae797c735cbf5be0325"
+        57082,
+        "3c430422e25a204677c71f520e7c4426ec7e29eb5c80a5630229d88f0e0359f6"
       ],
       "vi/products/vertical-ring-die-pellet-mill/index.html": [
-        57161,
-        "51950da758abb3721eeb4e94043643c4e313aad2fb1987b4205fdd1a6aecf186"
+        58983,
+        "bdd5e1f12400400bbd4493cc9a44090a6792beea8dc40851c8486aba494fc2d5"
       ],
       "vi/products/vertical-tmr-mixer/index.html": [
-        57435,
-        "31daf1cc3dd36a34534f51e02aab12ddcdbaeb0e65064f5ae2c0b025b56e328d"
+        59249,
+        "6ea18d438f4c0c1ba1c003a9b35d9acaba87c281aaea376ddb1831622f944ac3"
       ],
       "vi/products/water-drop-hammer-mill/index.html": [
-        53416,
-        "88ab9a9fbe036477fef83a388864ca8c71a99045fa14fe40a718f575c2eefbb8"
+        55220,
+        "f3425bd10b29e33b471c4f3ea15c349717def1df0cc127d6c6011bce1ddaf222"
       ],
       "vi/solutions/1-5-tph-feed-pellet-production-line/index.html": [
-        71471,
-        "959962470bd7ed3504bae6ead2c71305241639991cf1f3c10fe2ffcf14fa0e09"
+        72805,
+        "b0378265a749ef0b04deaf9225b6208e0a8c45e8c7f1f2334b9d3919a241bde5"
       ],
       "vi/solutions/commercial-feed-aqua/index.html": [
-        63713,
-        "ca5be8c7ed09fb85f2793ad37dbc592b43f2bd08482f5752c42b44f2bbfab919"
+        65047,
+        "50182bb51290b25d713b26b774303db643564ea1e2ed55de9fda1f7c60175c63"
       ],
       "vi/solutions/on-farm-poultry-feed/index.html": [
-        61719,
-        "d91521356047f3014cc632ef76adf6eed5c6e8f568920283a66a4c6198eef492"
+        63053,
+        "b46f092be6cf6600c400a7fcfe1392c956fcf46ab63ad6491a66299f1463c59d"
       ],
       "vi/solutions/ruminant-forage-tmr/index.html": [
-        62450,
-        "917ab190b9c604c0bcd6d33230628f28cf5630c1d0c836e3bedb00406bbf7b94"
+        63784,
+        "264179e7919db00ec23f23d4a8ad6a15459c289fd08a0ddf9b1da5f76e27e594"
       ],
       "vi/thank-you/index.html": [
-        36094,
-        "45a32fad2901d928e0552c88a42abfbeefad1a4875328a4b8f0be44906d41416"
+        37428,
+        "bfa65f27a97acfed3136288814ba6b71cc30b2f6828f5dd54ad87faadc4f9dc6"
       ]
     },
     "pages": {
       "404.html": [
-        81389,
-        "7b0b6383707fb7050a430c1e91e3e3882dfa4cc3e1e1b827a1d3af56063f75ad"
+        82752,
+        "ee90a9e93c26f11f8ba053b893973d130f63c2c6ccf528fdaf38fbaf5b5a3ef3"
       ],
       "_assets/1-5-tph-feed-pellet-production-line.jmZMwUg7.css": [
         16166,
         "054a20a6dd10268af3efe9fa6de3d0e8a987963a6afa5fed374046d8b678edce"
       ],
-      "_assets/Mill.astro_astro_type_script_index_0_lang.DiL5uzDS.js": [
-        7929,
-        "14c795f3b58a8e78b771fc3df80b205d3de2d49a1f17dca9b2c7301e0f82a2a8"
+      "_assets/Mill.astro_astro_type_script_index_0_lang.ClBSZhEE.js": [
+        8324,
+        "f3713f5a282b68057d281598b0c1cbe9815a3f1033c48bd61d9582e5472b5a70"
       ],
-      "_assets/_path_.Dpxq5yRv.css": [
-        19456,
-        "3cd5a318c98561774450fdf3936ad9ab27d00eb127fb85443e8b4fabaeef1239"
+      "_assets/_path_.Emsdv19X.css": [
+        19454,
+        "e526c62ad8a0b09a9c00405a1575e122821df6c037947b3e7657cacc7ac288f7"
       ],
       "_assets/_slug_.CDZyhp4f.css": [
         10823,
         "a6827c2ac29731ea4f4785719340f58f61ba04c2f3fb1831009d5a6b5c8ad3ab"
       ],
+      "_assets/_slug_.CvlFsA-W.css": [
+        24471,
+        "1187e05dce0abdb7d6e96747e98eb8587c4a4e1504e29ccec2fcb532edb4e587"
+      ],
       "_assets/_slug_.DRFqG3H5.css": [
         9752,
         "b0391d21daf229e3d1e80647833212e61e09fd4b0d49ced4caeb7dd3ce1d0571"
-      ],
-      "_assets/_slug_.DRg00-q1.css": [
-        24472,
-        "33777a1fe756b47af09e51bb29cb16df7dd45e91e437b7cabd2b4959ef3c48ba"
       ],
       "_assets/_slug_.kKme_ET5.css": [
         36041,
@@ -1415,209 +1538,209 @@
         6067,
         "078b8fcfd80cc23a0dedab947a9ab53600297dac6321825c1dd1d7d33dc56f3c"
       ],
-      "_assets/inner.D9IlqoIf.css": [
-        38858,
-        "c921701d60ca641f193cc23b450749912158479fdf06718898b3f24f2156a3c0"
+      "_assets/inner.eLeqpVIY.css": [
+        38952,
+        "55123a5648656ae8b62c5597a6954c29da2a7002d2256ba3ec97741752fab2df"
       ],
-      "_assets/locale-ar.CoNmy3qL.css": [
-        225893,
-        "0ae503636bc0d385a27892f2cbda2ad878db2598e7993db5acab4ba1d2de89d1"
+      "_assets/locale-ar.BHVN_tZP.css": [
+        95072,
+        "53252371ee3d63f3030a89891cf89027579bb00b564454c91ae9c783480c4010"
       ],
-      "_assets/noto-core.CN4kB3DC.css": [
-        413013,
-        "6482d8eb7c730dd78f5b3055c8064810e087cc1b7f3bba123c5999bd71438d7b"
+      "_assets/noto-core.x0d7v-zV.css": [
+        101247,
+        "06bcbc964098d6745ae7e01f6ff259b264204426a935ef14a2e6578dea0e5b3a"
       ],
       "about/index.html": [
-        140214,
-        "4e13e586b3cf445a941df41d39db6f1858e3333e9ee3a376215298631a44fc5a"
+        141619,
+        "1d4e917fbd757d8ddf7cee8394c94176250a56b2571bb10ae587e83e7712005c"
       ],
       "ar/about/index.html": [
-        72552,
-        "80b3e25bd03679d3da5356282841f7303024d389c65dba88afaf90ae117f2f52"
+        73897,
+        "887932cdc57b28c70d76a666e0edb4b8391c1f2c885bde076b2996a9c6d512df"
       ],
       "ar/contact/index.html": [
-        46728,
-        "6f3c6488738491d492d77505d376cc5f418eb0fc8be9e95ddcf59516297ebb1f"
+        48039,
+        "0989463c77ac59a1b0e1640dff1a35874d7ef11513d695bfcdaa4574128873f6"
       ],
       "ar/feed-pellet-production-line/index.html": [
-        78835,
-        "ea9baef79d313d7c86f71174302167cb131a5952f014aa7c92025c42306f9f0d"
+        80146,
+        "2355a38ef65a79dbcbf9724b14878abd218f485e5bd6466733679c267a3b99e3"
       ],
       "ar/index.html": [
-        125285,
-        "2150a93f38858735fe6cc6c96b17930a335876851311ac41b77e6b42d19eb24e"
+        127495,
+        "230f3fa8a2475bd351f0bddc1653db2965687da892b5df0b49bbb74dc7b21110"
       ],
       "ar/products/counterflow-pellet-cooler/index.html": [
-        62400,
-        "54407e6e3f5cc2017941fd7e8532491e02596d3a876e5644b78758a8e8991b6e"
+        64116,
+        "ad1e1beeb9cde59b94d054919c1bfb930e526dc31b1532714b8a8438f17fb1d3"
       ],
       "ar/products/feed-aquafeed-extruder/index.html": [
-        61931,
-        "f2ec25f8ba8725fccaa99bc1182e929b09c504bc300f43e1cc0694679f8d94c3"
+        63650,
+        "a1cdaeb76059b183e882c315fb58b35928410484259e14a13724ea230326021b"
       ],
       "ar/products/galvanized-feed-silo/index.html": [
-        66058,
-        "43f8fb3548f095c4e5479ef3303e3066b2d8d375ff171c69111873f01c6587db"
+        67788,
+        "361d6996a8398c3bed984380801c0bba4f4df2d102169dcd54109750c94c51c3"
       ],
       "ar/products/index.html": [
-        99725,
-        "8cfcdad9013d21c127ca4b2948202210a8bbc3da9c4b1a5cc351130acb1b41f1"
+        101036,
+        "7e00e1581b0999faff2ab2e0f96ac386f0ca2e736cae80977b2db017f0aa6587"
       ],
       "ar/products/ring-die-pellet-mill/index.html": [
-        64015,
-        "3eedabedc79bf87ceaf7f7d1b6501a772e138a638a4f948fa814793f42655abc"
+        65872,
+        "ebb6503de079970046e31e67b6e87602e10e42dc27458e98363a3a05518f667c"
       ],
       "ar/products/trailed-tmr-mixer-wagon/index.html": [
-        67478,
-        "7d4a8d0787e41bd6860a6b0fcd890b00c961b38776d6aa095487e1dec6d54739"
+        69357,
+        "1a2361ccc43ecf02d3e12671569826550be84533ad181430a60fc59a746ff30f"
       ],
       "ar/products/twin-shaft-paddle-mixer/index.html": [
-        63659,
-        "dc189c61d5b6dbc3012aabe101aab6b5169bae546e0830fd0ea08f4a66704e01"
+        65516,
+        "7c311a899d2f23835852ba1c547b3fbae04a4d43d258ee48d556e38c44d1720d"
       ],
       "ar/products/vertical-ring-die-pellet-mill/index.html": [
-        66492,
-        "0b5a54f690125fbd96d7132ff116ec10d9dffd3c66fe0553681ff1bea57bad7c"
+        68375,
+        "25dc73bb714af861d2c93de86863dfc7958d76f3fe31fff5f414e5c991593d99"
       ],
       "ar/products/vertical-tmr-mixer/index.html": [
-        65975,
-        "87d654809efc57f24761d7dd42d17032b55d72f5337367b3d18bc6ea005d197b"
+        67850,
+        "afdef4f6741c8972122a76e6fc696933487642f3713618015741cb7f9953f98f"
       ],
       "ar/products/water-drop-hammer-mill/index.html": [
-        61577,
-        "0cd2dbd33b1157a352db8cede91d21876566633ebacad66d6a62220274b7b86d"
+        63442,
+        "4288a8d7b2f5a8810cb986757f3b9489d54c7556a10a2b12e6e54027335324f8"
       ],
       "ar/silage-baler-wrapper/index.html": [
-        70854,
-        "fab1db820761e52b1c805d9f5546ea08c6655e73dcb2c7d0f90b92d9462e7815"
+        72743,
+        "a8d180835266c6030f94a3ba86631cd9b1c31d4ff646593bd5cde225618b076d"
       ],
       "ar/solutions/commercial-feed-aqua/index.html": [
-        73566,
-        "162511b8709e0ad47bd6b6dcff02713b1d93f5446579092c2dc746144d8a8e3c"
+        74877,
+        "bc42a410cd8fb83bd2adbe446fc196e34cd18e6360976b3d675730165ef3196a"
       ],
       "ar/solutions/on-farm-poultry-feed/index.html": [
-        70536,
-        "adc83ce03fcd27185c9c3608c413c7f389ef78d1ff39a3f5d9dad0c9a2ebbab7"
+        71847,
+        "af1f245e449a682017acccdd1bc264438bf1b2f3ddb47d36e19aa972a27ebd81"
       ],
       "ar/thank-you/index.html": [
-        41874,
-        "dae8abbe1ff7538f78bd3c45ee5082d446933fd875ebeccda1bafcc939879d13"
+        43185,
+        "b45dc678a353fc560b3b151579c20a6e208ebbcfd32eddf9edb45d0baedd4090"
       ],
       "ar/tmr-feed-mixer/index.html": [
-        74905,
-        "3bf349e60ee30a31193fd3dbb932058e7fb89db1966ad8695600091f7e8d7c37"
+        76216,
+        "78535694682b3739a8c93f0152dc08ce53dd0ec100f5e2a1fee8e4fcbd780b07"
       ],
       "cases/india-chaff-dealer-batch/index.html": [
-        107252,
-        "97693ef6c354c4444564128bf0a63db2d7d67b8e71876ce0e8cb889ee2f5842c"
+        108657,
+        "7931083631124b478843bca954692019f19ab1d798725c0308c93355fb77d9c9"
       ],
       "cases/indonesia-poultry-feed-mill/index.html": [
-        107222,
-        "b2282b8a45d6484254742ec203a6305d137b1987e84ea7617cc1137de1c26342"
+        108627,
+        "9c3d58978ff828f13f666887aa11283cbcca14020841b630f5a4df5641db995f"
       ],
       "cases/kazakhstan-dairy-tmr/index.html": [
-        107195,
-        "d41c654ecfceac5f83168ed20e280a736869383603200196cbfbfdc42d8c9c99"
+        108600,
+        "bf1cc5d1f44e873b17a6db01a0cf55ef3a6aca3d006870be378e22f5a28ee6ad"
       ],
       "cases/south-africa-silage-baling/index.html": [
-        107410,
-        "3ff952ce56543451480659b9bf2e8bc2b9182d8e84137ff30ec768d4e8d74ce8"
+        108815,
+        "3c901b46439ec5fb99b5577082516f70b731613bc7e9ca3004ff61a05b51b2cf"
       ],
       "cases/uzbekistan-beef-forage/index.html": [
-        107312,
-        "8f0bb2c0c6402708afcd358ba1a105e89db445c6fce162ebfa4cfd8b423daa5d"
+        108717,
+        "a3a496106c335b9beeb226c55929c0623b841e610c87ed8124ca41952e122704"
       ],
       "cases/vietnam-commercial-pellet-line/index.html": [
-        107169,
-        "fd78a7d9834813105354a225d0deca80b61449ac7a31a5e4638d05455e09ebb5"
+        108574,
+        "74da45d758c9468ca2e474e9f2965942e3221bb42ffbcc3136b8cc6371fb9b26"
       ],
       "contact/index.html": [
-        89350,
-        "56718fb4cd7c11c92fd2c7ff4347437670595f75567cdabc94505c53abbd0a76"
+        90713,
+        "d9e0f8ac5eeb69e8f7d2bcd0245f5617954e12865742a69ca59b658847d86962"
       ],
       "distributor/index.html": [
-        94282,
-        "b9af78c8eba07905e63014042b66eff30f662b8a4553c67c8880b14d1fab30d5"
+        95645,
+        "f4673ea6cd45a3ee764b162171ae0dc58c374fb7eabb5a55614cb089931a2462"
       ],
       "id/about/index.html": [
-        65026,
-        "aa0256e74b8119a7912d6a02f3c5116c448006177c94784bcc42e55a9d49796c"
+        66371,
+        "b57231c35afd7ecd6b88989e534498d96f6a80617eff8b8c58485b886404ba78"
       ],
       "id/contact/index.html": [
-        43303,
-        "5233fc9e3a2f665fb196b0ba006cd9a7839c68c5265f9ad490f1ab5b7658c46b"
+        44614,
+        "7fb24d175b3ffb57a9ff5dd234ad94f034cfd90b2e4c9f4402090f9ac2878923"
       ],
       "id/index.html": [
-        106944,
-        "1d4501fc96f08f39ef3c3a82d4e19123b1025e0d18b6bb3f127f26e1618510f9"
+        109154,
+        "00894c71932d57be2143e5259fb2025fe3646eefcc4947c49757e306cdb9307e"
       ],
       "id/products/counterflow-pellet-cooler/index.html": [
-        55755,
-        "cb076f9d7eeae107d298a3c6746f573ca492af4f42c11ee49d6c5faf8f66f1f6"
+        57471,
+        "5c7b01cc633c2d4d48c1f8d49709417c6c32f20a7cd32fbf76f2c122892ee474"
       ],
       "id/products/feed-aquafeed-extruder/index.html": [
-        55689,
-        "e64d5f7ee75d1b6a9321ee28a15f3c839f16eb93deb2c5202c2fbe79162db896"
+        57408,
+        "be70dc96ede3ed9629804815f4ae2918cf152dec65e694f22d0fc9345a83c340"
       ],
       "id/products/galvanized-feed-silo/index.html": [
-        57892,
-        "60b85f1cbea49c2e38a1e06c4c8178aad62bbc7dee01f5d882d36bcaab827520"
+        59622,
+        "5f750198cf4cbdd111b196715ef2434a9ff12de1be81f39e82e781eb374ee796"
       ],
       "id/products/index.html": [
-        91671,
-        "0b57952d84f1c2d6f2737150c29ceaf34eb5b8f72dce11973b40cac1b0aca027"
+        92982,
+        "07e79e248f4e3efa5f56e5ba2c0273b9dd0d050cabc2a68241267225a2e0eebe"
       ],
       "id/products/ring-die-pellet-mill/index.html": [
-        57984,
-        "2454a2bff93c4879bceb9602c35cba89fb074cc0ab35d8a4f9ebf207ef7d45b4"
+        59841,
+        "5620f60e6aa1958ebabcb922fe4e35b83768b3e683e4c2b3399f454b8627da7e"
       ],
       "id/products/silage-round-baler-wrapper/index.html": [
-        58845,
-        "8171aaec4f96972e92f5b2abc049d56b14a6ba8416046592d57d4e4337761d77"
+        60734,
+        "24787f1f604478bf2b2b608ec0e4b0f01d90adfa9c1066f1497eb85862f9c63b"
       ],
       "id/products/trailed-tmr-mixer-wagon/index.html": [
-        59281,
-        "dfffa80cc0e0597f8d5f35318f0ea004786eece48ba67653a6d86d541d3f52fb"
+        61160,
+        "c316de99cfcab5521dc5e973aa9059920d46e55b4fb0cc38d42fe6d1075ce2dd"
       ],
       "id/products/twin-shaft-paddle-mixer/index.html": [
-        56943,
-        "00685501d781457fb161dcc6d9cc73ef1f8fd001d9c8c3e792aea3d0e99e0315"
+        58800,
+        "60b4dbfd2401b00e0b05ebeb7777535d056fbdbcbd4138bc07bcd5e74d1a47f6"
       ],
       "id/products/vertical-ring-die-pellet-mill/index.html": [
-        58409,
-        "0a2699472c338a633019035b8e58ebc408ca010649e610a5ff5111d2793d6de8"
+        60292,
+        "2ae2b98e21f5e573f88bf106a5bc48e9d4a8062337feb745a878d9a2a74ad85e"
       ],
       "id/products/vertical-tmr-mixer/index.html": [
-        58373,
-        "fee9d67c1355613b3f81f3b8f47c5d4c20a588ea46e2cc760e0a3514e27c6220"
+        60248,
+        "b34ef82f4336fc18670b87c4f91f053bc2bf7004244175d7421beb9f0892075d"
       ],
       "id/products/water-drop-hammer-mill/index.html": [
-        55304,
-        "cd3ed5d4afbd5c983469e0680d5de4a80fa1b3df3f3489909b579bce70e6e0dc"
+        57169,
+        "1b6f326c4e9a9d18f679a4dfb88102352f0c658862eccc66f00fe8a0ddb21d16"
       ],
       "id/solutions/1-5-tph-feed-pellet-production-line/index.html": [
-        71998,
-        "bb0f11695128d616e6a18522a9623fb6797f27577340df53442e36aff681a1c0"
+        73309,
+        "1b5b4c0b155ee3f0c7cdd8fe10f449a77b3ac5123337ff07125759f8ff294694"
       ],
       "id/solutions/commercial-feed-aqua/index.html": [
-        64758,
-        "6efa6f0529024cfe15815cf4e1db2b37074e19d29bafb04b09ea3bc4760dd1f4"
+        66069,
+        "4401fbaa7dd745928fcaa63b6ea832a9cb22e83f5ffc5bf9064bf60bb755a1e2"
       ],
       "id/solutions/on-farm-poultry-feed/index.html": [
-        62607,
-        "ed755b9fdddd9e5d7b8925f4f765e798ab50a05610c41a14cd407ae687a5a7f4"
+        63918,
+        "f9affbebe2b447552a9c528294e4439d2dd20eaef30762cd94e258247d6edd76"
       ],
       "id/solutions/ruminant-forage-tmr/index.html": [
-        63619,
-        "3ed04327181adc7b91d5c6fa76e2ef1a9463677e887ec13170d2d9dc9f812766"
+        64930,
+        "8b4f5a666f0efb762dee2045d4be8bcefcd1369f25905153015ec5d5e1350ac1"
       ],
       "id/thank-you/index.html": [
-        38785,
-        "51d6b0be2b668e8dc3c2c3974107b4deb62feb6c607781a5eec3a31dc0271648"
+        40096,
+        "e03824d594a7433f4fb95512da7ebaa5c4f55a6095be18e0c7d4c5a6fcb6c633"
       ],
       "index.html": [
-        129070,
-        "af64dc4d95434792ac718b2d14fa9e012106f44e664547d201e79f4d611f0738"
+        131337,
+        "6f5fd93fd2947d70d2eeff664341525272b9cbe9b365a82cde6745b6c4a7cbe2"
       ],
       "llms-full.txt": [
         114103,
@@ -1628,348 +1751,348 @@
         "6bbc1d04751b03b440aefbe40f8454f0e4f9246c83d743adec1d28b9dc8d3139"
       ],
       "lp/chaff-cutter/index.html": [
-        93216,
-        "27a57b5e6bf4ea75d6c1b41fe6138c1936c2b0ef2d30a6d1a9fbe7de7866dfc5"
+        94579,
+        "10dd07cdef6f7afc23551d770c1c8186461dc3abe0946ba30687d465095616ab"
       ],
       "news/1-5-tph-feed-pellet-line-equipment-power-shed-height/index.html": [
-        112619,
-        "752d25ec13f82297d16f1d82c4d053de44ab43e2609f00aa8359e3ea0d86be2d"
+        114024,
+        "8c69732264fd7e30a16e745764d2124acbe429dfe2d65401e8ce59576f220be6"
       ],
       "news/1-5-tph-halal-poultry-cattle-feed-plant-indonesia/index.html": [
-        114799,
-        "6b50a91475ebde23a3e76f7773457a7dd30964d97e50e82907a500c3ca291b80"
+        116204,
+        "457b4b99916aa89a8d3dd4cf390cf641a8621169551001bdd44e581a8e8dd379"
       ],
       "news/alfalfa-grass-pellet-vertical-ring-die-mill/index.html": [
-        113646,
-        "89e440ec1d17cbdeaa0d9b5f296f4bbd03cb74520e9ae5b354bc5542ec95efec"
+        115051,
+        "2f1c40f46bc3ec9107c1b7c7629bc5966181355337f2daa5aa2aba7baacdf3e2"
       ],
       "news/cattle-sheep-tmr-feed-mixer-sizing-guide/index.html": [
-        117133,
-        "bada9d4063e1ae4dc7395f41818656260397445fd3e033dfc3594fede3b9bd41"
+        118538,
+        "6aabec681d11ea77f451d75a4720b0a91529da0bec3502548d7f21ffbf5a7c9a"
       ],
       "news/company/index.html": [
-        90737,
-        "1621c44769535cc77503ce5a3b22da63d7097b47a67054f7b6885758c260538a"
+        92142,
+        "47903f0ef2c20658e4090254f3dfbf0f4ba2ecac4afa19234e23233cba19ec5e"
       ],
       "news/factory-test-base-iso-quality-control/index.html": [
-        100277,
-        "4ccb009f524878262ae461ad3ae943b7052c507fffbae4d10f40f6b6c66c1c6b"
+        101682,
+        "594b9fdbdc1ea42b98ea8c562ec8608060a676ced6beca3038421b2ab8d952be"
       ],
       "news/guides/index.html": [
-        100085,
-        "7eb97939364b284068aa88f7f9dbed38ccb33a442a7c0562ea91318881d7cc29"
+        101490,
+        "43025877b0506ce0b9241daf3afa96b210c5d8a632fc3cc1d370644e13dc1923"
       ],
       "news/how-to-choose-chaff-cutter-vs-straw-shredder/index.html": [
-        103374,
-        "b9f6c52397fc655862a7c17d84dc0b0c2a46e53a260464c153527d4af5b78def"
+        104779,
+        "fa6bea4fe941d14447d3235998fbdf5484633af1a1ee7fc8b3c40cad2e823ac0"
       ],
       "news/index.html": [
-        103518,
-        "da94b5765a6a32a9ac3b7a5a433f824515af551043c18e4d21678e784cd1b0dd"
+        104923,
+        "aa1f85ff63bc90c22ddb466153d050dc83f8f4e61c63165cd5013bb75c3b00fc"
       ],
       "news/industry/index.html": [
-        90711,
-        "f514b5ff929e332ddcb104698967166f0b15deb46c71872e9dd115389464a3cb"
+        92116,
+        "89768a1fa014604b15fa342782c261ed8ab52b522ea39041255b4ffe62266242"
       ],
       "news/on-farm-poultry-feed-workshop-economics/index.html": [
-        102231,
-        "c9069a4fe101b705fcac60ca7040353fedaddf92ff1018b8218ddedccef186bb"
+        103636,
+        "3550b392b91ccfb078fc1cef026f3853e0ad976168e3162c47b7db5e842a5079"
       ],
       "news/ring-die-vs-flat-die-feed-pellet-mill/index.html": [
-        116402,
-        "9a6721e6802f424528bca1bfedc5a142c6dee9e4d912972c09a9e1508ef43ec2"
+        117807,
+        "c5e583edcc5c19e593b50c317a94a77568dd54fedbb42af142048678b38fd78e"
       ],
       "news/silage-round-baler-wrapper-vs-hydraulic-square-baler/index.html": [
-        116914,
-        "e770daf6fe56c3c55752a536e062a303d71b1f80ae882a1bf40a5867b781e425"
+        118319,
+        "3fab387d2116e94a6434688c8142ab38a90eda32b23c638a4f288f4d1539135f"
       ],
       "news/specifying-380v-60hz-feed-tmr-machinery-saudi-arabia/index.html": [
-        116116,
-        "1a91e678eefb139d3a635c5da13140d8c8ca5d75f75f55432c20a84603819d22"
+        117521,
+        "2d75725a406d4bb80dd1e1814c0ccda98d96ba32d6fa022205bcf780a2b0c59e"
       ],
       "news/two-40hq-containers-shipped-central-asia/index.html": [
-        100916,
-        "2c01d65c55f68d090e84d39c5b255afb7087c32e796c786a89d38de20690bc25"
+        102321,
+        "b89590244b0f6cc4ddfbbc0f6f2c30224f261218f01f263c26e1b1b41c27137b"
       ],
       "news/vertical-vs-horizontal-tmr-mixer-guide/index.html": [
-        102966,
-        "893f3e595909a7c4a3a5ab404fffe084a116954c9d0f2c62a583d75862e4de7c"
+        104371,
+        "be9195cc77b07135550bcf96e1da7641eab921d1688cd0b8b859cad14ede3348"
       ],
       "news/wrapped-round-bale-silage-best-practices/index.html": [
-        100388,
-        "33c4e66465fb4c3bb3ee6b4d29dfcf5c0f3d011241fb00b21410af02fc559c4f"
+        101793,
+        "cf2820eda4b00155744fd65dd8cf0379dd0fe4bef6260e45da572199b3d8dc7c"
       ],
       "privacy/index.html": [
-        81975,
-        "335e0e26d4b3984a156fb9cc612891b14056ba6e7cf160324202fd716f5a9b5e"
+        83338,
+        "6c7eeddb5073f04df67b57ced742ad942e3ea04a89053a3eefe08a4c3172fc5b"
       ],
       "products/automatic-bagging-scale/index.html": [
-        113750,
-        "377de3215ac94044d949b00e0fd5e19f98252d6075070a6ea96ff57ac030ac08"
+        116382,
+        "8755b9ed8b7236cd779abd82ebe344f948d28b5c18ce875d91cbe927c9add548"
       ],
       "products/automatic-square-baler/index.html": [
-        120973,
-        "645c39d260b9e2f69ab2f09490b8bba085d27f0b71ae59d5fd67ccb87e2003cf"
+        123152,
+        "296b56f6daa9c9e101d331c0e64323cfaaefe7b106abeb90aa4a726158fc49ea"
       ],
       "products/cattle-sheep-forage-tmr/index.html": [
-        149114,
-        "d3537a9a8554a6b1bf8541313fbd0c3cb75f31ae31d3808e1d4a2011156b2223"
+        150519,
+        "3697669c7c91d951258449b2f539f78c3d168b188867d921e91eab80515085b6"
       ],
       "products/chaff-cutter/index.html": [
-        120919,
-        "b18bc4d94ef4069453b42b711717567111888171a4102a97fde8d3bac3b1b021"
+        123142,
+        "f905f45f1797d140b497ca7d2db7db4a366c3469453d6e4c4b01ad8bdaff77ac"
       ],
       "products/chaff-grain-combo/index.html": [
-        120819,
-        "941c8c93838e6f4940d8fbb0c2cf69c91fc86146ccea409a4c51eb68d84378a2"
+        123000,
+        "aa2955df9dce98c16a1c3658c9c71a2efe270344c6591ab3831a691e8ea3eddf"
       ],
       "products/commercial-feed-mills/index.html": [
-        163392,
-        "4f5e47c763c79ba40faf156978cb41738bfc6964b44191f90ab1d2b1d6bdb1ce"
+        164797,
+        "68f5a817ef745b839c0bebc1f12f157b255881f9c9830e38554b39ed8dc54ee9"
       ],
       "products/counterflow-pellet-cooler/index.html": [
-        115270,
-        "8d75979560d4cdf96153911cd6d83666df3df970ef600c4c9c25d065bbbd0985"
+        117904,
+        "2f58fa888de5e3d1336d2c7ea8a10b56944f40f0b5f0a8d72035ada185691378"
       ],
       "products/disc-chaff-cutter/index.html": [
-        120873,
-        "a201af331dcd9bf122303e57a28ca995c4e6a4ac8ce62ab7c5da9370f6ad271a"
+        123052,
+        "04595041e12e6cd10c9aa1606ed481d291d65ada9c3f8399968f2bae7e7ea885"
       ],
       "products/drum-chaff-cutter/index.html": [
-        120552,
-        "2586857c67b3db16130cc31cd3b4dfa622eea760901001b60da49388c625e468"
+        122733,
+        "3aed43bad6cfbb71df54b4afbc8f5c3e4894207cb581b5b1ab8a8cc7fa18321c"
       ],
       "products/drum-pre-cleaner-magnetic-separator/index.html": [
-        116884,
-        "1d22bf03e0e666361191ceacb82b6507c54106fcb8b400606e39f45a81d0dfeb"
+        119538,
+        "edf066d906fd7337febe565e52ceb78a8bec20af3a2596479a30c511589c74d8"
       ],
       "products/feed-aquafeed-extruder/index.html": [
-        118882,
-        "bfb37e67d91344bd061359a5cc4916c9fb35c8e6ca2fe55182b60f7ec56381b5"
+        121532,
+        "aa7817a1b3ea57a93fe2580c8f6385a1ab66351b2a8cab9361be59976fbf0ec9"
       ],
       "products/feed-belt-rotary-dryer/index.html": [
-        114614,
-        "28e23c6f6fc0b0914dfc1d817fec4ae211f35399a39d863116a5a2cf554081ec"
+        117250,
+        "9a7209c06819f41d7bb024c11d3561a65f291dc8c97abc27bb69d926be5331fb"
       ],
       "products/feed-bucket-elevator/index.html": [
-        112738,
-        "31088f9299b14c061770b0828bec796d83cad8c827d332a0bbac66e629929b52"
+        115377,
+        "a222c0fcd6620f066cc42734cf23444c81009e61a2c63208311c35e09633f5c0"
       ],
       "products/feed-delivery-dispenser/index.html": [
-        121680,
-        "788c82532dbf85d36ee6bfba64dd55f144dfccb5ea265b1d955ba1422ec43a8a"
+        123865,
+        "3eb6638c049e05800c229e70153bc781a0e3a0294bd8fa4d1f5d3818c1996f2c"
       ],
       "products/feed-valves-rotary-distributors/index.html": [
-        111909,
-        "3e796d4a44b6eb69e70678cde0f2db4dbaabc82440f8a214b2e4ae30cab871f8"
+        113891,
+        "e7bad0f0338397098673568fc0c5286a0fa98eab66b084687b57b139e17658d2"
       ],
       "products/flat-die-pellet-mill/index.html": [
-        120768,
-        "43c122c3b528ff6f673be66710d545653123492cdd44bdefa65412ab6bec34f2"
+        122963,
+        "ba4a4ae9524c0a4e3b31353fe49c5028885ab64825144560fdfabb65724dd4ec"
       ],
       "products/forage-grinder/index.html": [
-        105919,
-        "7e79474292bb58292d95ea91a8c7d44e0be436a20173b24e11eeae72766409e9"
+        107901,
+        "a3029a8fa0a5ccd1a5f54088f42cccfdd8eb13db774e0d1fb8f2ffdb4ce797a0"
       ],
       "products/galvanized-feed-silo/index.html": [
-        123999,
-        "20881f2d41f61ec3725953dbb6b4b7fb2f05f737b5e83ee29b13d05e30eb237f"
+        126198,
+        "8ac635cdda8451513c575088881ab9cad773cd10ab194aebbf715661ca7805d0"
       ],
       "products/hammer-mill-grinder/index.html": [
-        120545,
-        "ca51396049333fa51fe176f29cd45354d750fc050f6f5c402f7d4f39fd44ac2d"
+        122728,
+        "69d3eef2361f1ca5a1aa26d4de2d9cd0f83b31dcedc8e9e868bf28e771a4ab88"
       ],
       "products/heavy-duty-timber-crusher/index.html": [
-        121255,
-        "a23c75365286dbb4637c1070fcb4226e6d610463657ddc6390b8d308696017f5"
+        123446,
+        "bf71b304ffa9c9af252a254a9a9e7c187bad88256c634d765bc9bef2727def20"
       ],
       "products/horizontal-forage-pellet-mill/index.html": [
-        107059,
-        "894cef1004d3c92b74c07a1316fbcb2d7366649a60c9e1d438460c14d9ada124"
+        109041,
+        "8887ee72ffe1f7d6365bf53a0e039843d9a979f14c32c44e1179d68a2575723c"
       ],
       "products/horizontal-ribbon-mixer/index.html": [
-        113795,
-        "8a231eb9b5fbdeeb6a5b1246a5b548d71d0f7dc3b270171f1c91c17d85e40a0e"
+        116409,
+        "acaa878399106300a004f99feebb471084badc7caad0f173361d8482d63d2bbe"
       ],
       "products/horizontal-tmr-mixer/index.html": [
-        121438,
-        "a44bd9946a7d7c61a43d3ca824e14105f1cf7de9a36fee83c110528a4f58f0c0"
+        123615,
+        "2e467ed7b2163409cc4ce95a8b20f89c2c7e32e56d08e7ec665d5780f93a49ea"
       ],
       "products/index.html": [
-        127250,
-        "c2ee5f70f9cd3eef64af0eb0bd74fbfbac0692e12bbdd9b584df67d88df4cb46"
+        128655,
+        "e08a0a6eb0323c9934ae3bbe2c747536c5cacbda31a08b1d4eb3250bd0f2e1dc"
       ],
       "products/liquid-adding-system/index.html": [
-        105255,
-        "6aa9a469a7cee53d595c9367dfeca3902d99f4d4fe05b1c06ec91619e4b2dfc4"
+        107237,
+        "67e2ec6f1a2f49a05413ca16028df57fc3d18bc18cb96da7cd90defb58cb109c"
       ],
       "products/maize-husker-sheller/index.html": [
-        119786,
-        "83ae97cf0bdf761734cd198e7c57db5f2eefa774c5a8d0fa3a8a46b13d25abeb"
+        121965,
+        "ff40a476090734b857a7f06d94a11f3b57ea625536951a1bb56726e9de986401"
       ],
       "products/mobile-branch-shredder/index.html": [
-        120892,
-        "616193d8e85fbcee78a2487a534a9c54dbbc8e8153253908cb4c1e7747b5daea"
+        123079,
+        "d58ced88b17ae79261bbfae5897e68839eeba91d1603488050abeab3575c338a"
       ],
       "products/pellet-crumbler-grading-sieve/index.html": [
-        115685,
-        "a30d36639f99bfb5b3c127c144d3ebb6ecfa7190d8e3bd5fa6a67679b381839d"
+        118344,
+        "bc5c8266aad884bc7d95d13c7ce8f48fb90229251c72ea51536ef255abc43dfb"
       ],
       "products/poultry-self-mix-workshops/index.html": [
-        113416,
-        "a335b2ac3527d87ac7b3241696be94bb30d790ca4f0fda55c418bd184cd598c9"
+        114821,
+        "f6fb2e52cf0f1f5f587f80be08fd8c63b893944460d975bc423ce85821dc835f"
       ],
       "products/pulse-jet-dust-collector/index.html": [
-        113895,
-        "e9c437d931c6002d0097ebd7ed002c4f0d2f53c861418c3a8fb463f0a589de1e"
+        116517,
+        "5c928330a6ac514761eba35e6e2b5e1463b26279c8a05ee898cbf62d5fccb933"
       ],
       "products/retention-conditioner/index.html": [
-        105345,
-        "8397c26b1dd1430a6177bdac8ec6d7d61a3da620eae8c3dce8f1272b707f0d08"
+        107327,
+        "b3c48414f06a85be2ddef65e4aa4cb6937b3ce3aa093ba54c3bdb22d5e03e231"
       ],
       "products/retrofit-smart-upgrade/index.html": [
-        103397,
-        "d52be77bf164adaf18761548fecfda1c4e6b49e5a706fb4ad21408d8d6690574"
+        104802,
+        "6d8c3cd8cb97744472e6a8796ce31fdf330c2b5b8ecd2116e1dca8eeb29483b6"
       ],
       "products/ring-die-pellet-mill/index.html": [
-        119983,
-        "a35763b200a068c03d3dc092ade7dfa1053929e622d3b9df1a761d9539529a39"
+        122603,
+        "8dc4cbc5b254d5a3b0a7ffcd06cfb5d072b1ebfcfa1d73e9d47c7f08d966d128"
       ],
       "products/screw-drag-feed-conveyor/index.html": [
-        113584,
-        "77993d1eceb0f469c2186be4032b84b076ff663e9b79af3d829796382c1d9a01"
+        116251,
+        "762309637c96dc4e44245d263b8906981f3ecf9a7e82285fc3ea0e8c0907b4be"
       ],
       "products/silage-pit-unloader/index.html": [
-        121323,
-        "f064557bdb77084d58f8aa88004d488b13317657b14e4e60e9b0fba564f91baf"
+        123510,
+        "1a29c764d2806c67953827aee17e3a21e99ac968eb908ec7f8c0d733727b914d"
       ],
       "products/silage-round-baler-wrapper/index.html": [
-        122534,
-        "52f3f1d14c58b2f122a7a0bab6d710d5a3b766ac6b27065a3e20c148ced79257"
+        124713,
+        "89eebae4497ea8f279d523b806b9ecbb6c2fe463433f17cdb4eccad8574e33e8"
       ],
       "products/single-shaft-paddle-mixer/index.html": [
-        106696,
-        "e3bb1e5138dd72eef9dc7ed75c70d937bac60456e305aa1be6904a02059192e0"
+        108678,
+        "5a4fadb98b5afce9a588f6f4627f9d8db8b90f057886eb4965651ed18171df4a"
       ],
       "products/straw-rubbing-shredder/index.html": [
-        121392,
-        "afcc7839cb730f86daf7a04b2f700c54e6bfa0b8fb4258a8ff41114b20cbb822"
+        123571,
+        "e1f74cb83b9b9dcfd24a7478fd6518ac5b6ceeaf4db6787d6e54017188402924"
       ],
       "products/trailed-silage-chopper/index.html": [
-        120941,
-        "a6595781927b304aadc4e24600c4ab173cc860c6ef1bd0ce6d36c9684a533535"
+        123122,
+        "dcce356ef8164718085fe7d90f8b337d5c6c142c4417081b33e890bf34b93e29"
       ],
       "products/trailed-tmr-mixer-wagon/index.html": [
-        122762,
-        "eaf6a3fbf303d1bcf89cdcd84e7ef1560ed8661c248ca3b751fde818609072f8"
+        124947,
+        "0301d53501468d49ec5c87d14ad3363850c1936b664bd5c05ceed17aa45cab94"
       ],
       "products/twin-shaft-paddle-mixer/index.html": [
-        116031,
-        "18abc3cdbbb31498d6a87366d5e343d56e4045436c504df2328666fa0707430a"
+        118645,
+        "aa6b843bb7e48be4116dc8b068b88cea63ee590c16ef7c8ccf13df6f57e3ee89"
       ],
       "products/uniform-impeller-screw-feeder/index.html": [
-        122283,
-        "0471cc275bad93b5a9ea9d02f2153c07689d44f7b6233c4a3a5d3c5dc5648c64"
+        124474,
+        "fb9934eab0193d4be97c2ebd18aa37f96f250a129ed4de58859bbdc465647d86"
       ],
       "products/vertical-ring-die-pellet-mill/index.html": [
-        123317,
-        "9e31883bd26fe9a8f06e7392b700f343c589970a16d59bebda0f1e53f1d989b4"
+        125504,
+        "9a94a1384c3efaba4feb507853e7d8f3d995d41774100f24e3ea8f9a169f1877"
       ],
       "products/vertical-tmr-mixer/index.html": [
-        123403,
-        "2e4998feb46997a3a6e3dd38805d45968109612b2e28d6dc572bdfd2689317cc"
+        125580,
+        "b2f7c47b0a46a0cf3b37903bb4e4aa6aad833313100de86796272eb582f4739f"
       ],
       "products/vertical-ultra-fine-pulverizer/index.html": [
-        108862,
-        "e9a1eadf452f2e0060adf8c46e728f77d3c1302ee978578a60e11823fd3802bc"
+        110844,
+        "50699a0ea7ed1062a54bf9a861534e0bc4d9128b35b5493d040d4ae04afdf06c"
       ],
       "products/water-drop-hammer-mill/index.html": [
-        115934,
-        "07a6b0e554949b26296c4acebb3dfc26346df0fd2a39646d5a5b1ee4aa22825e"
+        118558,
+        "f5bd471f758496f15527582ec29f29b14607f18ae2edda91f2ec61dd67b7818c"
       ],
       "products/wood-sawdust-crusher/index.html": [
-        120961,
-        "eb1281fd3befb3b401a602d7fc0671788812131d505e2e8c57e76e0bdac88ada"
+        123152,
+        "0924640537ff6ad18eac2c5c11c4acbb2195fac35bd3aec45d36499d18297cfe"
       ],
       "robots.txt": [
         3345,
         "0a19db3778ebb08e2c7c063a62afa6a7561e1c268216f1a4b995287c934c74d8"
       ],
       "ru/about/index.html": [
-        74118,
-        "08f2bbe7fbbbd9a3085ffc9c40b8b51eb30f2e8f5318f8fb64079d2ac8287cf9"
+        75472,
+        "10bd208314798c78a9901e35da7df915e8c20353334b72e74fc5103523276520"
       ],
       "ru/contact/index.html": [
-        46975,
-        "aa0148994ded738d47f087762034d305f8652eb741e65ce6cf65f871d93fe20e"
+        48295,
+        "fab573ac9bba5a6eb5b79de766033733ba7cbe0c63548836f9e57858ea2d1e76"
       ],
       "ru/index.html": [
-        129869,
-        "563f07dee8caca030b88c53e8dfdea7621bd1304420bef7252c29693c49a402b"
+        132088,
+        "67039c8e189078589339be13c9a48ddf895a760116431f4ca006a32ee9541b4c"
       ],
       "ru/linii-granulirovaniya-kombikorma/index.html": [
-        80471,
-        "b13501a54c7a0017e500ebddb6ae3dfc58958069b878c69899ada71e9336ade1"
+        81791,
+        "daca0032adb21e917910a0a82c07baa9051c39d395262a06323fb9033d50516a"
       ],
       "ru/press-podborshchiki-silosa/index.html": [
-        72821,
-        "152ee643e6a5a44d10cfc882491e737b6e570c03a6588d07fe14cd70ccb9359a"
+        74719,
+        "0aabd5b0711e9874cd1ebb4f10ff759e6cd0a583d8399d8ec6bdb34c60b10fe6"
       ],
       "ru/products/counterflow-pellet-cooler/index.html": [
-        62949,
-        "c1051b1b6f6da55cbd63e3db90fb8e09213a81e3552c4f13d8b060080ccb908e"
+        64674,
+        "8ccf1237b8abbcb562fb0d67613f25bcb8f27a4c661e00323b7f35e9e0f7b30d"
       ],
       "ru/products/feed-aquafeed-extruder/index.html": [
-        62960,
-        "925abd6ea34d57bea818b363ad6cabe5a368db960ebc74ccd4e498b48f5db954"
+        64688,
+        "65bec76e0ba68639a3ff7befa60845e4848addb02836cc7fb98fa6543ff74833"
       ],
       "ru/products/galvanized-feed-silo/index.html": [
-        67190,
-        "5f9556e0991f88c5e5d72afda8bc95fc2210e980c44c57ac8bd196662b95100c"
+        68929,
+        "062dece07a717c13cdd3112b33f8b285bcc1fc46074120ceb09e5ccfcaed6414"
       ],
       "ru/products/index.html": [
-        101571,
-        "3e9d990ffadad3f626457953d5fc8cac69b829d9751b28e71c7cc83a25c30d70"
+        102891,
+        "9b0a25898a07490e113e9da8d799921d6a94ec739c74aa90fdd6b0e54cbcdf83"
       ],
       "ru/products/ring-die-pellet-mill/index.html": [
-        65390,
-        "152656d6d7a582cdcfcd5780d540e94763b5a0ce11e7e0654d01761b72850a44"
+        67256,
+        "b546b3e30741b1127100a14987ccb12e5ea14030bfa6598897ad0d37f4753ee1"
       ],
       "ru/products/trailed-tmr-mixer-wagon/index.html": [
-        68465,
-        "e352da741627d62f9e9f0e777632c28566d9055ae620586f028f4d78397315f6"
+        70353,
+        "c9c580165e52a0b887d202882f181ce7ca6a405709b7502b49e5d855700950b4"
       ],
       "ru/products/twin-shaft-paddle-mixer/index.html": [
-        64095,
-        "da68745ff476be75d478950e08514251fe44c27c38fd458a62ef8b9842c64d01"
+        65961,
+        "9792c85ccad23404590868063529019bc61af2f66c882652ef33c28c1dde2daf"
       ],
       "ru/products/vertical-ring-die-pellet-mill/index.html": [
-        67734,
-        "d29187d9babf2ed5ee9cd8e02a1470cc17e1277d4bcb49f48d3bfb6ecbb9d103"
+        69626,
+        "4931e73cae525e7eb291212b432a6baea1d4ce63127945bba5536bf13c9857d3"
       ],
       "ru/products/vertical-tmr-mixer/index.html": [
-        67706,
-        "6899bc73750554a357876f36b6cba159c1bb9dd9d367eeb1ef46cccd12e77f66"
+        69590,
+        "99df33560133100afe612622675e8e8e5c0851d71f0f6d107108537a695b2ece"
       ],
       "ru/products/water-drop-hammer-mill/index.html": [
-        62361,
-        "8e7fc601782140543fea3945141306c5e898f731b0e540c717ce7c556df21f15"
+        64235,
+        "31ea0104aebb6a82472ee35023cc475b300f6bf9726a8e0d40fac9bcf52b20c9"
       ],
       "ru/smesiteli-kormorazdatchiki-tmr/index.html": [
-        76645,
-        "f7c164a7da539e47f55a54d4381d6a49081bfb986c76ead6e8def9f921c6bf7b"
+        77965,
+        "ddb1cd637e700d35d15499f9a002852cf029ebeed0149c464291e6db555c018a"
       ],
       "ru/solutions/commercial-feed-aqua/index.html": [
-        73626,
-        "81f94b9855e8c8c9ef645a54d2845ab7507f93e7b5b8e78d1590c8635ee71ece"
+        74946,
+        "08f9ca9a7272f38ae122f9a42d03d0816892f835eef35e54b39d24bdc06bdef8"
       ],
       "ru/solutions/on-farm-poultry-feed/index.html": [
-        71170,
-        "a2fcb006feae68297639ea93d40ee29db6a5f19859456d001bc697d15db13042"
+        72490,
+        "aaa8599bd18ed72a36a016ee79f6d5f6f201176e298f454ba1977e17f35802fb"
       ],
       "ru/thank-you/index.html": [
-        41875,
-        "22961e06c62efddbab75052a416eb18357d38d5e92b830bfb9c3ee684166c422"
+        43195,
+        "1e271fc6ee686eea00bd8a5ed38fbea882df17529278701787dde9b79a62b15e"
       ],
       "sitemap-0.xml": [
         15470,
@@ -1980,132 +2103,132 @@
         "6143213abf6049e6fe8cba89e36817d4aa612b0c50e2a764a9f23c3ba8d7f72b"
       ],
       "solutions/1-5-tph-feed-pellet-production-line/index.html": [
-        121595,
-        "1d972d7e9c0a757a8508188a6cdc77a4655857d2ad225c88982ea9b5a3bf7711"
+        123000,
+        "1518a8d0aca94949c97bcaf5e7de2f8e8c141c4163c5e852d6cc9354300f56bb"
       ],
       "solutions/alfalfa-grass-pellet-line/index.html": [
-        117948,
-        "541a4f6b3baa56350c08c55b9ff24c61727ca304fbc568416dbfb2d6c85a6e56"
+        119353,
+        "c597a94e02794ad6e7d90a29c67fb243c94d7e7b543d060707fa972883df301b"
       ],
       "solutions/cattle-tmr-feed-plant-saudi-arabia/index.html": [
-        119184,
-        "1b65034199215308836a59a155e532016a21956972f9f62c529cf9d4861c9a40"
+        120589,
+        "87aa85a10c075e3107680a202c9120ebbabfb868f96c1fc9ec44cda34de797b7"
       ],
       "solutions/commercial-feed-aqua/index.html": [
-        120051,
-        "b87b361f20680d6ca5b2e29072cdc8a46e0d1f1aa0740eeb10eaa9769d8b862c"
+        121456,
+        "994bffedc800fe3df4046fc88b78974f18358035b18ef800d768630fed6dec6f"
       ],
       "solutions/index.html": [
-        131939,
-        "a364bbd5f305affbed8a7a039f6254c2bb05d306a28f17c3b9d3006baf702ced"
+        133344,
+        "975cdc74483bed27cabf0fe35a72298499b910589c2a9fa2597f33cd19757284"
       ],
       "solutions/on-farm-poultry-feed/index.html": [
-        115222,
-        "4d00e7a668bf892af29a61aaceb9d16a936a3681f3724d99fc98c41773f0d9f3"
+        116627,
+        "d745a185c1f4a2ae0362387f351be31856c8e55c8c1677a980376d6c9e0604c5"
       ],
       "solutions/poultry-aquafeed-mill-indonesia/index.html": [
-        119361,
-        "dac8742d81bdddf367c1037441328c0e40a7896d38d1235c4553b34d810f55c0"
+        120766,
+        "373f5b79599e5dcaeebc17e2c66596cb4103f74c2aa0e0005d08bf7ad2c446b8"
       ],
       "solutions/retrofit-smart-upgrade/index.html": [
-        113470,
-        "a8f347a374bb8d65244a7e37fd58b34dc0d094256a66bdbca8b36537810c4cc2"
+        114875,
+        "a5ce6f30cdc778702f7f10dab70a99824826f5bbceb3a369b1e47ce6fa6196b8"
       ],
       "solutions/ruminant-forage-tmr/index.html": [
-        118412,
-        "dd24ac807fce669943ab4b637fc620a26dcadedb01bf932a125282c19373ae38"
+        119817,
+        "85f61c1b1e9717260b1717fe8f58146971c5e1eef9686715a7e1953b09de43e6"
       ],
       "solutions/tmr-feed-mixer-manufacturer/index.html": [
-        120405,
-        "6354d59f79cf12d48525621590b5d85f5eb101abacb41c380d85406d419f901e"
+        121810,
+        "27be7017a05257fcc57ab87a886f66f27301673749c98cba8db323a637dff204"
       ],
       "t00-global/index.html": [
-        95857,
-        "571439953d48890afcdf8027da38d5902879e22e10d56e232e1d4c52eac7f761"
+        97262,
+        "30482d7523f55386a25d24851baf525302766a66ecea9985dca53dbaafc54423"
       ],
       "terms/index.html": [
-        81802,
-        "5439268304e9b48f3b8dc28eff0a91f34a756c79bbf15341868b6b22045c9699"
+        83165,
+        "f50be1b0130d14993e81c993c1f1001277045f70cb0531b706306edd128fbfa0"
       ],
       "thank-you/index.html": [
-        84758,
-        "df361b2ed761eea7d1af9ea4dddc501a74b15c64e85c173c51c92271525261bf"
+        86121,
+        "7cc1ca0016337da516abfe33b45853bc3b2e0245a574b648ad9784e1825528d1"
       ],
       "vi/about/index.html": [
-        68869,
-        "3b419a291df76aec0715503186ad718d3dbc37a4afbb86a0c4b49ff1588eb82d"
+        70223,
+        "ba94c030fa8103c09dc7f6c42dea7b5ce57494c69c55326143643fa30d258bf0"
       ],
       "vi/contact/index.html": [
-        44774,
-        "09f68307335bfc21d1a691a778bbc6b7780ee03b8df29a94f393accf95b6f0f6"
+        46094,
+        "9bcbc1e4e1835aac2b25c4de10cac0870a91aab76dbdb9880fcb7297c3d9c5af"
       ],
       "vi/index.html": [
-        113698,
-        "17d3d155f1d169303da9341e38be618f52022b9736316ad7eb47c3abf65aaeb8"
+        115917,
+        "15b1b4562815fa96720b184b177d66dabc2d7d14c8aa71eab37c27e7688e6fa8"
       ],
       "vi/products/counterflow-pellet-cooler/index.html": [
-        58523,
-        "7caf271e49d6bdd83b407d55e0c207746b191d082e7413fb804224f245cb2029"
+        60248,
+        "d626798bc322267cc00aca168cfaf3f079854f9be3a4d29ba7f125724e198016"
       ],
       "vi/products/feed-aquafeed-extruder/index.html": [
-        58450,
-        "2d1130f22784a8bec177396e5523accfae9dbcd0a9ab88c948983f36744fba72"
+        60178,
+        "7efc83023c2d005f7ac574048b7b3acd30a5246488c96f9596e15400b7785b4a"
       ],
       "vi/products/galvanized-feed-silo/index.html": [
-        61089,
-        "d3ff58052a8197935250457d0c15abd1eb81c17b11fdc6d244d84b5c40a3af3d"
+        62828,
+        "87711d1249e8def805310016e2da3376602e2f77e7f48b56b5cc58bae7ec1d61"
       ],
       "vi/products/index.html": [
-        94907,
-        "09b6ebc19a756aa648adedf1b46bc8aca20216e2ba18ae26a17b00d87137f8c1"
+        96227,
+        "11b3d4cc4a64dc08b80af097c945b91cdb7cd25ea2b8507ce32dffdfe363cc58"
       ],
       "vi/products/ring-die-pellet-mill/index.html": [
-        60475,
-        "b03fe255c68cdecc18f3a2dafc977eaa7fa68b076d4a2bcec6bb719d1af97f24"
+        62341,
+        "a11d8e4d485cdb2a2a0b56e5ee131cf8f1b69c042ec2a3dac84b8254b716e761"
       ],
       "vi/products/silage-round-baler-wrapper/index.html": [
-        61757,
-        "98ec918673fd698dd6fa30951c1f49893e3d894c68d70ac3959b1a7d1e04fc72"
+        63655,
+        "691eed4578baa0051a5f1ec04193b23b61741ee221ae38c2928ce2c1bbd4561e"
       ],
       "vi/products/trailed-tmr-mixer-wagon/index.html": [
-        62386,
-        "0616dc453ad6a39b4aa5ef8f940eff47f61c17bdef9b143217f249e5b55d3ecf"
+        64274,
+        "146364f6546616e37b2dec7950746facb388b8278709259d2210338a82ed3113"
       ],
       "vi/products/twin-shaft-paddle-mixer/index.html": [
-        59706,
-        "098a672da0ab9dfffb7e5ded50f24b9520ebf4cd8f2259e915eadd2500ce5d21"
+        61572,
+        "f438e02d2dc6c7a8fd56386d8a25475218d8ca0a1f4c0ff28e9e36bca32fe83f"
       ],
       "vi/products/vertical-ring-die-pellet-mill/index.html": [
-        61581,
-        "9f68ac4e4526c74f8e1dd4699911c926a238f1c4f7883c939a185e69ccae4f95"
+        63473,
+        "db9c18f7a6b6b0c20d8bd06c2bd499393ff5e17514aa6f4a02f0474202ae4b55"
       ],
       "vi/products/vertical-tmr-mixer/index.html": [
-        61855,
-        "8feb8de41967b788f7f795f4439b543d369679771c74250ad0b637c92d7a4ba4"
+        63739,
+        "b321b0be12d9cdc62dc7348ba25e8188d84e7023e1fbfee887134931056d1475"
       ],
       "vi/products/water-drop-hammer-mill/index.html": [
-        57836,
-        "6320ab70b6f8ec41b925675f5e7c6612bfe92e487b2110da37f26be604f6d332"
+        59710,
+        "be06004652525e184e7cee2e1195f005d7a589f3d217a8b3045a421a6cdb62e9"
       ],
       "vi/solutions/1-5-tph-feed-pellet-production-line/index.html": [
-        76055,
-        "67d9569a0861983f6d8321524ec194de3f3798843159a72351622f6b143128a0"
+        77375,
+        "1f4d7a0404b00fb1f381c9e19cfd4c98c7db6a11f1f8fe2163613c3a3ff90a6a"
       ],
       "vi/solutions/commercial-feed-aqua/index.html": [
-        68255,
-        "59f3e50a0189217c0630e7e50395b962b6bc8ba1ae651b102f4db05c3da6bc2f"
+        69575,
+        "e9d4a15bf1846988465c5a5174046bf4276125fe8576d8b4a7773390c578edb5"
       ],
       "vi/solutions/on-farm-poultry-feed/index.html": [
-        66121,
-        "404bcb2cc981ace5a53a2d9c05097022b87ac9a1afe246f8ef2d75ce118ad158"
+        67441,
+        "8a2d2d5b5361fa7f1d8c6bde058b7663c500159ff39b75a278e4823d173b4354"
       ],
       "vi/solutions/ruminant-forage-tmr/index.html": [
-        66964,
-        "0d9277eac4455b136e1d0bf9578ca84d44c4bfb682e1cf2532b7bbb781f76b7f"
+        68284,
+        "74963a4cb37b17de82cc97d55db39da75ed94851adb4efe5c1825bb2d36a06b6"
       ],
       "vi/thank-you/index.html": [
-        40112,
-        "cb8919d4e3b3f8995ad9daa9f379a777d5e325824e8d80d9c384a8c70e6060b8"
+        41432,
+        "5d58d2c1320e94fbfc4d9bd50a0f6614e198a3cc34e436e19c2aace9afa7a8df"
       ]
     }
   }

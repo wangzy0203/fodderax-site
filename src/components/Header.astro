@@ -36,7 +36,6 @@ type Props = ComponentProps<typeof HomeHeader>;
       };
       new ResizeObserver(sync).observe(bar);
       window.addEventListener('resize', sync);
-      sync();
     }
   }
 </script>

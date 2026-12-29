@@ -36,6 +36,7 @@ let drag: { start: number; y: number; t: number; destination: number; moved: boo
 
 function render() {
   raf = 0;
+  if (!span) return;
   const raw = clamp((scrollY - offset) / span);
   const t = reduced.matches ? Number(raw >= 0.5) : raw;
   if (progress === t) return;
@@ -68,8 +69,10 @@ function render() {
   const handleY = cy + dy + (handleHeight - 0.5) * height * zoom;
   // Once fully opened the control stays just outside the right-hand column.
   splitter.style.transform = 'translate3d(' + Math.min(limit, handleX) + 'px,' + handleY + 'px,0)';
-  splitter.setAttribute('aria-pressed', String(t > 0.5));
-  splitter.title = splitter.ariaLabel = t > 0.5 ? splitter.dataset.reset! : splitter.dataset.open!;
+  if (splitter.getAttribute('aria-pressed') !== String(t > 0.5)) {
+    splitter.setAttribute('aria-pressed', String(t > 0.5));
+    splitter.title = splitter.ariaLabel = t > 0.5 ? splitter.dataset.reset! : splitter.dataset.open!;
+  }
   seam.style.left = pct(x);
   seam.style.top = pct(sy);
   seam.style.height = pct((c.left[4] - y(0, start)) / c.h);
@@ -161,9 +164,9 @@ window.addEventListener(
   },
   { passive: true },
 );
-window.addEventListener('pageshow', measure);
+// ResizeObserver provides the first measurements after layout, before paint.
+window.addEventListener('pageshow', event => { if (event.persisted) measure(); });
 reduced.addEventListener('change', measure);
-measure();
 
 for (const link of mill.querySelectorAll<HTMLAnchorElement>('.jumpbar a, .jump-ranch')) {
   link.addEventListener('click', (event) => {

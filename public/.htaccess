@@ -27,6 +27,9 @@ ErrorDocument 404 /404.html
 Options -Indexes
 
 # Cache static versioned assets, fonts and images
+<IfModule mod_mime.c>
+  AddType image/avif .avif
+</IfModule>
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresByType text/css "access plus 1 month"
@@ -37,6 +40,7 @@ Options -Indexes
   ExpiresByType application/font-woff2 "access plus 1 year"
   ExpiresByType image/png "access plus 1 month"
   ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/avif "access plus 1 month"
   ExpiresByType image/webp "access plus 1 month"
   ExpiresByType image/svg+xml "access plus 1 month"
   ExpiresByType application/pdf "access plus 7 days"
@@ -46,7 +50,7 @@ Options -Indexes
   <FilesMatch "\.(ttf|woff2|woff)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
-  <FilesMatch "\.(webp|png|jpg|jpeg|svg)$">
+  <FilesMatch "\.(avif|webp|png|jpg|jpeg|svg)$">
     Header set Cache-Control "public, max-age=2592000"
   </FilesMatch>
 </IfModule>

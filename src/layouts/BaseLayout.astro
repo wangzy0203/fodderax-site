@@ -62,7 +62,7 @@ import LanguageHint from '../components/core/LanguageHint.astro';
     ))}
     <link rel="icon" type="image/png" href="/images/brand/favicon.png" />
     <link rel="alternate" type="text/plain" title="Fodderax LLMs.txt" href="/llms.txt" />
-    <link rel="preload" href="/fonts/Figtree-VF.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="/fonts/Figtree-VF.woff2" as="font" type="font/woff2" crossorigin />
     {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta property="og:site_name" content={SITE.brand} />
@@ -181,12 +181,12 @@ import LanguageHint from '../components/core/LanguageHint.astro';
         const header = document.getElementById('siteHeader');
         const bar = document.getElementById('scrollProgressBar');
         let ticking = false;
+        let max = 0;
         function syncScrollUI() {
           ticking = false;
           const y = window.scrollY || 0;
           header?.classList.toggle('scrolled', y > 32);
           if (bar) {
-            const max = document.documentElement.scrollHeight - window.innerHeight;
             if (max > 220) {
               const pct = Math.min(1, Math.max(0, y / max));
               bar.style.transform = `scaleX(${pct})`;
@@ -206,66 +206,80 @@ import LanguageHint from '../components/core/LanguageHint.astro';
           },
           { passive: true }
         );
-        syncScrollUI();
+        new ResizeObserver(() => {
+          max = document.documentElement.scrollHeight - window.innerHeight;
+          syncScrollUI();
+        }).observe(document.body);
 
         if (reduced || typeof IntersectionObserver === 'undefined') return;
 
         // 2. Safe Below-the-Fold Scroll Reveal + Staggered Grid Cards
-        const vh = window.innerHeight || 800;
-        const cardSelector = [
-          '.pcard', '.prod-card', '.cat-card', '.sol-row', '.case-card',
-          '.chal-card', '.flow-card', '.eq-card', '.phase-card', '.dl-card',
-          '.hist-card', '.honor-card', '.qc-card', '.art-card', '.news-card',
-          '.c-card', '.adv-card', '.step-card', '.tl-card', '.p-card',
-          '.rc-card', '.rel-card', '.kpi-box', '.m-card', '.val-card', '.why-item'
-        ].join(',');
-
-        const revealSet = new Set();
-
-        // Explicit [data-reveal] & secondary sections below the first fold
-        document.querySelectorAll('[data-reveal], main > section:not(:first-child)').forEach((sec) => {
-          const rect = sec.getBoundingClientRect();
-          if (rect.top > vh * 0.96) {
-            // If section contains many cards, stagger cards rather than hiding whole huge section
-            const cards = sec.querySelectorAll(cardSelector);
-            if (cards.length >= 2) {
-              const head = sec.querySelector('.sec-head, .cs-head');
-              if (head) revealSet.add(head);
-              cards.forEach((card, i) => {
-                (card as HTMLElement).style.setProperty('--fx-delay', `${Math.min(i % 4, 4) * 55}ms`);
-                revealSet.add(card);
-              });
-            } else {
-              revealSet.add(sec);
-            }
-          }
+        // Read the first layout once. Write stagger delays only after all card
+        // positions have been measured, before the first frame is painted.
+        const firstLayout = new ResizeObserver(() => {
+          firstLayout.disconnect();
+          revealBelowFold();
         });
+        firstLayout.observe(document.body);
+        function revealBelowFold() {
+          const vh = window.innerHeight || 800;
+          const cardSelector = [
+            '.pcard', '.prod-card', '.cat-card', '.sol-row', '.case-card',
+            '.chal-card', '.flow-card', '.eq-card', '.phase-card', '.dl-card',
+            '.hist-card', '.honor-card', '.qc-card', '.art-card', '.news-card',
+            '.c-card', '.adv-card', '.step-card', '.tl-card', '.p-card',
+            '.rc-card', '.rel-card', '.kpi-box', '.m-card', '.val-card', '.why-item'
+          ].join(',');
 
-        // Also catch cards directly inside first non-hero sections below fold
-        document.querySelectorAll(cardSelector).forEach((card, idx) => {
-          const rect = card.getBoundingClientRect();
-          if (rect.top > vh * 0.96 && !revealSet.has(card)) {
-            (card as HTMLElement).style.setProperty('--fx-delay', `${(idx % 4) * 55}ms`);
-            revealSet.add(card);
-          }
-        });
+          const revealSet = new Set<Element>();
+          const delays = new Map<HTMLElement, number>();
 
-        const revealObs = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('fx-in');
-                revealObs.unobserve(entry.target);
+          // Explicit [data-reveal] & secondary sections below the first fold
+          document.querySelectorAll('[data-reveal], main > section:not(:first-child)').forEach((sec) => {
+            const rect = sec.getBoundingClientRect();
+            if (rect.top > vh * 0.96) {
+              // If section contains many cards, stagger cards rather than hiding whole huge section
+              const cards = sec.querySelectorAll(cardSelector);
+              if (cards.length >= 2) {
+                const head = sec.querySelector('.sec-head, .cs-head');
+                if (head) revealSet.add(head);
+                cards.forEach((card, i) => {
+                  delays.set(card as HTMLElement, (i % 4) * 55);
+                  revealSet.add(card);
+                });
+              } else {
+                revealSet.add(sec);
               }
-            });
-          },
-          { threshold: 0.06, rootMargin: '0px 0px -4% 0px' }
-        );
+            }
+          });
 
-        revealSet.forEach((el) => {
-          el.classList.add('fx-reveal');
-          revealObs.observe(el);
-        });
+          // Also catch cards directly inside first non-hero sections below fold
+          document.querySelectorAll(cardSelector).forEach((card, idx) => {
+            const rect = card.getBoundingClientRect();
+            if (rect.top > vh * 0.96 && !revealSet.has(card)) {
+              delays.set(card as HTMLElement, (idx % 4) * 55);
+              revealSet.add(card);
+            }
+          });
+
+          const revealObs = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('fx-in');
+                  revealObs.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.06, rootMargin: '0px 0px -4% 0px' }
+          );
+
+          delays.forEach((delay, el) => el.style.setProperty('--fx-delay', delay + 'ms'));
+          revealSet.forEach((el) => {
+            el.classList.add('fx-reveal');
+            revealObs.observe(el);
+          });
+        }
 
         // 3. Smooth Viewport Count-Up for KPI / Factory Metrics
         function animateCount(el: HTMLElement) {

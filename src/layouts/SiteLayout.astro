@@ -6,7 +6,9 @@ import { SITE } from '../data/site';
 import { type Locale,type Page } from '../data/routes';
 import { chat } from '../data/contacts';
 import { context } from '../i18n/resolve';
-import { subject,faq,isLine,pathItems,machineFor } from '../data/core';
+import { cardSource } from '../utils/img';
+import { portrait } from '../components/home/portrait';
+import { subject,faq,isLine,pathItems,machineFor,media } from '../data/core';
 import AnalyticsHead from '../components/AnalyticsHead.astro';
 import Seo from '../components/core/Seo.astro';
 import Text from '../components/core/Text.astro';
@@ -31,16 +33,25 @@ if(!Template&&!home)throw new Error('No template for '+page);
 const rtl=locale==='ar';
 const face=rtl?arabicFace:locale==='id'?null:notoFace;
 const questions=home?[]:faq(c);
+const slug=machineFor(page);
+const machineImage=slug && media.machines[slug].image;
+const smallImage=machineImage && cardSource(machineImage);
 ---
 <!doctype html>
 <html lang={locale} dir={rtl?'rtl':'ltr'}>
  <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-  <link rel="preload" href="/fonts/Figtree-VF.ttf" as="font" type="font/ttf" crossorigin fetchpriority="high"/>
+  {(rtl || locale==='id')&&<link rel="preload" href="/fonts/Figtree-VF.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high"/>}
   {face&&<link rel="preload" href={face} as="style" fetchpriority="high"/>}
   {face&&<link rel="stylesheet" href={face} fetchpriority="high"/>}
   {rtl&&<script is:inline>document.fonts?.load('17px "Noto Sans Arabic"', '\u0627').catch(()=>{});</script>}
+  {(locale==='ru'||locale==='vi')&&<script is:inline>
+    document.fonts?.load('17px NotoCore', document.documentElement.lang==='ru'?'A\u0410':'A\u1ea1').catch(()=>{});
+  </script>}
+  {machineImage&&<link rel="preload" as="image" media={smallImage?'(width > 640px)':undefined} href={machineImage} fetchpriority="high"/>}
+  {smallImage&&<link rel="preload" as="image" media={smallImage.media} href={smallImage.srcset} fetchpriority="high"/>}
+  {home&&<link rel="preload" as="image" type="image/avif" media={portrait.media} imagesrcset={portrait.srcset} imagesizes={portrait.sizes} fetchpriority="high"/>}
   {home&&<link rel="preload" as="image" href="/images/cutaway/land.webp" media="(aspect-ratio > 7/10)" fetchpriority="high"/>}
   <Seo c={c}/>
   <AnalyticsHead/>
@@ -72,7 +83,7 @@ const questions=home?[]:faq(c);
   <footer>
    <div class="wrap">
     <div class="foot-grid">
-     <div><a class="brand" dir={home?'ltr':undefined} href={c.link('home')}><img src="/images/brand/logo-light.png" width="360" height="101" alt={SITE.brand}/></a>
+     <div><a class="brand" dir={home?'ltr':undefined} href={c.link('home')}><img src="/images/brand/logo-light.png" width="360" height="101" alt={SITE.brand} loading="lazy" decoding="async"/></a>
       <Quote c={c} source="footer"/>
      </div>
      <nav>{(['home','products','about','contact'] as const).map(k=><a href={c.link(k)}><Text c={c} k={'shared.nav.'+k}/></a>)}

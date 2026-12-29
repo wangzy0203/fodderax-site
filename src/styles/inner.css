@@ -518,6 +518,8 @@ body[class] main .container{width:min(var(--measure),100% - var(--pad)*2);max-wi
 body[class] main :is(.container,.v-frame) .container{width:100%}
 body[class] main .btn{white-space:normal}
 body[class] main [hidden]{display:none!important}
+/* Keep the gallery columns fixed while the local player attaches. */
+body.t2 main .pd-thumbs [data-film-trigger][hidden]{display:block!important;visibility:hidden}
 body[class] .v-frame :is(img,video){max-width:100%}
 body[class] main :is(.tbl-wrap,.table-wrap){overflow-x:auto;max-width:100%;overscroll-behavior-inline:contain}
 body[class] .v-frame :is(input,select,textarea){max-width:100%}

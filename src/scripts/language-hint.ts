@@ -9,6 +9,7 @@ const pref='fx_lang_pref_v1', dismissed='fx_lang_banner_dismissed';
 function get(k:string){try{return localStorage.getItem(k)}catch{return null}}
 function put(k:string,v:string){try{localStorage.setItem(k,v)}catch{}}
 function openMenu(open:boolean){
+  if(wrap.classList.contains('open')===open)return;
   wrap.classList.toggle('open',open);
   toggle.setAttribute('aria-expanded',String(open));
 }

@@ -1,4 +1,5 @@
 ---
+import { portrait, layer } from './portrait';
 import cameras from './cameras.json';
 import { layouts } from './line';
 import { flagship, type Home } from './flagship';
@@ -18,16 +19,19 @@ const machine=ui.mill.machine;
     <div class="yard" dir={dir}>
       <picture>
         <source media="(aspect-ratio > 7/10)" srcset={path+'land.webp'} width={cameras.land.w} height={cameras.land.h}/>
-        <img src={path+'portrait.webp'} width={cameras.portrait.w} height={cameras.portrait.h} alt={hero.media.cutawayAlt} fetchpriority="high" draggable="false"/>
+        <source {...portrait}/>
+        <img decoding="async" src={path+'portrait.webp'} width={cameras.portrait.w} height={cameras.portrait.h} alt={hero.media.cutawayAlt} fetchpriority="high" draggable="false"/>
       </picture>
       <div class="wall-depth" aria-hidden="true"></div>
       <picture class="wall">
+        <source {...layer('portrait-wall')} width="928" height="1708"/>
         <source media={mobile} srcset={path+'portrait-wall.webp'} width="928" height="1708"/>
-        <img src={path+'land-wall.webp'} width="1148" height="1580" alt="" decoding="async" loading="lazy" fetchpriority="low" draggable="false"/>
+        <img src={path+'land-wall.webp'} width="1148" height="1580" alt="" decoding="async" draggable="false"/>
       </picture>
       <picture class="mark">
+        <source {...layer('portrait-mark')} width="928" height="1708"/>
         <source media={mobile} srcset={path+'portrait-mark.webp'} width="928" height="1708"/>
-        <img src={path+'land-mark.webp'} width="1148" height="1580" alt="" decoding="async" loading="lazy" fetchpriority="low" draggable="false"/>
+        <img src={path+'land-mark.webp'} width="1148" height="1580" alt="" decoding="async" draggable="false"/>
       </picture>
       <div class="seam" aria-hidden="true"></div>
       <a href="#solutions" aria-label={hero.callouts.pelletMillTargetAriaLabel} tabindex="-1" class="die-target"></a>
@@ -52,7 +56,7 @@ const machine=ui.mill.machine;
     </nav>
   </div>
 </section>
-<section class="stage" id="solutions" data-module={base+'/vendor/cutaway/index.js'}>
+<section class="stage" id="solutions" data-module={base+'/vendor/cutaway/'+(import.meta.env.DEV ? 'index.js' : 'scheduled-v1.js')}>
   <div class="stage-head">
     <h2>{stage.heading}</h2>
     <div class="plans" role="group" aria-label={stage.switcherGroupAriaLabel}>
