@@ -76,7 +76,7 @@ def scan(root,site,c):
     mapped={url:(key,lang) for key,group in groups.items() for lang,url in group.items()}
     routes=set(mapped)|set(route_map['englishOnly'])
     indexable={url for url in routes if route_map['englishOnly'].get(url,True) and url not in groups['thanks'].values()}
-    need(len(mapped)==95 and len(routes)==166 and len(indexable)==158,'locale inventory')
+    need(len(mapped)==95 and len(routes)==167 and len(indexable)==159,'locale inventory')
     origin=domain+base
     pages=set();sitemap=[];alternates=0;masked=0;thanks=0
     for name in observed:
@@ -113,6 +113,19 @@ def scan(root,site,c):
             alternates+=len(parser.alternates)
             normalized[name]=stamp(s.encode())
             movies.update(re.findall(r'https://media\.fodderax\.com/[\w./-]+\.mp4',s))
+        if name=='rss.xml':
+            items=ET.fromstring(s).findall('channel/item')
+            links={item.findtext('link') for item in items}
+            articles={origin+'/news/'+k.removeprefix('images/og/news-').removesuffix('.jpg')+'/'
+                      for k in c['media'] if k.startswith('images/og/news-') and k.endswith('.jpg')}
+            need(len(items)==len(links) and links==articles,'RSS inventory')
+            for item in items:
+                href=item.findtext('link')
+                image=item.find('{http://search.yahoo.com/mrss/}content')
+                need(item.findtext('guid')==href and href.removeprefix(origin) in indexable,'RSS URL')
+                need(image is not None and image.get('url')==origin+'/images/og/news-'+href.split('/')[-2]+'.jpg','RSS image')
+                link(href)
+                link(image.get('url'))
         if name.endswith('.xml'):
             for loc in ET.fromstring(s).iterfind('.//{*}loc'):
                 if name=='sitemap-0.xml':sitemap.append(loc.text)
@@ -125,9 +138,9 @@ def scan(root,site,c):
             for ref in re.findall(re.escape(prefix)+r'[^\s)\]]*',s):
                 link(ref.rstrip('.,'))
     want={f'{video}/{i:02d}-{v}p.mp4' for i in range(1,7) for v in (720,1080)} if site=='main' else set()
-    need(html==166 and movies==want and set(c['books']+c['mill'])<=set(seen),'coverage')
+    need(html==167 and movies==want and set(c['books']+c['mill'])<=set(seen),'coverage')
     need(pages==routes and alternates==540 and thanks==5,'multilingual coverage')
-    need(len(sitemap)==158 and set(sitemap)=={origin+url for url in indexable},'sitemap inventory')
+    need(len(sitemap)==159 and set(sitemap)=={origin+url for url in indexable},'sitemap inventory')
     mismatch=[k for k in texts if texts[k]!=normalized[k]]
     need(not mismatch,'text drift '+str(mismatch[:3]))
     print(json.dumps(dict(site=site,html=html,text=len(texts),references=len(seen),unique=len(set(seen)),form_actions=seen.count('api/inquiry.php'),

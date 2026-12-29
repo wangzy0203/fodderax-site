@@ -450,6 +450,7 @@
     "images/og/news-specifying-380v-60hz-feed-tmr-machinery-saudi-arabia.jpg",
     "images/og/news-two-40hq-containers-shipped-central-asia.jpg",
     "images/og/news-vertical-vs-horizontal-tmr-mixer-guide.jpg",
+    "images/og/news-whole-bale-hay-tub-grinder-vs-straw-shredder.jpg",
     "images/og/news-wrapped-round-bale-silage-best-practices.jpg",
     "images/og/prod-automatic-bagging-scale.jpg",
     "images/og/prod-automatic-square-baler.jpg",
@@ -985,84 +986,88 @@
         "df91a9df82cb5036ba61473113762d27bef3d75b9e54b912e43b9e6bf3f530a3"
       ],
       "llms-full.txt": [
-        110881,
-        "a0e15830eccacaf5c79e87497370d7d4571bdf34a84f7df4196b735bacc78e28"
+        113305,
+        "6db61a2a985305d19e5f1e87f679180be3c03441c240f354329a021a8b981c36"
       ],
       "llms.txt": [
-        32525,
-        "c4cb7bde7d38380424973429fe62c8b5270bc82fa2f93db508c267de2d611533"
+        32878,
+        "0a631fea187c16ad31d92e2f4c7733a51ca30336e990b06955f210ddb45099b3"
       ],
       "lp/chaff-cutter/index.html": [
         88471,
         "5682ff66afbe88f3f34f05f0ceeaa47f5ad12affc605ae0858e1dc028d5b8e22"
       ],
       "news/1-5-tph-feed-pellet-line-equipment-power-shed-height/index.html": [
-        107352,
-        "f2e97589d9607752ef75507c6a1265eee5fb540f93f766fb079588e4c10a9ed3"
+        107333,
+        "a31291107d6bd9e267226f71fd973aef938169501ef0c1c747de196bf0d90602"
       ],
       "news/1-5-tph-halal-poultry-cattle-feed-plant-indonesia/index.html": [
-        109532,
-        "7f9286cdd81dd69d7231df7ed9441de88b05db7e1b02378d2e7a699039b14906"
+        109518,
+        "9e609b85d618db6ea818e250ba7127882d1043cfbbaca10b84c0adc827579a7e"
       ],
       "news/alfalfa-grass-pellet-vertical-ring-die-mill/index.html": [
-        108407,
-        "fdd98e79f504db601d257c83e879a26ecbf8195e372bbd3da482bbd27a65ae78"
+        108660,
+        "0765d6d3a8b1aad3e114ff55b9d1d60eaf5b3b81841d7120d777ae75b1b1f24b"
       ],
       "news/cattle-sheep-tmr-feed-mixer-sizing-guide/index.html": [
-        111880,
-        "2b7fa76df869e3f909e7915493277d3ead587aa34817864739cc4f3dada0add1"
+        111861,
+        "1f86eec1bfcef8e2e4a325dcef992efaedc26367d4750707d0fdb5f5107d112e"
       ],
       "news/company/index.html": [
-        85906,
-        "808fb85441faf3aa2b74099f13bf1a800e8d59d7ad553862cd161cb2ef5d7692"
+        86022,
+        "cc9c0f8296ea731b635e4deb9baf6124a8ae82c3fc938fca1dfc85734ce38f77"
       ],
       "news/factory-test-base-iso-quality-control/index.html": [
-        95094,
-        "7c6a73dad88b31b09850bebef64e702e2bc0d1923ec787991559a33293b51583"
+        95075,
+        "2670ff673c66830e66fa7c300c3bf66646e45a458f4d31ed3c9040d5b1be87f3"
       ],
       "news/guides/index.html": [
-        95002,
-        "f6b1e2fec70d85607f5d249c51c7bb82e7bc8eb7f44a7b7fe50a19a9d2df232b"
+        96266,
+        "3fd18af5e08c37304dd9907e5a5e41b73daa6775fafb251774a557cdbaabfa05"
       ],
       "news/how-to-choose-chaff-cutter-vs-straw-shredder/index.html": [
-        98205,
-        "52b77300b680c141b63f0c96f04a46ec03eef8e57682b36800b32ff85b124334"
+        98186,
+        "f68f97b8800c64dc5438e60cea40fa76628cdca98c9619716d67807abb87f945"
       ],
       "news/index.html": [
-        98313,
-        "ed9e0c573365b4466001ab2ecd98d2a26c4aeab57abd615e31f0ba68941d8502"
+        99577,
+        "bb5554b1ae8947abc15c7c67d083c36154771e53ecadc03d90975afd8cea1612"
       ],
       "news/industry/index.html": [
-        85894,
-        "6d08b2dc4041b4e8ce9ab3eeac036b5571201a3eb3cf7f99893f1f6f706e4e0d"
+        86010,
+        "62c60c39427d9f3adef7685a71a4885871c810830d57346dfa27b1db5773bef4"
       ],
       "news/on-farm-poultry-feed-workshop-economics/index.html": [
-        97076,
-        "e28c6c78c5cbabf0ed21dc5176d9d5c7b10f415ca79a058e9be00bcdc5e729d0"
+        97057,
+        "fdc477905eb43dafbd37f98aa18224340543c01c17a4246b54db65c50495ab7b"
       ],
       "news/ring-die-vs-flat-die-feed-pellet-mill/index.html": [
-        111149,
-        "fc993e7c679f2e4f96f571a46abfe40565a318bd55f0fee62b2544e0feba448e"
+        111130,
+        "9a8782aa0215dbaa23b537c76bbb7d13853888747ca078219202965d5c7b2455"
       ],
       "news/silage-round-baler-wrapper-vs-hydraulic-square-baler/index.html": [
-        111675,
-        "a91972d59c53593501ae447e08ce2ac60fe0c63185ddc18237241c829a01adf6"
+        111656,
+        "ae23f8c69ba20a2e451422ec14724a3bf85988257bb649d5386d2b236ce7fbe3"
       ],
       "news/specifying-380v-60hz-feed-tmr-machinery-saudi-arabia/index.html": [
-        110835,
-        "5e0892d4dd1e1ee80a0f98d1d17fbe981bf76f79325f59bade5bfa9d8bcf553c"
+        110821,
+        "0acbdb249bf8f153ee244d9c0e10c99f07eb0cb657af9cdc8240453cda566688"
       ],
       "news/two-40hq-containers-shipped-central-asia/index.html": [
-        95733,
-        "a78d5067ba679f50623bf2603a04fa3ec6b5faec7fe37f3771471983d48fcab0"
+        95714,
+        "c9ad32e70e0de7f4a1de9012f4abd5bd2863f1f412040c6726c918d7711b6eec"
       ],
       "news/vertical-vs-horizontal-tmr-mixer-guide/index.html": [
-        97769,
-        "fbb8dfdfb336ac2c2795bd9fa6e5ea783a2222344198dde726fd48f155e7280a"
+        97750,
+        "c5915fecc7c8b7d0d587eba7973443d12c54e926da8a7ec876d287957f68a448"
+      ],
+      "news/whole-bale-hay-tub-grinder-vs-straw-shredder/index.html": [
+        108156,
+        "d321a6687448466ec157584be9d3375e2dd7ddecb8821f48fed13bb1598e3b62"
       ],
       "news/wrapped-round-bale-silage-best-practices/index.html": [
-        95233,
-        "52be119c33948084212ba1d833ddc03ee2c49a635f61b60eb6d85341f786eafc"
+        95214,
+        "0c02f6c49443d8def181da6a88d43c7b0d743007b3c4f5933efc30fe0d620e42"
       ],
       "privacy/index.html": [
         77384,
@@ -1260,6 +1265,10 @@
         2193,
         "0af636a9be035484d52aa9f4f66086579fb1750aa291149f8b6fd1f7144b926a"
       ],
+      "rss.xml": [
+        11320,
+        "ead31678d1638cef7105ef6a5d7e6c6c4624520a9868f02d2f82c51098d6d543"
+      ],
       "ru/about/index.html": [
         70846,
         "74f0e024b464c8314654f5d32bacd91f0fa4285bb827b641a3a4549addd51611"
@@ -1337,8 +1346,8 @@
         "f0b2cc9d92e6aa028c5e7a909b08ce0a4d05c1cb0854060e39315213a5356721"
       ],
       "sitemap-0.xml": [
-        12626,
-        "13396409328eb514a9ddc1fe76e5cd553506a0c054edaa18cdbbdb9f9e859d1c"
+        12723,
+        "a456672b62400abb98ab603c702b1001e54cfc75fd7d9e7f2a7c4a65a7f4dcd3"
       ],
       "sitemap-index.xml": [
         187,
@@ -1743,84 +1752,88 @@
         "6f5fd93fd2947d70d2eeff664341525272b9cbe9b365a82cde6745b6c4a7cbe2"
       ],
       "llms-full.txt": [
-        114103,
-        "24c7172a9e244fc1a00ad76dec2a48e7e7b23236015a9a3a36e4510ebbf751a8"
+        116563,
+        "b169749eb04eac5c42aa59a4480e4a2ee044d21af14880d767dee3dbbf31b8c5"
       ],
       "llms.txt": [
-        34919,
-        "6bbc1d04751b03b440aefbe40f8454f0e4f9246c83d743adec1d28b9dc8d3139"
+        35290,
+        "d5593e81827a1a92bc9b57abf3d5fe400957e526d683f4e048b28722a95399c9"
       ],
       "lp/chaff-cutter/index.html": [
         94579,
         "10dd07cdef6f7afc23551d770c1c8186461dc3abe0946ba30687d465095616ab"
       ],
       "news/1-5-tph-feed-pellet-line-equipment-power-shed-height/index.html": [
-        114024,
-        "8c69732264fd7e30a16e745764d2124acbe429dfe2d65401e8ce59576f220be6"
+        114005,
+        "167786e8b1486b5c86abf194f6f3ec67074c33f440365425dbd2109c2ea2155e"
       ],
       "news/1-5-tph-halal-poultry-cattle-feed-plant-indonesia/index.html": [
-        116204,
-        "457b4b99916aa89a8d3dd4cf390cf641a8621169551001bdd44e581a8e8dd379"
+        116190,
+        "ca1f869710b81e45496cc8c2340c2eb0440bbcc774979a6f7155d9fd43c5b361"
       ],
       "news/alfalfa-grass-pellet-vertical-ring-die-mill/index.html": [
-        115051,
-        "2f1c40f46bc3ec9107c1b7c7629bc5966181355337f2daa5aa2aba7baacdf3e2"
+        115318,
+        "6679254e8fa5579de37b667ff3910027922e9416aee6e0cac03b37755a6da6e7"
       ],
       "news/cattle-sheep-tmr-feed-mixer-sizing-guide/index.html": [
-        118538,
-        "6aabec681d11ea77f451d75a4720b0a91529da0bec3502548d7f21ffbf5a7c9a"
+        118519,
+        "f38e4c9e0ba915b98b811797fe72a4cef658f154ad970f2c4ed7d69d91842775"
       ],
       "news/company/index.html": [
-        92142,
-        "47903f0ef2c20658e4090254f3dfbf0f4ba2ecac4afa19234e23233cba19ec5e"
+        92272,
+        "1625ee6b2dead638e5d20843f6859484ae45a842c69c7794ec2b4994471f9efa"
       ],
       "news/factory-test-base-iso-quality-control/index.html": [
-        101682,
-        "594b9fdbdc1ea42b98ea8c562ec8608060a676ced6beca3038421b2ab8d952be"
+        101663,
+        "8303e37df5d68801e3b82b2fb7783b828114c859ca655d1cb8773730c7479d4a"
       ],
       "news/guides/index.html": [
-        101490,
-        "43025877b0506ce0b9241daf3afa96b210c5d8a632fc3cc1d370644e13dc1923"
+        102796,
+        "01e474dcae4d63da08abdbceb793ba2ae3b0b2f48595321fc6d6122459219c62"
       ],
       "news/how-to-choose-chaff-cutter-vs-straw-shredder/index.html": [
-        104779,
-        "fa6bea4fe941d14447d3235998fbdf5484633af1a1ee7fc8b3c40cad2e823ac0"
+        104760,
+        "aa1c60f57fa38f34331e1103e170748a2ad00ab6b6778258f1e365c680247810"
       ],
       "news/index.html": [
-        104923,
-        "aa1f85ff63bc90c22ddb466153d050dc83f8f4e61c63165cd5013bb75c3b00fc"
+        106229,
+        "68237d4a37c4cd5912f342284ef980111e53404000c1376dd455bdbe433248c6"
       ],
       "news/industry/index.html": [
-        92116,
-        "89768a1fa014604b15fa342782c261ed8ab52b522ea39041255b4ffe62266242"
+        92246,
+        "64f9ae6a4cdff6899a2691065a829ef97016cf5b0c6827b38086cfb34d91a512"
       ],
       "news/on-farm-poultry-feed-workshop-economics/index.html": [
-        103636,
-        "3550b392b91ccfb078fc1cef026f3853e0ad976168e3162c47b7db5e842a5079"
+        103617,
+        "91b44241522c0b39570d0efeb84c1f138c4d7438771ca9043576d687a415e9b4"
       ],
       "news/ring-die-vs-flat-die-feed-pellet-mill/index.html": [
-        117807,
-        "c5e583edcc5c19e593b50c317a94a77568dd54fedbb42af142048678b38fd78e"
+        117788,
+        "2572d0f431ae23d42ab65a57c5f02e6334db44feeadbf6e9965f52c4b2991615"
       ],
       "news/silage-round-baler-wrapper-vs-hydraulic-square-baler/index.html": [
-        118319,
-        "3fab387d2116e94a6434688c8142ab38a90eda32b23c638a4f288f4d1539135f"
+        118300,
+        "16c8b13d01f058d1ee019380a0f98aed25ad52952539a2a098055fc98617457b"
       ],
       "news/specifying-380v-60hz-feed-tmr-machinery-saudi-arabia/index.html": [
-        117521,
-        "2d75725a406d4bb80dd1e1814c0ccda98d96ba32d6fa022205bcf780a2b0c59e"
+        117507,
+        "d7bad2a2508a572e44a676f43604f1dd1a2476cde5e584c1668a315db2faa320"
       ],
       "news/two-40hq-containers-shipped-central-asia/index.html": [
-        102321,
-        "b89590244b0f6cc4ddfbbc0f6f2c30224f261218f01f263c26e1b1b41c27137b"
+        102302,
+        "9201020fc0e1a55e9432b391a584dc88969b81b9ff5617f873daef41dc37b656"
       ],
       "news/vertical-vs-horizontal-tmr-mixer-guide/index.html": [
-        104371,
-        "be9195cc77b07135550bcf96e1da7641eab921d1688cd0b8b859cad14ede3348"
+        104352,
+        "2bb46df09b7c450e387f83cb3a2f61488bd614f38cc12c6c2c2b5a542f8317f4"
+      ],
+      "news/whole-bale-hay-tub-grinder-vs-straw-shredder/index.html": [
+        114814,
+        "0f3e44ba773f4f64636d8f488fdad9722d81c9e5edd41a0c9af6e1e46adcbb60"
       ],
       "news/wrapped-round-bale-silage-best-practices/index.html": [
-        101793,
-        "cf2820eda4b00155744fd65dd8cf0379dd0fe4bef6260e45da572199b3d8dc7c"
+        101774,
+        "d03ac9d6aa3628c5b5f34d64afef8af0e9f87a7b506f9e078fcc7dad78e0a527"
       ],
       "privacy/index.html": [
         83338,
@@ -2018,6 +2031,10 @@
         3345,
         "0a19db3778ebb08e2c7c063a62afa6a7561e1c268216f1a4b995287c934c74d8"
       ],
+      "rss.xml": [
+        12112,
+        "3fd20e17fb3dc96a3ed933f627d5b2d357d918f1aa5e6e443980fc82462c70bd"
+      ],
       "ru/about/index.html": [
         75472,
         "10bd208314798c78a9901e35da7df915e8c20353334b72e74fc5103523276520"
@@ -2095,8 +2112,8 @@
         "1e271fc6ee686eea00bd8a5ed38fbea882df17529278701787dde9b79a62b15e"
       ],
       "sitemap-0.xml": [
-        15470,
-        "0eaf34b1e500a33d1c34dde04fce72f4e31bb0a0673bbc2808cec6965e2c1c12"
+        15585,
+        "3b93bdfe45846dfba1f58b7f157d3e81f84d1ab9d850479265dd30239a5db703"
       ],
       "sitemap-index.xml": [
         205,

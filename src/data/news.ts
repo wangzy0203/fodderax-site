@@ -40,6 +40,167 @@ export const NEWS_CATEGORIES: { key: NewsCategoryKey; label: string; desc: strin
 
 export const NEWS_ARTICLES: NewsArticle[] = [
   {
+    slug: 'whole-bale-hay-tub-grinder-vs-straw-shredder',
+    category: 'guides',
+    categoryLabel: 'Buying Guides',
+    title: 'Whole-Bale Hay Tub Grinder vs. Horizontal Straw Shredder: Cutting Labor on 500+ Head Feedlots',
+    seoTitle: 'Hay Tub Grinder vs. Straw Shredder Guide | Fodderax',
+    excerpt: 'Compare FX-TC whole-bale hay tub grinders (3–16 t/h) and FX-SR straw shredders (0.8–12 t/h) for 500+ head TMR yards, power grids & 40HQ loads.',
+    date: '2026-12-29',
+    readTime: '7 min read',
+    author: 'Fodderax Engineering Team',
+    cover: '/images/company/showroom-wide-shredder.webp',
+    tags: [
+      'hay tub grinder',
+      'straw shredder vs tub grinder',
+      'whole round bale hay chopper',
+      'tmr feed mixer',
+      'vertical tmr mixer',
+    ],
+    recommendedProductSlug: 'disc-chaff-cutter',
+    relatedProductSlugs: [
+      'disc-chaff-cutter',
+      'straw-rubbing-shredder',
+      'vertical-tmr-mixer',
+      'trailed-tmr-mixer-wagon',
+      'silage-round-baler-wrapper',
+    ],
+    relatedSolution: {
+      href: '/solutions/ruminant-forage-tmr/',
+      kicker: 'Cattle & Sheep Forage Solution',
+      title: 'Cattle & Sheep Forage, TMR & Bedding Turnkey Line',
+      desc: 'Pair FX-TC whole-bale hay tub grinders or FX-SR straw shredders with FX-RB silage balers and FX-TV/TT TMR mixers on 50 Hz or 60 Hz farms.',
+      ctaLabel: 'Explore Forage & TMR Line →',
+    },
+    sections: [
+      {
+        id: 'forage-bottleneck-before-tmr',
+        heading: '1. Where Forage Yards Actually Lose Time Before TMR Mixing',
+        paragraphs: [
+          'On cattle feedlots and dairy farms above 500 head in Saudi Arabia, Kazakhstan, and Uzbekistan, the feeding bottleneck usually starts at the hay stack rather than inside the TMR mixer. Breaking tightly compressed round or big square bales by hand takes three to five workers per shift. Worse, uncut dry stems slow down TMR blending and raise peak torque on mixer gearboxes.',
+          'An FX-TC Rotary Tub Hay Cutter (Hay Tub Grinder) solves bale handling at the wheel-loader stage. The loader drops whole dry round or square bales straight into an open rotating top tub (Ø 2,000–3,000 mm, Industry Reference Value). As the tub turns slowly, bale weight presses hay onto an offset high-speed floor rotor, discharging 15–60 mm chopped forage up an inclined belt with zero manual bale breaking.',
+          'An FX-SR Horizontal Straw Rubbing Shredder solves stem refusal on rigid dry maize stalks, wheat straw, or barley residue. Its steel chain-plate conveyor feeds loose stalks or opened bales past pre-chopping knives into toothed hammers against a textured rubbing liner, splitting stiff stems lengthwise into soft 1–5 cm filaments. Roughage intake lifts from roughly 65% to 95%+ while reducing film punctures on wrapped silage bales (Industry Reference Value).',
+        ],
+        bullets: [
+          'Start with FX-TC when bales arrive intact and a wheel loader is on site: dropping whole bales eliminates 3–5 manual workers per shift on 500–1,200+ head yards.',
+          'Start with FX-SR when feeding tough dry stalks to sheep/cattle or prepping wet silage before FX-RB baling: soft rubbed filaments reduce bunk sorting waste.',
+        ],
+      },
+      {
+        id: 'fx-tc-vs-fx-sr-specs',
+        heading: '2. FX-TC vs. FX-SR Specification Comparison (Industry Reference Values)',
+        paragraphs: [
+          'Every throughput figure, motor rating, dimension, weight, and sea-container estimate below is an Industry Reference Value subject to final forage density, moisture level, and factory build confirmation.',
+        ],
+        table: {
+          headers: [
+            'Model (Industry Ref.)',
+            'Feeding & Structure',
+            'Hourly Capacity (Ref.)',
+            'Output & Power (Ref.)',
+            'Dimensions, Weight & Container (Ref.)',
+          ],
+          rows: [
+            [
+              'FX-TC200',
+              'Loader-fed Ø 2,000 mm tub',
+              '3.0–6.0 t/h (dry hay)',
+              '15–50 mm · Main 30–37 kW + tub 2.2 + belt 1.5 kW',
+              '3800×2150×2100 mm · 1,800–2,400 kg · 20GP: 1 / 40HQ: 3',
+            ],
+            [
+              'FX-TC250',
+              'Loader-fed Ø 2,500 mm tub',
+              '5.0–10.0 t/h (dry hay)',
+              '15–60 mm · Main 55–75 kW + tub 3 + belt 2.2 kW',
+              '4600×2600×2350 mm · 2,800–3,800 kg · 40HQ: 1–2 (split tub)',
+            ],
+            [
+              'FX-TC300',
+              'Heavy Ø 3,000 mm tub',
+              '10.0–16.0 t/h (dry hay)',
+              '20–60 mm · Main 90–132 kW (or 160 HP diesel) + 4 kW',
+              '5400×3100×2600 mm · 4,200–5,800 kg · 40OT or split 40HQ',
+            ],
+            [
+              'FX-SR15',
+              'Light-medium cut + rub',
+              'Dry 0.8–1.2 / Wet 1.5–2.5 t/h',
+              '1–5 cm fiber · 3–4.5 kW (or 8–10 HP diesel)',
+              '1650×1100×1050 mm · 160–210 kg · 20GP: 18 / 40HQ: 42',
+            ],
+            [
+              'FX-SR40',
+              'Medium steel chain-plate',
+              'Dry 1.8–2.5 / Wet 3.5–4.5 t/h',
+              '1–5 cm fiber · 7.5 kW (or 15–18 HP diesel)',
+              '2050×780×1050 mm · 280–360 kg · 20GP: 12 / 40HQ: 28',
+            ],
+            [
+              'FX-SR60',
+              'Heavy 3-stage chain-plate',
+              'Dry 2.5–3.5 / Wet 5.0–7.0 t/h',
+              '1–5 cm fiber · 11–15 kW + feed 2.2 kW',
+              '3000×920×1150 mm · 650–980 kg · 20GP: 6 / 40HQ: 14',
+            ],
+            [
+              'FX-SR100',
+              'Heavy ranch 3-stage cut+rub',
+              'Dry 4.5–6.0 / Wet 8.0–12.0 t/h',
+              '1–5 cm fiber · 22 kW + feed 3 kW',
+              '3600×980×1260 mm · 1,050–1,350 kg · 20GP: 3–4 / 40HQ: 8',
+            ],
+          ],
+        },
+        bullets: [
+          'VFD tub overload protection on FX-TC: Specify a frequency-controlled tub drive that pauses or reverses briefly when dense bales spike main-motor amperage.',
+          'Overload clutch and 65Mn hammers on FX-SR: Confirm steel chain-plate feeding with slip-clutch protection and thick 65Mn hammers (tungsten-carbide hardfacing available for sandy forage).',
+        ],
+      },
+      {
+        id: 'pairing-with-tmr-and-balers',
+        heading: '3. Pairing Pre-Processing Capacity with TMR Mixers and Balers',
+        paragraphs: [
+          'Matching upstream forage capacity to mixer volume keeps daily feeding inside two crisp shifts. Although 12–20 m³ FX-TV stationary or FX-TT trailed vertical TMR mixers (serving 300–1,300 cattle in 15–25 minute cycles, Industry Reference Values) carry serrated auger knives capable of breaking loose bales, pre-cutting dry bales shortens mix cycles and lowers gearbox stress.',
+          'On sheep feedlots or low-clearance barns running FX-TH horizontal TMR mixers (3–16 m³, 10–18 minute cycles, Industry Reference Values), long dry hay must be cut below 5–10 cm upstream, making FX-SR or FX-TC mandatory before mixing.',
+        ],
+        bullets: [
+          '500–1,200+ head loader-equipped cattle yards: Pair FX-TC250 (5.0–10.0 t/h) or FX-TC300 (10.0–16.0 t/h) with twin-auger FX-TV16/20 stationary mixers (45–55 kW) and FX-FD delivery wagons, or FX-TT16/20 trailed PTO wagons (120–180 HP, Industry Reference Values). Review an 800-head yard running FX-TC250 + FX-TT12 in our Uzbekistan Beef Feedlot Case (/cases/uzbekistan-beef-forage/).',
+          '150–500 head ranches, sheep farms, and silage hubs: Pair FX-SR60/100 with FX-TV08/12 or FX-TH08/12 mixers, or feed 1–3 cm rubbed stalks at 55%–68% moisture into FX-RB55/60/70 round baler-wrappers (3–11 t/h, Industry Reference Values).',
+          'Alfalfa pellet mills: Ahead of an FX-PV vertical ring-die line (0.8–5.0 t/h), FX-TC200/250 or FX-SR40/60 breaks bales before an FX-WD hammer mill finishes fiber to ≤5–6 mm.',
+        ],
+      },
+      {
+        id: 'grids-starters-split-tub-shipping',
+        heading: '4. 50/60 Hz Grids, Starter Cabinets & Split-Tub 40HQ Shipping',
+        paragraphs: [
+          'Heavy forage rotors draw high startup current and sit close to standard ISO sea-container door widths. Verifying grid frequency, motor starters, and split-flange tub packing before fabrication prevents port surcharges and motor overheating.',
+        ],
+        bullets: [
+          '50 Hz vs. 60 Hz motors: Kazakhstan and Uzbekistan use 380–415 V / 50 Hz power, while Saudi Arabia uses native 380 V / 60 Hz windings (custom 60 Hz fabrication adds roughly 5–10 days, Industry Reference Value) to avoid +20% overspeed burnout. Motors ≥37 kW (FX-TC200/250/300) require star-delta or soft-starter panels.',
+          'Diesel torque margin: Where grid power is absent, size diesel engines at electric motor kW × 1.5–1.8—such as 15–18 HP diesel on FX-SR40 or 160 HP diesel on FX-TC300 (Industry Reference Values).',
+          'Split-tub 40HQ packing: Standard 40HQ containers measure 12,032 × 2,352 × 2,698 mm internally (2,585 mm door height, ≤26 t safe payload; 20GP: 5,898 × 2,352 × 2,393 mm, ≤21–24 t, Industry Reference Values). Because FX-TC250 (2,600 mm wide) and FX-TC300 (3,100 mm wide) exceed 2,352 mm, bolted two-half flange tubs and detachable conveyors allow standard 40HQ shipping without flat-rack surcharges.',
+        ],
+      },
+      {
+        id: 'faq-and-pre-quote-checklist',
+        heading: '5. Buyer FAQ & Pre-Quote Checklist',
+        paragraphs: [
+          'Q: Can an FX-TC hay tub grinder process wet 60% moisture corn silage? FX-TC tubs are built primarily for dry hay, alfalfa, and straw bales; sticky high-moisture silage tends to plug fine bottom screens. For fresh green stalks or 55%–68% wet silage, specify an FX-SR straw rubbing shredder or FX-SC trailed high-throw silage chopper (5–18 t/h, Industry Reference Value).',
+          'Q: Can we start with one standalone machine and expand into TMR later? Yes. Fodderax supplies every forage unit from MOQ 1 and matches discharge belt height to ground piles or future FX-TV/FX-TT mixer rims. Review export packing and spare-part support at /about/#support.',
+          'Share these five site details with Fodderax engineers for a matched proposal:',
+        ],
+        bullets: [
+          'Forage type and bale dimensions: Whole round bales (diameter/weight), big square bales, or loose dry/wet stalks.',
+          'Target hourly output (t/h), moisture range, and required cut length (15–60 mm screen vs. 1–5 cm soft fiber).',
+          'Downstream equipment height: Ground pile, FX-TV/TT/TH TMR mixer, FX-RB/SB baler, or FX-PV pellet line.',
+          'Site power supply: 380–415 V / 50 Hz, 380 V / 60 Hz (Saudi Arabia), or off-grid diesel engine.',
+          'Destination port or overland hub (Jeddah, Dammam, Khorgos/Almaty, Tashkent) and preference for split-tub 40HQ packing.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'alfalfa-grass-pellet-vertical-ring-die-mill',
     category: 'guides',
     categoryLabel: 'Buying Guides',

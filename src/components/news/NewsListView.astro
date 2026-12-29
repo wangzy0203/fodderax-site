@@ -51,6 +51,7 @@ const cover = (img:string) => img.replace('/images/service/','/images/support/')
 ---
 <BaseLayout pageClass="t5 page-N" title={current.title} description={current.description} activeNav="news"
   preloadImage={cover(articles[0].cover)}>
+  <link slot="head" rel="alternate" type="application/rss+xml" title={pages.all.title} href={import.meta.env.BASE_URL.replace(/\/$/, '') + '/rss.xml'} />
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
   <section class="v-frame v-intro">
     <div class="v-flex">

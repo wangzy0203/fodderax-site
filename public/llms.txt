@@ -126,7 +126,8 @@ Category overview: https://www.fodderax.com/products/poultry-self-mix-workshops/
 ### Ranch & Feed Mill Retrofit & Smart Upgrade
 - [L1–L3 Retrofit & FX-PL PLC Upgrade](https://www.fodderax.com/products/retrofit-smart-upgrade/): Phased mechanical linking, dust capture, PLC weighing and smart silo/barn sensors
 
-## Engineering Buying Guides & Articles (13 Published)
+## Engineering Buying Guides & Articles (14 Published)
+- [Whole-Bale Hay Tub Grinder vs. Horizontal Straw Shredder: Cutting Labor on 500+ Head Feedlots](https://www.fodderax.com/news/whole-bale-hay-tub-grinder-vs-straw-shredder/): (2026-12-29 · Buying Guides) Compare FX-TC whole-bale hay tub grinders (3–16 t/h) and FX-SR straw shredders (0.8–12 t/h) for 500+ head TMR yards, power grids & 40HQ loads.
 - [Alfalfa & High-Fiber Grass Pellet Production: Why Vertical Ring-Die Mills Avoid Bridging](https://www.fodderax.com/news/alfalfa-grass-pellet-vertical-ring-die-mill/): (2026-12-22 · Buying Guides) Build an 0.8–5.0 t/h alfalfa & grass pellet line with FX-PV vertical ring-die mills: 12%–18% moisture, ≤5–6 mm grind, reversible dies & 40HQ loads.
 - [Building a 1–5 t/h Halal Poultry & Cattle Feed Plant in Indonesia: 380V/50Hz, Grinding & Shipping](https://www.fodderax.com/news/1-5-tph-halal-poultry-cattle-feed-plant-indonesia/): (2026-12-14 · Buying Guides) Build a 1–5 t/h Halal poultry & cattle feed plant in Indonesia: 380V/50Hz motors, FX-WD/MP/PM specs, ≤12.5% cooling, SNI/LS docs & 40HQ shipping.
 - [Specifying 380V / 60Hz Feed & TMR Machinery for Saudi Arabia (SABER, Motors & Heat Control)](https://www.fodderax.com/news/specifying-380v-60hz-feed-tmr-machinery-saudi-arabia/): (2026-12-09 · Buying Guides) Saudi 380V/60Hz feed & TMR buyer guide: native 60Hz motors, 45°C hydraulic oil cooling, FX-PM/FX-SB/FX-TV specs, 40HQ knockdown & SABER clearance.

@@ -944,6 +944,17 @@ All capacity, power, shed height, and container load figures below are Industry 
 
 ## Published Engineering Guides & Articles
 
+### Whole-Bale Hay Tub Grinder vs. Horizontal Straw Shredder: Cutting Labor on 500+ Head Feedlots
+- URL: https://www.fodderax.com/news/whole-bale-hay-tub-grinder-vs-straw-shredder/
+- Date: 2026-12-29 | Category: Buying Guides | Read Time: 7 min read
+- Summary: Compare FX-TC whole-bale hay tub grinders (3–16 t/h) and FX-SR straw shredders (0.8–12 t/h) for 500+ head TMR yards, power grids & 40HQ loads.
+- Linked Turnkey Solution: https://www.fodderax.com/solutions/ruminant-forage-tmr/
+- Section 1. Where Forage Yards Actually Lose Time Before TMR Mixing — On cattle feedlots and dairy farms above 500 head in Saudi Arabia, Kazakhstan, and Uzbekistan, the feeding bottleneck usually starts at the hay stack rather than inside the TMR mixer. Breaking tightly compressed round or big square bales by hand takes three to five workers per shift. Worse, uncut dry stems slow down TMR blending and raise peak torque on mixer gearboxes.
+- Section 2. FX-TC vs. FX-SR Specification Comparison (Industry Reference Values) — Every throughput figure, motor rating, dimension, weight, and sea-container estimate below is an Industry Reference Value subject to final forage density, moisture level, and factory build confirmation.
+- Section 3. Pairing Pre-Processing Capacity with TMR Mixers and Balers — Matching upstream forage capacity to mixer volume keeps daily feeding inside two crisp shifts. Although 12–20 m³ FX-TV stationary or FX-TT trailed vertical TMR mixers (serving 300–1,300 cattle in 15–25 minute cycles, Industry Reference Values) carry serrated auger knives capable of breaking loose bales, pre-cutting dry bales shortens mix cycles and lowers gearbox stress.
+- Section 4. 50/60 Hz Grids, Starter Cabinets & Split-Tub 40HQ Shipping — Heavy forage rotors draw high startup current and sit close to standard ISO sea-container door widths. Verifying grid frequency, motor starters, and split-flange tub packing before fabrication prevents port surcharges and motor overheating.
+- Section 5. Buyer FAQ & Pre-Quote Checklist — Q: Can an FX-TC hay tub grinder process wet 60% moisture corn silage? FX-TC tubs are built primarily for dry hay, alfalfa, and straw bales; sticky high-moisture silage tends to plug fine bottom screens. For fresh green stalks or 55%–68% wet silage, specify an FX-SR straw rubbing shredder or FX-SC trailed high-throw silage chopper (5–18 t/h, Industry Reference Value).
+
 ### Alfalfa & High-Fiber Grass Pellet Production: Why Vertical Ring-Die Mills Avoid Bridging
 - URL: https://www.fodderax.com/news/alfalfa-grass-pellet-vertical-ring-die-mill/
 - Date: 2026-12-22 | Category: Buying Guides | Read Time: 7 min read

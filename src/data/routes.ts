@@ -18,7 +18,7 @@ for (const page of pages) for (const lang of codes) {
   if (byPath.has(path)) throw new Error('Duplicate URL '+path);
   byPath.set(path,page);
 }
-if (additions.length !== 66 || byPath.size + Object.keys(map.englishOnly).length !== 166)
+if (additions.length !== 66 || byPath.size + Object.keys(map.englishOnly).length !== 167)
   throw new Error('Route inventory mismatch');
 export function normalize(input: string) {
   const base = import.meta.env.BASE_URL.replace(/\/$/,'');
